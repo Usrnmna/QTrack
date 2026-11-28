@@ -1,0 +1,11 @@
+# Lionel tubular O — fixed sectional geometry. Distances in meters, angles in degrees.
+# Table keys are stable plan identifiers. The number field is the printed manufacturer SKU.
+
+[parts."6-65501"]
+name = "45° curve"
+number = "6-65501"
+category = "Curves"
+family = "O31"
+shape = "curve"
+radius = 0.359210244843
+sweep = 45

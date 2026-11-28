@@ -1,0 +1,257 @@
+# PIKO G-Track — fixed sectional geometry. Distances in meters, angles in degrees.
+# Table keys are stable plan identifiers. The number field is the printed manufacturer SKU.
+
+[parts."35281"]
+name = "Rerailer / grade crossing"
+number = "35281"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.32154
+deck_width = 0.155
+
+[parts."35240"]
+name = "30° crossing"
+number = "35240"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.32154
+angle = 30
+
+[parts."35211"]
+name = "30° curve"
+number = "35211"
+category = "Curves"
+family = "R1"
+shape = "curve"
+radius = 0.6
+sweep = 30
+
+[parts."35213"]
+name = "30° curve"
+number = "35213"
+category = "Curves"
+family = "R3"
+shape = "curve"
+radius = 0.92154
+sweep = 30
+
+[parts."35214"]
+name = "7.5° curve"
+number = "35214"
+category = "Curves"
+family = "R3"
+shape = "curve"
+radius = 0.92154
+sweep = 7.5
+
+[parts."35215"]
+name = "15° curve"
+number = "35215"
+category = "Curves"
+family = "R5"
+shape = "curve"
+radius = 1.24308
+sweep = 15
+
+[parts."35216"]
+name = "7.5° curve"
+number = "35216"
+category = "Curves"
+family = "R5"
+shape = "curve"
+radius = 1.24308
+sweep = 7.5
+
+[parts."35217"]
+name = "15° curve"
+number = "35217"
+category = "Curves"
+family = "R7"
+shape = "curve"
+radius = 1.56462
+sweep = 15
+
+[parts."35218"]
+name = "7.5° curve"
+number = "35218"
+category = "Curves"
+family = "R7"
+shape = "curve"
+radius = 1.56462
+sweep = 7.5
+
+[parts."35200"]
+name = "Straight"
+number = "35200"
+category = "Straights"
+designation = "G-G320"
+shape = "straight"
+length = 0.32154
+
+[parts."35201"]
+name = "Straight"
+number = "35201"
+category = "Straights"
+designation = "G-G280"
+shape = "straight"
+length = 0.27846
+
+[parts."35202"]
+name = "Straight"
+number = "35202"
+category = "Straights"
+designation = "G-G160"
+shape = "straight"
+length = 0.16077
+
+[parts."35203"]
+name = "Straight"
+number = "35203"
+category = "Straights"
+designation = "G-G140"
+shape = "straight"
+length = 0.13923
+
+[parts."35204"]
+name = "Straight"
+number = "35204"
+category = "Straights"
+designation = "G-G95"
+shape = "straight"
+length = 0.09615
+
+[parts."35207"]
+name = "Straight"
+number = "35207"
+category = "Straights"
+designation = "G-G920"
+shape = "straight"
+length = 0.92
+
+[parts."35208"]
+name = "Straight"
+number = "35208"
+category = "Straights"
+designation = "G-G600"
+shape = "straight"
+length = 0.6
+
+[parts."35209"]
+name = "Straight"
+number = "35209"
+category = "Straights"
+designation = "G-G1200"
+shape = "straight"
+length = 1.2
+
+[parts."35220"]
+name = "Left turnout"
+number = "35220"
+category = "Turnouts"
+family = "R1"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.32154
+radius = 0.6
+sweep = 30
+
+[parts."35221"]
+name = "Right turnout"
+number = "35221"
+category = "Turnouts"
+family = "R1"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.32154
+radius = 0.6
+sweep = 30
+
+[parts."35222"]
+name = "Left turnout"
+number = "35222"
+category = "Turnouts"
+family = "R5"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.48231
+radius = 1.24308
+sweep = 22.5
+
+[parts."35223"]
+name = "Right turnout"
+number = "35223"
+category = "Turnouts"
+family = "R5"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.48231
+radius = 1.24308
+sweep = 22.5
+
+[parts."35224"]
+name = "Left curved turnout"
+number = "35224"
+category = "Turnouts"
+family = "R3 / R5"
+shape = "two_radius_turnout"
+hand = "left"
+outer_radius = 1.24308
+outer_sweep = 37.5
+inner_radius = 0.92154
+inner_sweep = 52.5
+
+[parts."35225"]
+name = "Right curved turnout"
+number = "35225"
+category = "Turnouts"
+family = "R3 / R5"
+shape = "two_radius_turnout"
+hand = "right"
+outer_radius = 1.24308
+outer_sweep = 37.5
+inner_radius = 0.92154
+inner_sweep = 52.5
+
+[parts."35226"]
+name = "Left turnout"
+number = "35226"
+category = "Turnouts"
+family = "R7"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.6
+radius = 1.56462
+sweep = 22.5
+
+[parts."35227"]
+name = "Right turnout"
+number = "35227"
+category = "Turnouts"
+family = "R7"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.6
+radius = 1.56462
+sweep = 22.5
+
+[parts."35228"]
+name = "Left turnout"
+number = "35228"
+category = "Turnouts"
+family = "R3"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.41769
+radius = 0.92154
+sweep = 22.5
+
+[parts."35229"]
+name = "Right turnout"
+number = "35229"
+category = "Turnouts"
+family = "R3"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.41769
+radius = 0.92154
+sweep = 22.5

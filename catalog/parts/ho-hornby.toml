@@ -1,0 +1,33 @@
+# Hornby — fixed sectional geometry. Distances in meters, angles in degrees.
+# Table keys are stable plan identifiers. The number field is the printed manufacturer SKU.
+
+[parts."S-168"]
+name = "Straight"
+number = "R600"
+category = "Straights"
+shape = "straight"
+length = 0.168
+
+[parts."T-C2-L"]
+name = "Left curved turnout"
+number = "R8074"
+category = "Turnouts"
+family = "Curved points"
+shape = "curved_turnout"
+hand = "left"
+radius = 0.438
+lead = 0.067
+closed_sweep = 22.5
+thrown_sweep = 33.75
+
+[parts."T-C2-R"]
+name = "Right curved turnout"
+number = "R8075"
+category = "Turnouts"
+family = "Curved points"
+shape = "curved_turnout"
+hand = "right"
+radius = 0.438
+lead = 0.067
+closed_sweep = 22.5
+thrown_sweep = 33.75

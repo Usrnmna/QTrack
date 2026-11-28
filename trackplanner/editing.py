@@ -1,0 +1,334 @@
+"""Portable commands for sectional track in Cartesian meters and counterclockwise degrees."""
+
+from collections import Counter
+from dataclasses import replace
+import json
+import math
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+from . import elevation
+from .catalog import load_catalog
+from .importer import MAX_BYTES, MAX_METERS
+from .model import Endpoint, Joint, Layout, Part
+
+
+class EditFailure(ValueError):
+    """An edit or export could not be applied. The current snapshot remains usable."""
+
+
+def empty_layout(library="n-atlas-c80"):
+    """Start a one-meter board with a catalog identity for empty version 3 exchange."""
+    return Layout(((-0.5, -0.3), (0.5, -0.3), (0.5, 0.3), (-0.5, 0.3)), (), (), (library,))
+
+
+def quantities(plan):
+    """Count placed tracks by full definition ID across the plan's libraries."""
+    return Counter(p.definition_id for p in plan.parts)
+
+
+def _alignment_delta(parts, a, b):
+    """Return the rigid rotation needed to oppose two catalog endpoint tangents."""
+    return math.remainder(
+        parts[b.part_id].headings[b.index] + 180 - parts[a.part_id].headings[a.index], 360
+    )
+
+
+def serialize(plan, *, flat=False):
+    """Encode each stable part and joint once. Reject gaps before saving an editable plan."""
+    parts = {p.id: p for p in plan.parts}
+    for j in plan.joints:
+        if (
+            math.dist(j.a.point, j.b.point) > 1e-7
+            or abs(_alignment_delta(parts, j.a, j.b)) > 1e-6
+            or j.a.part_id == j.b.part_id
+        ):
+            raise EditFailure(
+                f"Disconnect and reconnect the misaligned joint on part {j.a.part_id}, "
+                f"connector {j.a.index} before saving."
+            )
+    record = dict(
+        version=3,
+        boundary=plan.boundary,
+        libraries=plan.libraries,
+        parts=[[p.id, p.definition_id, *p.center, p.degrees] for p in plan.parts],
+        connections=[[j.a.part_id, j.a.index, j.b.part_id, j.b.index] for j in plan.joints],
+    )
+    if plan.profiles and not flat:
+        record = dict(nativeVersion=1, layout=record, profiles=elevation.encode(plan))
+    raw = (json.dumps(record, separators=(",", ":"), allow_nan=False) + "\n").encode()
+    if len(raw) > MAX_BYTES:
+        raise EditFailure("The exported plan exceeds the 8 MiB import limit.")
+    return raw
+
+
+def write_atomic(path: Path, raw: bytes):
+    """Flush a sibling temporary file, then replace the destination in one filesystem operation."""
+    tmp = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False) as out:
+            tmp = Path(out.name)
+            out.write(raw)
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(tmp, path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
+def _point(pt):
+    if len(pt) != 2 or any(not math.isfinite(v) or abs(v) > MAX_METERS for v in pt):
+        raise EditFailure("Enter two finite coordinates within the supported meter range.")
+    return tuple(pt)
+
+
+def _rotate(pt, degrees):
+    theta = math.radians(degrees % 360)
+    c, s = math.cos(theta), math.sin(theta)
+    x, y = pt
+    return x * c - y * s, x * s + y * c
+
+
+def _turn(a, b, c):
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def _intersects(a, b, c, d):
+    """Check closed segments, including non-adjacent vertices touching an edge."""
+    for axis in (0, 1):
+        if max(min(a[axis], b[axis]), min(c[axis], d[axis])) > min(
+            max(a[axis], b[axis]), max(c[axis], d[axis])
+        ):
+            return False
+    return _turn(a, b, c) * _turn(a, b, d) <= 0 and _turn(c, d, a) * _turn(c, d, b) <= 0
+
+
+class Editor:
+    """Hold immutable snapshots. One completed command adds at most one undo step."""
+
+    def __init__(self, plan, *, saved=True):
+        self._history = [plan]
+        self._index = 0
+        self.saved = plan if saved else None
+        self.definitions = {
+            key: value for library in load_catalog().values() for key, value in library.items()
+        }
+
+    @property
+    def plan(self):
+        return self._history[self._index]
+
+    @property
+    def dirty(self):
+        return self.plan != self.saved
+
+    @property
+    def can_undo(self):
+        return self._index > 0
+
+    @property
+    def can_redo(self):
+        return self._index + 1 < len(self._history)
+
+    def mark_saved(self):
+        self.saved = self.plan
+
+    def undo(self):
+        if self.can_undo:
+            self._index -= 1
+
+    def redo(self):
+        if self.can_redo:
+            self._index += 1
+
+    def _commit(self, plan):
+        """Drop redo states only after a validated change succeeds."""
+        if plan != self.plan:
+            try:
+                elevation.validate(plan)
+            except ValueError as exc:
+                raise EditFailure(str(exc)) from exc
+            self._history[self._index + 1 :] = [plan]
+            self._index += 1
+
+    def set_profiles(self, profiles):
+        """Commit all route and support changes together after checking the joined elevations."""
+        self._commit(replace(self.plan, profiles=tuple(profiles)))
+
+    def part(self, key):
+        for part in self.plan.parts:
+            if part.id == key:
+                return part
+        raise EditFailure("Select an existing part.")
+
+    def place(self, definition, center, angle=0):
+        """Place a catalog part with an ID unique in the current plan and return its ID."""
+        plan, part = self._with_part(definition, center, angle)
+        self._commit(plan)
+        return part.id
+
+    def _with_part(self, definition, center, angle):
+        """Build a placement snapshot so attachment can commit the part and joint together."""
+        if definition not in self.definitions or not math.isfinite(angle):
+            raise EditFailure("Choose a packaged definition and a finite rotation.")
+        key = max((p.id for p in self.plan.parts), default=0) + 1
+        part = Part.place(key, definition, _point(center), angle, self.definitions[definition])
+        # On a new, unsaved empty board the first placement determines the exchange scale.
+        prior = self.plan.libraries if self.plan.parts or self.saved is not None else ()
+        libraries = tuple(dict.fromkeys((*prior, definition.split(".")[0])))
+        return replace(self.plan, parts=(*self.plan.parts, part), libraries=libraries), part
+
+    def set_boundary(self, vertices):
+        """Replace the board with an ordered simple polygon as a single undoable action."""
+        pts = tuple(_point(pt) for pt in vertices)
+        if len(pts) < 3 or len(set(pts)) != len(pts):
+            raise EditFailure("Enter at least three vertices without repeating a corner.")
+        edges = list(zip(pts, (*pts[1:], pts[0])))
+        if not sum(_turn(pts[0], a, b) for a, b in edges):
+            raise EditFailure("The boundary must enclose an area.")
+        for i, (a, b) in enumerate(edges):
+            for j in range(i + 2, len(edges)):
+                if (i or j != len(edges) - 1) and _intersects(a, b, *edges[j]):
+                    raise EditFailure(
+                        "Boundary edges cross or touch. Enter corners in perimeter order."
+                    )
+        self._commit(replace(self.plan, boundary=pts))
+
+    def _component(self, key):
+        """Follow saved endpoint identities to find the rigid group containing key."""
+        neighbors = {}
+        for joint in self.plan.joints:
+            a, b = joint.a.part_id, joint.b.part_id
+            neighbors.setdefault(a, []).append(b)
+            neighbors.setdefault(b, []).append(a)
+        group, todo = {key}, [key]
+        while todo:
+            for other in neighbors.get(todo.pop(), ()):
+                if other not in group:
+                    group.add(other)
+                    todo.append(other)
+        return group
+
+    def _rigid(self, group, pivot, dest, delta):
+        """Rotate about pivot, then move pivot to dest. Rebuild saved endpoints from new parts."""
+        moved = {}
+        for p in self.plan.parts:
+            if p.id in group:
+                dx, dy = _rotate((p.center[0] - pivot[0], p.center[1] - pivot[1]), delta)
+                center = _point((dest[0] + dx, dest[1] + dy))
+                angle = (p.degrees % 360 + delta) % 360 if delta else p.degrees
+                p = Part.place(
+                    p.id, p.definition_id, center, angle, self.definitions[p.definition_id]
+                )
+            moved[p.id] = p
+
+        def endpoint(end):
+            return replace(end, point=moved[end.part_id].connectors[end.index])
+
+        joints = tuple(Joint(endpoint(j.a), endpoint(j.b)) for j in self.plan.joints)
+        return replace(self.plan, parts=tuple(moved.values()), joints=joints)
+
+    def transform(self, key, center, angle):
+        """Set one part's absolute pose, applying the same rigid motion to its connected group."""
+        p = self.part(key)
+        center = _point(center)
+        if not math.isfinite(angle):
+            raise EditFailure("Enter a finite rotation in degrees.")
+        if center != p.center or angle != p.degrees:
+            self._commit(
+                self._rigid(
+                    self._component(key), p.center, center, (angle % 360) - (p.degrees % 360)
+                )
+            )
+
+    def _end(self, ref):
+        p = self.part(ref[0])
+        i = ref[1]
+        if type(i) is not int or not 0 <= i < len(p.connectors):
+            raise EditFailure(f"Part {p.id} has no connector {i}.")
+        return Endpoint(p.id, i, p.connectors[i])
+
+    def occupied(self):
+        """Return the stable (part ID, connector index) pairs used by saved joints."""
+        used = {(end.part_id, end.point) for j in self.plan.joints for end in (j.a, j.b)}
+        # A curved point has two v3 route-start indices at the same physical throat.
+        return {(p.id, i) for p in self.plan.parts for i, point in enumerate(p.connectors)
+                if (p.id, point) in used}
+
+    def join_targets(self, moving):
+        """List free, compatible placed endpoints; a rigid group can only close an aligned loop."""
+        a = self._end(moving)
+        used = self.occupied()
+        if moving in used:
+            return
+        parts = {p.id: p for p in self.plan.parts}
+        source = self.definitions[parts[a.part_id].definition_id].system
+        group = self._component(a.part_id)
+        for part in parts.values():
+            if part.id == a.part_id or not source.compatible(self.definitions[part.definition_id].system):
+                continue
+            for index, point in enumerate(part.connectors):
+                b = Endpoint(part.id, index, point)
+                if (part.id, index) in used:
+                    continue
+                if part.id in group and (math.dist(a.point, point) > 1e-7 or
+                                         abs(_alignment_delta(parts, a, b)) > 1e-6):
+                    continue
+                yield part, index
+
+    def attach(self, definition, index, fixed):
+        """Place one new track against a free endpoint and record the indexed joint in one undo step."""
+        target = self._end(fixed)
+        base = self.part(target.part_id)
+        track = self.definitions.get(definition)
+        if track is None or not self.definitions[base.definition_id].system.compatible(track.system):
+            raise EditFailure("Choose track with compatible scale, gauge, rail count, power system and connector profile.")
+        if fixed in self.occupied():
+            raise EditFailure("That connector already has a joint. Disconnect it first.")
+        if type(index) is not int or not 0 <= index < len(track.connectors):
+            raise EditFailure("Select a connector on the new track.")
+        angle = (base.headings[target.index] + 180 - track.headings[index]) % 360
+        dx, dy = _rotate(track.connectors[index], angle)
+        plan, part = self._with_part(definition, (target.point[0]-dx, target.point[1]-dy), angle)
+        end = Endpoint(part.id, index, part.connectors[index])
+        if math.dist(end.point, target.point) > 1e-7:
+            raise EditFailure("Cannot align these endpoints at this coordinate precision.")
+        self._commit(replace(plan, joints=(*plan.joints, Joint(end, target))))
+        return part.id
+
+    def connect(self, moving, fixed):
+        """Snap free endpoints with opposing tangents. A cycle may close only if already aligned."""
+        a, b = self._end(moving), self._end(fixed)
+        if a.part_id == b.part_id:
+            raise EditFailure("Select endpoints on two different parts.")
+        source = self.definitions[self.part(a.part_id).definition_id].system
+        if not source.compatible(self.definitions[self.part(b.part_id).definition_id].system):
+            raise EditFailure("Choose track with compatible scale, gauge, rail count, power system and connector profile.")
+        occupied = self.occupied()
+        if moving in occupied or fixed in occupied:
+            raise EditFailure("That connector already has a joint. Disconnect it first.")
+
+        delta = _alignment_delta({p.id: p for p in self.plan.parts}, a, b)
+        group = self._component(a.part_id)
+        plan = self.plan
+        if b.part_id in group:
+            if math.dist(a.point, b.point) > 1e-7 or abs(delta) > 1e-6:
+                raise EditFailure("Free endpoints in this group do not already align.")
+        else:
+            plan = self._rigid(group, a.point, b.point, delta)
+            placed = next(p for p in plan.parts if p.id == a.part_id)
+            a = replace(a, point=placed.connectors[a.index])
+        if math.dist(a.point, b.point) > 1e-7:
+            raise EditFailure("Cannot align these endpoints at this coordinate precision.")
+        self._commit(replace(plan, joints=(*plan.joints, Joint(a, b))))
+
+    def disconnect(self, ref):
+        """Release precisely the joint incident to the selected endpoint, retaining all poses."""
+        end = self._end(ref)
+        joints = tuple(j for j in self.plan.joints if not any(
+            e.part_id == end.part_id and e.point == end.point for e in (j.a, j.b)))
+        if joints == self.plan.joints:
+            raise EditFailure("The selected connector has no joint.")
+        self._commit(replace(self.plan, joints=joints))

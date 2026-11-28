@@ -1,0 +1,43 @@
+# Local Python environments, caches and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+/build/
+/dist/
+
+# Disposable GNOME traces, personal exports and writable plan libraries
+/.verification/
+*.trackapp
+*.trackplan
+!/tests/fixtures/atlas-pair.trackapp
+!/tests/fixtures/mixed-junction.trackapp
+!/docs/examples/garden-overpass.trackplan
+*.db
+*.sqlite
+*.sqlite3
+*-journal
+*-shm
+*-wal
+!/trackplanner/catalog.sqlite3
+
+# Workstation configuration and credentials
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local implementation prompt superseded by the phase review guide
+/docs/phase-1-prompt.md

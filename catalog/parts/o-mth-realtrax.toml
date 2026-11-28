@@ -1,0 +1,38 @@
+# MTH RealTrax — fixed sectional geometry. Distances in meters, angles in degrees.
+# Table keys are stable plan identifiers. The number field is the printed manufacturer SKU.
+
+[parts."40-1010"]
+name = "22.5° curve"
+number = "40-1010"
+category = "Curves"
+family = "O72"
+shape = "curve"
+radius = 0.9144
+sweep = 22.5
+
+[parts."40-1042"]
+name = "30° curve"
+number = "40-1042"
+category = "Curves"
+family = "O42"
+shape = "curve"
+radius = 0.5334
+sweep = 30
+
+[parts."40-1049"]
+name = "11.25° curve"
+number = "40-1049"
+category = "Curves"
+family = "O72"
+shape = "curve"
+radius = 0.9144
+sweep = 11.25
+
+[parts."40-1054"]
+name = "30° curve"
+number = "40-1054"
+category = "Curves"
+family = "O54"
+shape = "curve"
+radius = 0.6858
+sweep = 30

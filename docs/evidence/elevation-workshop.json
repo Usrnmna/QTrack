@@ -1,0 +1,203 @@
+{
+  "command": "bash tools/gnome/verify_installed.sh elevation",
+  "upgrade": [
+    "0.7.0",
+    "0.8.0"
+  ],
+  "system": "Ubuntu 26.04.1 LTS",
+  "gnome": "GNOME Shell 50.1",
+  "raw_evidence": "/var/tmp/trackplanner-install-gvBaZIPq",
+  "bundle_sha256": "d8df2905a3add7da490d16ae801ef4dbeb0e41e777cf2ce4e38d36aafbd4b221",
+  "example_sha256": "67b75a00045070d1f887000f5e0539ce13c14b1190feb8c9dcdda9d37c7555a0",
+  "control": [
+    "AF_INET/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_UNIX allowed"
+  ],
+  "catalog": "sectional-5",
+  "regression_tests": {
+    "sqlite": 48,
+    "file": 48,
+    "editable_records": 2
+  },
+  "stages": {
+    "clean": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "violations": [],
+      "unix_peer_attempts": {},
+      "trace_sha256": "286a7da32a7355dfc1e28cc70ccf89ed3a047d83af9981d747bb3ec54f057933"
+    },
+    "first": {
+      "traced_tasks": 1415,
+      "socket_operations": {
+        "AF_UNIX": 52
+      },
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "violations": [],
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2,
+        "/run/user/1000/gvfsd/socket-zY68gvAV": 1,
+        "/run/dbus/system_bus_socket": 2,
+        "/var/run/nscd/socket": 4,
+        "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+        "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+        "/var/lib/sss/pipes/nss": 2,
+        "/run/user/1000/gvfsd/socket-UnRye6ee": 1
+      },
+      "trace_sha256": "6e37c7b2cca16a675061c9d5bb7ab9b11d29b56e17e7f56ee22f412eac2754af",
+      "release": "0.7.0",
+      "catalog": "sqlite",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ]
+    },
+    "update": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "violations": [],
+      "unix_peer_attempts": {},
+      "trace_sha256": "84dcf76188dd254e37d21e5539e058504bf5fa9592e85844b0a4a07c848299c2"
+    },
+    "elevation-sqlite": {
+      "traced_tasks": 1414,
+      "socket_operations": {
+        "AF_UNIX": 55
+      },
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "violations": [],
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2,
+        "/run/user/1000/gvfsd/socket-gT4GjEis": 1,
+        "/run/dbus/system_bus_socket": 3,
+        "/var/run/nscd/socket": 4,
+        "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+        "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+        "/var/lib/sss/pipes/nss": 2,
+        "/run/user/1000/gvfsd/socket-OjeHnwt0": 1,
+        "/run/user/1000/gvfsd/socket-hl4xsWpp": 1,
+        "/run/user/1000/gvfsd/socket-VdNhMJ9t": 1
+      },
+      "trace_sha256": "921d9096148f62b7da03833870d933b3a00052c68ba054e52c7082d50aa60280",
+      "release": "0.8.0",
+      "catalog": "sqlite",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "workshop": {
+        "profiles": [
+          "West approach",
+          "Bridge deck",
+          "East approach",
+          "Lower line"
+        ],
+        "structures": 5,
+        "joints": 3,
+        "grades_percent": [
+          1.9999999999999996,
+          0.0,
+          -1.9999999999999996,
+          0.0
+        ],
+        "gallery_preference": true,
+        "clearance_m": 0.09,
+        "station_m": 0.3,
+        "lower": [
+          5,
+          0,
+          1
+        ],
+        "bridge": "Bridge at 0 in \u00b7 span 23.62205 in \u00b7 top 4.527559 in \u00b7 underside 3.937008 in \u00b7 part 5 at 11.81102 in: clearance 3.543307 in \u00b7 adequate (0.1968504 in)",
+        "transitions": "+0%   \u00b7   0 in per ft   \u00b7   Rise 0 in   \u00b7   Run 23.62205 in   \u00b7   Approach West approach +2% / Departure East approach -2%"
+      }
+    },
+    "elevation-file": {
+      "traced_tasks": 28,
+      "socket_operations": {
+        "AF_UNIX": 10
+      },
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "violations": [],
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2
+      },
+      "trace_sha256": "3c80d20ab118707be1fc74bbe493b89769237d857cae7677e4325d44214e883e",
+      "release": "0.8.0",
+      "catalog": "file",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "workshop": {
+        "profiles": [
+          "West approach",
+          "Bridge deck",
+          "East approach",
+          "Lower line"
+        ],
+        "structures": 5,
+        "joints": 3,
+        "grades_percent": [
+          1.9999999999999996,
+          0.0,
+          -1.9999999999999996,
+          0.0
+        ],
+        "gallery_preference": true,
+        "clearance_m": 0.09,
+        "station_m": 0.3,
+        "lower": [
+          5,
+          0,
+          1
+        ],
+        "bridge": "Bridge at 0 in \u00b7 span 23.62205 in \u00b7 top 4.527559 in \u00b7 underside 3.937008 in \u00b7 part 5 at 11.81102 in: clearance 3.543307 in \u00b7 adequate (0.1968504 in)",
+        "transitions": "+0%   \u00b7   0 in per ft   \u00b7   Rise 0 in   \u00b7   Run 23.62205 in   \u00b7   Approach West approach +2% / Departure East approach -2%"
+      }
+    },
+    "removal": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "violations": [],
+      "unix_peer_attempts": {},
+      "trace_sha256": "0af42890b114a835fea7e1e6e285c95ec89aa0fdfcff533391f6bc362ddd1759"
+    }
+  }
+}

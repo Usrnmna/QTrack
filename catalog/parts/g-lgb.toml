@@ -1,0 +1,175 @@
+# LGB brass track — fixed sectional geometry. Distances in meters, angles in degrees.
+# Table keys are stable plan identifiers. The number field is the printed manufacturer SKU.
+
+[parts."10007"]
+name = "Road crossing"
+number = "10007"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.3
+
+[parts."10152"]
+name = "Separation straight"
+number = "10152"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.15
+
+[parts."10153"]
+name = "Interrupter straight"
+number = "10153"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.15
+
+[parts."10560"]
+name = "Uncoupling straight"
+number = "10560"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.15
+
+[parts."11152"]
+name = "15° separation curve"
+number = "11152"
+category = "Accessory tracks"
+family = "R1"
+shape = "curve"
+radius = 0.6
+sweep = 15
+
+[parts."13000"]
+name = "30° crossing"
+number = "13000"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.341
+angle = 30
+other_length = 0.3
+
+[parts."13200"]
+name = "22.5° crossing"
+number = "13200"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.375
+angle = 22.5
+
+[parts."C-600-30"]
+name = "30° curve"
+number = "11000"
+category = "Curves"
+family = "R1"
+shape = "curve"
+radius = 0.6
+sweep = 30
+
+[parts."C-600-15"]
+name = "15° curve"
+number = "11020"
+category = "Curves"
+family = "R1"
+shape = "curve"
+radius = 0.6
+sweep = 15
+
+[parts."C-600-8"]
+name = "7.5° curve"
+number = "11040"
+category = "Curves"
+family = "R1"
+shape = "curve"
+radius = 0.6
+sweep = 7.5
+
+[parts."C-780-30"]
+name = "30° curve"
+number = "15000"
+category = "Curves"
+family = "R2"
+shape = "curve"
+radius = 0.78
+sweep = 30
+
+[parts."C-1195-23"]
+name = "22.5° curve"
+number = "16000"
+category = "Curves"
+family = "R3"
+shape = "curve"
+radius = 1.195
+sweep = 22.5
+
+[parts."C-2320-15"]
+name = "15° curve"
+number = "18000"
+category = "Curves"
+family = "R5"
+shape = "curve"
+radius = 2.32
+sweep = 15
+
+[parts."C-2320-8"]
+name = "7.5° curve"
+number = "18020"
+category = "Curves"
+family = "R5"
+shape = "curve"
+radius = 2.32
+sweep = 7.5
+
+[parts."S-300"]
+name = "Straight"
+number = "10000"
+category = "Straights"
+shape = "straight"
+length = 0.3
+
+[parts."S-41"]
+name = "Straight"
+number = "10040"
+category = "Straights"
+shape = "straight"
+length = 0.041
+
+[parts."S-52"]
+name = "Straight"
+number = "10050"
+category = "Straights"
+shape = "straight"
+length = 0.052
+
+[parts."S-75"]
+name = "Straight"
+number = "10070"
+category = "Straights"
+shape = "straight"
+length = 0.075
+
+[parts."S-82"]
+name = "Straight"
+number = "10080"
+category = "Straights"
+shape = "straight"
+length = 0.082
+
+[parts."S-150"]
+name = "Straight"
+number = "10150"
+category = "Straights"
+shape = "straight"
+length = 0.15
+
+[parts."S-600"]
+name = "Straight"
+number = "10600"
+category = "Straights"
+shape = "straight"
+length = 0.6
+
+[parts."S-1200"]
+name = "Straight"
+number = "10610"
+category = "Straights"
+shape = "straight"
+length = 1.2

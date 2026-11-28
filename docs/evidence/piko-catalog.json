@@ -1,0 +1,145 @@
+{
+  "version": "0.6.0",
+  "package_sha256": "b188d0ce7c4785e7d470e9d838cd176e53659ca4ae472197cbfc85ece205ff41",
+  "raw_evidence": "/var/tmp/trackplanner-install-8lwb12Hs",
+  "gnome": "GNOME Shell 50.1",
+  "ubuntu": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+  "restriction_probe": [
+    "AF_INET/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_UNIX allowed"
+  ],
+  "operations": {
+    "clean": {
+      "traced_tasks": 1,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {},
+      "unix_peer_attempts": {},
+      "violations": [],
+      "trace_sha256": "29766bf6993a14a576d72cc26fa4db292fa1f85826d9c2732b4e32baca68878e"
+    },
+    "first": {
+      "traced_tasks": 1415,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {
+        "AF_UNIX": 52
+      },
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2,
+        "/run/user/1000/gvfsd/socket-jy7SRomu": 1,
+        "/run/dbus/system_bus_socket": 2,
+        "/var/run/nscd/socket": 4,
+        "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+        "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+        "/var/lib/sss/pipes/nss": 2,
+        "/run/user/1000/gvfsd/socket-OpRDT5DI": 1
+      },
+      "violations": [],
+      "trace_sha256": "45c6a0ca41a426df7cd8ad23119684e9d4cdbe37b65e7a8569b4f31a58a102d2"
+    },
+    "update": {
+      "traced_tasks": 1,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {},
+      "unix_peer_attempts": {},
+      "violations": [],
+      "trace_sha256": "58065d52d8d990e07fbb80e49790d000b126d5774a676e1a0981ab93cbf1821c"
+    },
+    "piko-sqlite": {
+      "traced_tasks": 28,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {
+        "AF_UNIX": 10
+      },
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2
+      },
+      "violations": [],
+      "trace_sha256": "6b178c729acda52e73e8efa645ff0ee5a4a9ffa7337316e37a71075e393bf02b",
+      "catalog": "sqlite",
+      "workshop": {
+        "parts": [
+          "g-piko.35229",
+          "g-piko.35214"
+        ],
+        "joint": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "gap_m": 0.0,
+        "units": "in"
+      },
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "backend": "wayland",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ]
+    },
+    "piko-file": {
+      "traced_tasks": 28,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {
+        "AF_UNIX": 10
+      },
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2
+      },
+      "violations": [],
+      "trace_sha256": "ec062b956feafc1b9cc8f9622839c09c5dad9234479449f4c427942cc1fa280d",
+      "catalog": "file",
+      "workshop": {
+        "parts": [
+          "g-piko.35229",
+          "g-piko.35214"
+        ],
+        "joint": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "gap_m": 0.0,
+        "units": "in"
+      },
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "backend": "wayland",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ]
+    },
+    "removal": {
+      "traced_tasks": 1,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {},
+      "unix_peer_attempts": {},
+      "violations": [],
+      "trace_sha256": "5296a6c4459deb6a2ddd920710ccf6eeaa3ab2f97fa689f99ab6c331df880ac0"
+    }
+  }
+}

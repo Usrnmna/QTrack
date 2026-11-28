@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+# Pin this process to the selected release even if current changes while it runs.
+launcher=$(readlink -f -- "$0")
+root=${launcher%/*}
+unset QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH
+exec "$root/bin/python3.14" -I -B "$root/start.py" "$@"

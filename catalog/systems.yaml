@@ -1,0 +1,93 @@
+# Scale and circuit membership are explicit. All dimensions use meters.
+# Each system owns parts/<id>.toml or selects listed passive IDs from a named series.
+revision: sectional-5
+systems:
+- id: g-lgb
+  scale: G
+  series: LGB brass track
+  gauge_m: 0.045
+  rail_count: 2
+  width_m: 0.086
+  connector_profile: Code 332 brass · PIKO/LGB slip joiner
+  power_system: DC
+- id: g-piko
+  scale: G
+  series: PIKO G-Track
+  gauge_m: 0.045
+  rail_count: 2
+  width_m: 0.09
+  connector_profile: Code 332 brass · PIKO/LGB slip joiner
+  power_system: DC
+- id: ho-hornby
+  scale: OO
+  series: Hornby
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  power_system: DC
+- id: n-atlas-c80
+  width_m: 0.016
+  scale: N
+  series: Atlas Code 80
+  gauge_m: 0.009
+  rail_count: 2
+  power_system: DC
+- id: n-kato-unitrack
+  width_m: 0.025
+  scale: N
+  series: Kato Unitrack
+  gauge_m: 0.009
+  rail_count: 2
+  power_system: DC
+- id: o-lionel-fastrack
+  scale: O
+  series: Lionel FasTrack
+  gauge_m: 0.03175
+  rail_count: 3
+  width_m: 0.089
+  connector_profile: FasTrack interlock
+  power_system: AC
+- id: o-lionel-fastrack-dc
+  scale: O
+  series: Lionel FasTrack
+  gauge_m: 0.03175
+  rail_count: 3
+  width_m: 0.089
+  connector_profile: FasTrack interlock
+  power_system: DC
+  parts_from: o-lionel-fastrack
+  include:
+  - S-127
+  - S-254
+  - C-457-45
+  - C-457-23
+  - C-610-30
+  - C-610-15
+  - C-762-23
+  - C-914-23
+  - C-914-11
+  - C-1067-11
+- id: o-lionel-tubular
+  scale: O
+  series: Lionel tubular O
+  gauge_m: 0.03175
+  rail_count: 3
+  width_m: 0.057
+  connector_profile: Tubular O pin
+  power_system: AC
+- id: o-mth-realtrax
+  scale: O
+  series: MTH RealTrax
+  gauge_m: 0.03175
+  rail_count: 3
+  width_m: 0.0762
+  connector_profile: RealTrax snap connector
+  power_system: AC
+- id: o-mth-scaletrax
+  scale: O
+  series: MTH ScaleTrax
+  gauge_m: 0.03175
+  rail_count: 3
+  width_m: 0.055
+  connector_profile: ScaleTrax rail joint
+  power_system: AC

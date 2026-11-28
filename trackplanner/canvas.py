@@ -1,0 +1,303 @@
+"""Qt Widgets drawing and navigation in device-independent pixels."""
+from math import ceil, floor, log10
+
+from . import elevation
+from .units import FACTORS, length_text
+from PySide6.QtCore import QPointF, Qt, Signal
+from PySide6.QtGui import QColor, QPainter, QPainterPath, QPen, QPolygonF, QTransform
+from PySide6.QtWidgets import QWidget
+
+
+def _pen(color, width):
+    """Create a line whose width stays legible as the world scale changes."""
+    pen = QPen(QColor(color))
+    pen.setWidthF(width)
+    pen.setCosmetic(True)
+    return pen
+
+
+class LayoutCanvas(QWidget):
+    """Paint a validated plan. Camera changes never modify the source geometry."""
+
+    picked = Signal(object)
+    placed = Signal(object)
+    node_picked = Signal(object, int)
+    moved = Signal(object, object)
+
+    def __init__(self):
+        """Initialize a fitted camera and independent selection, drag and grid display state."""
+        super().__init__()
+        self.plan = None
+        self.scale = self.fit_scale = 1.0
+        self.offset = QPointF()
+        self.editing = self.placing = False
+        self.selected = self.track_drag = self.pointer = None
+        self.selected_connector = None
+        self.drag = None
+        self.fitted = True
+        self.highlight = None
+        self.show_grid = False
+        self.unit = "mm"
+        self.setMinimumSize(240, 180)
+        self.setAccessibleName("Track plan")
+
+    def set_plan(self, plan):
+        """Install a complete layout and frame its boundary and track outlines."""
+        self.plan = plan
+        self.fit_view()
+
+    def update_layout(self, plan):
+        """Refit while framing all track, or when an edit would leave new track off screen.
+
+        Manual pan and zoom survive selection, save and edits inside the visible area.
+        The board polygon remains the user's measured boundary.
+        """
+        previous = self.plan
+        self.plan = plan
+        if previous is plan:
+            return
+        if self.fitted or previous is None:
+            self.fit_view()
+            return
+        old = {part.id: part for part in previous.parts}
+        viewport = self.rect().adjusted(12, 12, -12, -12)
+        transform = self.world_to_view()
+        points = (p for part in plan.parts if old.get(part.id) != part for bed in part.beds for p in bed)
+        outside = lambda p: not viewport.contains(transform.map(QPointF(*p)).toPoint())
+        if ((plan.profiles != previous.profiles and any(outside(p) for p in
+                (plan.bounds()[:2],plan.bounds()[2:]))) or any(outside(p) for p in points) or
+                (plan.boundary != previous.boundary and any(outside(p) for p in plan.boundary))):
+            self.fit_view()
+        else:
+            self.update()
+
+    def grid_step(self):
+        """Choose a labeled world interval at least 32 logical pixels wide at the current zoom."""
+        minimum = 32 / self.scale
+        if self.unit in ("in", "ft"):
+            for inches in (1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 3, 6):
+                if inches * FACTORS["in"] >= minimum:
+                    return inches * FACTORS["in"]
+            base = FACTORS["ft"]
+        else:
+            base = 1
+        decade = base * 10 ** floor(log10(minimum/base))
+        return next(m * decade for m in (1, 2, 5, 10) if m * decade >= minimum)
+
+    def _draw_grid(self, painter, step):
+        """Draw visible Cartesian grid lines in screen pixels, anchored at world (0, 0)."""
+        painter.setPen(_pen("#e3e9e7", 1))
+        spacing = self.scale * step
+        for origin, extent, vertical in ((self.offset.x(), self.width(), True),
+                                         (self.offset.y(), self.height(), False)):
+            for i in range(ceil(-origin / spacing), floor((extent-origin)/spacing)+1):
+                at = origin + i * spacing
+                if vertical:
+                    painter.drawLine(QPointF(at, 0), QPointF(at, self.height()))
+                else:
+                    painter.drawLine(QPointF(0, at), QPointF(self.width(), at))
+
+    def fit_view(self):
+        """Fit the complete world extent with a margin in logical pixels."""
+        if self.plan is None:
+            return
+        x0, y0, x1, y1 = self.plan.bounds()
+        self.scale = self.fit_scale = min((self.width() - 48) / max(x1 - x0, 1e-6),
+                                          (self.height() - 48) / max(y1 - y0, 1e-6))
+        self.offset = QPointF(self.width()/2 - self.scale * (x0 + x1)/2,
+                              self.height()/2 + self.scale * (y0 + y1)/2)
+        self.fitted = True
+        self.update()
+
+    def world_to_view(self):
+        """Map Cartesian meters to Qt logical pixels. Qt applies the device scale."""
+        return QTransform(self.scale, 0, 0, -self.scale, self.offset.x(), self.offset.y())
+
+    def zoom(self, factor, anchor=None):
+        """Change scale about a cursor or canvas center, within fit-relative limits."""
+        if self.plan is None:
+            return
+        if anchor is None:
+            anchor = QPointF(self.width()/2, self.height()/2)
+        scale = min(self.fit_scale * 256, max(self.fit_scale / 16, self.scale * factor))
+        self.offset = anchor + (self.offset - anchor) * (scale / self.scale)
+        self.scale = scale
+        self.fitted = False
+        self.update()
+
+    def resizeEvent(self, event):
+        """Refit a fitted plan, otherwise keep the previous world center in view."""
+        if self.fitted:
+            self.fit_view()
+        elif event.oldSize().isValid():
+            change = event.size() - event.oldSize()
+            self.offset += QPointF(change.width()/2, change.height()/2)
+        super().resizeEvent(event)
+
+    def mousePressEvent(self, event):
+        """Resolve a logical-pixel hit to a free placement, indexed node, part or background pan."""
+        if self.plan and event.button() == Qt.MouseButton.LeftButton:
+            pt = self.world_to_view().inverted()[0].map(event.position())
+            if self.placing:
+                self.placed.emit((pt.x(), pt.y()))
+                return
+            # Prefer the selected part at an overlapping saved joint. Hit radius is in screen pixels.
+            transform = self.world_to_view()
+            nearest = None
+            for part in self.plan.parts:
+                for i, endpoint in enumerate(part.connectors):
+                    delta = transform.map(QPointF(*endpoint)) - event.position()
+                    distance = delta.x()**2 + delta.y()**2
+                    candidate = (distance, part.id != self.selected, part.id, i)
+                    if distance <= 7**2 and (nearest is None or candidate < nearest):
+                        nearest = candidate
+            if nearest:
+                self.node_picked.emit(nearest[2], nearest[3])
+                if self.editing:
+                    return
+            for part in (() if nearest else reversed(self.plan.parts)):
+                if any(QPolygonF([QPointF(*p) for p in bed]).containsPoint(
+                        pt, Qt.FillRule.OddEvenFill) for bed in part.beds):
+                    self.picked.emit(part.id)
+                    if self.editing:
+                        self.track_drag = (part, event.position())
+                        self.pointer = event.position()
+                        return
+                    break
+        if self.plan and event.button() == Qt.MouseButton.LeftButton:
+            self.drag = event.position()
+            self.setCursor(Qt.CursorShape.ClosedHandCursor)
+
+    def mouseMoveEvent(self, event):
+        """Preview a track drag or translate the camera by the pointer delta in logical pixels."""
+        if self.track_drag:
+            self.pointer = event.position()
+            self.update()
+        if self.drag is not None:
+            self.offset += event.position() - self.drag
+            self.drag = event.position()
+            self.fitted = False
+            self.update()
+
+    def mouseReleaseEvent(self, event):
+        """Commit a completed track drag once in world meters and release the pan cursor."""
+        if event.button() == Qt.MouseButton.LeftButton:
+            if self.track_drag:
+                part, start = self.track_drag
+                self.track_drag = None
+                delta = event.position() - start
+                if delta.manhattanLength() > 2:
+                    self.moved.emit(part.id, (part.center[0] + delta.x()/self.scale,
+                                              part.center[1] - delta.y()/self.scale))
+                self.update()
+            self.drag = None
+            self.unsetCursor()
+
+    def wheelEvent(self, event):
+        """Scale around the pointer using wheel steps or touchpad pixel deltas."""
+        steps = event.angleDelta().y() / 120 or event.pixelDelta().y() / 80
+        self.zoom(1.25 ** max(-8, min(8, steps)), event.position())
+        event.accept()
+
+    @staticmethod
+    def _draw_structure(painter, polygon):
+        """Draw a deck or support in plan coordinates beneath the rails it carries."""
+        painter.setPen(_pen("#92733d", 1))
+        painter.setBrush(QColor("#f2e3bf"))
+        painter.drawPolygon(polygon)
+
+    @staticmethod
+    def _draw_track(painter, part):
+        """Render the placed trackbed and rails using the active world transform and clip."""
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor("#c6d1cf"))
+        for bed in part.beds:
+            painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in bed]))
+        painter.setPen(_pen("#263c39", 1.5))
+        for rail in part.rails:
+            painter.drawPolyline(QPolygonF([QPointF(*pt) for pt in rail]))
+
+    def paintEvent(self, event):
+        """Paint Cartesian shapes first, then screen-sized markers at both saved ends."""
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.fillRect(self.rect(), QColor("#ffffff"))
+        if self.plan is None:
+            painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter,
+                             "Create a layout from File, or open a .trackapp file")
+            return
+        if self.show_grid:
+            step = self.grid_step()
+            self._draw_grid(painter, step)
+        transform = self.world_to_view()
+        painter.setWorldTransform(transform)
+        painter.setPen(_pen("#53766c", 2))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in self.plan.boundary]))
+        paths = elevation.directed_paths(self.plan) if self.plan.profiles else {}
+        parts = {part.id: part for part in self.plan.parts}
+        bridges = []
+        selected = []
+        for profile in self.plan.profiles:
+            line = elevation.stations(profile.legs, paths)
+            for asset in profile.structures:
+                polygon = QPolygonF([QPointF(*pt) for pt in elevation.footprint(line, asset)])
+                if asset.kind in elevation.BRIDGES:
+                    height = profile.height(asset.station + asset.span / 2, line[-1][0])
+                    bridges.append((height, polygon, profile.legs, asset))
+                else:
+                    self._draw_structure(painter, polygon)
+                if profile.name == self.highlight:
+                    selected.append(polygon)
+        for part in self.plan.parts:
+            self._draw_track(painter, part)
+        # Clip the deck and its carried track to the span. A lower line may have a later part ID.
+        for _, polygon, legs, asset in sorted(bridges, key=lambda item: item[0]):
+            self._draw_structure(painter, polygon)
+            clip = QPainterPath()
+            clip.addPolygon(polygon)
+            painter.save()
+            painter.setClipPath(clip)
+            start = 0.
+            for leg in legs:
+                end = start + paths[leg][-1][0]
+                if end > asset.station and start < asset.station + asset.span:
+                    self._draw_track(painter, parts[leg[0]])
+                start = end
+            painter.restore()
+        for profile in self.plan.profiles:
+            if profile.name == self.highlight:
+                line = elevation.stations(profile.legs, paths)
+                pen = _pen("#167f79", 2)
+                pen.setStyle(Qt.PenStyle.DashLine)
+                painter.setPen(pen)
+                painter.drawPolyline(QPolygonF([QPointF(*pt) for _,pt in line]))
+                painter.setBrush(Qt.BrushStyle.NoBrush)
+                painter.setPen(_pen("#94672f", 1.5))
+                for polygon in selected:
+                    painter.drawPolygon(polygon)
+
+        # Use exactly the track transform for marker centers. Marker radius stays
+        # in logical pixels and the window handles fractional display scaling.
+        painter.resetTransform()
+        if self.selected is not None:
+            painter.setPen(_pen("#236a95", 1))
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            for part in self.plan.parts:
+                if part.id == self.selected:
+                    for point in dict.fromkeys(part.connectors):
+                        indices = [i for i, pt in enumerate(part.connectors) if pt == point]
+                        at = transform.map(QPointF(*point))
+                        radius = 8 if self.selected_connector in indices else 5
+                        painter.drawEllipse(at, radius, radius)
+                        painter.drawText(at + QPointF(6, -6), "/".join(map(str, indices)))
+            if self.track_drag:
+                painter.drawLine(self.track_drag[1], self.pointer)
+        painter.setPen(QPen(QColor("#91451a"), 1))
+        painter.setBrush(QColor("#ffab55"))
+        for joint in self.plan.joints:
+            for end in (joint.a, joint.b):
+                painter.drawEllipse(transform.map(QPointF(*end.point)), 4, 4)
+        if self.show_grid:
+            painter.setPen(QColor("#49645a"))
+            painter.drawText(QPointF(8, self.height()-7), f"Grid {length_text(step, self.unit)} {self.unit}")

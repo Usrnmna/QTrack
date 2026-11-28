@@ -1,0 +1,3684 @@
+{
+  "raw_directory": "/var/tmp/trackplanner-install-QUVG9rPl",
+  "environment": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+  "gnome": "GNOME Shell 50.1",
+  "packages": {
+    "0.4.0-rc.1": {
+      "filename": "trackplanner-0.4.0-rc.1-ubuntu-amd64.pyz",
+      "sha256": "ec9d82f2b8c9e9daa13ee1ff8ebd307097ab99618e40080995a67b31b23df1f5",
+      "bytes": 51447816,
+      "manifest_sha256": "4cd47df187bcea431418e9bf4db23ab3530fb730484a4f6310abefb8150e7c36",
+      "app_sources": {
+        "packages/trackplanner/__init__.py": "d8c096816063e3a5eb2aecb823262441916e00dadc81f9031d8ec0ed7cc4b048",
+        "packages/trackplanner/__main__.py": "82a13e16f288f4ac9a3e059c3f8f605077374fd76202de591a86e3d8dcf56b13",
+        "packages/trackplanner/canvas.py": "7f2a6a4d21462b1385ceaef29b7320810499a8ebfb18007e651bde92679904e8",
+        "packages/trackplanner/catalog-manifest.json": "e2d9a17dbb37a9319b4b0004d1fac826e65e83a41cbc586fb0cab59c0982bf48",
+        "packages/trackplanner/catalog.json": "e7053a2f00c2d9fcbe514c1c186a22ea8cbd931a486ff66d557ec604cfa1adcc",
+        "packages/trackplanner/catalog.py": "7d758c19f099fb727739fcf2e1b589d1ebdfb29ae1ab0afd085f670bca47bd33",
+        "packages/trackplanner/catalog.sqlite3": "ed16d39082ac00bacdebb31f4786d03991ed2280f817f67c4844bfb11970bcc5",
+        "packages/trackplanner/catalog_db.py": "5e9ae26eded0c4ccfb6ed2ecae6c7040b00d0c1a1f577866c42a1638ca0a6a2c",
+        "packages/trackplanner/desktop.py": "ea6efc21187c73b75d688c403afb9cfd70e8d586897b90f592f7631fafbafb11",
+        "packages/trackplanner/editing.py": "3d3303ce801a636de8ad89dd8d4e0a0f23352b1226f186e349d45d5d10371cc0",
+        "packages/trackplanner/editor_panel.py": "17001c96c51aa5d07890a9124b17baa81c28503dedcb4f25f1ac982cd461cc86",
+        "packages/trackplanner/importer.py": "48e94de8744b71866a4911fd80574f4c90d83728a53a0a19a6774124b3ba5cc6",
+        "packages/trackplanner/library.py": "8f18c318bb1c49237d9614639e5d6495251fec33a05899726d45e4b3e0db339e",
+        "packages/trackplanner/model.py": "775ffc9f9c4dba771493f8d0cef5c0aecc9c4cb6511d4fc3a69250577391b35b"
+      },
+      "build_inputs": {},
+      "host_libraries": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+        "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+        "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+        "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+        "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+        "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+        "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+        "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+        "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+        "/usr/lib/x86_64-linux-gnu/libXft.so.2.3.6",
+        "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+        "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+        "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+        "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+        "/usr/lib/x86_64-linux-gnu/libXss.so.1.0.0",
+        "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+        "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+        "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+        "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+        "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+        "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+        "/usr/lib/x86_64-linux-gnu/libdb-5.3.so",
+        "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+        "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+        "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+        "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+        "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+        "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "/usr/lib/x86_64-linux-gnu/libgdbm.so.6.0.0",
+        "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+        "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+        "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+        "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+        "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+        "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+        "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+        "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+        "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+        "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+        "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+        "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libncursesw.so.6.6",
+        "/usr/lib/x86_64-linux-gnu/libpanelw.so.6.6",
+        "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+        "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+        "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+        "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+        "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+        "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+        "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "/usr/lib/x86_64-linux-gnu/libreadline.so.8.3",
+        "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+        "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+        "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+        "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+        "/usr/lib/x86_64-linux-gnu/libtcl8.6.so",
+        "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+        "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.6",
+        "/usr/lib/x86_64-linux-gnu/libtk8.6.so",
+        "/usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0",
+        "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+        "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+        "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+        "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+        "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "catalog": {
+        "database_sha256": "ed16d39082ac00bacdebb31f4786d03991ed2280f817f67c4844bfb11970bcc5",
+        "definitions": [
+          "n-atlas-c80.C-248-30",
+          "n-atlas-c80.S-127",
+          "n-atlas-c80.T-4L",
+          "n-atlas-c80.X-90",
+          "n-kato-unitrack.S-62",
+          "n-kato-unitrack.S-64"
+        ],
+        "revision": "n-sectional-2",
+        "schema": 1,
+        "source_sha256": "e7053a2f00c2d9fcbe514c1c186a22ea8cbd931a486ff66d557ec604cfa1adcc"
+      }
+    },
+    "0.4.0": {
+      "filename": "trackplanner-0.4.0-ubuntu-amd64.pyz",
+      "sha256": "1ad90971a096087ddee08de4e23954a8112a6ab1d00df189467e03ffa6c9360d",
+      "bytes": 40980988,
+      "manifest_sha256": "758c82a5a136c5dc21bf08847bed1c6f6e7087641b4feed695e5b3d1589ec707",
+      "app_sources": {
+        "packages/trackplanner/__init__.py": "d8c096816063e3a5eb2aecb823262441916e00dadc81f9031d8ec0ed7cc4b048",
+        "packages/trackplanner/__main__.py": "82a13e16f288f4ac9a3e059c3f8f605077374fd76202de591a86e3d8dcf56b13",
+        "packages/trackplanner/canvas.py": "7f2a6a4d21462b1385ceaef29b7320810499a8ebfb18007e651bde92679904e8",
+        "packages/trackplanner/catalog-manifest.json": "e2d9a17dbb37a9319b4b0004d1fac826e65e83a41cbc586fb0cab59c0982bf48",
+        "packages/trackplanner/catalog.json": "e7053a2f00c2d9fcbe514c1c186a22ea8cbd931a486ff66d557ec604cfa1adcc",
+        "packages/trackplanner/catalog.py": "d33f1598f2d11cb64f555b08a4c4be4683d288fc9ce995bcc1cb6456e4146f13",
+        "packages/trackplanner/catalog.sqlite3": "ed16d39082ac00bacdebb31f4786d03991ed2280f817f67c4844bfb11970bcc5",
+        "packages/trackplanner/catalog_db.py": "5e9ae26eded0c4ccfb6ed2ecae6c7040b00d0c1a1f577866c42a1638ca0a6a2c",
+        "packages/trackplanner/desktop.py": "ea6efc21187c73b75d688c403afb9cfd70e8d586897b90f592f7631fafbafb11",
+        "packages/trackplanner/editing.py": "3d3303ce801a636de8ad89dd8d4e0a0f23352b1226f186e349d45d5d10371cc0",
+        "packages/trackplanner/editor_panel.py": "17001c96c51aa5d07890a9124b17baa81c28503dedcb4f25f1ac982cd461cc86",
+        "packages/trackplanner/importer.py": "48e94de8744b71866a4911fd80574f4c90d83728a53a0a19a6774124b3ba5cc6",
+        "packages/trackplanner/library.py": "8f18c318bb1c49237d9614639e5d6495251fec33a05899726d45e4b3e0db339e",
+        "packages/trackplanner/model.py": "775ffc9f9c4dba771493f8d0cef5c0aecc9c4cb6511d4fc3a69250577391b35b"
+      },
+      "build_inputs": {
+        ".python-version": "bb90877c5ee8c4703cfd03421e92ef2a17a10b67ecc822524baeea4c8da3dc9f",
+        "requirements.txt": "e16dff7f823f0121441ae1e78e9b50b706a2635dfbbe7244e03d4395a11c067c",
+        "tools/package/build.py": "3edff516549c56ee3710c0bcd2b1a313f83580a130c50ef904688b5df14d00d0",
+        "tools/package/manage.py": "996b3945bc3dc842260af56f4f8ceb8dc4e48e01f509c4089ad201dc044dca13"
+      },
+      "host_libraries": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "/usr/lib/x86_64-linux-gnu/libEGL.so.1",
+        "/usr/lib/x86_64-linux-gnu/libGL.so.1",
+        "/usr/lib/x86_64-linux-gnu/libGLX.so.0",
+        "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0",
+        "/usr/lib/x86_64-linux-gnu/libX11.so.6",
+        "/usr/lib/x86_64-linux-gnu/libXRes.so.1",
+        "/usr/lib/x86_64-linux-gnu/libXau.so.6",
+        "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1",
+        "/usr/lib/x86_64-linux-gnu/libXcursor.so.1",
+        "/usr/lib/x86_64-linux-gnu/libXdamage.so.1",
+        "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6",
+        "/usr/lib/x86_64-linux-gnu/libXext.so.6",
+        "/usr/lib/x86_64-linux-gnu/libXfixes.so.3",
+        "/usr/lib/x86_64-linux-gnu/libXft.so.2",
+        "/usr/lib/x86_64-linux-gnu/libXi.so.6",
+        "/usr/lib/x86_64-linux-gnu/libXinerama.so.1",
+        "/usr/lib/x86_64-linux-gnu/libXrandr.so.2",
+        "/usr/lib/x86_64-linux-gnu/libXrender.so.1",
+        "/usr/lib/x86_64-linux-gnu/libXss.so.1",
+        "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libatomic.so.1",
+        "/usr/lib/x86_64-linux-gnu/libatspi.so.0",
+        "/usr/lib/x86_64-linux-gnu/libblkid.so.1",
+        "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+        "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2",
+        "/usr/lib/x86_64-linux-gnu/libcairo.so.2",
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "/usr/lib/x86_64-linux-gnu/libdatrie.so.1",
+        "/usr/lib/x86_64-linux-gnu/libdb-5.3.so",
+        "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3",
+        "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "/usr/lib/x86_64-linux-gnu/libepoxy.so.0",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+        "/usr/lib/x86_64-linux-gnu/libffi.so.8",
+        "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1",
+        "/usr/lib/x86_64-linux-gnu/libfreetype.so.6",
+        "/usr/lib/x86_64-linux-gnu/libfribidi.so.0",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "/usr/lib/x86_64-linux-gnu/libgdbm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0",
+        "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+        "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3",
+        "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0",
+        "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0",
+        "/usr/lib/x86_64-linux-gnu/liblcms2.so.2",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libmount.so.1",
+        "/usr/lib/x86_64-linux-gnu/libncursesw.so.6",
+        "/usr/lib/x86_64-linux-gnu/libpanelw.so.6",
+        "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0",
+        "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+        "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0",
+        "/usr/lib/x86_64-linux-gnu/libpng16.so.16",
+        "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "/usr/lib/x86_64-linux-gnu/libreadline.so.8",
+        "/usr/lib/x86_64-linux-gnu/libseccomp.so.2",
+        "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+        "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0",
+        "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "/usr/lib/x86_64-linux-gnu/libsystemd.so.0",
+        "/usr/lib/x86_64-linux-gnu/libtcl8.6.so",
+        "/usr/lib/x86_64-linux-gnu/libthai.so.0",
+        "/usr/lib/x86_64-linux-gnu/libtinfo.so.6",
+        "/usr/lib/x86_64-linux-gnu/libtk8.6.so",
+        "/usr/lib/x86_64-linux-gnu/libuuid.so.1",
+        "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0",
+        "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0",
+        "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1",
+        "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0",
+        "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0",
+        "/usr/lib/x86_64-linux-gnu/libxcb.so.1",
+        "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1"
+      ],
+      "catalog": {
+        "database_sha256": "ed16d39082ac00bacdebb31f4786d03991ed2280f817f67c4844bfb11970bcc5",
+        "definitions": [
+          "n-atlas-c80.C-248-30",
+          "n-atlas-c80.S-127",
+          "n-atlas-c80.T-4L",
+          "n-atlas-c80.X-90",
+          "n-kato-unitrack.S-62",
+          "n-kato-unitrack.S-64"
+        ],
+        "revision": "n-sectional-2",
+        "schema": 1,
+        "source_sha256": "e7053a2f00c2d9fcbe514c1c186a22ea8cbd931a486ff66d557ec604cfa1adcc"
+      }
+    }
+  },
+  "filter_control": [
+    "AF_INET/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_UNIX allowed"
+  ],
+  "qt_dialog_settings_before_and_after_upgrade": "c74d27f6e5cae7ed7cf5c1b780ad13ab22fdf87480e07a76d4e845fb4b8b1533",
+  "library_backup_and_surviving_library_sha256": "6e67d11929fc9cb85d9ef26d87219bd6407bd1eec73867c0872b746099070a60",
+  "working_snapshots": {
+    "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7": {
+      "entries": [
+        {
+          "id": 1,
+          "name": "Atlas and Kato junction",
+          "parts": 9
+        }
+      ],
+      "id": 1,
+      "boundary": [
+        [
+          -0.38,
+          -0.18
+        ],
+        [
+          0.38,
+          -0.18
+        ],
+        [
+          0.38,
+          0.12
+        ],
+        [
+          0.23,
+          0.23
+        ],
+        [
+          -0.38,
+          0.23
+        ]
+      ],
+      "quantities": {
+        "n-atlas-c80.S-127": 1,
+        "n-atlas-c80.C-248-30": 1,
+        "n-atlas-c80.T-4L": 1,
+        "n-atlas-c80.X-90": 1,
+        "n-kato-unitrack.S-62": 4,
+        "n-kato-unitrack.S-64": 1
+      },
+      "parts": [
+        [
+          1,
+          "n-atlas-c80.S-127",
+          -0.2,
+          -0.05,
+          16.0,
+          [
+            [
+              -0.13895988230791675,
+              -0.032497027905620555
+            ],
+            [
+              -0.26104011769208324,
+              -0.06750297209437944
+            ]
+          ]
+        ],
+        [
+          2,
+          "n-atlas-c80.C-248-30",
+          0.01,
+          0.08,
+          24.0,
+          [
+            [
+              0.04377933523037127,
+              0.02487713481422968
+            ],
+            [
+              -0.008361484963195748,
+              0.1419873343905088
+            ]
+          ]
+        ],
+        [
+          3,
+          "n-atlas-c80.T-4L",
+          0.05,
+          -0.07,
+          -12.0,
+          [
+            [
+              -0.012112372646596654,
+              -0.056797607633072254
+            ],
+            [
+              0.11211237264659665,
+              -0.08320239236692775
+            ],
+            [
+              0.11348611235810697,
+              -0.06668711037705488
+            ]
+          ]
+        ],
+        [
+          4,
+          "n-atlas-c80.X-90",
+          0.23,
+          0.04,
+          12.999999999999998,
+          [
+            [
+              0.1761504817511034,
+              0.07364891356881753
+            ],
+            [
+              0.28384951824889665,
+              0.0063510864311824705
+            ],
+            [
+              0.19635108643118246,
+              -0.013849518248896603
+            ],
+            [
+              0.26364891356881753,
+              0.0938495182488966
+            ]
+          ]
+        ],
+        [
+          5,
+          "n-kato-unitrack.S-62",
+          -0.22,
+          0.11,
+          -16.0,
+          [
+            [
+              -0.19020088742591212,
+              0.10145524196967304
+            ],
+            [
+              -0.24979911257408788,
+              0.11854475803032696
+            ]
+          ]
+        ],
+        [
+          6,
+          "n-kato-unitrack.S-62",
+          -0.013210953379442893,
+          0.1726056729489581,
+          -81.00000000000001,
+          [
+            [
+              -0.008361484963195743,
+              0.1419873343905088
+            ],
+            [
+              -0.018060421795690042,
+              0.20322401150740738
+            ]
+          ]
+        ],
+        [
+          7,
+          "n-kato-unitrack.S-64",
+          0.0,
+          0.024999999999999967,
+          0.0,
+          [
+            [
+              0.032,
+              0.024999999999999967
+            ],
+            [
+              -0.032,
+              0.024999999999999967
+            ]
+          ]
+        ],
+        [
+          8,
+          "n-kato-unitrack.S-62",
+          0.14444446272981643,
+          -0.06508070374656665,
+          -177.0296270285899,
+          [
+            [
+              0.11348611235810696,
+              -0.06668711037705483
+            ],
+            [
+              0.1754028131015259,
+              -0.06347429711607847
+            ]
+          ]
+        ],
+        [
+          9,
+          "n-kato-unitrack.S-62",
+          0.2800764107600469,
+          0.12013900922974581,
+          -122.00000000000003,
+          [
+            [
+              0.26364891356881753,
+              0.09384951824889662
+            ],
+            [
+              0.2965039079512763,
+              0.146428500210595
+            ]
+          ]
+        ]
+      ],
+      "joints": [
+        [
+          {
+            "part_id": 2,
+            "index": 1,
+            "point": [
+              -0.008361484963195748,
+              0.1419873343905088
+            ]
+          },
+          {
+            "part_id": 6,
+            "index": 0,
+            "point": [
+              -0.008361484963195743,
+              0.1419873343905088
+            ]
+          }
+        ],
+        [
+          {
+            "part_id": 3,
+            "index": 2,
+            "point": [
+              0.11348611235810697,
+              -0.06668711037705488
+            ]
+          },
+          {
+            "part_id": 8,
+            "index": 0,
+            "point": [
+              0.11348611235810696,
+              -0.06668711037705483
+            ]
+          }
+        ],
+        [
+          {
+            "part_id": 4,
+            "index": 3,
+            "point": [
+              0.26364891356881753,
+              0.0938495182488966
+            ]
+          },
+          {
+            "part_id": 9,
+            "index": 0,
+            "point": [
+              0.26364891356881753,
+              0.09384951824889662
+            ]
+          }
+        ]
+      ],
+      "original_sha256": "a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77"
+    },
+    "6992881d2fefb2feaed05c6cc0f6b13db96d63e78ee87eaaf5bc0a9542a5564e": {
+      "entries": [
+        {
+          "id": 1,
+          "name": "Atlas and Kato junction",
+          "parts": 9
+        }
+      ],
+      "id": 1,
+      "boundary": [
+        [
+          -0.38,
+          -0.18
+        ],
+        [
+          0.38,
+          -0.18
+        ],
+        [
+          0.38,
+          0.12
+        ],
+        [
+          0.23,
+          0.23
+        ],
+        [
+          -0.38,
+          0.23
+        ]
+      ],
+      "quantities": {
+        "n-atlas-c80.S-127": 1,
+        "n-atlas-c80.C-248-30": 1,
+        "n-atlas-c80.T-4L": 1,
+        "n-atlas-c80.X-90": 1,
+        "n-kato-unitrack.S-62": 4,
+        "n-kato-unitrack.S-64": 1
+      },
+      "parts": [
+        [
+          1,
+          "n-atlas-c80.S-127",
+          -0.2,
+          -0.05,
+          16.0,
+          [
+            [
+              -0.13895988230791675,
+              -0.032497027905620555
+            ],
+            [
+              -0.26104011769208324,
+              -0.06750297209437944
+            ]
+          ]
+        ],
+        [
+          2,
+          "n-atlas-c80.C-248-30",
+          0.01,
+          0.08,
+          24.0,
+          [
+            [
+              0.04377933523037127,
+              0.02487713481422968
+            ],
+            [
+              -0.008361484963195748,
+              0.1419873343905088
+            ]
+          ]
+        ],
+        [
+          3,
+          "n-atlas-c80.T-4L",
+          0.06,
+          -0.07,
+          -12.0,
+          [
+            [
+              -0.0021123726465966594,
+              -0.056797607633072254
+            ],
+            [
+              0.12211237264659666,
+              -0.08320239236692775
+            ],
+            [
+              0.12348611235810697,
+              -0.06668711037705488
+            ]
+          ]
+        ],
+        [
+          4,
+          "n-atlas-c80.X-90",
+          0.23,
+          0.04,
+          12.999999999999998,
+          [
+            [
+              0.1761504817511034,
+              0.07364891356881753
+            ],
+            [
+              0.28384951824889665,
+              0.0063510864311824705
+            ],
+            [
+              0.19635108643118246,
+              -0.013849518248896603
+            ],
+            [
+              0.26364891356881753,
+              0.0938495182488966
+            ]
+          ]
+        ],
+        [
+          5,
+          "n-kato-unitrack.S-62",
+          -0.22,
+          0.11,
+          -16.0,
+          [
+            [
+              -0.19020088742591212,
+              0.10145524196967304
+            ],
+            [
+              -0.24979911257408788,
+              0.11854475803032696
+            ]
+          ]
+        ],
+        [
+          6,
+          "n-kato-unitrack.S-62",
+          -0.013210953379442893,
+          0.1726056729489581,
+          -81.00000000000001,
+          [
+            [
+              -0.008361484963195743,
+              0.1419873343905088
+            ],
+            [
+              -0.018060421795690042,
+              0.20322401150740738
+            ]
+          ]
+        ],
+        [
+          7,
+          "n-kato-unitrack.S-64",
+          0.0,
+          0.024999999999999967,
+          0.0,
+          [
+            [
+              0.032,
+              0.024999999999999967
+            ],
+            [
+              -0.032,
+              0.024999999999999967
+            ]
+          ]
+        ],
+        [
+          8,
+          "n-kato-unitrack.S-62",
+          0.15444446272981643,
+          -0.06508070374656665,
+          -177.0296270285899,
+          [
+            [
+              0.12348611235810697,
+              -0.06668711037705483
+            ],
+            [
+              0.1854028131015259,
+              -0.06347429711607847
+            ]
+          ]
+        ],
+        [
+          9,
+          "n-kato-unitrack.S-62",
+          0.2800764107600469,
+          0.12013900922974581,
+          -122.00000000000003,
+          [
+            [
+              0.26364891356881753,
+              0.09384951824889662
+            ],
+            [
+              0.2965039079512763,
+              0.146428500210595
+            ]
+          ]
+        ]
+      ],
+      "joints": [
+        [
+          {
+            "part_id": 2,
+            "index": 1,
+            "point": [
+              -0.008361484963195748,
+              0.1419873343905088
+            ]
+          },
+          {
+            "part_id": 6,
+            "index": 0,
+            "point": [
+              -0.008361484963195743,
+              0.1419873343905088
+            ]
+          }
+        ],
+        [
+          {
+            "part_id": 3,
+            "index": 2,
+            "point": [
+              0.12348611235810697,
+              -0.06668711037705488
+            ]
+          },
+          {
+            "part_id": 8,
+            "index": 0,
+            "point": [
+              0.12348611235810697,
+              -0.06668711037705483
+            ]
+          }
+        ],
+        [
+          {
+            "part_id": 4,
+            "index": 3,
+            "point": [
+              0.26364891356881753,
+              0.0938495182488966
+            ]
+          },
+          {
+            "part_id": 9,
+            "index": 0,
+            "point": [
+              0.26364891356881753,
+              0.09384951824889662
+            ]
+          }
+        ]
+      ],
+      "original_sha256": "a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77"
+    },
+    "538aee2cf8692150fbf046b19bf92eb7189c6eeb4a18edc5cb628eba9e3751c5": {
+      "entries": [
+        {
+          "id": 1,
+          "name": "Atlas and Kato junction",
+          "parts": 9
+        }
+      ],
+      "id": 1,
+      "boundary": [
+        [
+          -0.38,
+          -0.18
+        ],
+        [
+          0.38,
+          -0.18
+        ],
+        [
+          0.38,
+          0.12
+        ],
+        [
+          0.23,
+          0.23
+        ],
+        [
+          -0.38,
+          0.23
+        ]
+      ],
+      "quantities": {
+        "n-atlas-c80.S-127": 1,
+        "n-atlas-c80.C-248-30": 1,
+        "n-atlas-c80.T-4L": 1,
+        "n-atlas-c80.X-90": 1,
+        "n-kato-unitrack.S-62": 4,
+        "n-kato-unitrack.S-64": 1
+      },
+      "parts": [
+        [
+          1,
+          "n-atlas-c80.S-127",
+          -0.2,
+          -0.05,
+          16.0,
+          [
+            [
+              -0.13895988230791675,
+              -0.032497027905620555
+            ],
+            [
+              -0.26104011769208324,
+              -0.06750297209437944
+            ]
+          ]
+        ],
+        [
+          2,
+          "n-atlas-c80.C-248-30",
+          0.01,
+          0.08,
+          24.0,
+          [
+            [
+              0.04377933523037127,
+              0.02487713481422968
+            ],
+            [
+              -0.008361484963195748,
+              0.1419873343905088
+            ]
+          ]
+        ],
+        [
+          3,
+          "n-atlas-c80.T-4L",
+          0.07,
+          -0.07,
+          -12.0,
+          [
+            [
+              0.00788762735340335,
+              -0.056797607633072254
+            ],
+            [
+              0.13211237264659667,
+              -0.08320239236692775
+            ],
+            [
+              0.13348611235810695,
+              -0.06668711037705488
+            ]
+          ]
+        ],
+        [
+          4,
+          "n-atlas-c80.X-90",
+          0.23,
+          0.04,
+          12.999999999999998,
+          [
+            [
+              0.1761504817511034,
+              0.07364891356881753
+            ],
+            [
+              0.28384951824889665,
+              0.0063510864311824705
+            ],
+            [
+              0.19635108643118246,
+              -0.013849518248896603
+            ],
+            [
+              0.26364891356881753,
+              0.0938495182488966
+            ]
+          ]
+        ],
+        [
+          5,
+          "n-kato-unitrack.S-62",
+          -0.22,
+          0.11,
+          -16.0,
+          [
+            [
+              -0.19020088742591212,
+              0.10145524196967304
+            ],
+            [
+              -0.24979911257408788,
+              0.11854475803032696
+            ]
+          ]
+        ],
+        [
+          6,
+          "n-kato-unitrack.S-62",
+          -0.013210953379442893,
+          0.1726056729489581,
+          -81.00000000000001,
+          [
+            [
+              -0.008361484963195743,
+              0.1419873343905088
+            ],
+            [
+              -0.018060421795690042,
+              0.20322401150740738
+            ]
+          ]
+        ],
+        [
+          7,
+          "n-kato-unitrack.S-64",
+          0.0,
+          0.024999999999999967,
+          0.0,
+          [
+            [
+              0.032,
+              0.024999999999999967
+            ],
+            [
+              -0.032,
+              0.024999999999999967
+            ]
+          ]
+        ],
+        [
+          8,
+          "n-kato-unitrack.S-62",
+          0.16444446272981644,
+          -0.06508070374656665,
+          -177.0296270285899,
+          [
+            [
+              0.13348611235810698,
+              -0.06668711037705483
+            ],
+            [
+              0.1954028131015259,
+              -0.06347429711607847
+            ]
+          ]
+        ],
+        [
+          9,
+          "n-kato-unitrack.S-62",
+          0.2800764107600469,
+          0.12013900922974581,
+          -122.00000000000003,
+          [
+            [
+              0.26364891356881753,
+              0.09384951824889662
+            ],
+            [
+              0.2965039079512763,
+              0.146428500210595
+            ]
+          ]
+        ]
+      ],
+      "joints": [
+        [
+          {
+            "part_id": 2,
+            "index": 1,
+            "point": [
+              -0.008361484963195748,
+              0.1419873343905088
+            ]
+          },
+          {
+            "part_id": 6,
+            "index": 0,
+            "point": [
+              -0.008361484963195743,
+              0.1419873343905088
+            ]
+          }
+        ],
+        [
+          {
+            "part_id": 3,
+            "index": 2,
+            "point": [
+              0.13348611235810695,
+              -0.06668711037705488
+            ]
+          },
+          {
+            "part_id": 8,
+            "index": 0,
+            "point": [
+              0.13348611235810698,
+              -0.06668711037705483
+            ]
+          }
+        ],
+        [
+          {
+            "part_id": 4,
+            "index": 3,
+            "point": [
+              0.26364891356881753,
+              0.0938495182488966
+            ]
+          },
+          {
+            "part_id": 9,
+            "index": 0,
+            "point": [
+              0.26364891356881753,
+              0.09384951824889662
+            ]
+          }
+        ]
+      ],
+      "original_sha256": "a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77"
+    },
+    "3d8a940a80cfb9f97d6a3fbfe115a6cbe269f539351b85378fb8499221104203": {
+      "entries": [
+        {
+          "id": 1,
+          "name": "Atlas and Kato junction",
+          "parts": 9
+        }
+      ],
+      "id": 1,
+      "boundary": [
+        [
+          -0.38,
+          -0.18
+        ],
+        [
+          0.38,
+          -0.18
+        ],
+        [
+          0.38,
+          0.12
+        ],
+        [
+          0.23,
+          0.23
+        ],
+        [
+          -0.38,
+          0.23
+        ]
+      ],
+      "quantities": {
+        "n-atlas-c80.S-127": 1,
+        "n-atlas-c80.C-248-30": 1,
+        "n-atlas-c80.T-4L": 1,
+        "n-atlas-c80.X-90": 1,
+        "n-kato-unitrack.S-62": 4,
+        "n-kato-unitrack.S-64": 1
+      },
+      "parts": [
+        [
+          1,
+          "n-atlas-c80.S-127",
+          -0.2,
+          -0.05,
+          16.0,
+          [
+            [
+              -0.13895988230791675,
+              -0.032497027905620555
+            ],
+            [
+              -0.26104011769208324,
+              -0.06750297209437944
+            ]
+          ]
+        ],
+        [
+          2,
+          "n-atlas-c80.C-248-30",
+          0.01,
+          0.08,
+          24.0,
+          [
+            [
+              0.04377933523037127,
+              0.02487713481422968
+            ],
+            [
+              -0.008361484963195748,
+              0.1419873343905088
+            ]
+          ]
+        ],
+        [
+          3,
+          "n-atlas-c80.T-4L",
+          0.08,
+          -0.07,
+          -12.0,
+          [
+            [
+              0.017887627353403344,
+              -0.056797607633072254
+            ],
+            [
+              0.14211237264659665,
+              -0.08320239236692775
+            ],
+            [
+              0.14348611235810696,
+              -0.06668711037705488
+            ]
+          ]
+        ],
+        [
+          4,
+          "n-atlas-c80.X-90",
+          0.23,
+          0.04,
+          12.999999999999998,
+          [
+            [
+              0.1761504817511034,
+              0.07364891356881753
+            ],
+            [
+              0.28384951824889665,
+              0.0063510864311824705
+            ],
+            [
+              0.19635108643118246,
+              -0.013849518248896603
+            ],
+            [
+              0.26364891356881753,
+              0.0938495182488966
+            ]
+          ]
+        ],
+        [
+          5,
+          "n-kato-unitrack.S-62",
+          -0.22,
+          0.11,
+          -16.0,
+          [
+            [
+              -0.19020088742591212,
+              0.10145524196967304
+            ],
+            [
+              -0.24979911257408788,
+              0.11854475803032696
+            ]
+          ]
+        ],
+        [
+          6,
+          "n-kato-unitrack.S-62",
+          -0.013210953379442893,
+          0.1726056729489581,
+          -81.00000000000001,
+          [
+            [
+              -0.008361484963195743,
+              0.1419873343905088
+            ],
+            [
+              -0.018060421795690042,
+              0.20322401150740738
+            ]
+          ]
+        ],
+        [
+          7,
+          "n-kato-unitrack.S-64",
+          0.0,
+          0.024999999999999967,
+          0.0,
+          [
+            [
+              0.032,
+              0.024999999999999967
+            ],
+            [
+              -0.032,
+              0.024999999999999967
+            ]
+          ]
+        ],
+        [
+          8,
+          "n-kato-unitrack.S-62",
+          0.17444446272981645,
+          -0.06508070374656665,
+          -177.0296270285899,
+          [
+            [
+              0.143486112358107,
+              -0.06668711037705483
+            ],
+            [
+              0.20540281310152592,
+              -0.06347429711607847
+            ]
+          ]
+        ],
+        [
+          9,
+          "n-kato-unitrack.S-62",
+          0.2800764107600469,
+          0.12013900922974581,
+          -122.00000000000003,
+          [
+            [
+              0.26364891356881753,
+              0.09384951824889662
+            ],
+            [
+              0.2965039079512763,
+              0.146428500210595
+            ]
+          ]
+        ]
+      ],
+      "joints": [
+        [
+          {
+            "part_id": 2,
+            "index": 1,
+            "point": [
+              -0.008361484963195748,
+              0.1419873343905088
+            ]
+          },
+          {
+            "part_id": 6,
+            "index": 0,
+            "point": [
+              -0.008361484963195743,
+              0.1419873343905088
+            ]
+          }
+        ],
+        [
+          {
+            "part_id": 3,
+            "index": 2,
+            "point": [
+              0.14348611235810696,
+              -0.06668711037705488
+            ]
+          },
+          {
+            "part_id": 8,
+            "index": 0,
+            "point": [
+              0.143486112358107,
+              -0.06668711037705483
+            ]
+          }
+        ],
+        [
+          {
+            "part_id": 4,
+            "index": 3,
+            "point": [
+              0.26364891356881753,
+              0.0938495182488966
+            ]
+          },
+          {
+            "part_id": 9,
+            "index": 0,
+            "point": [
+              0.26364891356881753,
+              0.09384951824889662
+            ]
+          }
+        ]
+      ],
+      "original_sha256": "a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77"
+    }
+  },
+  "installer_runs": {
+    "clean": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_attempts": 0,
+      "listeners": 0,
+      "unix_peers": {},
+      "violations": [],
+      "executions": [
+        "/usr/bin/python3"
+      ],
+      "executable_mappings": [
+        "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "audit_sha256": "29d686b35a67dfdd60719c97354af07d1d989bbe58bcfcc39d3ce6f54df4811e",
+      "trace_sha256": "0c6fbd19e439db474711104403b21602ed016150592263d6a9b8dffae2f3c860",
+      "expected_exit": 0,
+      "output": [
+        "Running as unit: run-p1056030-i961935.service; invocation ID: 76639934f9b242f3923091728061446e",
+        "Installed 0.4.0-rc.1 at /var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1",
+        "Launcher: /var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner",
+        "          Finished with result: success",
+        "Main processes terminated with: code=exited, status=0/SUCCESS",
+        "               Service runtime: 1.249s",
+        "             CPU time consumed: 1.221s",
+        "                   Memory peak: 164.1M (swap: 0B)"
+      ]
+    },
+    "damaged": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_attempts": 0,
+      "listeners": 0,
+      "unix_peers": {},
+      "violations": [],
+      "executions": [
+        "/usr/bin/python3"
+      ],
+      "executable_mappings": [
+        "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "audit_sha256": "29d686b35a67dfdd60719c97354af07d1d989bbe58bcfcc39d3ce6f54df4811e",
+      "trace_sha256": "f98511409e6d430139be80688df9cef86386149e13ce4656ad2b768fddd6c8b7",
+      "expected_exit": 1,
+      "output": [
+        "Running as unit: run-p1060800-i986394.service; invocation ID: cf132b49244d40d7a5f75e30a0f29015",
+        "TrackPlanner installation failed: Error -3 while decompressing data: invalid code -- missing end-of-block",
+        "          Finished with result: exit-code",
+        "Main processes terminated with: code=exited, status=1/FAILURE",
+        "               Service runtime: 1.151s",
+        "             CPU time consumed: 1.127s",
+        "                   Memory peak: 129.7M (swap: 0B)"
+      ]
+    },
+    "update": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_attempts": 0,
+      "listeners": 0,
+      "unix_peers": {},
+      "violations": [],
+      "executions": [
+        "/usr/bin/python3"
+      ],
+      "executable_mappings": [
+        "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "audit_sha256": "29d686b35a67dfdd60719c97354af07d1d989bbe58bcfcc39d3ce6f54df4811e",
+      "trace_sha256": "e37c8b4bd9fe31690c4c8338c030dcfd502be05022e148bdf2dbf9c3d30613b0",
+      "expected_exit": 0,
+      "output": [
+        "Running as unit: run-p1060958-i986402.service; invocation ID: 40d8c9a8a92b4ce08b34e3d73a713496",
+        "Installed 0.4.0 at /var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0",
+        "Launcher: /var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner",
+        "          Finished with result: success",
+        "Main processes terminated with: code=exited, status=0/SUCCESS",
+        "               Service runtime: 1.051s",
+        "             CPU time consumed: 1.017s",
+        "                   Memory peak: 129.9M (swap: 0B)"
+      ]
+    },
+    "removal": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_attempts": 0,
+      "listeners": 0,
+      "unix_peers": {},
+      "violations": [],
+      "executions": [
+        "/usr/bin/python3"
+      ],
+      "executable_mappings": [
+        "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "audit_sha256": "29d686b35a67dfdd60719c97354af07d1d989bbe58bcfcc39d3ce6f54df4811e",
+      "trace_sha256": "2aa1f05fa2a2390090401904f6911b97514b136d103e3e3abffba7589ccf8b0e",
+      "expected_exit": 0,
+      "output": [
+        "Running as unit: run-p1071257-i1063770.service; invocation ID: d38eecfa8e7047a8b02734ca2b330778",
+        "Removed managed installation. Plan library: /var/tmp/trackplanner-install-QUVG9rPl/data/TrackPlanner",
+        "          Finished with result: success",
+        "Main processes terminated with: code=exited, status=0/SUCCESS",
+        "               Service runtime: 255ms",
+        "             CPU time consumed: 243ms",
+        "                   Memory peak: 14.2M (swap: 0B)"
+      ]
+    },
+    "clean-final": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_attempts": 0,
+      "listeners": 0,
+      "unix_peers": {},
+      "violations": [],
+      "executions": [
+        "/usr/bin/python3"
+      ],
+      "executable_mappings": [
+        "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "audit_sha256": "29d686b35a67dfdd60719c97354af07d1d989bbe58bcfcc39d3ce6f54df4811e",
+      "trace_sha256": "498d4f652710fc817c08d82d283a6503781c3081daa29809810855339c687542",
+      "expected_exit": 0,
+      "output": [
+        "Running as unit: run-p1071267-i977905.service; invocation ID: 127fbc779e07462ca516fdbf44d927b5",
+        "Installed 0.4.0 at /var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0",
+        "Launcher: /var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/current/trackplanner",
+        "          Finished with result: success",
+        "Main processes terminated with: code=exited, status=0/SUCCESS",
+        "               Service runtime: 1.057s",
+        "             CPU time consumed: 1.026s",
+        "                   Memory peak: 130.2M (swap: 0B)"
+      ]
+    },
+    "remove-final": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_attempts": 0,
+      "listeners": 0,
+      "unix_peers": {},
+      "violations": [],
+      "executions": [
+        "/usr/bin/python3"
+      ],
+      "executable_mappings": [
+        "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+        "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+      ],
+      "audit_sha256": "29d686b35a67dfdd60719c97354af07d1d989bbe58bcfcc39d3ce6f54df4811e",
+      "trace_sha256": "7242cd30a6a8f9f0c410c676993677426301890f0ad0d3daecce30a9379c8eda",
+      "expected_exit": 0,
+      "output": [
+        "Running as unit: run-p1074781-i1139195.service; invocation ID: ec93cd0a6e4543e8a61856ae02be43f1",
+        "Removed managed installation. Plan library: /var/tmp/trackplanner-install-QUVG9rPl/final-install/TrackPlanner",
+        "          Finished with result: success",
+        "Main processes terminated with: code=exited, status=0/SUCCESS",
+        "               Service runtime: 183ms",
+        "             CPU time consumed: 168ms",
+        "                   Memory peak: 13M (swap: 0B)"
+      ]
+    }
+  },
+  "app_launches": {
+    "first": {
+      "pid": 1056680,
+      "release": "0.4.0-rc.1",
+      "catalog": "sqlite",
+      "catalog_diagnostic": "n-sectional-2",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/trackplanner/catalog.sqlite3",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/data/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/data/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "straight_pair": [
+        {
+          "a": {
+            "part_id": 1,
+            "index": 1,
+            "point": [
+              -0.045144460561920195,
+              -0.04465677642388926
+            ]
+          },
+          "b": {
+            "part_id": 2,
+            "index": 0,
+            "point": [
+              -0.045144460561920195,
+              -0.044656776423889266
+            ]
+          }
+        },
+        44.68884651157158,
+        [
+          [
+            -1.219,
+            -0.61
+          ],
+          [
+            1.219,
+            -0.61
+          ],
+          [
+            1.219,
+            0.61
+          ],
+          [
+            -1.219,
+            0.61
+          ]
+        ]
+      ],
+      "snapshot_sha256": "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7",
+      "trace": {
+        "traced_tasks": 1413,
+        "socket_operations": {
+          "AF_UNIX": 52
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2,
+          "/run/user/1000/gvfsd/socket-par6a6jG": 1,
+          "/run/dbus/system_bus_socket": 2,
+          "/var/run/nscd/socket": 4,
+          "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+          "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+          "/var/lib/sss/pipes/nss": 2,
+          "/run/user/1000/gvfsd/socket-Vbwsdkmj": 1
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/bwrap",
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/usr/libexec/glycin-loaders/2+/glycin-image-rs",
+          "/usr/libexec/glycin-loaders/2+/glycin-svg",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgioremote-volume-monitor.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/immodules/im-wayland.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/modules/libcanberra-gtk3-module.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcanberra-gtk3.so.0.1.9",
+          "/usr/lib/x86_64-linux-gnu/libcanberra.so.0.2.5",
+          "/usr/lib/x86_64-linux-gnu/libcap.so.2.75",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/libltdl.so.7.3.3",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+          "/usr/lib/x86_64-linux-gnu/libnss_sss.so.2",
+          "/usr/lib/x86_64-linux-gnu/libnss_systemd.so.2",
+          "/usr/lib/x86_64-linux-gnu/libogg.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/librsvg-2.so.2.61.3",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libtdb.so.1.4.14",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9",
+          "/usr/lib/x86_64-linux-gnu/libvorbisfile.so.3.3.8",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libxml2.so.16.1.2",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "02fbafa2ad595bb1c1581207da64abec30caca4d037d77123521b95e6e9718be",
+        "trace_sha256": "40ededab5317aff0542c6445fb28f8c5f410ba4586e6007756df6141be394910"
+      }
+    },
+    "failed": {
+      "pid": 1060824,
+      "release": "0.4.0-rc.1",
+      "catalog": "sqlite",
+      "catalog_diagnostic": "n-sectional-2",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/trackplanner/catalog.sqlite3",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/data/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/data/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "snapshot_sha256": "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7",
+      "trace": {
+        "traced_tasks": 28,
+        "socket_operations": {
+          "AF_UNIX": 10
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0-rc.1/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "1326e3dff801cc7a23a80c3882fdab153431e2261569a841e7cd170bb14081da",
+        "trace_sha256": "5658cdf223da0931a5abac737bd775be2fd472e650af4df32ef53c138dc0827a"
+      }
+    },
+    "upgrade": {
+      "pid": 1061007,
+      "release": "0.4.0",
+      "catalog": "sqlite",
+      "catalog_diagnostic": "n-sectional-2",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.sqlite3",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/data/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/data/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "raster_sizes": [
+        [
+          720,
+          601
+        ],
+        [
+          2600,
+          1420
+        ]
+      ],
+      "snapshot_sha256": "6992881d2fefb2feaed05c6cc0f6b13db96d63e78ee87eaaf5bc0a9542a5564e",
+      "trace": {
+        "traced_tasks": 1416,
+        "socket_operations": {
+          "AF_UNIX": 55
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2,
+          "/run/user/1000/gvfsd/socket-7xltJ2Gz": 1,
+          "/run/dbus/system_bus_socket": 3,
+          "/var/run/nscd/socket": 4,
+          "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+          "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+          "/var/lib/sss/pipes/nss": 2,
+          "/run/user/1000/gvfsd/socket-LuDV3zb0": 1,
+          "/run/user/1000/gvfsd/socket-yI2UmjMo": 1,
+          "/run/user/1000/gvfsd/socket-n03ycNmF": 1
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/bwrap",
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/usr/libexec/glycin-loaders/2+/glycin-image-rs",
+          "/usr/libexec/glycin-loaders/2+/glycin-svg",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgioremote-volume-monitor.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/immodules/im-wayland.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/modules/libcanberra-gtk3-module.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcanberra-gtk3.so.0.1.9",
+          "/usr/lib/x86_64-linux-gnu/libcanberra.so.0.2.5",
+          "/usr/lib/x86_64-linux-gnu/libcap.so.2.75",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/libltdl.so.7.3.3",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+          "/usr/lib/x86_64-linux-gnu/libnss_sss.so.2",
+          "/usr/lib/x86_64-linux-gnu/libnss_systemd.so.2",
+          "/usr/lib/x86_64-linux-gnu/libogg.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/librsvg-2.so.2.61.3",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libtdb.so.1.4.14",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9",
+          "/usr/lib/x86_64-linux-gnu/libvorbisfile.so.3.3.8",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libxml2.so.16.1.2",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "3544d43a710487a3aa6dfb66bcf76ebc84e10ebb5c09a67297d4a14c70996af7",
+        "trace_sha256": "a43e55252da6f6af5644786eb9ef08ad84e7b4152eeafb2c341e0ebfa60d954c"
+      }
+    },
+    "disabled": {
+      "pid": 1065775,
+      "release": "0.4.0",
+      "catalog": "file",
+      "catalog_diagnostic": "SQLite disabled by TRACKPLANNER_CATALOG=file",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.json",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/data/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/data/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "HDMI-1",
+      "scale": 1.0,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "snapshot_sha256": "538aee2cf8692150fbf046b19bf92eb7189c6eeb4a18edc5cb628eba9e3751c5",
+      "trace": {
+        "traced_tasks": 1412,
+        "socket_operations": {
+          "AF_UNIX": 50
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2,
+          "/run/user/1000/gvfsd/socket-fgsD7kKo": 1,
+          "/run/dbus/system_bus_socket": 1,
+          "/var/run/nscd/socket": 4,
+          "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+          "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+          "/var/lib/sss/pipes/nss": 2
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/bwrap",
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/usr/libexec/glycin-loaders/2+/glycin-image-rs",
+          "/usr/libexec/glycin-loaders/2+/glycin-svg",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgioremote-volume-monitor.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/immodules/im-wayland.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/modules/libcanberra-gtk3-module.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcanberra-gtk3.so.0.1.9",
+          "/usr/lib/x86_64-linux-gnu/libcanberra.so.0.2.5",
+          "/usr/lib/x86_64-linux-gnu/libcap.so.2.75",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/libltdl.so.7.3.3",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+          "/usr/lib/x86_64-linux-gnu/libnss_sss.so.2",
+          "/usr/lib/x86_64-linux-gnu/libnss_systemd.so.2",
+          "/usr/lib/x86_64-linux-gnu/libogg.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/librsvg-2.so.2.61.3",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libtdb.so.1.4.14",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9",
+          "/usr/lib/x86_64-linux-gnu/libvorbisfile.so.3.3.8",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libxml2.so.16.1.2",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "9a165a72c7a1a39f6dfd0e40e827826fb6afef13babf8633e9d6e9b48656f0d6",
+        "trace_sha256": "000cdbc5fe75774914729a80efcba8c3f53647bae62011c7dbbedb3d289656de"
+      }
+    },
+    "missing": {
+      "pid": 1069377,
+      "release": "0.4.0",
+      "catalog": "file",
+      "catalog_diagnostic": "SQLite unavailable at /var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.sqlite3: unable to open database file",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.json",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/data/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/data/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.0,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "snapshot_sha256": "3d8a940a80cfb9f97d6a3fbfe115a6cbe269f539351b85378fb8499221104203",
+      "trace": {
+        "traced_tasks": 1413,
+        "socket_operations": {
+          "AF_UNIX": 50
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2,
+          "/run/user/1000/gvfsd/socket-yGY14KlQ": 1,
+          "/run/dbus/system_bus_socket": 1,
+          "/var/run/nscd/socket": 4,
+          "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+          "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+          "/var/lib/sss/pipes/nss": 2
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/bwrap",
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/usr/libexec/glycin-loaders/2+/glycin-image-rs",
+          "/usr/libexec/glycin-loaders/2+/glycin-svg",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgioremote-volume-monitor.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/immodules/im-wayland.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/modules/libcanberra-gtk3-module.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcanberra-gtk3.so.0.1.9",
+          "/usr/lib/x86_64-linux-gnu/libcanberra.so.0.2.5",
+          "/usr/lib/x86_64-linux-gnu/libcap.so.2.75",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/libltdl.so.7.3.3",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+          "/usr/lib/x86_64-linux-gnu/libnss_sss.so.2",
+          "/usr/lib/x86_64-linux-gnu/libnss_systemd.so.2",
+          "/usr/lib/x86_64-linux-gnu/libogg.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/librsvg-2.so.2.61.3",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libtdb.so.1.4.14",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9",
+          "/usr/lib/x86_64-linux-gnu/libvorbisfile.so.3.3.8",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libxml2.so.16.1.2",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "81bc607e8d91845b1b824dbdee180024ae227ec1732995d40bbefc0d7552a596",
+        "trace_sha256": "43a1dad1bd3715dd5782342a68cc8c94343885aeea4940c6dcf286c8bdee960e"
+      }
+    },
+    "restored": {
+      "pid": 1071001,
+      "release": "0.4.0",
+      "catalog": "sqlite",
+      "catalog_diagnostic": "n-sectional-2",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.sqlite3",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/data/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/data/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "snapshot_sha256": "3d8a940a80cfb9f97d6a3fbfe115a6cbe269f539351b85378fb8499221104203",
+      "trace": {
+        "traced_tasks": 27,
+        "socket_operations": {
+          "AF_UNIX": 10
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "e11715b0713d14c2c48e95450cafb8deca43426c07e23aef041618a9bb05f40e",
+        "trace_sha256": "7ddd55712eac6982e0ac94e63975c219e1cd2c43c1cc2e3460e7b1119b3435e8"
+      }
+    },
+    "command": {
+      "pid": 1071029,
+      "release": "0.4.0",
+      "catalog": "sqlite",
+      "catalog_diagnostic": "n-sectional-2",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.sqlite3",
+      "entry": null,
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/data/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "snapshot_sha256": "3d8a940a80cfb9f97d6a3fbfe115a6cbe269f539351b85378fb8499221104203",
+      "trace": {
+        "traced_tasks": 19,
+        "socket_operations": {
+          "AF_UNIX": 6
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 2,
+          "/run/user/1000/bus": 3,
+          "/run/user/1000/at-spi/bus": 1
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/readlink",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "85ad5cba5dedab7a8d902dc5a9f8dd8ae82459f243062d96503309029b93ccfc",
+        "trace_sha256": "973347ab8b67a238b59fcb0bbc43198e9230adffd8b8f182b6493be9bd9232be"
+      }
+    },
+    "backup": {
+      "pid": 1071230,
+      "release": "0.4.0",
+      "catalog": "sqlite",
+      "catalog_diagnostic": "n-sectional-2",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.sqlite3",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/data/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/fresh/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "snapshot_sha256": "3d8a940a80cfb9f97d6a3fbfe115a6cbe269f539351b85378fb8499221104203",
+      "trace": {
+        "traced_tasks": 28,
+        "socket_operations": {
+          "AF_UNIX": 10
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/data/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "4ad4cd15bd374bb94c1a7598652bec6a3c17808c80edbf9dcd4545331f90c732",
+        "trace_sha256": "0e7de9afe7682ec44b6a0d63f9cda571c0f90d30e0922f4fa7c42df6c1852c6b"
+      }
+    },
+    "fresh-file": {
+      "pid": 1071293,
+      "release": "0.4.0",
+      "catalog": "file",
+      "catalog_diagnostic": "SQLite disabled by TRACKPLANNER_CATALOG=file",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.json",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/profile-file/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "straight_pair": [
+        {
+          "a": {
+            "part_id": 1,
+            "index": 1,
+            "point": [
+              -0.045144460561920195,
+              -0.04465677642388926
+            ]
+          },
+          "b": {
+            "part_id": 2,
+            "index": 0,
+            "point": [
+              -0.045144460561920195,
+              -0.044656776423889266
+            ]
+          }
+        },
+        44.68884651157158,
+        [
+          [
+            -1.219,
+            -0.61
+          ],
+          [
+            1.219,
+            -0.61
+          ],
+          [
+            1.219,
+            0.61
+          ],
+          [
+            -1.219,
+            0.61
+          ]
+        ]
+      ],
+      "snapshot_sha256": "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7",
+      "trace": {
+        "traced_tasks": 1413,
+        "socket_operations": {
+          "AF_UNIX": 52
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2,
+          "/run/user/1000/gvfsd/socket-2T30Q5bE": 1,
+          "/run/dbus/system_bus_socket": 2,
+          "/var/run/nscd/socket": 4,
+          "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+          "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+          "/var/lib/sss/pipes/nss": 2,
+          "/run/user/1000/gvfsd/socket-gyn3fqqT": 1
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/bwrap",
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/usr/libexec/glycin-loaders/2+/glycin-image-rs",
+          "/usr/libexec/glycin-loaders/2+/glycin-svg",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgioremote-volume-monitor.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/immodules/im-wayland.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/modules/libcanberra-gtk3-module.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcanberra-gtk3.so.0.1.9",
+          "/usr/lib/x86_64-linux-gnu/libcanberra.so.0.2.5",
+          "/usr/lib/x86_64-linux-gnu/libcap.so.2.75",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/libltdl.so.7.3.3",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+          "/usr/lib/x86_64-linux-gnu/libnss_sss.so.2",
+          "/usr/lib/x86_64-linux-gnu/libnss_systemd.so.2",
+          "/usr/lib/x86_64-linux-gnu/libogg.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/librsvg-2.so.2.61.3",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libtdb.so.1.4.14",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9",
+          "/usr/lib/x86_64-linux-gnu/libvorbisfile.so.3.3.8",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libxml2.so.16.1.2",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "3a583429448886e13e06cc8e6b5c3dd35b5c26c51c3fe88b790496f4eccc8a9c",
+        "trace_sha256": "5148255f4da21af193359097740fa81788c9620eaf34da5d39e7bce1e5132fcd"
+      }
+    },
+    "again-file": {
+      "pid": 1072945,
+      "release": "0.4.0",
+      "catalog": "file",
+      "catalog_diagnostic": "SQLite disabled by TRACKPLANNER_CATALOG=file",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.json",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/profile-file/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "snapshot_sha256": "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7",
+      "trace": {
+        "traced_tasks": 28,
+        "socket_operations": {
+          "AF_UNIX": 10
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/modules/libcanberra-gtk3-module.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcanberra-gtk3.so.0.1.9",
+          "/usr/lib/x86_64-linux-gnu/libcanberra.so.0.2.5",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/libltdl.so.7.3.3",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+          "/usr/lib/x86_64-linux-gnu/libogg.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libtdb.so.1.4.14",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9",
+          "/usr/lib/x86_64-linux-gnu/libvorbisfile.so.3.3.8",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "c8d5992f74ca98d372841bb67b8d1f90848975286057fcad08559727c12799cf",
+        "trace_sha256": "df37370ecb579e58094f6c2925714d1e486e47bd189fd73315d65a5d6561d754"
+      }
+    },
+    "fresh-missing": {
+      "pid": 1073108,
+      "release": "0.4.0",
+      "catalog": "file",
+      "catalog_diagnostic": "SQLite unavailable at /var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.sqlite3: unable to open database file",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.json",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/profile-missing/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "straight_pair": [
+        {
+          "a": {
+            "part_id": 1,
+            "index": 1,
+            "point": [
+              -0.045144460561920195,
+              -0.04465677642388926
+            ]
+          },
+          "b": {
+            "part_id": 2,
+            "index": 0,
+            "point": [
+              -0.045144460561920195,
+              -0.044656776423889266
+            ]
+          }
+        },
+        44.68884651157158,
+        [
+          [
+            -1.219,
+            -0.61
+          ],
+          [
+            1.219,
+            -0.61
+          ],
+          [
+            1.219,
+            0.61
+          ],
+          [
+            -1.219,
+            0.61
+          ]
+        ]
+      ],
+      "snapshot_sha256": "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7",
+      "trace": {
+        "traced_tasks": 1413,
+        "socket_operations": {
+          "AF_UNIX": 52
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2,
+          "/run/user/1000/gvfsd/socket-r8XaSd6j": 1,
+          "/run/dbus/system_bus_socket": 2,
+          "/var/run/nscd/socket": 4,
+          "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+          "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+          "/var/lib/sss/pipes/nss": 2,
+          "/run/user/1000/gvfsd/socket-wCRu2VmG": 1
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/bwrap",
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/usr/libexec/glycin-loaders/2+/glycin-image-rs",
+          "/usr/libexec/glycin-loaders/2+/glycin-svg",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgioremote-volume-monitor.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/immodules/im-wayland.so",
+          "/usr/lib/x86_64-linux-gnu/gtk-3.0/modules/libcanberra-gtk3-module.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcanberra-gtk3.so.0.1.9",
+          "/usr/lib/x86_64-linux-gnu/libcanberra.so.0.2.5",
+          "/usr/lib/x86_64-linux-gnu/libcap.so.2.75",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/libltdl.so.7.3.3",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+          "/usr/lib/x86_64-linux-gnu/libnss_sss.so.2",
+          "/usr/lib/x86_64-linux-gnu/libnss_systemd.so.2",
+          "/usr/lib/x86_64-linux-gnu/libogg.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/librsvg-2.so.2.61.3",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libtdb.so.1.4.14",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9",
+          "/usr/lib/x86_64-linux-gnu/libvorbisfile.so.3.3.8",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libxml2.so.16.1.2",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "2a39ddaa0119e93e5131d58a868f4d85cecdc65b7ed8904837b05471c9c937f4",
+        "trace_sha256": "713e7685735a8a87a0ca865d9302d61303350fccf6dfba0d2739f7741aaa56c4"
+      }
+    },
+    "again-missing": {
+      "pid": 1074723,
+      "release": "0.4.0",
+      "catalog": "file",
+      "catalog_diagnostic": "SQLite unavailable at /var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.sqlite3: unable to open database file",
+      "catalog_path": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/trackplanner/catalog.json",
+      "entry": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-QUVG9rPl/profile-missing/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "snapshot_sha256": "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7",
+      "trace": {
+        "traced_tasks": 28,
+        "socket_operations": {
+          "AF_UNIX": 10
+        },
+        "ip_attempts": 0,
+        "listeners": 0,
+        "unix_peers": {
+          "/run/user/1000/wayland-0": 3,
+          "/run/user/1000/bus": 5,
+          "/run/user/1000/at-spi/bus": 2
+        },
+        "violations": [],
+        "executions": [
+          "/usr/bin/gtk-launch",
+          "/usr/bin/readlink",
+          "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/bin/python3.14",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/current/trackplanner"
+        ],
+        "executable_mappings": [
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libdconfsettings.so",
+          "/usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so",
+          "/usr/lib/x86_64-linux-gnu/gvfs/libgvfscommon.so",
+          "/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+          "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libX11.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXRes.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcomposite.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2",
+          "/usr/lib/x86_64-linux-gnu/libXdamage.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXext.so.6.4.0",
+          "/usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXi.so.6.1.0",
+          "/usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0",
+          "/usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0",
+          "/usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0",
+          "/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0.26013.1",
+          "/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libatspi.so.0.0.1",
+          "/usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1.2.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so.2.11804.4",
+          "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "/usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.1",
+          "/usr/lib/x86_64-linux-gnu/libdbus-1.so.3.38.3",
+          "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "/usr/lib/x86_64-linux-gnu/libepoxy.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0",
+          "/usr/lib/x86_64-linux-gnu/libfontconfig.so.1.16.1",
+          "/usr/lib/x86_64-linux-gnu/libfreetype.so.6.20.5",
+          "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "/usr/lib/x86_64-linux-gnu/libgdk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0.4400.5",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libglycin-2.so.0",
+          "/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1",
+          "/usr/lib/x86_64-linux-gnu/libgthread-2.0.so.0.8800.0",
+          "/usr/lib/x86_64-linux-gnu/libgtk-3.so.0.2420.32",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0.61232.0",
+          "/usr/lib/x86_64-linux-gnu/liblcms2.so.2.0.17",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.3",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0.5700.0",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+          "/usr/lib/x86_64-linux-gnu/libpixman-1.so.0.46.4",
+          "/usr/lib/x86_64-linux-gnu/libpng16.so.16.57.0",
+          "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+          "/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35",
+          "/usr/lib/x86_64-linux-gnu/libsystemd.so.0.42.0",
+          "/usr/lib/x86_64-linux-gnu/libthai.so.0.3.2",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.24.0",
+          "/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.24.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-render.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.13.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Core.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6DBus.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Gui.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Svg.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Test.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6WaylandClient.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libQt6Widgets.so.6",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicui18n.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/lib/libicuuc.so.73",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platforms/libqwayland.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/platformthemes/libqgtk3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtCore.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtGui.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtTest.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/QtWidgets.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/PySide6/libpyside6.abi3.so.6.12",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/Shiboken.abi3.so",
+          "/var/tmp/trackplanner-install-QUVG9rPl/final-install/org.trackplanner.TrackPlanner/0.4.0/packages/shiboken6/libshiboken6.abi3.so.6.12"
+        ],
+        "audit_sha256": "706a4e99c247e5e36088ef8aa5ea7166c16ead11869220adda66f7e45cd3d698",
+        "trace_sha256": "fae4c5d7513ddca8746171d3ede153f05f8308a3a39a5f7bb57a86a57bda7f22"
+      }
+    }
+  }
+}

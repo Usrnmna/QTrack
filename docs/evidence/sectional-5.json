@@ -1,0 +1,165 @@
+{
+  "command": "bash tools/gnome/verify_installed.sh geometry",
+  "upgrade": [
+    "0.6.0",
+    "0.7.0"
+  ],
+  "os": "Ubuntu 26.04.1 LTS",
+  "gnome": "GNOME Shell 50.1",
+  "bundle_sha256": "6948dac42f901c2d0e88dc104a765ca10acbc27f3a39bfc5cf18f18e3d4cb7fd",
+  "restriction": [
+    "AF_INET/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_UNIX allowed"
+  ],
+  "catalog_revision": "sectional-5",
+  "stages": {
+    "clean": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {},
+      "violations": [],
+      "trace_sha256": "10bd499ff8fad55d347e7d8c929529a860c2e924f77aa705b25d6c6a92f9fd12"
+    },
+    "first": {
+      "traced_tasks": 1414,
+      "socket_operations": {
+        "AF_UNIX": 52
+      },
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2,
+        "/run/user/1000/gvfsd/socket-ZchI0WIv": 1,
+        "/run/dbus/system_bus_socket": 2,
+        "/var/run/nscd/socket": 4,
+        "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+        "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+        "/var/lib/sss/pipes/nss": 2,
+        "/run/user/1000/gvfsd/socket-VNBtUjmY": 1
+      },
+      "violations": [],
+      "trace_sha256": "30e19573f764b2eb729d7d2bd2b3f312419edbddb4adeda22f53b0a974334313",
+      "release": "0.6.0",
+      "catalog": "sqlite",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ]
+    },
+    "update": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {},
+      "violations": [],
+      "trace_sha256": "43c119d944f63b048eec22322d1d1e7bbe4f1910961bce206297194bf56c8a2b"
+    },
+    "geometry-sqlite": {
+      "traced_tasks": 28,
+      "socket_operations": {
+        "AF_UNIX": 10
+      },
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2
+      },
+      "violations": [],
+      "trace_sha256": "32817e9bfd0f4d973a5bccd566dff14d287de1070c9064c9a2947cbc536798fc",
+      "release": "0.7.0",
+      "catalog": "sqlite",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "workshop": {
+        "parts": [
+          "g-piko.35224",
+          "g-lgb.C-1195-23"
+        ],
+        "joint": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "gap_m": 0.0,
+        "grid_m": 0.1,
+        "grid": true
+      }
+    },
+    "geometry-file": {
+      "traced_tasks": 28,
+      "socket_operations": {
+        "AF_UNIX": 10
+      },
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2
+      },
+      "violations": [],
+      "trace_sha256": "458f02ff24a42b569211e9036cd1e8542813232337818d497252edf2a136dcb3",
+      "release": "0.7.0",
+      "catalog": "file",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "workshop": {
+        "parts": [
+          "g-piko.35224",
+          "g-lgb.C-1195-23"
+        ],
+        "joint": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "gap_m": 0.0,
+        "grid_m": 0.1,
+        "grid": true
+      }
+    },
+    "removal": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {},
+      "violations": [],
+      "trace_sha256": "9d1bf7dbda159d11775d65a62ba8e72443285a209de680fcffc56bb01fa6d2fa"
+    }
+  }
+}

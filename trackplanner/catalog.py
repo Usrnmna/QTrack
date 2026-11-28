@@ -1,0 +1,268 @@
+"""Construct original trackbed and rail geometry from packaged sectional dimensions."""
+from dataclasses import dataclass
+from functools import lru_cache
+import os
+from pathlib import Path
+import sqlite3
+
+from . import catalog_db
+import json
+from math import atan2, ceil, cos, degrees, hypot, radians, sin
+
+from .model import Point, RailPath
+from .units import length_text
+
+
+@dataclass(frozen=True)
+class TrackSystem:
+    """Shared series metadata. Planning connections match scale, running gauge and rail count."""
+    scale: str
+    series: str
+    gauge_m: float
+    rail_count: int
+    width_m: float
+    power_system: str
+    connector_profile: str | None = None
+
+    def __post_init__(self):
+        """Reject unclassified rails or power before a system can supply any joint targets."""
+        if self.rail_count not in (2, 3) or self.power_system not in ("AC", "DC"):
+            raise ValueError(f"Unqualified rail or power system for {self.series}")
+
+    @property
+    def electrical_group(self):
+        """Identify a conventional planning circuit independently of its mechanical joiner."""
+        return f"{self.rail_count}-rail {self.power_system}"
+
+    def compatible(self, other):
+        """Require the same planning interface, including any explicitly qualified joiner."""
+        return (self.scale, self.gauge_m, self.rail_count, self.power_system, self.connector_profile) == (
+            other.scale, other.gauge_m, other.rail_count, other.power_system, other.connector_profile)
+
+
+@dataclass(frozen=True)
+class Definition:
+    """Indexed connector centers, filled trackbed polygons and rail polylines, in meters."""
+    connectors: tuple[Point, ...]
+    headings: tuple[float, ...]
+    beds: tuple[tuple[Point, ...], ...]
+    rails: tuple[tuple[Point, ...], ...]
+    system: TrackSystem
+    name: str
+    category: str
+    family: str
+    size_m: float
+    dimension_format: str
+    number: str
+    secondary_size_m: float | None = None
+    designation: str = ""
+    paths: tuple[RailPath, ...] = ()
+    shape: str = ""
+
+    def dimensions(self, unit):
+        """Format the measured length in the selected unit; branch and sweep angles remain degrees."""
+        secondary = length_text(self.secondary_size_m, unit) if self.secondary_size_m is not None else ""
+        return self.dimension_format.format(size=length_text(self.size_m, unit), secondary=secondary, unit=unit)
+
+    def label(self, unit):
+        return f"{self.name} · {self.dimensions(unit)}"
+
+
+def _line(a, b):
+    """Return center and unit normal at each end for symmetric gauge offsets."""
+    dx, dy = b[0]-a[0], b[1]-a[1]
+    length = hypot(dx, dy)
+    return [(point, (-dy/length, dx/length)) for point in (a, b)]
+
+
+def _arc(cx, cy, radius, start, sweep):
+    """Sample both ends and at most one degree per chord, with exact radial normals."""
+    steps = ceil(abs(sweep))
+    angles = (radians(start + sweep*i/steps) for i in range(steps+1))
+    return [((cx+radius*cos(a), cy+radius*sin(a)), (cos(a), sin(a))) for a in angles]
+
+
+def _rail_path(start, end, sections):
+    """Join line and arc samples, converting each angular chord to its true centerline length."""
+    distance = 0.
+    samples = []
+    for section in sections:
+        previous_normal = None
+        for point, normal in section:
+            if samples:
+                delta = hypot(point[0]-samples[-1][1][0], point[1]-samples[-1][1][1])
+                if previous_normal is not None:
+                    x, y = previous_normal
+                    angle = abs(atan2(x*normal[1]-y*normal[0], x*normal[0]+y*normal[1]))
+                    if angle:
+                        delta *= angle / (2*sin(angle/2))
+                distance += delta
+            if not samples or distance > samples[-1][0]:
+                samples.append((distance, point))
+            previous_normal = normal
+    return RailPath(start, end, tuple(samples))
+
+
+def _definition(item, system):
+    """Generate routes in the hosted placement frame. Endpoint order is file-format data."""
+    width, gauge = item.get("deck_width", system.width_m), system.gauge_m
+    secondary = None
+    shape = item["shape"]
+    if shape == "straight":
+        size, pattern = item["length"], "{size} {unit}"
+        half = item["length"]/2
+        ends = ((half, 0), (-half, 0))
+        headings = (0, 180)
+        routes = [_line(*ends)]
+        if "deck_width" in item:
+            secondary, pattern = width, "{size} {unit} · deck ≈ {secondary} {unit} wide"
+    elif shape == "curve":
+        size, pattern = item["radius"], "R {size} {unit}"
+        if system.scale == "O":
+            pattern = item["family"] + " · center radius {size} {unit}"
+        radius, sweep = item["radius"], item["sweep"]
+        arc = _arc(radius, 0, radius, 180+sweep/2, -sweep)
+        ends = (arc[0][0], arc[-1][0])
+        headings = (270+sweep/2, 90-sweep/2)
+        routes = [arc]
+    elif shape == "sectional_turnout":
+        # Native order: one physical throat, through exit, diverging exit. Both
+        # routes start on the same tangent. Positive y is left when facing +x.
+        size, secondary = item["length"], item["radius"]
+        side = {"left": 1, "right": -1}[item["hand"]]
+        sweep = side * item["sweep"]
+        throat = (-size/2, 0)
+        arc = _arc(throat[0], side*secondary, secondary, -side*90, sweep)
+        ends = (throat, (size/2, 0), arc[-1][0])
+        headings = (180, 0, sweep)
+        routes = [_line(*ends[:2]), arc]
+        pattern = "{size} {unit} · R {secondary} {unit} · " + f'{abs(sweep):g}°'
+    elif shape == "two_radius_turnout":
+        # Both routes share one throat and tangent. Index 1 always follows the
+        # broader outside arc, index 2 the tighter inside arc, for either hand.
+        size, secondary = item["outer_radius"], item["inner_radius"]
+        outer, inner = item["outer_sweep"], item["inner_sweep"]
+        side = {"left": 1, "right": -1}[item["hand"]]
+        routes = [_arc(0, side*r, r, -side*90, side*a)
+                  for r, a in ((size, outer), (secondary, inner))]
+        ends = ((0, 0), routes[0][-1][0], routes[1][-1][0])
+        headings = (180, side*outer, side*inner)
+        pattern = ("Outer R {size} {unit} " + f"{outer:g}°" +
+                   " · Inner R {secondary} {unit} " + f"{inner:g}°")
+    elif shape == "angled_crossing":
+        # Two independent through tracks bisected at the intersection.
+        size = item["length"]
+        half = size / 2
+        angle = item["angle"]
+        other_half = item.get("other_length", size) / 2
+        x, y = other_half*cos(radians(angle)), other_half*sin(radians(angle))
+        ends = ((-half, 0), (half, 0), (-x, -y), (x, y))
+        headings = (180, 0, 180+angle, angle)
+        routes = [_line(*ends[:2]), _line(*ends[2:])]
+        pattern = "{size} {unit} each"
+        if "other_length" in item:
+            secondary, pattern = item["other_length"], "{size} / {secondary} {unit}"
+    elif shape == "left_turnout":
+        size, pattern = item["length"], "{size} {unit} · " + f'{item["sweep"]:g}° branch'
+        half, start, radius = item["length"]/2, item["branch_start"], item["radius"]
+        ends = ((-half, 0), (half, 0), tuple(item["branch_exit"]))
+        ex, ey = item["exit_start"]
+        headings = (180, 0, degrees(atan2(ends[2][1]-ey, ends[2][0]-ex)))
+        routes = [_line(*ends[:2]), _arc(start, radius, radius, -90, item["sweep"]),
+                  _line(tuple(item["exit_start"]), ends[2])]
+    elif shape == "curved_turnout":
+        # The two diverging paths share a physical throat. V3 numbers both route starts.
+        radius, lead = item["radius"], item["lead"]
+        closed, thrown = item["closed_sweep"], item["thrown_sweep"]
+        left = item["hand"] == "left"
+        direction = 1 if left else -1
+        start = 0 if left else 180
+        main = _arc(-direction*radius, lead, radius, start, direction*closed)
+        branch = _arc(-direction*radius, 0, radius, start, direction*thrown)
+        ends = ((0, 0), main[-1][0], (0, 0), branch[-1][0])
+        headings = (270, 90+direction*closed, 270, 90+direction*thrown)
+        routes = [_line((0, 0), (0, lead)), main, branch]
+        size, pattern = radius, "R {size} {unit} · " + f"{closed:g}° / {thrown:g}°"
+    elif shape == "diamond":
+        h = item["half_span_xy"]
+        size, pattern = 2*h, "{size} × {size} {unit}"
+        ends = ((-h, h), (h, -h), (-h, -h), (h, h))
+        headings = (135, -45, -135, 45)
+        routes = [_line(*ends[:2]), _line(*ends[2:])]
+    else:
+        raise ValueError(f"Unknown catalog shape {shape!r}")
+
+    if shape == "left_turnout":
+        sections = [(0, 1, routes[:1]), (0, 2, [_line(ends[0], (start, 0)), *routes[1:]])]
+    elif shape == "curved_turnout":
+        sections = [(0, 1, routes[:2]), (2, 3, routes[2:])]
+    elif len(routes) == 2:
+        sections = [(0, 1, routes[:1]), (2, 3, routes[1:]) if len(ends) == 4 else (0, 2, routes[1:])]
+    else:
+        sections = [(0, 1, routes)]
+
+    def offset(route, distance):
+        return tuple((x + nx*distance, y + ny*distance) for (x, y), (nx, ny) in route)
+
+    beds = tuple(offset(route, width/2) + offset(route, -width/2)[::-1] for route in routes)
+    offsets = (-1, 0, 1) if system.rail_count == 3 else (-1, 1)
+    rails = tuple(offset(route, side*gauge/2) for route in routes for side in offsets)
+    return Definition(ends, headings, beds, rails, system, item["name"], item["category"],
+                      item.get("family", ""), size, pattern, item["number"], secondary,
+                      item.get("designation", ""), tuple(_rail_path(*s) for s in sections), shape)
+
+
+@dataclass(frozen=True)
+class Catalog:
+    """Geometry and origin of the catalog snapshot shared by import and editing."""
+    libraries: dict
+    backend: str
+    path: Path
+    diagnostic: str
+
+
+def resolve_catalog(directory, disable=False):
+    """Load the indexed definitions once or reconstruct all geometry from the independent file."""
+    source = directory / "catalog.json"
+    database = directory / "catalog.sqlite3"
+    failures = (OSError, sqlite3.Error, ValueError, TypeError, KeyError, IndexError, ArithmeticError)
+    def geometry(data):
+        libraries = {}
+        for lib, spec in data["libraries"].items():
+            system = TrackSystem(spec["scale"], spec["series"], spec["gauge_m"],
+                                 spec["rail_count"], spec["width_m"], spec["power_system"], spec.get("connector_profile"))
+            libraries[lib] = {f"{lib}.{key}": _definition(item, system)
+                              for key, item in spec["parts"].items()}
+        return libraries
+
+    reason = "SQLite disabled by TRACKPLANNER_CATALOG=file"
+    if not disable:
+        try:
+            manifest = json.loads((directory / "catalog-manifest.json").read_bytes())
+            if source.is_file() and catalog_db.digest(source) != manifest["source_sha256"]:
+                raise ValueError("stale database for the packaged catalog source")
+            data = catalog_db.read_database(database, manifest)
+            return Catalog(geometry(data), "sqlite", database, data["revision"])
+        except failures as exc:
+            reason = f"SQLite unavailable at {database}: {exc}"
+    try:
+        data = json.loads(source.read_bytes())
+        return Catalog(geometry(data), "file", source, reason)
+    except failures as exc:
+        raise ValueError(f"{reason}. Cannot use {source}: {exc}. Reinstall the catalog bundle.") from exc
+
+
+@lru_cache(maxsize=2)
+def _snapshot(disable):
+    """Pin geometry and reported origin together for this process and selected mode."""
+    return resolve_catalog(Path(__file__).resolve().parent, disable)
+
+
+def active_catalog():
+    """Return the catalog actually used by the import, library and editor entry points."""
+    return _snapshot(os.environ.get("TRACKPLANNER_CATALOG") == "file")
+
+
+def load_catalog():
+    """Index the active geometry by library and full definition ID."""
+    return active_catalog().libraries

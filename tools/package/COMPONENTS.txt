@@ -1,0 +1,18 @@
+QTrack, local Ubuntu amd64 build
+CPython 3.14.4 is supplied with its PSF license in lib/python3.14/LICENSE.txt
+and Ubuntu copyright inventory. The application and independent sectional
+geometry source are present in packages/trackplanner.
+PySide6 Essentials and shiboken6 6.12.0, Copyright The Qt Company Ltd.
+and contributors. See the bundled wheel METADATA. The dynamically loaded
+Qt for Python bindings and Qt libraries are distributed under LGPL v3.
+GPL v3 and LGPL v3 license texts are included. Libraries are ordinary
+replaceable files inside the version directory. Upstream source trees:
+https://code.qt.io/cgit/pyside/pyside-setup.git/
+https://code.qt.io/cgit/qt/qtbase.git/
+https://code.qt.io/cgit/qt/qtsvg.git/
+https://code.qt.io/cgit/qt/qtwayland.git/
+The Qt wheel supplies ICU 73. ICU-73.txt is the upstream ICU 73 notice from
+https://raw.githubusercontent.com/unicode-org/icu/release-73-2/icu4c/LICENSE
+See also the included Ubuntu ICU and Qt third-party
+copyright notices. The Ubuntu component copyright inventories are supplied
+as references; release.json identifies the actual bundled binaries by hash.

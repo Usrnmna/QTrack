@@ -1,0 +1,29 @@
+# MTH ScaleTrax — fixed sectional geometry. Distances in meters, angles in degrees.
+# Table keys are stable plan identifiers. The number field is the printed manufacturer SKU.
+
+[parts."45-1007"]
+name = "22.5° curve"
+number = "45-1007"
+category = "Curves"
+family = "O54"
+shape = "curve"
+radius = 0.6858
+sweep = 22.5
+
+[parts."45-1010"]
+name = "22.5° curve"
+number = "45-1010"
+category = "Curves"
+family = "O72"
+shape = "curve"
+radius = 0.9144
+sweep = 22.5
+
+[parts."45-1034"]
+name = "22.5° curve"
+number = "45-1034"
+category = "Curves"
+family = "O80"
+shape = "curve"
+radius = 1.016
+sweep = 22.5

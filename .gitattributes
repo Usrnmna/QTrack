@@ -1,0 +1,10 @@
+# Keep source and scripts usable on the Ubuntu build host on every checkout.
+* text=auto eol=lf
+*.png binary
+*.sqlite3 binary
+*.pyz binary
+
+# Fixture provenance and the catalog manifest refer to exact file bytes.
+*.trackapp -text
+*.trackplan -text
+/trackplanner/catalog.json -text

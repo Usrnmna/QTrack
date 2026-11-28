@@ -1,0 +1,16 @@
+# Kato Unitrack — fixed sectional geometry. Distances in meters, angles in degrees.
+# Table keys are stable plan identifiers. The number field is the printed manufacturer SKU.
+
+[parts."S-64"]
+name = "Straight"
+number = "20-030"
+category = "Straights"
+shape = "straight"
+length = 0.064
+
+[parts."S-62"]
+name = "Straight"
+number = "20-040"
+category = "Straights"
+shape = "straight"
+length = 0.062

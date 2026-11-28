@@ -1,0 +1,527 @@
+{
+  "raw_run": ".verification/run-UQu1Db8v",
+  "os": "Ubuntu 26.04.1 LTS",
+  "gnome": "GNOME Shell 50.1",
+  "restriction_control": [
+    "AF_INET/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_UNIX allowed"
+  ],
+  "catalog_revision": "n-sectional-2",
+  "catalog_sha256": "e7053a2f00c2d9fcbe514c1c186a22ea8cbd931a486ff66d557ec604cfa1adcc",
+  "imported_fixture_sha256": "a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77",
+  "source_after_edit_sha256": "a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77",
+  "recovered_backup_sha256": "a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77",
+  "nodes": {
+    "edit": {
+      "controls": {
+        "mode": "edit",
+        "pid": 977339,
+        "session": "wayland",
+        "backend": "wayland",
+        "monitor": "DP-1",
+        "window_scale": 1.3333333333333333,
+        "screen_scale": 2.0,
+        "python": "3.14.4",
+        "qt": "6.12.0",
+        "pyside": "6.12.0",
+        "sqlite": "3.46.1",
+        "observed": {
+          "boundary": [
+            [
+              -0.25,
+              -0.15
+            ],
+            [
+              0.25,
+              -0.15
+            ],
+            [
+              0.25,
+              0.08
+            ],
+            [
+              0.18,
+              0.15
+            ],
+            [
+              -0.25,
+              0.15
+            ]
+          ],
+          "parts": [
+            [
+              1,
+              "n-atlas-c80.X-90",
+              0.025,
+              0.015,
+              30.0
+            ],
+            [
+              2,
+              "n-kato-unitrack.S-62",
+              0.04945793102809945,
+              0.1062782412448824,
+              75.0
+            ],
+            [
+              3,
+              "n-kato-unitrack.S-62",
+              -0.13,
+              0.065,
+              340.0
+            ]
+          ],
+          "joint": [
+            [
+              2,
+              1,
+              [
+                0.04143454062992131,
+                0.07633454062992129
+              ]
+            ],
+            [
+              1,
+              3,
+              [
+                0.0414345406299213,
+                0.07633454062992129
+              ]
+            ]
+          ],
+          "quantities": {
+            "n-atlas-c80.X-90": 1,
+            "n-kato-unitrack.S-62": 2,
+            "Total": 3
+          }
+        },
+        "expected": {
+          "version": 3,
+          "libraries": [
+            "n-atlas-c80",
+            "n-kato-unitrack"
+          ],
+          "parts": [
+            [
+              1,
+              "n-atlas-c80.X-90",
+              0.025,
+              0.015,
+              30
+            ],
+            [
+              2,
+              "n-kato-unitrack.S-62",
+              0.04945793102809944,
+              0.1062782412448824,
+              75
+            ],
+            [
+              3,
+              "n-kato-unitrack.S-62",
+              -0.13,
+              0.065,
+              340
+            ]
+          ],
+          "boundary": [
+            [
+              -0.25,
+              -0.15
+            ],
+            [
+              0.25,
+              -0.15
+            ],
+            [
+              0.25,
+              0.08
+            ],
+            [
+              0.18,
+              0.15
+            ],
+            [
+              -0.25,
+              0.15
+            ]
+          ],
+          "connections": [
+            [
+              2,
+              1,
+              1,
+              3
+            ]
+          ]
+        },
+        "canvas_sizes": [
+          [
+            336,
+            601
+          ],
+          [
+            2216,
+            1420
+          ]
+        ],
+        "export_sha256": "da361396ac3203c5ea3d8ff8d9ee960e42b2b7acb4d8dcb7e7e31eb40e392477"
+      },
+      "trace_sha256": "d430c474655c066cd794e502bc29fea630a9a76897f8d2ff7e12ca7ddec009c6",
+      "audit_sha256": "01abd06bdfa46d663d4a8fe882782605cd4da2e9a7251148b8bfa78fca5d9037",
+      "audit": {
+        "traced_tasks": 1404,
+        "socket_operations": {
+          "AF_UNIX": 49,
+          "AF_NETLINK": 2
+        },
+        "ip_calls": 0,
+        "listeners_or_local_binds": 0,
+        "unix_peer_attempts": {
+          "/run/user/1000/wayland-0": 2,
+          "/run/user/1000/bus": 3,
+          "/run/user/1000/at-spi/bus": 1,
+          "/run/user/1000/gvfsd/socket-E9tbHiww": 1,
+          "/run/dbus/system_bus_socket": 5,
+          "/var/run/nscd/socket": 4,
+          "/run/systemd/userdb/org.gnome.DisplayManager": 1,
+          "/run/systemd/userdb/io.systemd.DynamicUser": 1,
+          "/var/lib/sss/pipes/nss": 1,
+          "/run/user/1000/gvfsd/socket-mDT76TvU": 1,
+          "/run/user/1000/gvfsd/socket-vrCHuYQd": 1,
+          "/run/user/1000/gvfsd/socket-iZEwwTTE": 1
+        },
+        "executions": [
+          ".venv/bin/python",
+          "/usr/bin/bwrap",
+          "/usr/bin/true",
+          "/usr/libexec/glycin-loaders/2+/glycin-svg"
+        ],
+        "violations": [],
+        "executable_mapping_count": 120
+      }
+    },
+    "restart": {
+      "controls": {
+        "mode": "restart",
+        "pid": 979228,
+        "session": "wayland",
+        "backend": "wayland",
+        "monitor": "HDMI-1",
+        "window_scale": 1.0,
+        "screen_scale": 1.0,
+        "python": "3.14.4",
+        "qt": "6.12.0",
+        "pyside": "6.12.0",
+        "sqlite": "3.46.1",
+        "observed": {
+          "boundary": [
+            [
+              -0.25,
+              -0.15
+            ],
+            [
+              0.25,
+              -0.15
+            ],
+            [
+              0.25,
+              0.08
+            ],
+            [
+              0.18,
+              0.15
+            ],
+            [
+              -0.25,
+              0.15
+            ]
+          ],
+          "parts": [
+            [
+              1,
+              "n-atlas-c80.X-90",
+              0.025,
+              0.015,
+              30.0
+            ],
+            [
+              2,
+              "n-kato-unitrack.S-62",
+              0.04945793102809945,
+              0.1062782412448824,
+              75.0
+            ],
+            [
+              3,
+              "n-kato-unitrack.S-62",
+              -0.13,
+              0.065,
+              340.0
+            ]
+          ],
+          "joint": [
+            [
+              2,
+              1,
+              [
+                0.04143454062992131,
+                0.07633454062992129
+              ]
+            ],
+            [
+              1,
+              3,
+              [
+                0.0414345406299213,
+                0.07633454062992129
+              ]
+            ]
+          ],
+          "quantities": {
+            "n-atlas-c80.X-90": 1,
+            "n-kato-unitrack.S-62": 2,
+            "Total": 3
+          }
+        },
+        "expected": {
+          "version": 3,
+          "libraries": [
+            "n-atlas-c80",
+            "n-kato-unitrack"
+          ],
+          "parts": [
+            [
+              1,
+              "n-atlas-c80.X-90",
+              0.025,
+              0.015,
+              30
+            ],
+            [
+              2,
+              "n-kato-unitrack.S-62",
+              0.04945793102809944,
+              0.1062782412448824,
+              75
+            ],
+            [
+              3,
+              "n-kato-unitrack.S-62",
+              -0.13,
+              0.065,
+              340
+            ]
+          ],
+          "boundary": [
+            [
+              -0.25,
+              -0.15
+            ],
+            [
+              0.25,
+              -0.15
+            ],
+            [
+              0.25,
+              0.08
+            ],
+            [
+              0.18,
+              0.15
+            ],
+            [
+              -0.25,
+              0.15
+            ]
+          ],
+          "connections": [
+            [
+              2,
+              1,
+              1,
+              3
+            ]
+          ]
+        },
+        "canvas_sizes": [
+          [
+            336,
+            601
+          ],
+          [
+            1256,
+            912
+          ]
+        ],
+        "export_sha256": "da361396ac3203c5ea3d8ff8d9ee960e42b2b7acb4d8dcb7e7e31eb40e392477"
+      },
+      "trace_sha256": "e033ded4aae17c391b187c2eb1821417af97e831bbebbb79282c1bd4f00106e8",
+      "audit_sha256": "4af0817162d0dc5524cf6ae4ab39fd71073d5ae47a8128e26d990f9e10726757",
+      "audit": {
+        "traced_tasks": 1399,
+        "socket_operations": {
+          "AF_UNIX": 42,
+          "AF_NETLINK": 2
+        },
+        "ip_calls": 0,
+        "listeners_or_local_binds": 0,
+        "unix_peer_attempts": {
+          "/run/user/1000/wayland-0": 2,
+          "/run/user/1000/bus": 3,
+          "/run/user/1000/at-spi/bus": 1,
+          "/run/user/1000/gvfsd/socket-5pOG1AUm": 1,
+          "/run/dbus/system_bus_socket": 1,
+          "/var/run/nscd/socket": 4,
+          "/run/systemd/userdb/org.gnome.DisplayManager": 1,
+          "/run/systemd/userdb/io.systemd.DynamicUser": 1,
+          "/var/lib/sss/pipes/nss": 1
+        },
+        "executions": [
+          ".venv/bin/python",
+          "/usr/bin/bwrap",
+          "/usr/bin/true",
+          "/usr/libexec/glycin-loaders/2+/glycin-svg"
+        ],
+        "violations": [],
+        "executable_mapping_count": 120
+      }
+    }
+  },
+  "online_exchange": {
+    "origin": "https://trackplanner.app",
+    "chromium": "159.0.8154.6",
+    "input_sha256": "da361396ac3203c5ea3d8ff8d9ee960e42b2b7acb4d8dcb7e7e31eb40e392477",
+    "returned_sha256": "a367fac465a23d347143aab4297badfb71e60ceafbd47e60100115f6ddb363f2",
+    "hosted": {
+      "version": 3,
+      "boundary": [
+        [
+          -0.25,
+          -0.15
+        ],
+        [
+          0.25,
+          -0.15
+        ],
+        [
+          0.25,
+          0.08
+        ],
+        [
+          0.18,
+          0.15
+        ],
+        [
+          -0.25,
+          0.15
+        ]
+      ],
+      "libraries": [
+        "n-atlas-c80",
+        "n-kato-unitrack"
+      ],
+      "parts": [
+        [
+          1,
+          "n-atlas-c80.X-90",
+          0.025,
+          0.015,
+          30
+        ],
+        [
+          2,
+          "n-kato-unitrack.S-62",
+          0.04945793102809945,
+          0.1062782412448824,
+          75
+        ],
+        [
+          3,
+          "n-kato-unitrack.S-62",
+          -0.13,
+          0.065,
+          340
+        ]
+      ],
+      "connections": [
+        [
+          1,
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    "scene": [
+      {
+        "id": 1,
+        "endpoints": [
+          [
+            -0.036334540629921294,
+            0.0314345406299213
+          ],
+          [
+            0.0863345406299213,
+            -0.0014345406299213007
+          ],
+          [
+            0.008565459370078701,
+            -0.046334540629921296
+          ],
+          [
+            0.0414345406299213,
+            0.07633454062992129
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "endpoints": [
+          [
+            0.05748132142627759,
+            0.13622194185984351
+          ],
+          [
+            0.04143454062992131,
+            0.07633454062992129
+          ]
+        ]
+      },
+      {
+        "id": 3,
+        "endpoints": [
+          [
+            -0.10086952875563686,
+            0.05439737555690425
+          ],
+          [
+            -0.15913047124436316,
+            0.07560262444309576
+          ]
+        ]
+      }
+    ],
+    "shopping_rows": [
+      [
+        "Quantity",
+        "Description",
+        "Manufacturer Number"
+      ],
+      [
+        "2",
+        "2\u00bd in Straight",
+        "Kato 20-040"
+      ],
+      [
+        "1",
+        "90\u00b0 Crossing",
+        "Atlas 2569"
+      ]
+    ]
+  },
+  "hosted_return_native_parse": "identical boundary, parts, libraries and unordered joint endpoint pairs"
+}

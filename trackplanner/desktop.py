@@ -1,0 +1,596 @@
+"""Desktop boundary: local file selection, transactional Open and Qt lifetime."""
+import json
+from pathlib import Path
+import sys
+
+from . import DISPLAY_NAME
+
+from PySide6.QtCore import QSize, Qt, QStandardPaths, QSettings
+from PySide6.QtGui import QAction, QKeySequence
+from PySide6.QtWidgets import (
+    QApplication, QCheckBox, QComboBox, QDockWidget, QFileDialog, QHBoxLayout, QHeaderView, QInputDialog, QLabel,
+    QMainWindow, QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem, QStackedWidget, QVBoxLayout, QWidget,
+)
+
+from .canvas import LayoutCanvas
+from .catalog import active_catalog
+from .catalog_browser import CatalogBrowser, ROLE
+from .editing import Editor, EditFailure, empty_layout, quantities, serialize, write_atomic
+from .gui_icons import action_icon
+from .editor_panel import EditorPanel
+from .profile_panel import ElevationPanel
+from .importer import ImportFailure, parse_plan, read_export
+from .library import LibraryFailure, PlanLibrary
+from .units import UNIT_NAMES
+
+
+class MainWindow(QMainWindow):
+    """Native editor with separate read-only inspection and durable library workflows."""
+
+    def __init__(self, data_dir=None):
+        """Wire the catalog, canvas and docks. An optional data directory isolates plans and preferences."""
+        super().__init__()
+        self.setWindowTitle(DISPLAY_NAME)
+        self.resize(1000, 680)
+        self.canvas = LayoutCanvas()
+        try:
+            catalog = active_catalog()
+            definitions = {key: d for lib in catalog.libraries.values() for key, d in lib.items()}
+            status, detail = f"Catalog · {catalog.backend}", f"{catalog.path}\n{catalog.diagnostic}"
+        except ValueError as exc:
+            definitions, status, detail = {}, "Catalog unavailable", str(exc)
+        self.browser = CatalogBrowser(definitions)
+        self.pages = QStackedWidget()
+        self.pages.addWidget(self.browser)
+        self.pages.addWidget(self.canvas)
+        self.setCentralWidget(self.pages)
+        toolbar = self.addToolBar("Plan")
+        toolbar.setMovable(False)
+        toolbar.setIconSize(QSize(18,18))
+        toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.catalog_action = toolbar.addAction(action_icon("grid"),"Track catalog")
+        self.catalog_action.setCheckable(True)
+        self.catalog_action.setChecked(True)
+        self.catalog_action.toggled.connect(self._catalog_page)
+        self.open_action = toolbar.addAction(action_icon("open"),"Open…", self.choose_file)
+        self.open_action.setShortcut(QKeySequence.StandardKey.Open)
+        self.import_action = toolbar.addAction(action_icon("import"),"Import to library…", self.choose_import)
+        directory = data_dir or QStandardPaths.writableLocation(
+            QStandardPaths.StandardLocation.AppDataLocation)
+        self.library = PlanLibrary(Path(directory))
+        self.displayed_id = self.editor = self.source = None
+        self.seen_sources = set()
+        self.plan_name = ""
+        self._build_library()
+        toolbar.addAction(self.dock.toggleViewAction())
+        toolbar.addSeparator()
+        for label, shortcut, callback in (
+            ("Fit to view", "F", self.canvas.fit_view),
+            ("Zoom in", QKeySequence.StandardKey.ZoomIn, lambda: self.canvas.zoom(1.25)),
+            ("Zoom out", QKeySequence.StandardKey.ZoomOut, lambda: self.canvas.zoom(0.8)),
+        ):
+            symbol = {"Fit to view":"fit","Zoom in":"zoom-in","Zoom out":"zoom-out"}[label]
+            action = QAction(action_icon(symbol),label, self)
+            action.setShortcut(shortcut)
+            action.triggered.connect(callback)
+            toolbar.addAction(action)
+        toolbar.addSeparator()
+        toolbar.addWidget(QLabel("Units "))
+        self.units = QComboBox()
+        self.units.setAccessibleName("Measurement units")
+        for symbol, label in UNIT_NAMES.items():
+            self.units.addItem(f"{label} ({symbol})", symbol)
+        self.settings = (QSettings(str(Path(data_dir) / "display.ini"), QSettings.Format.IniFormat)
+                         if data_dir else QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope,
+                                                    "TrackPlanner", "display"))
+        self.browser.tabs.setCurrentIndex(1 if self.settings.value("typeGrid",False,type=bool) else 0)
+        self.browser.tabs.currentChanged.connect(lambda index: self.settings.setValue("typeGrid",index==1))
+        self.units.setCurrentIndex(max(0, self.units.findData(self.settings.value("lengthUnit", "mm"))))
+        self.browser.set_unit(self.units.currentData())
+        toolbar.addWidget(self.units)
+        self.canvas.unit = self.units.currentData()
+        self.grid = QCheckBox("Show grid")
+        self.grid.setToolTip("Show a measurement grid anchored to the layout origin")
+        self.grid.setChecked(self.settings.value("showGrid", False, type=bool))
+        self.canvas.show_grid = self.grid.isChecked()
+        self.grid.toggled.connect(self._toggle_grid)
+        self.statusBar().addPermanentWidget(self.grid)
+        self.grid.hide()
+        self.pages.currentChanged.connect(lambda _: self.grid.setVisible(self.pages.currentWidget() == self.canvas))
+        self._build_editor()
+        self.units.currentIndexChanged.connect(self._change_units)
+        self.browser.filters_changed.connect(self.panel.sync_catalog)
+        self.browser.clear_context.connect(self.clear_track_selection)
+        self.browser.use_track.connect(self.choose_placement)
+        self.browser.attach_track.connect(self.attach_track)
+        self.catalog_status = QLabel(status)
+        self.catalog_status.setToolTip(detail)
+        self.statusBar().addPermanentWidget(self.catalog_status)
+        self.summary = QLabel()
+        self.statusBar().addPermanentWidget(self.summary)
+        try:
+            for entry in self.library.entries():
+                self._show_entry(entry)
+            self.dock.setVisible(bool(self.listing.topLevelItemCount()))
+        except LibraryFailure as exc:
+            self.statusBar().showMessage(str(exc))
+
+    def _toggle_grid(self, checked):
+        """Persist the display preference separately from the saved layout."""
+        self.canvas.show_grid = checked
+        self.settings.setValue("showGrid", checked)
+        self.canvas.update()
+
+    def _change_units(self):
+        """Apply the display preference to both views. Layouts and undo history contain meters."""
+        unit = self.units.currentData()
+        self.settings.setValue("lengthUnit", unit)
+        self.canvas.unit = unit
+        self.canvas.update()
+        self.browser.set_unit(unit)
+        self.panel.set_unit(unit)
+        self.elevation.refresh()
+        if self.canvas.plan:
+            self._counts(self.canvas.plan)
+
+    def _catalog_page(self, show):
+        """Switch views without changing the plan, history, selection or camera."""
+        if not show and self.canvas.plan is None:
+            self.catalog_action.setChecked(True)
+            return
+        self.pages.setCurrentWidget(self.browser if show else self.canvas)
+        if show:
+            self._restore_elevation = self.elevation.isVisible()
+            self.elevation.hide()
+        elif getattr(self,"_restore_elevation",False):
+            self.elevation.show()
+        self.elevation_action.setEnabled(not show and self.canvas.plan is not None)
+        self.catalog_action.setText("Back to layout" if show and self.canvas.plan else "Track catalog")
+        if self.editor is not None:
+            self.panel.setVisible(not show)
+            if show:
+                self._restore_counts = self.parts_dock.isVisible()
+                self.parts_dock.hide()
+            else:
+                self.parts_dock.setVisible(getattr(self, "_restore_counts", True))
+        if show:
+            self.panel.place.setChecked(False)
+
+    def choose_placement(self, key):
+        """Arm free placement from a leaf in the catalog using its stable exchange ID."""
+        index = self.panel.catalog.findData(key)
+        if self.editor and index >= 0:
+            self.catalog_action.setChecked(False)
+            self.panel.catalog.setCurrentIndex(index)
+            self.panel.place.setChecked(True)
+
+    def attach_track(self, key, end):
+        """Join the catalog choice to the current indexed endpoint as one editor gesture."""
+        if self.editor and self.panel.selected_id() is not None:
+            self.catalog_action.setChecked(False)
+            self.command(self.editor.attach, key, end, (self.panel.selected_id(), self.panel.moving.currentData()))
+
+    def _build_library(self):
+        """Build the dock listing names and counts. Activation reopens by stable ID."""
+        self.dock = QDockWidget("Library", self)
+        self.dock.toggleViewAction().setIcon(action_icon("library"))
+        panel = QWidget()
+        layout = QVBoxLayout(panel)
+        self.listing = QTreeWidget()
+        self.listing.setRootIsDecorated(False)
+        self.listing.setHeaderLabels(["Plan name", "Parts"])
+        header = self.listing.header()
+        header.setStretchLastSection(False)
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        self.listing.setAccessibleName("Saved plans")
+        self.listing.itemActivated.connect(lambda *_: self.reopen_selected())
+        layout.addWidget(self.listing)
+        buttons = QHBoxLayout()
+        self.reopen_button = QPushButton(action_icon("open"),"Reopen")
+        self.rename_button = QPushButton(action_icon("edit"),"Rename…")
+        for button, callback in ((self.reopen_button, self.reopen_selected),
+                                 (self.rename_button, self.choose_name)):
+            button.setEnabled(False)
+            button.clicked.connect(callback)
+            buttons.addWidget(button)
+        self.listing.itemSelectionChanged.connect(self._selection_changed)
+        layout.addLayout(buttons)
+        self.dock.setWidget(panel)
+        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.dock)
+
+    def _selection_changed(self):
+        """Enable library actions when a saved entry is selected in the dock."""
+        selected = bool(self.listing.selectedItems())
+        self.reopen_button.setEnabled(selected)
+        self.rename_button.setEnabled(selected)
+
+    def _show_entry(self, entry, item=None):
+        """Publish committed metadata. The display name never serves as a lookup key."""
+        if item is None:
+            item = QTreeWidgetItem(self.listing)
+        item.setText(0, entry.name)
+        item.setToolTip(0, entry.name)
+        item.setText(1, str(entry.parts))
+        item.setData(0, Qt.ItemDataRole.UserRole, entry.id)
+        self.listing.sortItems(0, Qt.SortOrder.AscendingOrder)
+        return item
+
+    def reopen_selected(self):
+        """Revalidate saved bytes and change the canvas only on success."""
+        items = self.listing.selectedItems()
+        if items:
+            if not self.may_leave():
+                return
+            try:
+                entry, plan = self.library.reopen(items[0].data(0, Qt.ItemDataRole.UserRole))
+            except (ImportFailure, LibraryFailure) as exc:
+                self.statusBar().showMessage(f"Cannot reopen plan — {exc}")
+                return
+            self.listing.setCurrentItem(self._show_entry(entry, items[0]))
+            self._display(plan, entry.name, entry.id)
+
+    def choose_name(self):
+        """Request a new library label. Cancel or a failed transaction retains the view."""
+        items = self.listing.selectedItems()
+        if not items:
+            return
+        item = items[0]
+        name, accepted = QInputDialog.getText(self, "Rename plan", "Plan name", text=item.text(0))
+        if accepted:
+            try:
+                entry = self.library.rename(item.data(0, Qt.ItemDataRole.UserRole), name)
+            except LibraryFailure as exc:
+                self.statusBar().showMessage(f"Cannot rename plan — {exc}")
+                return
+            self._show_entry(entry, item)
+            if self.displayed_id == entry.id:
+                self.plan_name = entry.name
+                self._title()
+            self.statusBar().showMessage(f"Renamed to {entry.name}")
+
+    def choose_import(self):
+        """Select a local export for validation and durable import."""
+        self._pick_file("Import to library", self.import_file)
+
+    def choose_file(self):
+        """Open a Qt Widgets picker for local files. Cancel leaves the view intact."""
+        self._pick_file("Open track plan", self.open_file)
+
+    def _pick_file(self, title, callback):
+        """Use the same in-process local picker for inspection and library import."""
+        picker = QFileDialog(self)
+        picker.setOption(QFileDialog.Option.DontUseNativeDialog)
+        picker.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        picker.setWindowTitle(title)
+        picker.setFileMode(QFileDialog.FileMode.ExistingFile)
+        picker.setNameFilter("Track plans (*.trackapp *.trackplan);;All files (*)")
+        picker.setSupportedSchemes(["file"])
+        picker.fileSelected.connect(callback)
+        picker.open()
+
+    def open_file(self, filename):
+        """Commit the replacement only after every geometry and joint resolves."""
+        path = Path(filename)
+        try:
+            raw = read_export(path)
+            plan = parse_plan(raw)
+        except ImportFailure as exc:
+            self.statusBar().showMessage(f"Cannot open {path.name} — {exc}")
+            return
+        if self.may_leave():
+            self._display(plan, path.name, None)
+            self.source = (path.resolve(), raw)
+            self.seen_sources.add(path.resolve())
+
+    def import_file(self, filename):
+        """Publish the library row and view only after the validated import commits."""
+        path = Path(filename)
+        if not self.may_leave():
+            return
+        try:
+            entry, plan = self.library.import_file(path)
+        except (ImportFailure, LibraryFailure) as exc:
+            self.statusBar().showMessage(f"Cannot import {path.name} — {exc}")
+            return
+        self.listing.setCurrentItem(self._show_entry(entry))
+        self.dock.show()
+        self._display(plan, entry.name, entry.id)
+
+    def _display(self, plan, name, key):
+        """Install a verified layout, fit it, then update the visible name and counts."""
+        self.editor = self.source = None
+        self.panel.place.setChecked(False)
+        self.canvas.editing = False
+        self.canvas.selected = self.canvas.track_drag = None
+        self.panel.hide()
+        self.displayed_id, self.plan_name = key, name
+        self.canvas.set_plan(plan)
+        self.canvas.selected_connector = None
+        self.browser.set_context(None, "", True, False)
+        self.catalog_action.setChecked(False)
+        self._actions()
+        self._title()
+        self._counts(plan)
+        self.statusBar().showMessage("Drag to pan · Scroll to zoom · F to fit")
+
+    def _build_editor(self):
+        """Expose editing and exchange actions alongside the original read-only toolbar."""
+        file = self.menuBar().addMenu("&File")
+        edit = self.menuBar().addMenu("&Edit")
+        view = self.menuBar().addMenu("&View")
+
+        def action(menu, text, callback, shortcut=None):
+            """Register a menu command with its shortcut and return the QAction for state updates."""
+            item = menu.addAction(text, callback)
+            if shortcut:
+                item.setShortcut(shortcut)
+            return item
+
+        self.new_action = action(file, "New layout…", self.new_layout, QKeySequence.StandardKey.New)
+        file.addActions([self.open_action, self.import_action])
+        self.edit_action = action(edit, "Edit library plan", self.start_edit)
+        self.copy_action = action(file, "Create editable local copy", self.copy_inspection)
+        self.save_action = action(file, "Save to library", self.save, QKeySequence.StandardKey.Save)
+        self.export_action = action(file, "Export .trackapp as…", self.choose_export,
+                                    QKeySequence.StandardKey.SaveAs)
+        self.native_action = action(file, "Save native copy as…", lambda: self._save_dialog(False,native=True))
+        self.backup_action = action(file, "Recover original to file…", self.choose_backup)
+        self.undo_action = action(edit, "Undo", lambda: self.command(self.editor.undo),
+                                  QKeySequence.StandardKey.Undo)
+        self.redo_action = action(edit, "Redo", lambda: self.command(self.editor.redo),
+                                  QKeySequence.StandardKey.Redo)
+        for item, symbol in ((self.new_action,"add"), (self.save_action,"save"), (self.native_action,"save"),
+                             (self.edit_action,"edit"), (self.undo_action,"undo"), (self.redo_action,"redo")):
+            item.setIcon(action_icon(symbol))
+        self.elevation = ElevationPanel(self)
+        self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.elevation)
+        self.elevation.hide()
+        self.elevation_action = self.elevation.toggleViewAction()
+        self.elevation_action.setIcon(action_icon("elevation"))
+        view.addAction(self.elevation_action)
+        self.panel = EditorPanel(self)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.panel)
+        self.panel.hide()
+        view.addAction(self.panel.toggleViewAction())
+        view.addAction(self.dock.toggleViewAction())
+        self.parts_dock = QDockWidget("Parts list", self)
+        self.bill = QTreeWidget()
+        self.bill.setRootIsDecorated(False)
+        self.bill.setHeaderLabels(["Track", "Quantity"])
+        self.bill.header().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        self.parts_dock.setWidget(self.bill)
+        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.parts_dock)
+        self.parts_dock.hide()
+        view.addAction(self.parts_dock.toggleViewAction())
+        self.canvas.placed.connect(self.place_at)
+        self.canvas.picked.connect(self._pick_part)
+        self.canvas.node_picked.connect(self._pick_node)
+        self.canvas.moved.connect(lambda key, pt: self.command(
+            self.editor.transform, key, pt, self.editor.part(key).degrees))
+        cancel = QAction(self)
+        cancel.setShortcut("Escape")
+        cancel.triggered.connect(lambda: self.panel.place.setChecked(False))
+        self.addAction(cancel)
+        self._actions()
+
+    def clear_track_selection(self):
+        """Return the catalog to unrestricted scale browsing without moving any parts."""
+        if self.editor:
+            self.panel.parts.setCurrentIndex(0)
+        else:
+            self.canvas.selected = self.canvas.selected_connector = None
+            self.browser.set_context(None, "", True, False)
+            self.canvas.update()
+
+    def _pick_part(self, key):
+        """Select a placed part by stable ID. Inspection prefers its first unoccupied connector."""
+        if self.editor:
+            self.panel.parts.setCurrentIndex(self.panel.parts.findData(str(key)))
+        else:
+            part = next(p for p in self.canvas.plan.parts if p.id == key)
+            used = {e.point for joint in self.canvas.plan.joints for e in (joint.a, joint.b) if e.part_id == key}
+            self._pick_node(key, next((i for i, pt in enumerate(part.connectors) if pt not in used), 0))
+
+    def _pick_node(self, key, index):
+        """A click on a connector selects the exact part and endpoint in the workshop menu."""
+        if self.editor:
+            self.panel.parts.setCurrentIndex(self.panel.parts.findData(str(key)))
+            self.panel.moving.setCurrentIndex(index)
+            return
+        part = next(p for p in self.canvas.plan.parts if p.id == key)
+        track = self.browser.definitions[part.definition_id]
+        joined = any(e.part_id == key and e.point == part.connectors[index]
+                     for joint in self.canvas.plan.joints for e in (joint.a, joint.b))
+        description = f"{track.name} {key} · Connector {index}" + (" is joined." if joined else "")
+        self.canvas.selected, self.canvas.selected_connector = key, index
+        self.browser.set_context(track.system, description, not joined, False)
+        self.canvas.update()
+
+    def _actions(self):
+        """Reflect library ownership, edit history and dirty state in the available commands."""
+        ed = self.editor
+        self.elevation_action.setEnabled(self.canvas.plan is not None and self.pages.currentWidget() == self.canvas)
+        self.elevation.refresh()
+        self.panel.toggleViewAction().setEnabled(ed is not None)
+        self.edit_action.setEnabled(ed is None and self.displayed_id is not None)
+        self.copy_action.setEnabled(ed is None and self.displayed_id is None and self.canvas.plan is not None)
+        self.save_action.setEnabled(ed is not None and ed.dirty)
+        self.undo_action.setEnabled(ed is not None and ed.can_undo)
+        self.redo_action.setEnabled(ed is not None and ed.can_redo)
+        self.native_action.setEnabled(ed is not None)
+        self.export_action.setEnabled(ed is not None)
+        self.export_action.setText("Export 2D .trackapp as…" if ed and ed.plan.profiles else "Export .trackapp as…")
+        self.backup_action.setEnabled(self.displayed_id is not None)
+
+    def _counts(self, plan):
+        """Use the same current layout for the parts table, total and status summary."""
+        self.bill.clear()
+        for key, number in sorted(quantities(plan).items()):
+            track = self.browser.definitions[key]
+            label = f"{track.label(self.browser.unit)} · {track.system.series} · {track.system.electrical_group}"
+            row = QTreeWidgetItem(self.bill, [label, str(number)])
+            row.setData(0, ROLE, key)
+            row.setToolTip(0, f"{track.system.series} · {track.number}")
+            row.setIcon(0, self.browser.icons[key])
+        QTreeWidgetItem(self.bill, ["Total", str(len(plan.parts))])
+        count = len(plan.joints)
+        self.summary.setText(f"{len(plan.parts)} parts · {count} joint{'s' if count != 1 else ''}")
+
+    def _title(self):
+        """Show the library label and the unsaved-edit indicator in the title bar."""
+        marker = " *" if self.editor and self.editor.dirty else ""
+        self.setWindowTitle(f"{self.plan_name}{marker} — {DISPLAY_NAME}")
+
+    def new_layout(self):
+        """Name a new in-memory layout. The first explicit save creates its library row."""
+        name, ok = QInputDialog.getText(self, "New layout", "Library name")
+        if ok and name.strip() and self.may_leave():
+            key = self.browser.selected_key() or next((key for key, _ in self.browser.candidates()), None)
+            library = key.partition(".")[0] if key else "n-atlas-c80"
+            self._display(empty_layout(library), name.strip(), None)
+            self.start_edit()
+
+    def copy_inspection(self):
+        """Create a durable editable copy of the displayed bytes without rereading their source."""
+        if self.source is None:
+            return
+        try:
+            entry, plan = self.library.import_snapshot(*self.source)
+        except (ImportFailure, LibraryFailure) as exc:
+            self.statusBar().showMessage(str(exc))
+            return
+        self.listing.setCurrentItem(self._show_entry(entry))
+        self._display(plan, entry.name, entry.id)
+        self.start_edit()
+
+    def start_edit(self):
+        """Start from the displayed library revision or the newly named empty layout."""
+        try:
+            self.editor = Editor(self.canvas.plan, saved=self.displayed_id is not None)
+        except ValueError as exc:
+            self.statusBar().showMessage(str(exc))
+            return
+        self.canvas.editing = True
+        self.panel.show()
+        self.parts_dock.show()
+        self.refresh_edit(self.editor.plan.parts[-1].id if self.editor.plan.parts else None)
+        self.statusBar().showMessage("Choose a track, click Place on canvas, then click its center.")
+
+    def place_at(self, point):
+        """Consume one canvas placement in world meters and submit it to the active editor."""
+        self.panel.place.setChecked(False)
+        self.command(self.editor.place, self.panel.catalog.currentData(), point)
+
+    def command(self, operation, *args):
+        """Publish the completed command as one view update. A rejected command retains history."""
+        try:
+            selected = operation(*args)
+        except EditFailure as exc:
+            self.statusBar().showMessage(str(exc))
+            return
+        self.refresh_edit(selected)
+
+    def refresh_edit(self, selected=None):
+        """Refresh the workspace framing, selection, quantities and history after an edit."""
+        self.canvas.update_layout(self.editor.plan)
+        self.panel.refresh(self.canvas.selected if selected is None else selected)
+        self._counts(self.editor.plan)
+        self._title()
+        self._actions()
+        self.canvas.update()
+
+    def save(self):
+        """Advance the clean snapshot and library UI only after the save transaction commits."""
+        try:
+            entry = self.library.save(self.displayed_id, self.plan_name, self.editor.plan, self.editor.saved)
+        except (LibraryFailure, ImportFailure, EditFailure) as exc:
+            self.statusBar().showMessage(f"Cannot save — {exc}")
+            return False
+        item = next((self.listing.topLevelItem(i) for i in range(self.listing.topLevelItemCount())
+                     if self.listing.topLevelItem(i).data(0, Qt.ItemDataRole.UserRole) == entry.id), None)
+        self.listing.setCurrentItem(self._show_entry(entry, item))
+        self.displayed_id, self.plan_name = entry.id, entry.name
+        self.editor.mark_saved()
+        self.refresh_edit()
+        self.statusBar().showMessage("Saved to library")
+        return True
+
+    def may_leave(self):
+        """Guard every replacement and window close. Cancel or save failure keeps live edits."""
+        if self.editor is None or not self.editor.dirty:
+            return True
+        b = QMessageBox.StandardButton
+        answer = QMessageBox.question(self, "Unsaved changes", f"Save changes to {self.plan_name}?",
+                                      b.Save | b.Discard | b.Cancel, b.Cancel)
+        return answer == b.Discard or (answer == b.Save and self.save())
+
+    def closeEvent(self, event):
+        """Accept the close only after the user resolves pending edits."""
+        if self.may_leave():
+            event.accept()
+        else:
+            event.ignore()
+
+    def choose_export(self):
+        """Request explicit 2D exchange when a native layout contains elevations or structures."""
+        if self.editor.plan.profiles:
+            answer = QMessageBox.question(self,"Export 2D track plan",
+                "Version 3 exports include the boundary, track and joints. Elevations and structures "
+                "are kept by Save to library. Export a 2D copy?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Cancel)
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+        self._save_dialog(False)
+
+    def choose_backup(self):
+        """Request a local destination for the original imported bytes."""
+        self._save_dialog(True)
+
+    def _save_dialog(self, backup, native=False):
+        """Use a local Qt Widgets Save As dialog including overwrite confirmation."""
+        picker = QFileDialog(self)
+        picker.setOption(QFileDialog.Option.DontUseNativeDialog)
+        picker.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        if backup:
+            try:
+                native = "nativeVersion" in json.loads(self.library.original(self.displayed_id))
+            except (ValueError, LibraryFailure) as exc:
+                self.statusBar().showMessage(f"Cannot recover original — {exc}")
+                return
+        title = "Save native copy" if native else self.export_action.text().rstrip("…")
+        picker.setWindowTitle("Recover original" if backup else title)
+        picker.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
+        suffix = "trackplan" if native else "trackapp"
+        picker.setNameFilter(f"Track plans (*.{suffix})")
+        picker.setDefaultSuffix(suffix)
+        picker.setSupportedSchemes(["file"])
+        picker.fileSelected.connect(lambda path: self.export_file(path, backup, native=native))
+        picker.open()
+
+    def export_file(self, filename, backup=False, *, native=False):
+        """Write working or backup bytes to a separate file without changing the save point."""
+        path = Path(filename)
+        try:
+            if path.resolve() in self.seen_sources:
+                raise EditFailure("Choose another destination to preserve the original source.")
+            self.library.protect_destination(path)
+            raw = self.library.original(self.displayed_id) if backup else serialize(self.editor.plan, flat=not native)
+            write_atomic(path, raw)
+        except (OSError, ImportFailure, LibraryFailure, EditFailure) as exc:
+            self.statusBar().showMessage(f"Cannot export — {exc}")
+            return
+        self.statusBar().showMessage(f"Wrote {path.name}")
+
+
+def main():
+    """Start the Qt event loop on the current desktop and return its exit status."""
+    app = QApplication.instance() or QApplication(sys.argv)
+    # The internal name locates existing libraries through QStandardPaths.
+    app.setApplicationName("TrackPlanner")
+    app.setApplicationDisplayName(DISPLAY_NAME)
+    app.setDesktopFileName("org.trackplanner.TrackPlanner")
+    window = MainWindow()
+    window.show()
+    return app.exec()

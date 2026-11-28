@@ -1,0 +1,36 @@
+# Atlas Code 80 — fixed sectional geometry. Distances in meters, angles in degrees.
+# Table keys are stable plan identifiers. The number field is the printed manufacturer SKU.
+
+[parts."X-90"]
+name = "90° crossing"
+number = "2569"
+category = "Crossings"
+shape = "diamond"
+half_span_xy = 0.0449
+
+[parts."C-248-30"]
+name = "30° curve"
+number = "2510"
+category = "Curves"
+shape = "curve"
+radius = 0.24765
+sweep = 30
+
+[parts."S-127"]
+name = "Straight"
+number = "2501"
+category = "Straights"
+shape = "straight"
+length = 0.127
+
+[parts."T-4L"]
+name = "#4 left turnout"
+number = "2700 / 2702"
+category = "Turnouts"
+shape = "left_turnout"
+length = 0.127
+branch_start = -0.0455
+radius = 0.34588
+sweep = 15
+exit_start = [0.04402, 0.01179]
+branch_exit = [0.06141, 0.01644]

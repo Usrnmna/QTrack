@@ -1,0 +1,102 @@
+# Lionel FasTrack — fixed sectional geometry. Distances in meters, angles in degrees.
+# Table keys are stable plan identifiers. The number field is the printed manufacturer SKU.
+
+[parts."S-254-P"]
+name = "Terminal straight"
+number = "6-12016"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254
+
+[parts."S-127-U"]
+name = "Uncoupling straight"
+number = "6-12020"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.127
+
+[parts."C-457-45"]
+name = "45° curve"
+number = "6-12015"
+category = "Curves"
+family = "O36"
+shape = "curve"
+radius = 0.4572
+sweep = 45
+
+[parts."C-457-23"]
+name = "22.5° curve"
+number = "6-12022"
+category = "Curves"
+family = "O36"
+shape = "curve"
+radius = 0.4572
+sweep = 22.5
+
+[parts."C-914-23"]
+name = "22.5° curve"
+number = "6-12041"
+category = "Curves"
+family = "O72"
+shape = "curve"
+radius = 0.9144
+sweep = 22.5
+
+[parts."C-610-30"]
+name = "30° curve"
+number = "6-12043"
+category = "Curves"
+family = "O48"
+shape = "curve"
+radius = 0.6096
+sweep = 30
+
+[parts."C-914-11"]
+name = "11.25° curve"
+number = "6-12055"
+category = "Curves"
+family = "O72"
+shape = "curve"
+radius = 0.9144
+sweep = 11.25
+
+[parts."C-762-23"]
+name = "22.5° curve"
+number = "6-12056"
+category = "Curves"
+family = "O60"
+shape = "curve"
+radius = 0.762
+sweep = 22.5
+
+[parts."C-1067-11"]
+name = "11.25° curve"
+number = "6-12061"
+category = "Curves"
+family = "O84"
+shape = "curve"
+radius = 1.0668
+sweep = 11.25
+
+[parts."C-610-15"]
+name = "15° curve"
+number = "6-16834"
+category = "Curves"
+family = "O48"
+shape = "curve"
+radius = 0.6096
+sweep = 15
+
+[parts."S-254"]
+name = "Straight"
+number = "6-12014"
+category = "Straights"
+shape = "straight"
+length = 0.254
+
+[parts."S-127"]
+name = "Half straight"
+number = "6-12024"
+category = "Straights"
+shape = "straight"
+length = 0.127

@@ -1,0 +1,131 @@
+{
+  "version": "0.5.0",
+  "package_sha256": "e08813c9647eeff2f31057df2ff54950f4d657734a6ae4907909aaa112932046",
+  "raw_evidence": "/var/tmp/trackplanner-install-nIxXMxbV",
+  "gnome": "GNOME Shell 50.1",
+  "ubuntu": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+  "operations": {
+    "clean": {
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "violations": [],
+      "trace_sha256": "5e5623449496884a7205ef88421cdc16966b5f7abc37b9fa57799c509c925b25"
+    },
+    "first": {
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "traced_tasks": 1414,
+      "socket_operations": {
+        "AF_UNIX": 52
+      },
+      "violations": [],
+      "trace_sha256": "2fd04af223bc004561c44008b107bc1cb8bc36d4fbbd98779224fa8c9bead301"
+    },
+    "update": {
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "violations": [],
+      "trace_sha256": "67abf5fc2ad9d3892fc96e1aae1325274e1bb6a9581a4d21f3c69d9ca619b12d"
+    },
+    "catalog-sqlite": {
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "traced_tasks": 28,
+      "socket_operations": {
+        "AF_UNIX": 10
+      },
+      "violations": [],
+      "trace_sha256": "22cd66d7bf3dfad98174010076ab113b5006dec1fa9e3b4cd80ff6cc0d88e8cc",
+      "pid": 1119357,
+      "release": "0.5.0",
+      "catalog": "sqlite",
+      "catalog_diagnostic": "sectional-3",
+      "catalog_path": "/var/tmp/trackplanner-install-nIxXMxbV/data/org.trackplanner.TrackPlanner/0.5.0/packages/trackplanner/catalog.sqlite3",
+      "entry": "/var/tmp/trackplanner-install-nIxXMxbV/data/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-nIxXMxbV/data/org.trackplanner.TrackPlanner/0.5.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-nIxXMxbV/data/org.trackplanner.TrackPlanner/0.5.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-nIxXMxbV/data/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "workshop": {
+        "scale": "O",
+        "units": "ft",
+        "origin_x_m": 0.4572,
+        "parts": [
+          "o-lionel-fastrack.S-254",
+          "o-lionel-fastrack.C-457-23"
+        ],
+        "joint": [
+          2,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "catalog-file": {
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "traced_tasks": 28,
+      "socket_operations": {
+        "AF_UNIX": 10
+      },
+      "violations": [],
+      "trace_sha256": "2f9ee98cde90e79737d87147b187efd2cd435319aeec90d1cc16d478b82a57ac",
+      "pid": 1119455,
+      "release": "0.5.0",
+      "catalog": "file",
+      "catalog_diagnostic": "SQLite disabled by TRACKPLANNER_CATALOG=file",
+      "catalog_path": "/var/tmp/trackplanner-install-nIxXMxbV/data/org.trackplanner.TrackPlanner/0.5.0/packages/trackplanner/catalog.json",
+      "entry": "/var/tmp/trackplanner-install-nIxXMxbV/data/applications/org.trackplanner.TrackPlanner.desktop",
+      "python": "/var/tmp/trackplanner-install-nIxXMxbV/data/org.trackplanner.TrackPlanner/0.5.0/bin/python3.14",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "plugins": "/var/tmp/trackplanner-install-nIxXMxbV/data/org.trackplanner.TrackPlanner/0.5.0/packages/PySide6/Qt/plugins",
+      "library": "/var/tmp/trackplanner-install-nIxXMxbV/data/TrackPlanner/plans.sqlite3",
+      "backend": "wayland",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "workshop": {
+        "scale": "O",
+        "units": "ft",
+        "origin_x_m": 0.4572,
+        "parts": [
+          "o-lionel-fastrack.S-254",
+          "o-lionel-fastrack.C-457-23"
+        ],
+        "joint": [
+          2,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "removal": {
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "violations": [],
+      "trace_sha256": "afc4dbb38d744101ba237c241fab742c6b4122c29f365a7422a9760220e8d0d7"
+    }
+  }
+}
