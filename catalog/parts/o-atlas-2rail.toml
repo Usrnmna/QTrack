@@ -1,0 +1,108 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."7050"]
+name = "Straight"
+number = "7050"
+category = "Straights"
+shape = "straight"
+length = 0.254
+
+[parts."7051"]
+name = "Straight"
+number = "7051"
+category = "Straights"
+shape = "straight"
+length = 0.1143
+
+[parts."7052"]
+name = "Straight"
+number = "7052"
+category = "Straights"
+shape = "straight"
+length = 0.04445
+
+[parts."7062"]
+name = "22.5° curve"
+number = "7062"
+category = "Curves"
+shape = "curve"
+radius = 0.9144
+sweep = 22.5
+family = "O72"
+
+[parts."7063"]
+name = "11.25° curve"
+number = "7063"
+category = "Curves"
+shape = "curve"
+radius = 0.9144
+sweep = 11.25
+family = "O72"
+
+[parts."7011"]
+name = "22.5° curve"
+number = "7011"
+category = "Curves"
+shape = "curve"
+radius = 1.0287
+sweep = 22.5
+family = "O81"
+
+[parts."7012"]
+name = "7.5° curve"
+number = "7012"
+category = "Curves"
+shape = "curve"
+radius = 1.0287
+sweep = 7.5
+family = "O81"
+
+[parts."7013"]
+name = "22.5° curve"
+number = "7013"
+category = "Curves"
+shape = "curve"
+radius = 1.143
+sweep = 22.5
+family = "O90"
+
+[parts."7014"]
+name = "22.5° curve"
+number = "7014"
+category = "Curves"
+shape = "curve"
+radius = 1.2573
+sweep = 22.5
+family = "O99"
+
+[parts."7016"]
+name = "22.5° curve"
+number = "7016"
+category = "Curves"
+shape = "curve"
+radius = 1.3716
+sweep = 22.5
+family = "O108"
+
+[parts."7920"]
+name = "Bridge track"
+number = "7920"
+category = "Accessory tracks"
+shape = "straight"
+length = 1.016
+
+[parts."7923"]
+name = "Bridge track"
+number = "7923"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.508
+
+[parts."7918"]
+name = "Bridge track"
+number = "7918"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.4572

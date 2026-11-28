@@ -1,0 +1,101 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."G2401"]
+name = "Straight"
+number = "G2401"
+category = "Straights"
+shape = "straight"
+length = 0.1524
+
+[parts."G2402"]
+name = "Rerailer"
+number = "G2402"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1524
+
+[parts."G2406"]
+name = "Terminal track"
+number = "G2406"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1524
+
+[parts."G2403"]
+name = "Straight"
+number = "G2403"
+category = "Straights"
+shape = "straight"
+length = 0.254
+
+[parts."G2404"]
+name = "Straight"
+number = "G2404"
+category = "Straights"
+shape = "straight"
+length = 0.0508
+
+[parts."G2405"]
+name = "Straight"
+number = "G2405"
+category = "Straights"
+shape = "straight"
+length = 0.0254
+
+[parts."G2410"]
+name = "22.5° curve"
+number = "G2410"
+category = "Curves"
+shape = "curve"
+radius = 0.2794
+sweep = 22.5
+
+[parts."G2411"]
+name = "11.25° curve"
+number = "G2411"
+category = "Curves"
+shape = "curve"
+radius = 0.2794
+sweep = 11.25
+
+[parts."G2412"]
+name = "22.5° curve"
+number = "G2412"
+category = "Curves"
+shape = "curve"
+radius = 0.3175
+sweep = 22.5
+
+[parts."G2413"]
+name = "11.25° curve"
+number = "G2413"
+category = "Curves"
+shape = "curve"
+radius = 0.3175
+sweep = 11.25
+
+[parts."G2414"]
+name = "22.5° curve"
+number = "G2414"
+category = "Curves"
+shape = "curve"
+radius = 0.3556
+sweep = 22.5
+
+[parts."G2416"]
+name = "22.5° curve"
+number = "G2416"
+category = "Curves"
+shape = "curve"
+radius = 0.3937
+sweep = 22.5
+
+[parts."G2495"]
+name = "22.5° curve"
+number = "G2495"
+category = "Curves"
+shape = "curve"
+radius = 0.4318
+sweep = 22.5

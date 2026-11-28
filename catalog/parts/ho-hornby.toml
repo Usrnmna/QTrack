@@ -126,3 +126,34 @@ number = "R610"
 category = "Straights"
 shape = "straight"
 length = 0.038
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."R618"]
+name = "Isolating track"
+number = "R618"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.168
+
+[parts."R8206"]
+name = "Power track"
+number = "R8206"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.168
+
+[parts."R628"]
+name = "11.25° curve"
+number = "R628"
+category = "Curves"
+shape = "curve"
+radius = 0.852
+sweep = 11.25
+
+[parts."R8241"]
+name = "DCC power track"
+number = "R8241"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.168

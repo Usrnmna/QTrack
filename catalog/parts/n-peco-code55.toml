@@ -1,0 +1,19 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."SL-E394F"]
+name = "Diamond crossing"
+number = "SL-E394F"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.154
+angle = 10
+
+[parts."SL-E393F"]
+name = "Diamond crossing"
+number = "SL-E393F"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.104
+angle = 20

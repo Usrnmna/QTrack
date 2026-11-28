@@ -222,3 +222,27 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.1042
 angle = -30
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."14574"]
+name = "Rerailer"
+number = "14574"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1042
+
+[parts."14569"]
+name = "Uncoupling track"
+number = "14569"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.0763
+
+[parts."14520"]
+name = "30° curve"
+number = "14520"
+category = "Curves"
+shape = "curve"
+radius = 0.2954
+sweep = 30

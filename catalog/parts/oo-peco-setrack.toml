@@ -9,3 +9,119 @@ category = "Curves"
 shape = "curve"
 radius = 0.5715
 sweep = 22.5
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."ST-200"]
+name = "Straight"
+number = "ST-200"
+category = "Straights"
+shape = "straight"
+length = 0.168
+
+[parts."ST-201"]
+name = "Straight"
+number = "ST-201"
+category = "Straights"
+shape = "straight"
+length = 0.335
+
+[parts."ST-202"]
+name = "Straight"
+number = "ST-202"
+category = "Straights"
+shape = "straight"
+length = 0.079
+
+[parts."ST-204"]
+name = "Straight"
+number = "ST-204"
+category = "Straights"
+shape = "straight"
+length = 0.67
+
+[parts."ST-205"]
+name = "Isolating track"
+number = "ST-205"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.168
+
+[parts."ST-203"]
+name = "Straight"
+number = "ST-203"
+category = "Straights"
+shape = "straight"
+length = 0.041
+
+[parts."ST-220"]
+name = "22.5° curve"
+number = "ST-220"
+category = "Curves"
+shape = "curve"
+radius = 0.371
+sweep = 22.5
+
+[parts."ST-221"]
+name = "45° curve"
+number = "ST-221"
+category = "Curves"
+shape = "curve"
+radius = 0.371
+sweep = 45
+
+[parts."ST-222"]
+name = "11.25° curve"
+number = "ST-222"
+category = "Curves"
+shape = "curve"
+radius = 0.371
+sweep = 11.25
+
+[parts."ST-225"]
+name = "22.5° curve"
+number = "ST-225"
+category = "Curves"
+shape = "curve"
+radius = 0.438
+sweep = 22.5
+
+[parts."ST-226"]
+name = "45° curve"
+number = "ST-226"
+category = "Curves"
+shape = "curve"
+radius = 0.438
+sweep = 45
+
+[parts."ST-227"]
+name = "11.25° curve"
+number = "ST-227"
+category = "Curves"
+shape = "curve"
+radius = 0.438
+sweep = 11.25
+
+[parts."ST-230"]
+name = "22.5° curve"
+number = "ST-230"
+category = "Curves"
+shape = "curve"
+radius = 0.505
+sweep = 22.5
+
+[parts."ST-231"]
+name = "45° curve"
+number = "ST-231"
+category = "Curves"
+shape = "curve"
+radius = 0.505
+sweep = 45
+
+[parts."ST-238"]
+name = "11.25° curve"
+number = "ST-238"
+category = "Curves"
+shape = "curve"
+radius = 0.8596
+sweep = 11.25

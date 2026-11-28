@@ -1,0 +1,110 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."6101"]
+name = "Straight"
+number = "6101"
+category = "Straights"
+shape = "straight"
+length = 0.2
+
+[parts."6102"]
+name = "Straight"
+number = "6102"
+category = "Straights"
+shape = "straight"
+length = 0.105
+
+[parts."6103"]
+name = "Straight"
+number = "6103"
+category = "Straights"
+shape = "straight"
+length = 0.1
+
+[parts."6107"]
+name = "Straight"
+number = "6107"
+category = "Straights"
+shape = "straight"
+length = 0.01
+
+[parts."6114"]
+name = "Manual uncoupling track"
+number = "6114"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1
+
+[parts."6120"]
+name = "36° curve"
+number = "6120"
+category = "Curves"
+shape = "curve"
+radius = 0.3565
+sweep = 36
+
+[parts."6122"]
+name = "18° curve"
+number = "6122"
+category = "Curves"
+shape = "curve"
+radius = 0.3565
+sweep = 18
+
+[parts."6125"]
+name = "36° curve"
+number = "6125"
+category = "Curves"
+shape = "curve"
+radius = 0.42
+sweep = 36
+
+[parts."6127"]
+name = "18° curve"
+number = "6127"
+category = "Curves"
+shape = "curve"
+radius = 0.42
+sweep = 18
+
+[parts."6131"]
+name = "18° curve"
+number = "6131"
+category = "Curves"
+shape = "curve"
+radius = 0.4835
+sweep = 18
+
+[parts."6133"]
+name = "18° curve"
+number = "6133"
+category = "Curves"
+shape = "curve"
+radius = 0.547
+sweep = 18
+
+[parts."6138"]
+name = "18° curve"
+number = "6138"
+category = "Curves"
+shape = "curve"
+radius = 0.647
+sweep = 18
+
+[parts."6139"]
+name = "7.5° curve"
+number = "6139"
+category = "Curves"
+shape = "curve"
+radius = 0.788
+sweep = 7.5
+
+[parts."6160"]
+name = "Diamond crossing"
+number = "6160"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.105
+angle = 36

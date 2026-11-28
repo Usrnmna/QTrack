@@ -145,3 +145,68 @@ hand = "right"
 length = 0.2286
 radius = 0.4572
 sweep = 30
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."44584"]
+name = "Straight"
+number = "44584"
+category = "Straights"
+shape = "straight"
+length = 0.9144
+
+[parts."44597"]
+name = "Terminal track"
+number = "44597"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."44528"]
+name = "Rerailer"
+number = "44528"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."44510"]
+name = "Rerailer"
+number = "44510"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."44592A"]
+name = "Assortment straight"
+number = "44592"
+category = "Straights"
+shape = "straight"
+length = 0.0508
+
+[parts."44592B"]
+name = "Assortment straight"
+number = "44592"
+category = "Straights"
+shape = "straight"
+length = 0.0381
+
+[parts."44592C"]
+name = "Assortment straight"
+number = "44592"
+category = "Straights"
+shape = "straight"
+length = 0.03175
+
+[parts."44592D"]
+name = "Assortment straight"
+number = "44592"
+category = "Straights"
+shape = "straight"
+length = 0.0254
+
+[parts."44592E"]
+name = "Assortment straight"
+number = "44592"
+category = "Straights"
+shape = "straight"
+length = 0.01905

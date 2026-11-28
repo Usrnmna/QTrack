@@ -109,3 +109,42 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.119
 angle = -30
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."42406"]
+name = "Straight"
+number = "42406"
+category = "Straights"
+shape = "straight"
+length = 0.92
+
+[parts."42419"]
+name = "Uncoupling track"
+number = "42419"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.115
+
+[parts."42421"]
+name = "Feeder track"
+number = "42421"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.115
+
+[parts."42408"]
+name = "7.5° curve"
+number = "42408"
+category = "Curves"
+shape = "curve"
+radius = 0.358
+sweep = 7.5
+
+[parts."42409"]
+name = "7.5° curve"
+number = "42409"
+category = "Curves"
+shape = "curve"
+radius = 0.4196
+sweep = 7.5

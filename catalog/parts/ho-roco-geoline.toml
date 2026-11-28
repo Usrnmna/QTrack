@@ -61,3 +61,35 @@ category = "Curves"
 shape = "curve"
 radius = 0.4345
 sweep = 7.5
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."61128"]
+name = "22.5° curve"
+number = "61128"
+category = "Curves"
+shape = "curve"
+radius = 0.5027
+sweep = 22.5
+
+[parts."61124"]
+name = "30° curve"
+number = "61124"
+category = "Curves"
+shape = "curve"
+radius = 0.5111
+sweep = 30
+
+[parts."61118"]
+name = "Uncoupling track"
+number = "61118"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1
+
+[parts."61119"]
+name = "Uncoupling track"
+number = "61119"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1

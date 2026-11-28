@@ -1,6 +1,6 @@
 # Scale and circuit membership are explicit. All dimensions use meters.
 # Each system owns parts/<id>.toml or selects listed passive IDs from a named series.
-revision: sectional-6
+revision: sectional-7
 systems:
 - id: g-lgb
   scale: G
@@ -71,6 +71,9 @@ systems:
   - 6-12025
   - 6-12026
   - 6-12023
+  - 6-12073
+  - 6-12074
+  - 6-16835
 - id: o-lionel-tubular
   scale: O
   series: Lionel tubular O
@@ -225,3 +228,123 @@ systems:
   width_m: 0.04
   connector_profile: American Flyer FasTrack (S gauge, by Lionel)
   power_system: AC
+- id: n-atlas-code55
+  scale: N
+  series: Atlas Code 55
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: Atlas Code 55
+  power_system: DC
+- id: n-atlas-truetrack
+  scale: N
+  series: Atlas True-Track Code 65
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: Atlas True-Track Code 65
+  power_system: DC
+- id: ho-atlas-truetrack
+  scale: HO
+  series: Atlas True-Track Code 83
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Atlas True-Track Code 83
+  power_system: DC
+- id: o-atlas-3rail
+  scale: O
+  series: Atlas O Code 215
+  gauge_m: 0.03175
+  rail_count: 3
+  width_m: 0.057
+  connector_profile: Atlas O Code 215
+  power_system: AC
+- id: o-atlas-2rail
+  scale: O
+  series: Atlas O Code 148
+  gauge_m: 0.03175
+  rail_count: 2
+  width_m: 0.057
+  connector_profile: Atlas O Code 148
+  power_system: DC
+- id: o-lionel-o27-tubular
+  scale: O
+  series: Lionel tubular O27
+  gauge_m: 0.03175
+  rail_count: 3
+  width_m: 0.057
+  connector_profile: Lionel tubular O27
+  power_system: AC
+- id: s-mth-strax
+  scale: S
+  series: MTH S-Trax
+  gauge_m: 0.022225
+  rail_count: 2
+  width_m: 0.04
+  connector_profile: MTH S-Trax
+  power_system: AC
+- id: ho-fleischmann-profi
+  scale: HO
+  series: Fleischmann PROFI track
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Fleischmann PROFI track
+  power_system: DC
+- id: n-peco-setrack
+  scale: N
+  series: PECO Setrack Code 80
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: PECO Setrack Code 80
+  power_system: DC
+- id: n-peco-code55
+  scale: N
+  series: PECO Streamline Code 55
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: PECO Streamline Code 55
+  power_system: DC
+- id: ho-peco-code83
+  scale: HO
+  series: PECO Streamline Code 83
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: PECO Streamline Code 83
+  power_system: DC
+- id: ho-peco-streamline-100
+  scale: HO
+  series: PECO Streamline Code 100
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: PECO Streamline Code 100
+  power_system: DC
+- id: n-life-like-power-loc
+  scale: N
+  series: Life-Like Power-Loc
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: Life-Like Power-Loc
+  power_system: DC
+- id: ho-life-like-power-loc
+  scale: HO
+  series: Life-Like Power-Loc
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Life-Like Power-Loc
+  power_system: DC
+- id: ho-life-like-code100
+  scale: HO
+  series: Life-Like Code 100
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Life-Like Code 100
+  power_system: DC

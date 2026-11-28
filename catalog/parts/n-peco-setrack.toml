@@ -1,0 +1,84 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."ST-1"]
+name = "Straight"
+number = "ST-1"
+category = "Straights"
+shape = "straight"
+length = 0.087
+
+[parts."ST-2"]
+name = "Straight"
+number = "ST-2"
+category = "Straights"
+shape = "straight"
+length = 0.058
+
+[parts."ST-11"]
+name = "Straight"
+number = "ST-11"
+category = "Straights"
+shape = "straight"
+length = 0.174
+
+[parts."ST-3"]
+name = "22.5° curve"
+number = "ST-3"
+category = "Curves"
+shape = "curve"
+radius = 0.228
+sweep = 22.5
+
+[parts."ST-12"]
+name = "45° curve"
+number = "ST-12"
+category = "Curves"
+shape = "curve"
+radius = 0.228
+sweep = 45
+
+[parts."ST-18"]
+name = "22.5° curve"
+number = "ST-18"
+category = "Curves"
+shape = "curve"
+radius = 0.3334
+sweep = 22.5
+
+[parts."ST-19"]
+name = "45° curve"
+number = "ST-19"
+category = "Curves"
+shape = "curve"
+radius = 0.3334
+sweep = 45
+
+[parts."ST-7"]
+name = "Diamond crossing"
+number = "ST-7"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.091
+angle = 25
+
+[parts."ST-5"]
+name = "Right turnout"
+number = "ST-5"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.087
+radius = 0.228
+sweep = 22.5
+hand = "right"
+
+[parts."ST-6"]
+name = "Left turnout"
+number = "ST-6"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.087
+radius = 0.228
+sweep = 22.5
+hand = "left"

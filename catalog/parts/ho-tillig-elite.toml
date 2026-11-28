@@ -76,3 +76,20 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.114
 angle = -30
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."85118"]
+name = "Straight"
+number = "85118"
+category = "Straights"
+shape = "straight"
+length = 0.228
+
+[parts."85160"]
+name = "Diamond crossing"
+number = "85160"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.228
+angle = 15

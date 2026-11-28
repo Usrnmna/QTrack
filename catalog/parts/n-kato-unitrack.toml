@@ -262,3 +262,217 @@ number = "20-460"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.124
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."20-092A"]
+name = "Assortment straight"
+number = "20-092"
+category = "Straights"
+shape = "straight"
+length = 0.033
+
+[parts."20-092B"]
+name = "Assortment straight"
+number = "20-092"
+category = "Straights"
+shape = "straight"
+length = 0.038
+
+[parts."20-032"]
+name = "Uncoupling track"
+number = "20-032"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.064
+
+[parts."20-400"]
+name = "Viaduct track"
+number = "20-400"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.248
+
+[parts."20-410"]
+name = "Viaduct track"
+number = "20-410"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.186
+
+[parts."20-420"]
+name = "Viaduct track"
+number = "20-420"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.124
+
+[parts."20-440"]
+name = "Viaduct track"
+number = "20-440"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.062
+
+[parts."20-875"]
+name = "Straight"
+number = "20-875"
+category = "Straights"
+shape = "straight"
+length = 0.248
+
+[parts."20-015"]
+name = "Pit track"
+number = "20-015"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.186
+
+[parts."20-007"]
+name = "Concrete-tie straight"
+number = "20-007"
+category = "Straights"
+shape = "straight"
+length = 0.248
+
+[parts."20-017"]
+name = "Concrete-tie straight"
+number = "20-017"
+category = "Straights"
+shape = "straight"
+length = 0.186
+
+[parts."20-028"]
+name = "Concrete-tie straight"
+number = "20-028"
+category = "Straights"
+shape = "straight"
+length = 0.124
+
+[parts."20-038"]
+name = "Concrete-tie straight"
+number = "20-038"
+category = "Straights"
+shape = "straight"
+length = 0.064
+
+[parts."20-054"]
+name = "Concrete-tie straight"
+number = "20-054"
+category = "Straights"
+shape = "straight"
+length = 0.062
+
+[parts."20-055"]
+name = "Feeder track"
+number = "20-055"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.062
+
+[parts."20-114"]
+name = "45° curve"
+number = "20-114"
+category = "Curves"
+shape = "curve"
+radius = 0.282
+sweep = 45
+
+[parts."20-124"]
+name = "45° curve"
+number = "20-124"
+category = "Curves"
+shape = "curve"
+radius = 0.315
+sweep = 45
+
+[parts."20-135"]
+name = "45° curve"
+number = "20-135"
+category = "Curves"
+shape = "curve"
+radius = 0.348
+sweep = 45
+
+[parts."20-152"]
+name = "15° curve"
+number = "20-152"
+category = "Curves"
+shape = "curve"
+radius = 0.718
+sweep = 15
+
+[parts."20-176"]
+name = "45° curve"
+number = "20-176"
+category = "Curves"
+shape = "curve"
+radius = 0.117
+sweep = 45
+
+[parts."20-174"]
+name = "45° curve"
+number = "20-174"
+category = "Curves"
+shape = "curve"
+radius = 0.15
+sweep = 45
+
+[parts."20-172"]
+name = "45° curve"
+number = "20-172"
+category = "Curves"
+shape = "curve"
+radius = 0.183
+sweep = 45
+
+[parts."20-465"]
+name = "15° deck girder bridge curve"
+number = "20-465"
+category = "Curves"
+shape = "curve"
+radius = 0.448
+sweep = 15
+
+[parts."20-470"]
+name = "15° deck girder bridge curve"
+number = "20-470"
+category = "Curves"
+shape = "curve"
+radius = 0.481
+sweep = 15
+
+[parts."20-286-R381"]
+name = "10° curve"
+number = "20-286"
+category = "Curves"
+shape = "curve"
+radius = 0.381
+sweep = 10
+
+[parts."20-016"]
+name = "Pit track"
+number = "20-016"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.186
+
+[parts."20-214"]
+name = "Left No. 6 synthetic-tie turnout"
+number = "20-214"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.186
+radius = 0.718
+sweep = 15
+hand = "left"
+
+[parts."20-215"]
+name = "Right No. 6 synthetic-tie turnout"
+number = "20-215"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.186
+radius = 0.718
+sweep = 15
+hand = "right"

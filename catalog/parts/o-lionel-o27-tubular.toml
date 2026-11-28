@@ -1,0 +1,61 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."6-65019"]
+name = "Straight"
+number = "6-65019"
+category = "Straights"
+shape = "straight"
+length = 0.123825
+
+[parts."6-65038"]
+name = "Straight"
+number = "6-65038"
+category = "Straights"
+shape = "straight"
+length = 0.22225
+
+[parts."6-65024"]
+name = "Straight"
+number = "6-65024"
+category = "Straights"
+shape = "straight"
+length = 0.889
+
+[parts."6-65149"]
+name = "Uncoupling track"
+number = "6-65149"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.22225
+
+[parts."6-12746"]
+name = "Remote-control track"
+number = "6-12746"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.22225
+
+[parts."6-12841"]
+name = "Insulated track"
+number = "6-12841"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.22225
+
+[parts."6-65020"]
+name = "Diamond crossing"
+number = "6-65020"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.187325
+angle = 90
+
+[parts."6-65023"]
+name = "Diamond crossing"
+number = "6-65023"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.26035
+angle = 45

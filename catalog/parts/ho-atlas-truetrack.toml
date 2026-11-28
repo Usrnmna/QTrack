@@ -1,0 +1,85 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."0450"]
+name = "Straight"
+number = "0450"
+category = "Straights"
+shape = "straight"
+length = 0.2286
+
+[parts."0451"]
+name = "Straight"
+number = "0451"
+category = "Straights"
+shape = "straight"
+length = 0.1524
+
+[parts."0452"]
+name = "Straight"
+number = "0452"
+category = "Straights"
+shape = "straight"
+length = 0.0762
+
+[parts."0453"]
+name = "Straight"
+number = "0453"
+category = "Straights"
+shape = "straight"
+length = 0.0381
+
+[parts."0454"]
+name = "Straight"
+number = "0454"
+category = "Straights"
+shape = "straight"
+length = 0.0508
+
+[parts."0466"]
+name = "Terminal track"
+number = "0466"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."0460"]
+name = "30° curve"
+number = "0460"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 30
+
+[parts."0461"]
+name = "15° curve"
+number = "0461"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 15
+
+[parts."0463"]
+name = "22.5° curve"
+number = "0463"
+category = "Curves"
+shape = "curve"
+radius = 0.5588
+sweep = 22.5
+
+[parts."0464"]
+name = "7.5° curve"
+number = "0464"
+category = "Curves"
+shape = "curve"
+radius = 0.5588
+sweep = 7.5
+
+[parts."0468"]
+name = "22.5° curve"
+number = "0468"
+category = "Curves"
+shape = "curve"
+radius = 0.6096
+sweep = 22.5

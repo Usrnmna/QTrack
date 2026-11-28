@@ -93,3 +93,76 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.1524
 angle = -30
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."0847a"]
+name = "Assortment straight"
+number = "0847"
+category = "Straights"
+shape = "straight"
+length = 0.01905
+
+[parts."0847b"]
+name = "Assortment straight"
+number = "0847"
+category = "Straights"
+shape = "straight"
+length = 0.0254
+
+[parts."0847c"]
+name = "Assortment straight"
+number = "0847"
+category = "Straights"
+shape = "straight"
+length = 0.03175
+
+[parts."0847e"]
+name = "Assortment straight"
+number = "0847"
+category = "Straights"
+shape = "straight"
+length = 0.0508
+
+[parts."0847f"]
+name = "Assortment straight"
+number = "0847"
+category = "Straights"
+shape = "straight"
+length = 0.0635
+
+[parts."840"]
+name = "Terminal track"
+number = "840"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."844"]
+name = "Rerailer"
+number = "844"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."845"]
+name = "Terminal track"
+number = "845"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 30
+
+[parts."0883"]
+name = "Bridge track"
+number = "0883"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."0884"]
+name = "Bridge track"
+number = "0884"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286

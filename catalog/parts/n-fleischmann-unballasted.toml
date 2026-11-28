@@ -47,3 +47,111 @@ category = "Curves"
 shape = "curve"
 radius = 0.1946
 sweep = 6
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."22204"]
+name = "Straight"
+number = "22204"
+category = "Straights"
+shape = "straight"
+length = 0.0542
+
+[parts."22205"]
+name = "Straight"
+number = "22205"
+category = "Straights"
+shape = "straight"
+length = 0.05
+
+[parts."22206"]
+name = "Straight"
+number = "22206"
+category = "Straights"
+shape = "straight"
+length = 0.0336
+
+[parts."22207"]
+name = "Straight"
+number = "22207"
+category = "Straights"
+shape = "straight"
+length = 0.0172
+
+[parts."22210"]
+name = "Rerailer"
+number = "22210"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1042
+
+[parts."22212"]
+name = "Uncoupling track"
+number = "22212"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1042
+
+[parts."22223"]
+name = "30° curve"
+number = "22223"
+category = "Curves"
+shape = "curve"
+radius = 0.2618
+sweep = 30
+
+[parts."22224"]
+name = "30° curve"
+number = "22224"
+category = "Curves"
+shape = "curve"
+radius = 0.2954
+sweep = 30
+
+[parts."22225"]
+name = "15° curve"
+number = "22225"
+category = "Curves"
+shape = "curve"
+radius = 0.329
+sweep = 15
+
+[parts."22226"]
+name = "15° curve"
+number = "22226"
+category = "Curves"
+shape = "curve"
+radius = 0.3626
+sweep = 15
+
+[parts."22228"]
+name = "12° curve"
+number = "22228"
+category = "Curves"
+shape = "curve"
+radius = 0.765
+sweep = 12
+
+[parts."22231"]
+name = "24° curve"
+number = "22231"
+category = "Curves"
+shape = "curve"
+radius = 0.1946
+sweep = 24
+
+[parts."22233"]
+name = "24° curve"
+number = "22233"
+category = "Curves"
+shape = "curve"
+radius = 0.2282
+sweep = 24
+
+[parts."22234"]
+name = "6° curve"
+number = "22234"
+category = "Curves"
+shape = "curve"
+radius = 0.2282
+sweep = 6

@@ -1,0 +1,78 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."35-1001"]
+name = "Straight"
+number = "35-1001"
+category = "Straights"
+shape = "straight"
+length = 0.381
+
+[parts."35-1002"]
+name = "Straight"
+number = "35-1002"
+category = "Straights"
+shape = "straight"
+length = 0.254
+
+[parts."35-1003"]
+name = "Straight"
+number = "35-1003"
+category = "Straights"
+shape = "straight"
+length = 0.127
+
+[parts."35-1006"]
+name = "30° curve"
+number = "35-1006"
+category = "Curves"
+shape = "curve"
+radius = 0.508
+sweep = 30
+
+[parts."35-1007"]
+name = "15° curve"
+number = "35-1007"
+category = "Curves"
+shape = "curve"
+radius = 0.508
+sweep = 15
+
+[parts."35-1008"]
+name = "30° curve"
+number = "35-1008"
+category = "Curves"
+shape = "curve"
+radius = 0.635
+sweep = 30
+
+[parts."35-1010"]
+name = "30° curve"
+number = "35-1010"
+category = "Curves"
+shape = "curve"
+radius = 0.762
+sweep = 30
+
+[parts."35-1011"]
+name = "15° curve"
+number = "35-1011"
+category = "Curves"
+shape = "curve"
+radius = 0.762
+sweep = 15
+
+[parts."35-1022"]
+name = "Uncoupling track"
+number = "35-1022"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.127
+
+[parts."35-1023"]
+name = "Operating accessory track"
+number = "35-1023"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.127

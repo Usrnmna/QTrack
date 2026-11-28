@@ -1,0 +1,10 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."3001"]
+name = "Straight"
+number = "3001"
+category = "Straights"
+shape = "straight"
+length = 0.2286

@@ -16,3 +16,54 @@ category = "Curves"
 shape = "curve"
 radius = 0.508
 sweep = 30
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."6-49854"]
+name = "Terminal track"
+number = "6-49854"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254
+
+[parts."6-49867"]
+name = "Straight"
+number = "6-49867"
+category = "Straights"
+shape = "straight"
+length = 0.127
+
+[parts."6-49862"]
+name = "Straight"
+number = "6-49862"
+category = "Straights"
+shape = "straight"
+length = 0.762
+
+[parts."6-49878"]
+name = "15° curve"
+number = "6-49878"
+category = "Curves"
+shape = "curve"
+radius = 0.508
+sweep = 15
+
+[parts."6-49868"]
+name = "Left R20 manual switch"
+number = "6-49868"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.254
+radius = 0.508
+sweep = 30
+hand = "left"
+
+[parts."6-49869"]
+name = "Right R20 manual switch"
+number = "6-49869"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.254
+radius = 0.508
+sweep = 30
+hand = "right"

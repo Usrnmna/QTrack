@@ -1,0 +1,80 @@
+# Fixed sectional geometry in meters and degrees.
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."6058"]
+name = "Straight"
+number = "6058"
+category = "Straights"
+shape = "straight"
+length = 1.016
+
+[parts."6050"]
+name = "Straight"
+number = "6050"
+category = "Straights"
+shape = "straight"
+length = 0.254
+
+[parts."6051"]
+name = "Straight"
+number = "6051"
+category = "Straights"
+shape = "straight"
+length = 0.1143
+
+[parts."6052"]
+name = "Straight"
+number = "6052"
+category = "Straights"
+shape = "straight"
+length = 0.04445
+
+[parts."6053"]
+name = "Straight"
+number = "6053"
+category = "Straights"
+shape = "straight"
+length = 0.1397
+
+[parts."6015"]
+name = "Straight"
+number = "6015"
+category = "Straights"
+shape = "straight"
+length = 0.03175
+
+[parts."6010"]
+name = "Terminal track"
+number = "6010"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254
+
+[parts."6059"]
+name = "Uncoupling track"
+number = "6059"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.04445
+
+[parts."6920"]
+name = "Bridge track"
+number = "6920"
+category = "Accessory tracks"
+shape = "straight"
+length = 1.016
+
+[parts."6923"]
+name = "Bridge track"
+number = "6923"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.508
+
+[parts."6918"]
+name = "Bridge track"
+number = "6918"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.4572

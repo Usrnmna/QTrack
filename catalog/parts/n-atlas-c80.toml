@@ -76,3 +76,47 @@ category = "Curves"
 shape = "curve"
 radius = 0.4826
 sweep = 15
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."2509A"]
+name = "Assortment straight"
+number = "2509"
+category = "Straights"
+shape = "straight"
+length = 0.0635
+
+[parts."2509B"]
+name = "Assortment straight"
+number = "2509"
+category = "Straights"
+shape = "straight"
+length = 0.03175
+
+[parts."2509C"]
+name = "Assortment straight"
+number = "2509"
+category = "Straights"
+shape = "straight"
+length = 0.015875
+
+[parts."2546"]
+name = "Bridge track"
+number = "2546"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.127
+
+[parts."2547"]
+name = "Bridge track"
+number = "2547"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.127
+
+[parts."2548"]
+name = "Bridge track"
+number = "2548"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.127

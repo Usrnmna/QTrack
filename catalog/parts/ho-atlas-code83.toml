@@ -100,3 +100,19 @@ category = "Curves"
 shape = "curve"
 radius = 0.5588
 sweep = 7.5
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."0590"]
+name = "Bridge track"
+number = "0590"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."0591"]
+name = "Bridge track"
+number = "0591"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286

@@ -183,3 +183,465 @@ number = "6415"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.14
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."1730"]
+name = "Wide PC straight"
+number = "1730"
+category = "Straights"
+shape = "straight"
+length = 0.28
+
+[parts."1735"]
+name = "Wide PC straight"
+number = "1735"
+category = "Straights"
+shape = "straight"
+length = 0.099
+
+[parts."1736"]
+name = "Wide PC straight"
+number = "1736"
+category = "Straights"
+shape = "straight"
+length = 0.1585
+
+[parts."1821"]
+name = "Viaduct track"
+number = "1821"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.14
+
+[parts."1822"]
+name = "Viaduct track"
+number = "1822"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.28
+
+[parts."1825"]
+name = "Viaduct track"
+number = "1825"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.099
+
+[parts."1826"]
+name = "Viaduct track"
+number = "1826"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1585
+
+[parts."1523"]
+name = "Rerailer"
+number = "1523"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.14
+
+[parts."3030"]
+name = "Bridge track"
+number = "3030"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.28
+
+[parts."3266"]
+name = "Bridge track (red)"
+number = "3266"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.28
+
+[parts."3255"]
+name = "Bridge track (red)"
+number = "3255"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.14
+
+[parts."3273"]
+name = "Bridge track (red)"
+number = "3273"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.07
+
+[parts."3264"]
+name = "Bridge track (red)"
+number = "3264"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.035
+
+[parts."1738A"]
+name = "Wide PC assortment straight"
+number = "1738"
+category = "Straights"
+shape = "straight"
+length = 0.0185
+
+[parts."1738B"]
+name = "Wide PC assortment straight"
+number = "1738"
+category = "Straights"
+shape = "straight"
+length = 0.033
+
+[parts."1111A"]
+name = "30° curve"
+number = "1111"
+category = "Curves"
+shape = "curve"
+radius = 0.103
+sweep = 30
+
+[parts."1111B"]
+name = "60° curve"
+number = "1111"
+category = "Curves"
+shape = "curve"
+radius = 0.103
+sweep = 60
+
+[parts."1112A"]
+name = "30° curve"
+number = "1112"
+category = "Curves"
+shape = "curve"
+radius = 0.14
+sweep = 30
+
+[parts."1112B"]
+name = "60° curve"
+number = "1112"
+category = "Curves"
+shape = "curve"
+radius = 0.14
+sweep = 60
+
+[parts."1113A"]
+name = "30° curve"
+number = "1113"
+category = "Curves"
+shape = "curve"
+radius = 0.177
+sweep = 30
+
+[parts."1113B"]
+name = "60° curve"
+number = "1113"
+category = "Curves"
+shape = "curve"
+radius = 0.177
+sweep = 60
+
+[parts."1750"]
+name = "10° wide PC curve"
+number = "1750"
+category = "Curves"
+shape = "curve"
+radius = 0.605
+sweep = 10
+
+[parts."1871"]
+name = "45° viaduct curve"
+number = "1871"
+category = "Curves"
+shape = "curve"
+radius = 0.28
+sweep = 45
+
+[parts."1872"]
+name = "45° viaduct curve"
+number = "1872"
+category = "Curves"
+shape = "curve"
+radius = 0.317
+sweep = 45
+
+[parts."1873"]
+name = "45° viaduct curve"
+number = "1873"
+category = "Curves"
+shape = "curve"
+radius = 0.243
+sweep = 45
+
+[parts."1874"]
+name = "45° viaduct curve"
+number = "1874"
+category = "Curves"
+shape = "curve"
+radius = 0.354
+sweep = 45
+
+[parts."1322"]
+name = "15° crossing · right"
+number = "1322"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.14
+angle = -15
+other_length = 0.145
+
+[parts."1323"]
+name = "15° crossing · left"
+number = "1323"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.14
+angle = 15
+other_length = 0.145
+
+[parts."5560"]
+name = "5-aspect signal track"
+number = "5560"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.07
+
+[parts."5561"]
+name = "4-aspect (yellow/green) signal track"
+number = "5561"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.07
+
+[parts."5562"]
+name = "4-aspect (yellow/yellow) signal track"
+number = "5562"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.07
+
+[parts."5564"]
+name = "3-aspect signal track"
+number = "5564"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.07
+
+[parts."5565"]
+name = "2-aspect signal track"
+number = "5565"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.07
+
+[parts."1521"]
+name = "Magnetic uncoupler"
+number = "1521"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.07
+
+[parts."1731"]
+name = "Wide PC straight"
+number = "1731"
+category = "Straights"
+shape = "straight"
+length = 0.14
+
+[parts."1733"]
+name = "Wide PC straight"
+number = "1733"
+category = "Straights"
+shape = "straight"
+length = 0.0725
+
+[parts."1734"]
+name = "Wide PC straight"
+number = "1734"
+category = "Straights"
+shape = "straight"
+length = 0.07
+
+[parts."1739"]
+name = "Wide PC straight for turnout branch"
+number = "1739"
+category = "Straights"
+shape = "straight"
+length = 0.14
+
+[parts."1740"]
+name = "Flat wide PC curve"
+number = "1740"
+category = "Curves"
+shape = "curve"
+radius = 0.541
+sweep = 15
+
+[parts."1225"]
+name = "Right manual turnout"
+number = "1225"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.14
+radius = 0.541
+sweep = 15
+hand = "right"
+
+[parts."1226"]
+name = "Left manual turnout"
+number = "1226"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.14
+radius = 0.541
+sweep = 15
+hand = "left"
+
+[parts."1271"]
+name = "Right electric turnout"
+number = "1271"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.14
+radius = 0.541
+sweep = 15
+hand = "right"
+
+[parts."1272"]
+name = "Left electric turnout"
+number = "1272"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.14
+radius = 0.541
+sweep = 15
+hand = "left"
+
+[parts."1273"]
+name = "Right electric turnout"
+number = "1273"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.14
+radius = 0.28
+sweep = 30
+hand = "right"
+
+[parts."1274"]
+name = "Left electric turnout"
+number = "1274"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.14
+radius = 0.28
+sweep = 30
+hand = "left"
+
+[parts."1231"]
+name = "Right electric turnout"
+number = "1231"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.07
+radius = 0.14
+sweep = 30
+hand = "right"
+
+[parts."1232"]
+name = "Left electric turnout"
+number = "1232"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.07
+radius = 0.14
+sweep = 30
+hand = "left"
+
+[parts."S70-WT"]
+name = "Tram straight"
+number = "1792"
+category = "Straights"
+shape = "straight"
+length = 0.07
+
+[parts."S140-WT"]
+name = "Tram straight"
+number = "1793"
+category = "Straights"
+shape = "straight"
+length = 0.14
+
+[parts."S18_5-WT"]
+name = "Tram straight"
+number = "1798"
+category = "Straights"
+shape = "straight"
+length = 0.0185
+
+[parts."S37-WT"]
+name = "Tram straight"
+number = "1798"
+category = "Straights"
+shape = "straight"
+length = 0.037
+
+[parts."S47_5-WT"]
+name = "Tram straight"
+number = "1798"
+category = "Straights"
+shape = "straight"
+length = 0.0475
+
+[parts."C103-30-WT"]
+name = "30° tram curve"
+number = "1795"
+category = "Curves"
+shape = "curve"
+radius = 0.103
+sweep = 30
+
+[parts."C103-60-WT"]
+name = "60° tram curve"
+number = "1795"
+category = "Curves"
+shape = "curve"
+radius = 0.103
+sweep = 60
+
+[parts."C140-30-WT"]
+name = "30° tram curve"
+number = "1796"
+category = "Curves"
+shape = "curve"
+radius = 0.14
+sweep = 30
+
+[parts."C140-60-WT"]
+name = "60° tram curve"
+number = "1796"
+category = "Curves"
+shape = "curve"
+radius = 0.14
+sweep = 60
+
+[parts."C177-30-WT"]
+name = "30° tram curve"
+number = "1797"
+category = "Curves"
+shape = "curve"
+radius = 0.177
+sweep = 30
+
+[parts."C177-60-WT"]
+name = "60° tram curve"
+number = "1797"
+category = "Curves"
+shape = "curve"
+radius = 0.177
+sweep = 60
+
+[parts."X37-90-WT"]
+name = "Diamond crossing"
+number = "1799"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.037
+angle = 90

@@ -66,3 +66,161 @@ category = "Curves"
 shape = "curve"
 radius = 0.4826
 sweep = 15
+
+# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+
+[parts."44899A"]
+name = "Assortment straight"
+number = "44899"
+category = "Straights"
+shape = "straight"
+length = 0.0381
+
+[parts."44899B"]
+name = "Assortment straight"
+number = "44899"
+category = "Straights"
+shape = "straight"
+length = 0.028575
+
+[parts."44899C"]
+name = "Assortment straight"
+number = "44899"
+category = "Straights"
+shape = "straight"
+length = 0.022225
+
+[parts."44899D"]
+name = "Assortment straight"
+number = "44899"
+category = "Straights"
+shape = "straight"
+length = 0.01905
+
+[parts."44821"]
+name = "15° curve"
+number = "44821"
+category = "Curves"
+shape = "curve"
+radius = 0.28575
+sweep = 15
+
+[parts."44831"]
+name = "7.5° curve"
+number = "44831"
+category = "Curves"
+shape = "curve"
+radius = 0.28575
+sweep = 7.5
+
+[parts."44802"]
+name = "30° terminal rerailer curve"
+number = "44802"
+category = "Curves"
+shape = "curve"
+radius = 0.28575
+sweep = 30
+
+[parts."44836"]
+name = "3.75° curve"
+number = "44836"
+category = "Curves"
+shape = "curve"
+radius = 0.4826
+sweep = 3.75
+
+[parts."44856"]
+name = "7.5° curve"
+number = "44856"
+category = "Curves"
+shape = "curve"
+radius = 0.4826
+sweep = 7.5
+
+[parts."44852"]
+name = "30° curve"
+number = "44852"
+category = "Curves"
+shape = "curve"
+radius = 0.3175
+sweep = 30.0
+
+[parts."44822"]
+name = "15° curve"
+number = "44822"
+category = "Curves"
+shape = "curve"
+radius = 0.3175
+sweep = 15.0
+
+[parts."44832"]
+name = "7.5° curve"
+number = "44832"
+category = "Curves"
+shape = "curve"
+radius = 0.3175
+sweep = 7.5
+
+[parts."44853"]
+name = "30° curve"
+number = "44853"
+category = "Curves"
+shape = "curve"
+radius = 0.3556
+sweep = 30.0
+
+[parts."44823"]
+name = "15° curve"
+number = "44823"
+category = "Curves"
+shape = "curve"
+radius = 0.3556
+sweep = 15.0
+
+[parts."44854"]
+name = "30° curve"
+number = "44854"
+category = "Curves"
+shape = "curve"
+radius = 0.3937
+sweep = 30.0
+
+[parts."44824"]
+name = "15° curve"
+number = "44824"
+category = "Curves"
+shape = "curve"
+radius = 0.3937
+sweep = 15.0
+
+[parts."44834"]
+name = "7.5° curve"
+number = "44834"
+category = "Curves"
+shape = "curve"
+radius = 0.3937
+sweep = 7.5
+
+[parts."44855"]
+name = "15° curve"
+number = "44855"
+category = "Curves"
+shape = "curve"
+radius = 0.4445
+sweep = 15.0
+
+[parts."44825"]
+name = "7.5° curve"
+number = "44825"
+category = "Curves"
+shape = "curve"
+radius = 0.4445
+sweep = 7.5
+
+[parts."44835"]
+name = "3.75° curve"
+number = "44835"
+category = "Curves"
+shape = "curve"
+radius = 0.4445
+sweep = 3.75
