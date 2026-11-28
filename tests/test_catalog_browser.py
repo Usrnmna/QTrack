@@ -34,7 +34,8 @@ class BrowserTests(unittest.TestCase):
         b = self.w.browser
         self.assertTrue(b.isVisible())
         self.assertEqual([b.scale.itemText(i) for i in range(b.scale.count())], ["G", "HO", "N", "O", "OO", "S"])
-        self.assertEqual(len(list(b.candidates())), 130)
+        self.assertEqual(set(dict(b.candidates())),
+                         {k for k, d in b.definitions.items() if d.system.scale == "N"})
         b.series.setCurrentText("Kato Unitrack")
         b.search.setText("20-030")
         self.assertEqual(b.selected_key(), "n-kato-unitrack.S-64")
@@ -93,7 +94,7 @@ class BrowserTests(unittest.TestCase):
         w, b, p = self.w, self.w.browser, self.w.panel
         b.scale.setCurrentText("O")
         self.assertEqual([b.circuit.itemText(i) for i in range(b.circuit.count())],
-                         ["3-rail AC", "3-rail DC"])
+                         ["2-rail DC", "3-rail AC", "3-rail DC"])
         for group in ("3-rail DC", "3-rail AC"):
             p.circuit.setCurrentText(group)
             self.assertEqual(b.circuit.currentText(), group)
@@ -134,7 +135,8 @@ class BrowserTests(unittest.TestCase):
         point = w.canvas.world_to_view().map(QPointF(*part.connectors[1])).toPoint()
         QTest.mouseClick(w.canvas, Qt.MouseButton.LeftButton, pos=point)
         self.assertEqual(w.panel.moving.currentData(), 1)
-        self.assertEqual(w.panel.catalog.count(), 20)
+        self.assertEqual({w.panel.catalog.itemData(i) for i in range(w.panel.catalog.count())},
+                         {k for k in w.editor.definitions if k.startswith("o-lionel-fastrack.")})
         w.catalog_action.setChecked(True)
         self.assertFalse(w.browser.scale.isEnabled())
         self.assertTrue(all(d.system.scale == "O" for _, d in w.browser.candidates()))
@@ -161,7 +163,8 @@ class BrowserTests(unittest.TestCase):
         w.browser.clear.click()
         self.assertTrue(w.browser.scale.isEnabled())
         w.browser.scale.setCurrentText("N")
-        self.assertEqual(w.panel.catalog.count(), 130)
+        self.assertEqual({w.panel.catalog.itemData(i) for i in range(w.panel.catalog.count())},
+                         {k for k, d in w.editor.definitions.items() if d.system.scale == "N"})
         w.save()
         w.open_file(str(Path(__file__).parent / "fixtures/mixed-junction.trackapp"))
         w._pick_node(3, 2)

@@ -38,7 +38,7 @@ class SectionalTests(unittest.TestCase):
     def test_o_curve_center_rail(self):
         """Verify model circle and sector from center-rail coordinates, then inspect the inch label."""
         cases = {
-            "o-lionel-fastrack": {"O36": (18,{11.25,22.5,45}), "O48": (24,{15,30}),
+            "o-lionel-fastrack": {"O36": (18,{11.25,22.5,45}), "O48": (24,{7.5,15,30}),
                                   "O60": (30,{22.5}), "O72": (36,{11.25,22.5}), "O84": (42,{11.25})},
             "o-mth-realtrax": {"O42": (21,{15,30}), "O54": (27,{15,30}), "O72": (36,{11.25,22.5})},
             "o-mth-scaletrax": {"O54": (27,{22.5}), "O72": (36,{22.5}), "O80": (40,{22.5})},
