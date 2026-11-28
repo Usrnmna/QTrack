@@ -6,11 +6,11 @@
 
 The native application needs its executable, runtime dependencies, and compatible track definitions available locally. A PySide6 Qt Widgets window opens files directly from disk. The layout model, renderer, and catalog loader run in the application process. A `.trackapp` export references track definitions by ID, so each supported layout needs matching local geometry and connector ordering. [Catalog and plan format](files-and-data.md)
 
-The deployed HTML carries a Centauri Digital notice requiring express written permission for copying or distributing TrackPlanner.app. Reusing modules from the original application depends on a source checkout and the relevant permissions. The independent implementation is the current planning baseline. It uses original native controls and permitted catalog data. [Deployed HTML](https://trackplanner.app/app/)
+The deployed HTML carries a Centauri Digital notice requiring express written permission for copying or distributing the original application. Reusing modules from the original application depends on a source checkout and the relevant permissions. The independent implementation is the current planning baseline. It uses original native controls and permitted catalog data.
 
 ## Hosted tests and findings
 
-Tests used Chromium 159.0.8154.6 and disposable browser contexts on November 27, 2026. Playwright blocked or disconnected requests as described below. The test layout was a disposable N-scale Atlas Code 80 design. [Hosted app](https://trackplanner.app/app/) · [Catalog index](https://trackplanner.app/app/track-libraries/_index.json) · [Atlas Code 80 catalog](https://trackplanner.app/app/track-libraries/n-atlas-c80)
+Tests used Chromium 159.0.8154.6 and disposable browser contexts on November 27, 2026. Playwright blocked or disconnected requests as described below. The test layout was a disposable N-scale Atlas Code 80 design.
 
 | Condition | Observed result |
 | --- | --- |
@@ -20,7 +20,7 @@ Tests used Chromium 159.0.8154.6 and disposable browser contexts on November 27,
 | Previously loaded Home, normal HTTP cache enabled, then disconnected | Reload showed Home from the warmed browser. Entering the new-layout wizard required a first request for the catalog index, which failed and left Create disabled. |
 | Fresh browser context with networking disabled before launch | Navigation to the hosted app failed with `ERR_INTERNET_DISCONNECTED`. |
 
-No service-worker registration, controller, or Cache Storage entries were present in the tested hosted contexts. The web manifest contains standalone launch metadata. The warm reload is evidence that an ordinary HTTP cache can help, while a fresh launch and first catalog access still need a reachable source. [Hosted manifest](https://trackplanner.app/app/manifest.902b97a80ba2046752e58ea3715211a1.json) · [Installability guide](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable) · [Service worker caching](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers)
+No service-worker registration, controller, or Cache Storage entries were present in the tested hosted contexts. The web manifest contains standalone launch metadata. The warm reload is evidence that an ordinary HTTP cache can help, while a fresh launch and first catalog access still need a reachable source. [Installability guide](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable) · [Service worker caching](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers)
 
 ## Native runtime
 
@@ -62,7 +62,7 @@ The 0.7.0 catalog includes 27 PIKO sections and 22 LGB sections sharing a qualif
 
 ## Move existing layouts
 
-1. Open each plan in the hosted editor, select **Menu → Export to File**, and retain the original `.trackapp` files. Save any relevant settings separately. [Publisher's export instructions](https://trackplanner.app/blog/2026-10-04--export.html)
+1. Open each plan in the hosted editor, select **Menu → Export to File**, and retain the original `.trackapp` files. Save any relevant settings separately.
 2. Confirm that the local edition ships the libraries listed in each export and can resolve each part definition and its connector indices. If a reference is missing, preserve the source export and report the missing IDs.
 3. Import the files through the local edition's file picker. Compare the boundary, part count, placement and joints against the hosted version. In the current application, open **View → Parts list** to compare quantities.
 

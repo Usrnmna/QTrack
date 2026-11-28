@@ -392,7 +392,6 @@
     }
   },
   "online_exchange": {
-    "origin": "https://trackplanner.app",
     "chromium": "159.0.8154.6",
     "input_sha256": "da361396ac3203c5ea3d8ff8d9ee960e42b2b7acb4d8dcb7e7e31eb40e392477",
     "returned_sha256": "a367fac465a23d347143aab4297badfb71e60ceafbd47e60100115f6ddb363f2",

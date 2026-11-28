@@ -4,7 +4,7 @@
 
 ## Deployed files
 
-These are public URL paths observed on November 27, 2026. The filenames identify the deployment inspected and can change with a new build. The nine JavaScript responses totaled 6,181,413 bytes before transfer compression. The HTML and entry assets reported a November 15, 2026 HTTP `Last-Modified` date. [Hosted app shell](https://trackplanner.app/app/)
+These are public URL paths observed on November 27, 2026. The filenames identify the deployment inspected and can change with a new build. The nine JavaScript responses totaled 6,181,413 bytes before transfer compression. The HTML and entry assets reported a November 15, 2026 HTTP `Last-Modified` date.
 
 | Path under `/app/` | Role |
 | --- | --- |
@@ -22,7 +22,7 @@ These are public URL paths observed on November 27, 2026. The filenames identify
 | `manifest.902b97a80ba2046752e58ea3715211a1.json` | Install metadata with standalone display, `/app/` start URL and scope, and seven PNG icons |
 | `track-libraries/_index.json`, `track-libraries/<id>` | Catalog index and extensionless catalog documents |
 
-The stylesheet references `2c4266bf1a97d1337578.svg`, `83bdffb5935beaf5fc89.svg`, `a7fbb7f5e5a13ff31773.svg`, and `b189cfa9922c4b680490.svg`. The shell separately loads Montserrat from Google Fonts. Manifest icons resolve to seven local PNGs, and the manifest supplies launch metadata. The browser showed zero registered service workers and no Cache Storage entries during the hosted tests. [Stylesheet](https://trackplanner.app/app/main-932ed9b2.css) · [Web app manifest](https://trackplanner.app/app/manifest.902b97a80ba2046752e58ea3715211a1.json)
+The stylesheet references `2c4266bf1a97d1337578.svg`, `83bdffb5935beaf5fc89.svg`, `a7fbb7f5e5a13ff31773.svg`, and `b189cfa9922c4b680490.svg`. The shell separately loads Montserrat from Google Fonts. Manifest icons resolve to seven local PNGs, and the manifest supplies launch metadata. The browser showed zero registered service workers and no Cache Storage entries during the hosted tests.
 
 ## Source module map
 
@@ -37,11 +37,11 @@ Inline Webpack source maps provide the following original module names. They des
 | Editing and interaction | `tools/DefaultTrackTool.js`, `tools/MoveTool.js`, `tools/MoveSnapHelper.js`, `tools/RotateTool.js`, `tools/DragAddPartTool.js`, `tools/DefaultBoundaryTool.js`, `controls/`, `keyboardShortcuts.js` |
 | Persistence and external services | `LocalStorageAPI.js`, `storage/LocalStore.js`, `storage/FetchItemStore.js`, `saveToFile.js`, `Settings.js`, `firebase.js`, `showFeedbackForm.js` |
 
-Source maps also identify SVG icons under `src/icons/` and control styles alongside their JavaScript modules. The loader imports styles from `src/styles/`. [Loader and control bundle](https://trackplanner.app/app/js/main-33cc77b3.24246a35.js) · [Model and view bundle](https://trackplanner.app/app/js/main-d91a9049.85faf6e6.js) · [Screen, tool, and storage bundle](https://trackplanner.app/app/js/main-e4317507.017acedb.js)
+Source maps also identify SVG icons under `src/icons/` and control styles alongside their JavaScript modules. The loader imports styles from `src/styles/`.
 
 ## Track catalogs
 
-The catalog index is an array of records with `id`, `label`, `scale`, and `manufacturer`. The new-layout wizard filters it by scale. Opening a design fetches each ID it references from `/app/track-libraries/<id>`. In this deployment those files are extensionless, served as text, and parsed as JSON by the client. Each has an `items` array and library metadata including `id`, `scale`, `manufacturer`, `label`, and `outlineWidth`. [Catalog index](https://trackplanner.app/app/track-libraries/_index.json) · [Example library](https://trackplanner.app/app/track-libraries/n-atlas-c80)
+The catalog index is an array of records with `id`, `label`, `scale`, and `manufacturer`. The new-layout wizard filters it by scale. Opening a design fetches each ID it references from `/app/track-libraries/<id>`. In this deployment those files are extensionless, served as text, and parsed as JSON by the client. Each has an `items` array and library metadata including `id`, `scale`, `manufacturer`, `label`, and `outlineWidth`.
 
 All 14 indexed documents returned valid JSON on inspection. They contained 363 definition records in total, including any hidden or deprecated records.
 
@@ -54,7 +54,7 @@ All 14 indexed documents returned valid JSON on inspection. They contained 363 d
 | T | `t-eishindo` (18) |
 | Z | `z-rokuhan` (32) |
 
-Definitions use `straight`, `curve`, `turnout`, or `complex` in those catalogs. A straight defines a length. A curve defines radius and angle. A turnout describes throat, closed, and thrown paths. A complex part can specify segments and endpoints explicitly. A definition can also include a drawn outline, decorations, a manufacturer number, and visibility or deprecation metadata. The client merges library defaults into each definition and forms its identifier as `<library-id>.<item-id>`. Preserve those identifiers and connector indices for any catalog that claims compatibility with existing plans. [N-scale Kato catalog](https://trackplanner.app/app/track-libraries/n-kato-unitrack) · [Definition factories](https://trackplanner.app/app/js/main-d91a9049.85faf6e6.js)
+Definitions use `straight`, `curve`, `turnout`, or `complex` in those catalogs. A straight defines a length. A curve defines radius and angle. A turnout describes throat, closed, and thrown paths. A complex part can specify segments and endpoints explicitly. A definition can also include a drawn outline, decorations, a manufacturer number, and visibility or deprecation metadata. The client merges library defaults into each definition and forms its identifier as `<library-id>.<item-id>`. Preserve those identifiers and connector indices for any catalog that claims compatibility with existing plans.
 
 ## Browser storage
 
@@ -66,11 +66,11 @@ Definitions use `straight`, `curve`, `turnout`, or `complex` in those catalogs. 
 | `thumbnails/<id>` | PNG thumbnail as a data URL |
 | `settings` | JSON for unit display and grid size |
 
-The deployed editor uses `localStorage` for plan data despite the presence of Firebase-related IndexedDB databases. Each browser origin has its own storage. Export from the hosted editor and open a supported file directly in the native viewer. Phase 1 keeps the imported model in memory. [Storage API](https://trackplanner.app/app/js/main-d91a9049.85faf6e6.js) · [Web Storage behavior](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+The deployed editor uses `localStorage` for plan data despite the presence of Firebase-related IndexedDB databases. Each browser origin has its own storage. Export from the hosted editor and open a supported file directly in the native viewer. Phase 1 keeps the imported model in memory. [Web Storage behavior](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
 
 ## Portable plan contract
 
-`.trackapp` is UTF-8 JSON in the inspected export. The editor downloads it with an `application/json` Blob. The following describes the version 3 shape and the sectional part records found in the deployed catalogs. [Export implementation](https://trackplanner.app/app/js/main-e4317507.017acedb.js) · [Serializer and record reader](https://trackplanner.app/app/js/main-d91a9049.85faf6e6.js)
+`.trackapp` is UTF-8 JSON in the inspected export. The editor downloads it with an `application/json` Blob. The following describes the version 3 shape and the sectional part records found in the deployed catalogs.
 
 | Field | Meaning |
 | --- | --- |
@@ -81,13 +81,13 @@ The deployed editor uses `localStorage` for plan data despite the presence of Fi
 | `parts` | Sectional records shaped as `[partId, definitionId, x, y, rotationDegrees]`, with positions in meters |
 | `connections` | Joint records shaped as `[partAId, connectorAIndex, partBId, connectorBIndex]`. Serialization emits each joint once. |
 
-An observed N-scale plan exported one part as `[1, "n-atlas-c80.S-127", 0, 0, 0]` and referenced `n-atlas-c80` in `libraries`. The file contains neither the definition geometry nor the thumbnail and settings. The design name travels in the filename. On import the app derives the display name from the filename and the scale label from the first library ID, creates a new browser record, and opens the editor. [Export and import announcement](https://trackplanner.app/blog/2026-10-04--export.html) · [Import handler](https://trackplanner.app/app/js/main-e4317507.017acedb.js)
+An observed N-scale plan exported one part as `[1, "n-atlas-c80.S-127", 0, 0, 0]` and referenced `n-atlas-c80` in `libraries`. The file contains neither the definition geometry nor the thumbnail and settings. The design name travels in the filename. On import the app derives the display name from the filename and the scale label from the first library ID, creates a new browser record, and opens the editor.
 
-The deployed reader treats a missing version as version 1 and has a version 2 branch that removes the extra second item from each part record before the normal parse. It rejects versions above 3. The browser round-trip used a version 3 file. Older formats and complex imports should be checked with representative fixtures before compatibility is claimed. [Design reader](https://trackplanner.app/app/js/main-d91a9049.85faf6e6.js)
+The deployed reader treats a missing version as version 1 and has a version 2 branch that removes the extra second item from each part record before the normal parse. It rejects versions above 3. The browser round-trip used a version 3 file. Older formats and complex imports should be checked with representative fixtures before compatibility is claimed.
 
 ## Native Phase 1 catalog and reference export
 
-Phase 1 accepted version 3 and resolved the Atlas straight from the packaged catalog. Revision `atlas-straight-1` covers `n-atlas-c80.S-127` (Atlas 2501). Its centered axis is 0.127 m long, using five inches × 0.0254 m/in. The independent numeric definition uses 0.016 m outline width and 0.009 m rail gauge. Local connector 0 is at (+0.0635, 0) and connector 1 is at (−0.0635, 0). The hosted connected export verifies that ordering after rotation. The native rails and outline are drawn from these dimensions. [Atlas part specification](https://shop.atlasrr.com/p-1261-n-5-straight-track-6-pcs.aspx) · [Hosted catalog dimensions and identifier](https://trackplanner.app/app/track-libraries/n-atlas-c80)
+Phase 1 accepted version 3 and resolved the Atlas straight from the packaged catalog. Revision `atlas-straight-1` covers `n-atlas-c80.S-127` (Atlas 2501). Its centered axis is 0.127 m long, using five inches × 0.0254 m/in. The independent numeric definition uses 0.016 m outline width and 0.009 m rail gauge. Local connector 0 is at (+0.0635, 0) and connector 1 is at (−0.0635, 0). The hosted connected export verifies that ordering after rotation. The native rails and outline are drawn from these dimensions. [Atlas part specification](https://shop.atlasrr.com/p-1261-n-5-straight-track-6-pcs.aspx)
 
 The [disposable reference file](../tests/fixtures/atlas-pair.trackapp) was generated in the hosted UI on November 27, 2026. In a fresh N-scale Atlas Code 80 layout, a five-inch straight was added, rotated by dragging, and extended at its negative-axis end with **Add Track → Add Straight Track → 5 in Straight**. **Menu → Export to File** produced the retained bytes. Only this public test layout is included. The repository ignores other `.trackapp` files. [Expected and observed geometry](phase-1-review.md#reference-layout)
 
@@ -112,9 +112,9 @@ Version 3 is verified with two disposable hosted exports. The current catalog re
 | `ho-hornby.S-168` | Hornby OO straight, 168 mm | Positive x, negative x |
 | `ho-hornby.T-C2-L`, `.T-C2-R` | Left and right curved points. Both routes use a 438 mm radius. The 22.5° route starts with a 67 mm straight lead. The other route sweeps 33.75°. | Shared throat [0], closed exit [1], shared throat [2], thrown exit [3] |
 
-The browser groups tracks by scale, electrical circuit, function and product series or curve family. The tree shows names, dimensions and manufacturer numbers. Its thumbnail and enlarged symbol use the same rail and bed polylines as the layout. The N and OO sets have two running rails. Lionel FasTrack has a center rail and a 1¼ in outer running gauge. The terminal and uncoupling symbols show the straight track geometry. Their names distinguish their accessory functions. [Lionel gauge](https://myos.lionel.com/faq) · [Lionel catalog identifiers and dimensions](https://trackplanner.app/app/track-libraries/o-lionel-fastrack)
+The browser groups tracks by scale, electrical circuit, function and product series or curve family. The tree shows names, dimensions and manufacturer numbers. Its thumbnail and enlarged symbol use the same rail and bed polylines as the layout. The N and OO sets have two running rails. Lionel FasTrack has a center rail and a 1¼ in outer running gauge. The terminal and uncoupling symbols show the straight track geometry. Their names distinguish their accessory functions. [Lionel gauge](https://myos.lionel.com/faq)
 
-Hornby describes the left curved point as R8074 and the right as R8075. The hosted catalog assigns R8075 to both, so display numbers follow Hornby and exchange retains the hosted IDs. The browser lists the manufacturer's OO scale, with 16.5 mm running gauge. A joint on either throat index occupies the shared physical connector. [Hornby left curved point](https://uk.hornby.com/products/left-hand-curved-point-r8074) · [Hornby right curved point](https://uk.hornby.com/products/right-hand-curved-point-r8075) · [Hosted library](https://trackplanner.app/app/track-libraries/ho-hornby)
+Hornby describes the left curved point as R8074 and the right as R8075. The hosted catalog assigns R8075 to both, so display numbers follow Hornby and exchange retains the hosted IDs. The browser lists the manufacturer's OO scale, with 16.5 mm running gauge. A joint on either throat index occupies the shared physical connector. [Hornby left curved point](https://uk.hornby.com/products/left-hand-curved-point-r8074) · [Hornby right curved point](https://uk.hornby.com/products/right-hand-curved-point-r8075)
 
 The ordered coordinates in the catalog regression fixture were measured by importing all 17 public IDs at the origin, with zero rotation, in a disposable hosted planner session. Portable tests compare every endpoint within 10⁻¹² m. The two existing N layouts retain their saved IDs and joints. The editable connection filter matches scale, rail count, power system, gauge and any declared connector profile, including the existing mixed Atlas–Kato layouts. Physical joiners, power or uncoupling operation and rolling-stock clearance require separate checks. [Hosted endpoint measurements](../tests/fixtures/catalog-endpoints.json) · [Portable tests](../tests/test_catalog_db.py)
 
@@ -125,7 +125,7 @@ The ordered coordinates in the catalog regression fixture were measured by impor
 
 Maintain system metadata in [YAML](../catalog/systems.yaml) and sectional dimensions in the [TOML parts tables](../catalog/parts). Regenerate both runtime formats with the [catalog authoring command](../tools/catalog_records.py). The install places both catalog resources in the version's `packages/trackplanner/` directory. The writable library remains under Qt AppDataLocation. [Catalog manifest](../trackplanner/catalog-manifest.json) · [Catalog validation and installed verification](phase-4-review.md)
 
-The two N-scale libraries use a 9 mm rail gauge. Native trackbed widths are 16 mm for Atlas and 25 mm for Kato. The rails and beds are original dimensional drawings. Catalog identifiers, numeric dimensions and ordered endpoints are interoperability facts from the hosted catalogs and test layout. Arc samples span at most one degree. Manufacturer artwork, turnout mechanisms and decorative details are outside this representation. [Atlas dimensional reference](https://trackplanner.app/app/track-libraries/n-atlas-c80) · [Kato dimensional reference](https://trackplanner.app/app/track-libraries/n-kato-unitrack)
+The two N-scale libraries use a 9 mm rail gauge. Native trackbed widths are 16 mm for Atlas and 25 mm for Kato. The rails and beds are original dimensional drawings. Catalog identifiers, numeric dimensions and ordered endpoints are interoperability facts from the hosted catalogs and test layout. Arc samples span at most one degree. Manufacturer artwork, turnout mechanisms and decorative details are outside this representation.
 
 The mixed fixture was produced on November 27, 2026 in a fresh hosted browser context. A disposable seed supplied the five-vertex board and positioned representative parts. The hosted editor loaded both N-scale libraries. Its Add Track controls attached Kato straights to the Atlas curve, turnout and crossing. Menu → Export to File produced the retained nine-part download. The fixture SHA-256 is `a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77`. Only the two disposable exports are allowlisted by filename in version control. [Mixed hosted export](../tests/fixtures/mixed-junction.trackapp) · [Earlier straight pair](../tests/fixtures/atlas-pair.trackapp)
 
