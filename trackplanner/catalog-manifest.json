@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "revision": "sectional-9",
+  "revision": "sectional-10",
   "definitions": [
     "g-lgb.10007",
     "g-lgb.10152",
@@ -221,6 +221,8 @@
     "ho-kato-unitrack.2-841",
     "ho-kato-unitrack.2-852",
     "ho-kato-unitrack.2-853",
+    "ho-kato-unitrack.2-860",
+    "ho-kato-unitrack.2-861",
     "ho-life-like-code100.3001",
     "ho-life-like-power-loc.21302",
     "ho-life-like-power-loc.21317",
@@ -289,12 +291,16 @@
     "ho-roco-rocoline.42427",
     "ho-roco-rocoline.42428",
     "ho-roco-rocoline.42430",
+    "ho-roco-rocoline.42440",
+    "ho-roco-rocoline.42441",
     "ho-roco-rocoline.42464",
     "ho-roco-rocoline.42465",
     "ho-roco-rocoline.42470",
     "ho-roco-rocoline.42471",
     "ho-roco-rocoline.42476",
     "ho-roco-rocoline.42477",
+    "ho-roco-rocoline.42488",
+    "ho-roco-rocoline.42489",
     "ho-roco-rocoline.42497",
     "ho-roco-rocoline.42498",
     "ho-tillig-elite.85118",
@@ -782,6 +788,8 @@
     "s-american-flyer-fastrack.6-49868",
     "s-american-flyer-fastrack.6-49869",
     "s-american-flyer-fastrack.6-49878",
+    "s-american-flyer-fastrack.6-49885",
+    "s-american-flyer-fastrack.6-49886",
     "s-mth-strax.35-1001",
     "s-mth-strax.35-1002",
     "s-mth-strax.35-1003",
@@ -793,6 +801,6 @@
     "s-mth-strax.35-1022",
     "s-mth-strax.35-1023"
   ],
-  "source_sha256": "d45b471eda2a12853eef6533b6aaa6fd90e0fd12c8f47b89584d12e41bedecde",
-  "database_sha256": "8d984a2b64a37c06424019f97060bc20fd0250b5e654778c551137361bd77c2f"
+  "source_sha256": "416d6c58b38bd11ddbdc3f9ba4c50ca41a548e521331a5be63d6fe6f0b7974f4",
+  "database_sha256": "283ceab1a13e34a4ea2f91d1253298cb9ab7bb916df8a3922fe0ae5e2002bfa0"
 }

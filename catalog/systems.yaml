@@ -1,6 +1,6 @@
 # Scale and circuit membership are explicit. All dimensions use meters.
 # Each system owns parts/<id>.toml or selects listed passive IDs from a named series.
-revision: sectional-9
+revision: sectional-10
 systems:
 - id: g-lgb
   scale: G
@@ -348,3 +348,11 @@ systems:
   width_m: 0.029
   connector_profile: Life-Like Code 100
   power_system: DC
+- id: z-atlas-code55
+  scale: Z
+  series: Atlas Z Code 55
+  gauge_m: 0.0065
+  rail_count: 2
+  width_m: 0.010
+  power_system: DC
+  connector_profile: Atlas Z Code 55

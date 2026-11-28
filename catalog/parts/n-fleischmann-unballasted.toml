@@ -197,3 +197,49 @@ length = 0.1042
 radius = 0.1946
 sweep = 24
 hand = "right"
+
+# Siding dimensions and rail-end checks: docs/pikeplanner-leads-n-ho.md
+
+[parts."22261"]
+name = "Electric 15° left turnout"
+number = "22261"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.1126
+radius = 0.3626
+sweep = 15
+exit_lead = 0.01714604
+
+[parts."22263"]
+name = "Electric 15° right turnout"
+number = "22263"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.1126
+radius = 0.3626
+sweep = 15
+exit_lead = 0.01714604
+
+[parts."22265"]
+name = "Manual 15° left turnout"
+number = "22265"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.1126
+radius = 0.3626
+sweep = 15
+exit_lead = 0.01714604
+
+[parts."22267"]
+name = "Manual 15° right turnout"
+number = "22267"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.1126
+radius = 0.3626
+sweep = 15
+exit_lead = 0.01714604

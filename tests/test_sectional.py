@@ -146,6 +146,27 @@ class SectionalTests(unittest.TestCase):
                 else:
                     self.fail(f"No traced segment at {forward} m")
 
+    def test_lead_review_rail_ends(self):
+        """Compare native connector displacements with independently checked nominal planning exits."""
+        cases = [
+            ("g-lgb", "16140", "16040", 440, 457.31, 90.96),
+            ("g-lgb", "16150", "16050", 440, 457.31, 90.96),
+            ("g-lgb", "18150", "18050", 600, 600.46, 79.05),
+            ("ho-hornby", "R8077", "R8078", 245, 244.80, 32.79),
+            ("ho-kato-unitrack", "2-862", "2-863", 343, 341.43, 46.83),
+            ("n-fleischmann-unballasted", "22261", "22263", 112.6, 110.41, 16.79),
+            ("n-fleischmann-unballasted", "22265", "22267", 112.6, 110.41, 16.79),
+        ]
+        for library, left, right, length, forward, lateral in cases:
+            for sku, sign in ((left, 1), (right, -1)):
+                with self.subTest(sku=sku):
+                    definition = load_catalog()[library][f"{library}.{sku}"]
+                    throat, through, branch = definition.connectors
+                    self.assertEqual([(p.start, p.end) for p in definition.paths], [(0, 1), (0, 2)])
+                    self.assertAlmostEqual(1000*(through[0]-throat[0]), length)
+                    self.assertAlmostEqual(1000*(branch[0]-throat[0]), forward, delta=.02)
+                    self.assertAlmostEqual(1000*(branch[1]-throat[1]), sign*lateral, delta=.02)
+
     def test_tomix_staggered_yard(self):
         """Check the two blade orders and reproduce the manufacturer's C541 countercurve arrangement."""
         for article, first_hand in (("1261", -1), ("1262", 1)):

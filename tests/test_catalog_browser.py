@@ -33,7 +33,7 @@ class BrowserTests(unittest.TestCase):
     def test_discovery(self):
         b = self.w.browser
         self.assertTrue(b.isVisible())
-        self.assertEqual([b.scale.itemText(i) for i in range(b.scale.count())], ["G", "HO", "N", "O", "OO", "S"])
+        self.assertEqual([b.scale.itemText(i) for i in range(b.scale.count())], ["G", "HO", "N", "O", "OO", "S", "Z"])
         self.assertEqual(set(dict(b.candidates())),
                          {k for k, d in b.definitions.items() if d.system.scale == "N"})
         b.series.setCurrentText("Kato Unitrack")
@@ -42,6 +42,9 @@ class BrowserTests(unittest.TestCase):
         item = b.tree.currentItem()
         self.assertEqual([item.text(i) for i in range(3)], ["Straight","64 mm","20-030"])
         self.assertFalse(item.icon(0).isNull())
+        b.scale.setCurrentText("Z")
+        b.search.setText("2811")
+        self.assertEqual(b.selected_key(), "z-atlas-code55.2811")
         b.scale.setCurrentText("OO")
         b.search.setText("switched curve left")
         self.assertIn(CURVED, b.items_by_key)

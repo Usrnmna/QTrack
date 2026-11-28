@@ -215,3 +215,69 @@ length = 0.3
 radius = 0.6
 sweep = 30
 hand = "right"
+
+[parts."16040"]
+name = "R3 manual switch, right"
+number = "16040"
+family = "R3"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.44
+radius = 1.195
+sweep = 22.5
+hand = "right"
+
+[parts."16140"]
+name = "R3 manual switch, left"
+number = "16140"
+family = "R3"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.44
+radius = 1.195
+sweep = 22.5
+hand = "left"
+
+[parts."16050"]
+name = "R3 electric switch, right"
+number = "16050"
+family = "R3"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.44
+radius = 1.195
+sweep = 22.5
+hand = "right"
+
+[parts."16150"]
+name = "R3 electric switch, left"
+number = "16150"
+family = "R3"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.44
+radius = 1.195
+sweep = 22.5
+hand = "left"
+
+[parts."18050"]
+name = "R5 manual switch, right"
+number = "18050"
+family = "R5"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.6
+radius = 2.32
+sweep = 15
+hand = "right"
+
+[parts."18150"]
+name = "R5 manual switch, left"
+number = "18150"
+family = "R5"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.6
+radius = 2.32
+sweep = 15
+hand = "left"

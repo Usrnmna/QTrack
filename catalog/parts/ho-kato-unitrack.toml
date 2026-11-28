@@ -291,3 +291,27 @@ length = 0.246
 radius = 0.867
 sweep = 10
 exit_lead = 0.099820886
+
+# Siding dimensions and rail-end checks: docs/pikeplanner-leads-n-ho.md
+
+[parts."2-862"]
+name = "Manual No. 6 left turnout"
+number = "2-862"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.343
+radius = 0.867
+sweep = 10
+exit_lead = 0.193820886
+
+[parts."2-863"]
+name = "Manual No. 6 right turnout"
+number = "2-863"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.343
+radius = 0.867
+sweep = 10
+exit_lead = 0.193820886
