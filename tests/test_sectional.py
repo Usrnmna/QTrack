@@ -67,7 +67,12 @@ class SectionalTests(unittest.TestCase):
         curves = {11000:(600,30),11020:(600,15),11040:(600,7.5),11152:(600,15),
                   15000:(780,30),16000:(1195,22.5),18000:(2320,15),18020:(2320,7.5)}
         crossings = {13000:(341,300,30),13200:(375,375,22.5)}
-        switches = {12000:-1, 12050:-1, 12100:1, 12150:1}
+        # Through length (mm), center radius (mm) and signed sweep (degrees).
+        switches = {
+            12000:(300,600,-30), 12050:(300,600,-30), 12100:(300,600,30), 12150:(300,600,30),
+            16040:(440,1195,-22.5), 16050:(440,1195,-22.5), 16140:(440,1195,22.5), 16150:(440,1195,22.5),
+            18050:(600,2320,-15), 18150:(600,2320,15),
+        }
         parts = load_catalog()["g-lgb"]
         self.assertEqual({int(d.number) for d in parts.values()},
                          straight.keys()|curves.keys()|crossings.keys()|switches.keys())
@@ -82,10 +87,12 @@ class SectionalTests(unittest.TestCase):
                 self.assertAlmostEqual(math.dist(*d.connectors)*1000, 2*r*math.sin(math.radians(a/2)))
             elif sku in switches:
                 throat, through, branch = d.connectors
-                self.assertEqual(d.headings, (180, 0, switches[sku]*30))
-                self.assertAlmostEqual(through[0]-throat[0], .300)
-                self.assertAlmostEqual(branch[0]-throat[0], .300)
-                self.assertAlmostEqual(branch[1], switches[sku]*.600*(1-math.cos(math.pi/6)))
+                length, radius, sweep = switches[sku]
+                angle = math.radians(sweep)
+                self.assertEqual(d.headings, (180, 0, sweep))
+                self.assertAlmostEqual(1000*(through[0]-throat[0]), length)
+                self.assertAlmostEqual(1000*(branch[0]-throat[0]), radius*abs(math.sin(angle)))
+                self.assertAlmostEqual(1000*branch[1], math.copysign(radius*(1-math.cos(angle)), sweep))
             else:
                 a, b, angle = crossings[sku]
                 self.assertEqual(d.headings, (180,0,180+angle,angle))

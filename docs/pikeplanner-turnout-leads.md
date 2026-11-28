@@ -2,6 +2,20 @@
 
 This review follows the 118 article IDs classified as **turnout leads and exits** in `sectional-9`. The separate article-identification review subsequently moved 24 more records into that category. Those records remain a separate batch. All dimensions below describe nominal planning centerlines with the common throat at the origin and positive forward distance along its tangent. Drawing residuals describe agreement with the source artwork. Physical fit and production tolerances were not tested. [Article ledger](evidence/pikeplanner-catalog.csv) · [Phase 6](../ROADMAP.md#phase-6-offline-reference-collections)
 
+## Results by manufacturer
+
+The review added **88 definitions** to `sectional-11` and left **30 articles** deferred. The catalog now holds 886 definitions across 42 system records. The Atlas Z No. 6 pair starts the Z-scale catalog. Its 10 mm drawing width is schematic. [Atlas Z parts](../catalog/parts/z-atlas-code55.toml) · [Atlas running gauge](https://shop.atlasrr.com/t-allscaletrack.aspx)
+
+| Review group | Reviewed | Added | Deferred | Measurement record |
+| --- | ---: | ---: | ---: | --- |
+| Atlas N, HO and Z | 51 | 40 | 11 | [Calibrated bodies, frogs and branch exits](pikeplanner-leads-atlas.md) |
+| O and S, including Atlas, Lionel and M.T.H. | 36 | 34 | 2 | [Rail-center profiles and crossover checks](pikeplanner-leads-os.md) |
+| Bachmann, Life-Like, Kato and Fleischmann N/HO | 22 | 6 | 16 | [Siding dimensions, separate fitters and photo limitations](pikeplanner-leads-n-ho.md) |
+| LGB G | 6 | 6 | 0 | [R3 and R5 planning profiles](#lgb-r3-and-r5) |
+| Hornby OO | 3 | 2 | 1 | [Express and wye drawing measurements](#hornby-oo) |
+
+The 30 holds consist of 11 Atlas wyes, curved turnouts and Super-Switch articles, 14 Bachmann E-Z Track turnouts, two Life-Like Code 100 turnouts, two Lionel O-height tubular switches and the Hornby wye. Combined with the 24 articles reclassified in the separate identification review, **54 turnouts** still need lead and exit measurements. The ledger names the specific source, disagreement or missing dimension for each article. [Article-identification review](pikeplanner-turnout-articles.md) · [Current turnout backlog](pikeplanner-turnouts.md#remaining-work)
+
 ## LGB R3 and R5
 
 LGB’s 2021 catalog pairs the R3 manual and electric versions on identical colored planning profiles. The R3 switch has a 440 mm through road. The R5 has a 600 mm through road and comes with a separate 150 mm straight. All six bodies have two reversible routes from the throat. [Track profiles, printed p. 121](https://champex-linden.de/cl_downloads/download_fremddokumente_2021/2021_lgb_katalog_en.pdf#page=123) · [Individual article specifications, printed p. 129](https://champex-linden.de/cl_downloads/download_fremddokumente_2021/2021_lgb_katalog_en.pdf#page=131)

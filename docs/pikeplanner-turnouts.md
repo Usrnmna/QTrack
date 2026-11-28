@@ -46,3 +46,5 @@ The 66 definitions added in `sectional-8` were loaded from packaged JSON and SQL
 For the four `sectional-9` articles, each of the 14 connectors accepted a compatible track. The joined layouts reopened across JSON and SQLite in both directions. All 786 earlier definitions retained their runtime geometry and metadata. Only the four reviewed articles changed disposition in the 1,353-row ledger. [Pilot measurements](pikeplanner-turnout-measurements.md)
 
 For the eight `sectional-10` articles, compatible straights joined to all 24 connectors. The plans reopened in both save directions across JSON and SQLite. The comparison with `sectional-9` found the original 790 definitions intact and exactly 41 updated ledger rows. [Article and configuration review](pikeplanner-turnout-articles.md)
+
+In `sectional-11`, all 88 new turnouts accepted a compatible part on each of their 264 connectors and all 176 routes terminated at their declared rail ends. Joined plans reopened across SQLite and JSON in both directions. The preceding 798 definitions retained their catalog data. [Lead and exit measurements](pikeplanner-turnout-leads.md)
