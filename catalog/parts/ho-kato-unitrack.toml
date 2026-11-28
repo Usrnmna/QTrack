@@ -267,3 +267,27 @@ length = 0.185
 radius = 0.55
 sweep = 19
 hand = "right"
+
+# Article and fitter verification: docs/pikeplanner-turnout-articles.md
+
+[parts."2-860"]
+name = "Powered No. 6 left turnout"
+number = "2-860"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.246
+radius = 0.867
+sweep = 10
+exit_lead = 0.099820886
+
+[parts."2-861"]
+name = "Powered No. 6 right turnout"
+number = "2-861"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.246
+radius = 0.867
+sweep = 10
+exit_lead = 0.099820886

@@ -20,7 +20,11 @@ Each milestone has a user-visible result and a check for completion. Difficulty 
 | 4. Check a layout against the trains that will use it | Check rolling stock against sidings, curves and structures, preview repairs, and try a shunting move in 2D. **High**. | Introduce train profiles and turnout state, then add route-aware checks and reversible repairs. [Plan checks](docs/future-goals.md#plan-checks) · [Operations](docs/future-goals.md#operations-and-visualization) | A long train flags a siding that fits a short train. Preview and undo a repair, then verify that the train follows the selected turnout branch. |
 | 5. Import layouts from other programs | Open layouts from one additional format at a time. **Medium** for sectional XTrackCAD layouts, **High** for broader coverage. | Start with an XTrackCAD turnout and adjoining tracks. Map source articles and coordinates to QTrack geometry, then qualify each additional format separately. [Import goals](docs/future-goals.md#opening-plans-from-other-programs) | Compare the imported turnout and adjoining endpoints with the source layout and account for each unsupported record in the import preview. |
 
-## Track catalog category tabs
+## Track catalog browsing and placement
+
+The **Catalog list** uses vertical category tabs immediately to the left of the track table. During layout editing, the **Type grid** displays square track tiles beside the canvas so several tracks can be dragged onto the layout in succession.
+
+### Catalog list with vertical category tabs
 
 Place a single vertical column of category tabs immediately to the left of the catalog results, with the first tab aligned to the table header. Give each tab a large icon above a smaller label and highlight the active tab. The proposed order is **All tracks**, **Straight**, **Curved**, **Switches**, **Curved switches**, **Intersections**, and **Accessories**. Keep **Curved switches** as a separate category for curved turnouts.
 
@@ -42,7 +46,7 @@ During editing, keep the **grid visible beside the layout canvas**. Selecting an
 
 ![Side-by-side placement mockup showing the R3 grid on the left and the canvas with two placed curves and a third curve under the pointer on the right](docs/images/catalog-grid-placement-proposal.svg)
 
-**Completion check.** In an editable PIKO G-Track layout, open **Curved → R3** and verify that the 30° curve (35213) and 7.5° curve (35214) are individually selectable. Drop 35213 twice and then 35214 once, keeping both panes visible throughout. Undo the last drop and verify that the two earlier pieces remain. Cancel another drag with Escape and confirm the part count stays at two. Exercise click-to-place, then verify that Back returns to the radius families with R3 focused and Home returns to the category tiles with the current filters intact.
+**Completion check.** In an editable PIKO G-Track layout, select **Curved** from the vertical tabs beside the List table. Switch to **Type grid**, verify that **Curved** is still selected, and open the **R3** family. Drag the 30° curve (35213) onto the canvas twice, then drag the neighboring 7.5° curve (35214) once. Verify that the grid stays open on R3 beside the canvas before, during and after all three drops. Undo the last drop and verify that the two earlier pieces remain. Cancel another drag with Escape and confirm the part count stays at two. Exercise click-to-place, then verify that Back returns to the radius families with R3 focused and Home returns to the category tiles with the current filters intact.
 
 ## Phase 6. Offline reference collections
 

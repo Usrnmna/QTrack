@@ -222,3 +222,47 @@ inner_radius = 0.8264
 inner_sweep = 30
 hand = "right"
 outer_lead = 0.0616
+
+# Article and fitter verification: docs/pikeplanner-turnout-articles.md
+
+[parts."42440"]
+name = "15° left turnout"
+number = "42440"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.23
+radius = 0.8735
+sweep = 15
+
+[parts."42441"]
+name = "15° right turnout"
+number = "42441"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.23
+radius = 0.8735
+sweep = 15
+
+[parts."42488"]
+name = "10° left turnout"
+number = "42488"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.345
+radius = 1.946
+sweep = 10
+exit_lead = 0.004617192
+
+[parts."42489"]
+name = "10° right turnout"
+number = "42489"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.345
+radius = 1.946
+sweep = 10
+exit_lead = 0.004617192

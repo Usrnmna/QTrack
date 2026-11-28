@@ -67,3 +67,27 @@ length = 0.254
 radius = 0.508
 sweep = 30
 hand = "right"
+
+# Article and fitter verification: docs/pikeplanner-turnout-articles.md
+
+[parts."6-49885"]
+name = "Left R27 command/remote switch"
+number = "6-49885"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.381
+radius = 0.6858
+sweep = 30
+family = "R27"
+
+[parts."6-49886"]
+name = "Right R27 command/remote switch"
+number = "6-49886"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.381
+radius = 0.6858
+sweep = 30
+family = "R27"
