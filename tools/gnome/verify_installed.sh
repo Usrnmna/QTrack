@@ -9,16 +9,18 @@ if [[ ${1:-} == piko ]]; then first=0.5.0; latest=0.6.0; fi
 if [[ ${1:-} == geometry ]]; then first=0.6.0; latest=0.7.0; fi
 if [[ ${1:-} == elevation ]]; then first=0.7.0; latest=0.8.0; fi
 if [[ ${1:-} == qtrack ]]; then first=0.8.0; latest=0.8.1; fi
+if [[ ${1:-} == milestone-1 ]]; then first=0.8.1; latest=${2:-0.9.0-rc.1}; fi
 out=$(mktemp -d /var/tmp/trackplanner-install-XXXXXXXX)
 echo "Lifecycle evidence: $out"
 mkdir -p "$out"/{data,cache,config,media,sources,driver/tools/gnome,driver/tests}
 archive_name() {
     local prefix=trackplanner
-    if [[ ${1} == 0.8.1 ]]; then prefix=qtrack; fi
+    if [[ -f "$root/dist/qtrack-$1-ubuntu-amd64.pyz" ]]; then prefix=qtrack; fi
     echo "$prefix-$1-ubuntu-amd64.pyz"
 }
 for version in "$first" "$latest"; do cp "$root/dist/$(archive_name "$version")" "$out/media/"; done
 cp "$root"/tools/gnome/*.py "$out/driver/tools/gnome/"
+if [[ ${1:-} == milestone-1 ]]; then cp "$root/tests/test_track_inspection.py" "$out/driver/tests/"; fi
 cp -r "$root/tests/fixtures" "$out/driver/tests/"
 cp "$root"/tests/fixtures/*.trackapp "$out/sources/"
 cd "$out"
@@ -49,7 +51,8 @@ launch() {
     local opts=() action=(gtk-launch "$id")
     if [[ $label == command ]]; then action=("$prefix/current/trackplanner"); fi
     mkdir "$label"
-    if [[ $label == disabled || $label == fresh-file || $label == again-file || $label == catalog-file || $label == piko-file || $label == geometry-file || $label == elevation-file || $label == qtrack-file ]]; then opts+=(--setenv=TRACKPLANNER_CATALOG=file); fi
+    # "missing" runs must exercise automatic fallback with SQLite enabled.
+    if [[ $backend == file && $label != *missing* ]]; then opts+=(--setenv=TRACKPLANNER_CATALOG=file); fi
     "${unit[@]}" "${opts[@]}" "--setenv=XDG_DATA_HOME=$data" "--setenv=XDG_DATA_DIRS=$install_data:/usr/local/share:/usr/share" \
         "--setenv=TP_VERIFY_OUT=$out/$label" "--setenv=TP_VERIFY_DRIVERS=$out/driver" \
         "--setenv=TP_MASKED_CHECKOUT=$root" "--setenv=TP_EXPECT_VERSION=$version" \
@@ -64,10 +67,10 @@ installer clean "$(artifact "$first")" install
 desktop-file-validate "$out/data/applications/$id.desktop"
 launch first "$first" sqlite
 mv sources unavailable-source-copies
-if [[ ${1:-} == catalog || ${1:-} == piko || ${1:-} == geometry || ${1:-} == elevation || ${1:-} == qtrack ]]; then
+if [[ ${1:-} == catalog || ${1:-} == piko || ${1:-} == geometry || ${1:-} == elevation || ${1:-} == qtrack || ${1:-} == milestone-1 ]]; then
     installer update "$(artifact "$latest")" install
     desktop-file-validate "$out/data/applications/$id.desktop"
-    if [[ ${1:-} == qtrack ]]; then
+    if [[ ${1:-} == qtrack || ${1:-} == milestone-1 ]]; then
         grep -Fxq 'Name=QTrack' "$out/data/applications/$id.desktop"
         test -x "$prefix/current/qtrack"
     fi

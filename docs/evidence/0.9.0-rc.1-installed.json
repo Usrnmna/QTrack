@@ -1,0 +1,375 @@
+{
+  "source": "babef485ee09180fc80b2442aa9ab333bd69d1b6",
+  "environment": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+  "gnome": "GNOME Shell 50.1",
+  "filter_control": [
+    "AF_INET/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_UNIX allowed"
+  ],
+  "packages": {
+    "0.8.1": {
+      "filename": "qtrack-0.8.1-ubuntu-amd64.pyz",
+      "sha256": "64b1df8de83f279e30188bc858e23e8deb3b2d54b0ffc158f5c4ef62a5e6a52a",
+      "bytes": 41020942,
+      "python": "3.14.4",
+      "qt_binding": "6.12.0",
+      "catalog": "sectional-5",
+      "definitions": 88
+    },
+    "0.9.0-rc.1": {
+      "filename": "qtrack-0.9.0-rc.1-ubuntu-amd64.pyz",
+      "sha256": "e7514480a45cac2136c7ac95642361d2b2a40b25780f43cb0f741543fb26f84d",
+      "bytes": 41082332,
+      "python": "3.14.4",
+      "qt_binding": "6.12.0",
+      "catalog": "sectional-12",
+      "definitions": 904
+    }
+  },
+  "traces": {
+    "clean": {
+      "traced_tasks": 1,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {},
+      "violations": [],
+      "trace_sha256": "1bb9645daad1aae92b60319a511d4f6880c248196010978b7d48bfe60a444764"
+    },
+    "first": {
+      "traced_tasks": 1414,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {
+        "AF_UNIX": 52
+      },
+      "violations": [],
+      "trace_sha256": "53e29bf767c32cbcce6a86832a025821ce228d665852ac001d32b1d59308a613",
+      "release": "0.8.1",
+      "catalog": "sqlite",
+      "backend": "wayland",
+      "qt": "6.12.0",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "snapshot_sha256": "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7"
+    },
+    "update": {
+      "traced_tasks": 1,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {},
+      "violations": [],
+      "trace_sha256": "7dffcf577a6e4140c46f2521b40ba650a261a42b4d981c8967acd349ad33f990"
+    },
+    "milestone-1-sqlite": {
+      "traced_tasks": 1432,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {
+        "AF_UNIX": 54
+      },
+      "violations": [],
+      "trace_sha256": "34eea1811058830b53be4a7dabbd71469d98902d3d01f955f2ae259132e7dee4",
+      "release": "0.9.0-rc.1",
+      "catalog": "sqlite",
+      "backend": "wayland",
+      "qt": "6.12.0",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "snapshot_sha256": "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7",
+      "milestone_ui_tests": 5
+    },
+    "milestone-1-file": {
+      "traced_tasks": 1432,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {
+        "AF_UNIX": 54
+      },
+      "violations": [],
+      "trace_sha256": "739e7292bd58ab352dbccb810393319ab215ae1b7d43592de24b3f9021655933",
+      "release": "0.9.0-rc.1",
+      "catalog": "file",
+      "backend": "wayland",
+      "qt": "6.12.0",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "snapshot_sha256": "d0fc7734a5514ac1839582e6cafc5e71f4d9ce068dbb3186745eb4b2e0f28df7",
+      "milestone_ui_tests": 5
+    },
+    "removal": {
+      "traced_tasks": 1,
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "socket_operations": {},
+      "violations": [],
+      "trace_sha256": "bc75522433ada1cabba205f247e3c3e25075ad27f51529307ffdd4799ff13360"
+    }
+  },
+  "library_snapshot": {
+    "entries": [
+      {
+        "id": 1,
+        "name": "Atlas and Kato junction",
+        "parts": 9
+      }
+    ],
+    "id": 1,
+    "boundary": [
+      [
+        -0.38,
+        -0.18
+      ],
+      [
+        0.38,
+        -0.18
+      ],
+      [
+        0.38,
+        0.12
+      ],
+      [
+        0.23,
+        0.23
+      ],
+      [
+        -0.38,
+        0.23
+      ]
+    ],
+    "quantities": {
+      "n-atlas-c80.S-127": 1,
+      "n-atlas-c80.C-248-30": 1,
+      "n-atlas-c80.T-4L": 1,
+      "n-atlas-c80.X-90": 1,
+      "n-kato-unitrack.S-62": 4,
+      "n-kato-unitrack.S-64": 1
+    },
+    "parts": [
+      [
+        1,
+        "n-atlas-c80.S-127",
+        -0.2,
+        -0.05,
+        16.0,
+        [
+          [
+            -0.13895988230791675,
+            -0.032497027905620555
+          ],
+          [
+            -0.26104011769208324,
+            -0.06750297209437944
+          ]
+        ]
+      ],
+      [
+        2,
+        "n-atlas-c80.C-248-30",
+        0.01,
+        0.08,
+        24.0,
+        [
+          [
+            0.04377933523037127,
+            0.02487713481422968
+          ],
+          [
+            -0.008361484963195748,
+            0.1419873343905088
+          ]
+        ]
+      ],
+      [
+        3,
+        "n-atlas-c80.T-4L",
+        0.05,
+        -0.07,
+        -12.0,
+        [
+          [
+            -0.012112372646596654,
+            -0.056797607633072254
+          ],
+          [
+            0.11211237264659665,
+            -0.08320239236692775
+          ],
+          [
+            0.11348611235810697,
+            -0.06668711037705488
+          ]
+        ]
+      ],
+      [
+        4,
+        "n-atlas-c80.X-90",
+        0.23,
+        0.04,
+        12.999999999999998,
+        [
+          [
+            0.1761504817511034,
+            0.07364891356881753
+          ],
+          [
+            0.28384951824889665,
+            0.0063510864311824705
+          ],
+          [
+            0.19635108643118246,
+            -0.013849518248896603
+          ],
+          [
+            0.26364891356881753,
+            0.0938495182488966
+          ]
+        ]
+      ],
+      [
+        5,
+        "n-kato-unitrack.S-62",
+        -0.22,
+        0.11,
+        -16.0,
+        [
+          [
+            -0.19020088742591212,
+            0.10145524196967304
+          ],
+          [
+            -0.24979911257408788,
+            0.11854475803032696
+          ]
+        ]
+      ],
+      [
+        6,
+        "n-kato-unitrack.S-62",
+        -0.013210953379442893,
+        0.1726056729489581,
+        -81.00000000000001,
+        [
+          [
+            -0.008361484963195743,
+            0.1419873343905088
+          ],
+          [
+            -0.018060421795690042,
+            0.20322401150740738
+          ]
+        ]
+      ],
+      [
+        7,
+        "n-kato-unitrack.S-64",
+        0.0,
+        0.024999999999999967,
+        0.0,
+        [
+          [
+            0.032,
+            0.024999999999999967
+          ],
+          [
+            -0.032,
+            0.024999999999999967
+          ]
+        ]
+      ],
+      [
+        8,
+        "n-kato-unitrack.S-62",
+        0.14444446272981643,
+        -0.06508070374656665,
+        -177.0296270285899,
+        [
+          [
+            0.11348611235810696,
+            -0.06668711037705483
+          ],
+          [
+            0.1754028131015259,
+            -0.06347429711607847
+          ]
+        ]
+      ],
+      [
+        9,
+        "n-kato-unitrack.S-62",
+        0.2800764107600469,
+        0.12013900922974581,
+        -122.00000000000003,
+        [
+          [
+            0.26364891356881753,
+            0.09384951824889662
+          ],
+          [
+            0.2965039079512763,
+            0.146428500210595
+          ]
+        ]
+      ]
+    ],
+    "joints": [
+      [
+        {
+          "part_id": 2,
+          "index": 1,
+          "point": [
+            -0.008361484963195748,
+            0.1419873343905088
+          ]
+        },
+        {
+          "part_id": 6,
+          "index": 0,
+          "point": [
+            -0.008361484963195743,
+            0.1419873343905088
+          ]
+        }
+      ],
+      [
+        {
+          "part_id": 3,
+          "index": 2,
+          "point": [
+            0.11348611235810697,
+            -0.06668711037705488
+          ]
+        },
+        {
+          "part_id": 8,
+          "index": 0,
+          "point": [
+            0.11348611235810696,
+            -0.06668711037705483
+          ]
+        }
+      ],
+      [
+        {
+          "part_id": 4,
+          "index": 3,
+          "point": [
+            0.26364891356881753,
+            0.0938495182488966
+          ]
+        },
+        {
+          "part_id": 9,
+          "index": 0,
+          "point": [
+            0.26364891356881753,
+            0.09384951824889662
+          ]
+        }
+      ]
+    ],
+    "original_sha256": "a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77"
+  }
+}

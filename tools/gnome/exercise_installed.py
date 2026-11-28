@@ -97,7 +97,8 @@ def exercise():
         else:
             assert not (home / "sources").exists()
             reopen(window, RENAMED)
-            previous = {"qtrack-sqlite":"first", "qtrack-file":"first", "failed":"first", "upgrade":"first", "disabled":"upgrade",
+            previous = {"milestone-1-sqlite":"first", "milestone-1-file":"first",
+                        "qtrack-sqlite":"first", "qtrack-file":"first", "failed":"first", "upgrade":"first", "disabled":"upgrade",
                         "missing":"disabled", "restored":"missing", "backup":"restored", "command":"restored",
                         "again-file":"fresh-file", "again-missing":"fresh-missing"}[mode]
             before = json.loads((home / previous / "result.json").read_bytes())["saved"]
@@ -123,7 +124,17 @@ def exercise():
             assert window.canvas.plan == updated
             window.save_action.trigger()
             assert not window.editor.dirty
-        if mode.startswith("qtrack-"):
+        if mode.startswith("milestone-1-"):
+            # Only the test controls are mounted. The application runs from the installed bundle.
+            import unittest
+            from tests.test_track_inspection import InspectionDesktopTests
+            suite = unittest.defaultTestLoader.loadTestsFromTestCase(InspectionDesktopTests)
+            with (out / "milestone-tests.log").open("w") as stream:
+                result = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
+            assert result.testsRun and result.wasSuccessful(), out / "milestone-tests.log"
+            report["milestone_ui_tests"] = result.testsRun
+            assert json.loads(json.dumps(snapshot(window))) == before
+        if mode.startswith(("qtrack-", "milestone-1-")):
             assert app.applicationDisplayName() == "QTrack"
             assert window.windowTitle() == f"{RENAMED} — QTrack"
             report["title"] = window.windowTitle()
