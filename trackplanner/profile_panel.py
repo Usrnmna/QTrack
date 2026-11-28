@@ -37,7 +37,7 @@ def grade_text(profile, run, unit):
     per, ratio = ("ft", 0.3048) if unit in ("in", "ft") else ("m", 1.0)
     rise_unit = "in" if per == "ft" else "mm"
     return (
-        f"{grade:+.4g}%   ·   {measure(grade * ratio / 100, rise_unit)} per {per}   ·   "
+        f"{grade:+.6g}%   ·   {measure(grade * ratio / 100, rise_unit)} per {per}   ·   "
         f"Rise {measure(profile.end_z - profile.start_z, unit)}   ·   Run {measure(run, unit)}"
     )
 
@@ -58,7 +58,7 @@ class RouteDialog(QDialog):
         self.plan = window.canvas.plan
         self.paths = el.directed_paths(self.plan)
         self.selected = window.canvas.selected
-        self.names = {p.id: window.browser.definitions[p.definition_id].name for p in self.plan.parts}
+        self.names = {p.id: ("Flex track" if p.flex else window.browser.definitions[p.definition_id].name) for p in self.plan.parts}
         self.legs = list(legs)
         self.resize(510, 360)
         layout = QVBoxLayout(self)
@@ -215,6 +215,8 @@ class StructureDialog(QDialog):
         asset = profile.structures[index] if index is not None else el.Structure("Riser", 0)
         self.setWindowTitle("Structure dimensions")
         layout = QVBoxLayout(self)
+        self.form = QFormLayout()
+        layout.addLayout(self.form)
         self.kind = QComboBox()
         self.kind.addItems(el.KINDS)
         self.kind.setCurrentText(asset.kind)
@@ -419,6 +421,8 @@ class ElevationPanel(QDockWidget):
         self.profiles.setAccessibleName("Elevation profile")
         row.addWidget(self.profiles, 1)
         self.new = button(row, "Add profile…", lambda: self.profile_dialog(None))
+        self.helix = button(row, "Design helix…", self.design_helix)
+        self.new.setToolTip("Design a constant-grade ramp along connected track.")
         self.edit = button(row, "Edit…", lambda: self.profile_dialog(self.current()))
         self.remove = button(row, "Remove profile", self.remove_profile)
         self.summary = QLabel()
@@ -481,6 +485,7 @@ class ElevationPanel(QDockWidget):
     def actions(self, *unused):
         """Enable mutation only for an editable plan and an appropriate selection."""
         editing = self.window.editor is not None
+        self.helix.setEnabled(editing)
         self.new.setEnabled(editing and bool(self.paths))
         for widget in (self.edit, self.remove, self.add):
             widget.setEnabled(editing and self.current() is not None)
@@ -494,7 +499,8 @@ class ElevationPanel(QDockWidget):
         self.analysis = []
         if profile:
             self.run = sum(self.paths[l][-1][0] for l in profile.legs)
-            self.summary.setText(grade_text(profile, self.run, self.unit) + self.transitions(profile))
+            title = "Per revolution · " if el.revolution(self.plan,profile,self.paths) else ""
+            self.summary.setText(title + grade_text(profile, self.run, self.unit) + self.transitions(profile))
             for asset in profile.structures:
                 hits = (
                     el.crossings(self.plan, profile, asset, self.paths)
@@ -563,7 +569,7 @@ class ElevationPanel(QDockWidget):
                 info.append(f"side margin {fmt(side - asset.envelope)}")
         if asset.kind in el.BRIDGES:
             if not hits:
-                info.append("no transverse track crossing")
+                info.append("no lower track crossing")
             for station, leg, _, gap in hits:
                 label = f"part {leg[0]} at {fmt(station)}: clearance {fmt(gap)}"
                 if gap is None or asset.envelope is None:
@@ -592,6 +598,10 @@ class ElevationPanel(QDockWidget):
     def profile_dialog(self, profile):
         """Edit a local draft in a modal form while the route and camera remain visible behind it."""
         ProfileDialog(self, profile).exec()
+
+    def design_helix(self):
+        from .construction_panel import HelixDialog
+        self.window.construction(HelixDialog)
 
     def asset_dialog(self, index):
         """Edit dimensions at a station in the selected profile."""

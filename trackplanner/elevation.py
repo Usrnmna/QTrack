@@ -2,7 +2,7 @@
 
 from bisect import bisect_right
 from dataclasses import asdict, dataclass
-from math import dist, hypot, isfinite
+from math import atan2, degrees, dist, hypot, isfinite, remainder
 
 KINDS = ("Riser", "Pier", "Elevated platform", "Station platform", "Bridge", "Bridge with rail")
 SUPPORTS = KINDS[:2]
@@ -290,6 +290,32 @@ def _cross(a, b, c, d):
         return min(1, max(0, t)), min(1, max(0, f))
 
 
+def _overlap(upper, lower, start, end):
+    """Return clipped stations and lower-path fractions for coincident passes.
+
+    Sample-for-sample curves may have opposite directions. Straight sections can
+    overlap for only part of their length, including a bridge ending within that overlap.
+    """
+    aligned = lower if dist(upper[0][1], lower[0][1]) < EPS else lower[::-1]
+    length = upper[-1][0]
+    if len(aligned) == len(upper) and all(dist(a[1],b[1]) < EPS for a,b in zip(upper,aligned)):
+        return [(s,s/length if aligned is lower else 1-s/length) for s in (start,end)]
+    if len(upper) != 2 or len(lower) != 2:
+        return ()
+    x,y = upper[0][1]
+    dx,dy = (upper[1][1][0]-x)/length,(upper[1][1][1]-y)/length
+    projected = []
+    for _,(u,v) in lower:
+        if abs((u-x)*dy-(v-y)*dx) > EPS:
+            return ()
+        projected.append((u-x)*dx+(v-y)*dy)
+    lo,hi = max(start,min(projected)),min(end,max(projected))
+    if hi-lo <= EPS:
+        return ()
+    a,b = projected
+    return [(s,(s-a)/(b-a)) for s in (lo,hi)]
+
+
 def crossings(plan, profile, bridge, paths):
     """Report centerline overpasses under a bridge span, with unknowns for unresolved lower heights."""
     elevations = {}
@@ -319,15 +345,42 @@ def crossings(plan, profile, bridge, paths):
             if x0 <= right + EPS and left - EPS <= x1 and y0 <= top + EPS and bottom - EPS <= y1:
                 candidates[lower] = samples
     joints = joint_map(plan)
+    by_id = {p.id:p for p in plan.parts}
     results = []
     offset = 0.0
     for leg in profile.legs:
         upper = paths[leg]
-        for (s, a), (t, b) in zip(upper, upper[1:]):
-            if offset + t < bridge.station - EPS or offset + s > bridge.station + bridge.span + EPS:
+        for lower, samples in candidates.items():
+            if lower[0] == leg[0]:
                 continue
-            for lower, samples in candidates.items():
-                if lower[0] == leg[0]:
+            # Coincident passes have distinct identities. For the same sampled centerline
+            # the clearance is linear in station, so the minimum occurs at a clipped end.
+            clipped = (max(0., bridge.station-offset),
+                       min(upper[-1][0], bridge.station+bridge.span-offset))
+            if clipped[1] <= clipped[0]+EPS:
+                continue
+            overlap = _overlap(upper,samples,*clipped)
+            if overlap:
+                readings = []
+                for along,fraction in overlap:
+                    station = offset+along
+                    z = elevations.get(lower)
+                    lower_z = None if z is None else z[0]+fraction*(z[1]-z[0])
+                    railhead = profile.height(station,run)
+                    if lower_z is not None and lower_z > railhead+EPS:
+                        continue
+                    gap = None if lower_z is None or bridge.thickness is None else (
+                        railhead-bridge.bed-bridge.thickness-lower_z)
+                    readings.append((station,lower,lower_z,gap))
+                if readings:
+                    results.append(min(readings,key=lambda row: row[3] if row[3] is not None else 0.))
+                continue
+            x0,y0,x1,y1 = bounds(pt for _,pt in samples)
+            for (s, a), (t, b) in zip(upper, upper[1:]):
+                if t < clipped[0]-EPS or s > clipped[1]+EPS:
+                    continue
+                if (max(a[0],b[0]) < x0-EPS or min(a[0],b[0]) > x1+EPS or
+                        max(a[1],b[1]) < y0-EPS or min(a[1],b[1]) > y1+EPS):
                     continue
                 for (u, c), (v, d) in zip(samples, samples[1:]):
                     hit = _cross(a, b, c, d)
@@ -345,6 +398,14 @@ def crossings(plan, profile, bridge, paths):
                         and joints.get((leg[0], upper_end)) == (lower[0], lower_end)
                     ):
                         continue
+                    if (min(along, upper[-1][0] - along) < EPS and
+                            min(loc, samples[-1][0] - loc) < EPS):
+                        # Adjacent sampled arcs can touch at a tangent. Their chords meet
+                        # at a small angle even though the physical tracks do not cross.
+                        hi = leg[1] if along < EPS else leg[2]
+                        lo = lower[1] if loc < EPS else lower[2]
+                        if abs(remainder(by_id[leg[0]].headings[hi]-by_id[lower[0]].headings[lo],180)) < 1e-6:
+                            continue
                     if not bridge.station - EPS <= station <= bridge.station + bridge.span + EPS:
                         continue
                     if any(r[1] == lower and abs(r[0] - station) < EPS for r in results):
@@ -364,3 +425,25 @@ def crossings(plan, profile, bridge, paths):
                     results.append((station, lower, lower_z, gap))
         offset += upper[-1][0]
     return results
+
+
+def revolution(plan, profile, paths):
+    """Identify a co-tangent turn whose directed travel heading winds once around the board."""
+    parts = {p.id:p for p in plan.parts}
+    first,entry,_ = profile.legs[0]
+    last,_,exit_index = profile.legs[-1]
+    start = parts[first].headings[entry]+180
+    finish = parts[last].headings[exit_index]
+    if (dist(parts[first].connectors[entry],parts[last].connectors[exit_index]) > EPS
+            or abs(remainder(finish-start,360)) > 1e-6):
+        return False
+    previous = start
+    winding = 0.
+    for leg in profile.legs:
+        samples = paths[leg]
+        for (_,a),(_,b) in zip(samples,samples[1:]):
+            if a != b:
+                heading = degrees(atan2(b[1]-a[1],b[0]-a[0]))
+                winding += remainder(heading-previous,360)
+                previous = heading
+    return abs(abs(winding+remainder(finish-previous,360))-360) <= 1e-6

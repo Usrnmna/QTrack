@@ -267,6 +267,12 @@ class LayoutCanvas(QWidget):
         painter.setPen(_pen("#53766c", 2))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in self.plan.boundary]))
+        painter.setPen(_pen("#995c34",2))
+        brush = QColor("#f3e9db")
+        brush.setAlpha(145)
+        painter.setBrush(brush)
+        for opening in self.plan.openings:
+            painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in opening]))
         paths = elevation.directed_paths(self.plan) if self.plan.profiles else {}
         parts = {part.id: part for part in self.plan.parts}
         bridges = []

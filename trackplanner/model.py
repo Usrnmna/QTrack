@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .elevation import Profile
+    from .flex import Flex
 
 Point = tuple[float, float]
 
@@ -31,9 +32,13 @@ class Part:
     headings: tuple[float, ...]
     paths: tuple[RailPath, ...]
 
+    flex: "Flex | None" = None
+
     @classmethod
-    def place(cls, part_id, definition_id, center, degrees, definition):
+    def place(cls, part_id, definition_id, center, degrees, definition, flex=None):
         """Rotate catalog meters counterclockwise about the center, then translate."""
+        if flex is not None:
+            definition = flex.geometry(definition)
         theta = radians(degrees % 360)
         c, s = cos(theta), sin(theta)
 
@@ -48,7 +53,7 @@ class Part:
                    tuple(transform(rail) for rail in definition.rails),
                    tuple((degrees % 360 + h) % 360 for h in definition.headings),
                    tuple(RailPath(r.start, r.end, tuple((s, world(*pt)) for s, pt in r.samples))
-                         for r in definition.paths))
+                         for r in definition.paths), flex)
 
 
 @dataclass(frozen=True)
@@ -75,6 +80,8 @@ class Layout:
 
     libraries: tuple[str, ...] = ()
     profiles: tuple["Profile", ...] = ()
+
+    openings: tuple[tuple[Point, ...], ...] = ()
 
     def bounds(self):
         """Return the left, bottom, right and top extent for fitting the canvas."""

@@ -96,6 +96,8 @@ The development checkout implements placement, group copy and paste, personal st
 - **Flex and gap closure.** Save and reopen one flex segment with known length and end tangents. A sectional gap preview can use existing geometry. Flex-assisted closure follows the flex check.
 - **Integration.** Combine a board opening, flex curve and stacked route in one plan after the individual checks pass. Verify end tangents, rise per turn and overhead clearance after reopening. Confirm that an impossible connection leaves the original layout usable.
 
+The development checkout implements these construction tools. [Workshop and combined native example](docs/construction-workshop.md) · [Geometry fixtures](tests/test_buildable.py) · [Qt and cross-catalog restart checks](tests/test_construction_desktop.py)
+
 ### Milestone 4. Check a layout against the trains that will use it
 
 **High.** Check rolling stock against sidings, curves and structures, preview repairs, and try a shunting move in 2D. [Plan checks](docs/future-goals.md#plan-checks) · [Operations](docs/future-goals.md#operations-and-visualization)

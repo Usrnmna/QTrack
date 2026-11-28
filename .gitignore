@@ -19,6 +19,7 @@ htmlcov/
 !/tests/fixtures/atlas-pair.trackapp
 !/tests/fixtures/mixed-junction.trackapp
 !/docs/examples/garden-overpass.trackplan
+!/docs/examples/helix-board.trackplan
 *.db
 *.sqlite
 *.sqlite3

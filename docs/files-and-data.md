@@ -147,4 +147,19 @@ The library keeps the original input in `plans.source`. Working revisions and co
 
 ## Native elevation snapshots
 
-A height-bearing native library revision or `.trackplan` copy contains `nativeVersion: 1`, a `layout` object with the ordinary 2D version 3 records, and a `profiles` array. Each named profile retains ordered `[part ID, entry connector, exit connector]` legs, start/end railhead elevations and route-relative structures in meters. JSON null records an unavailable optional measurement. Import resolves every leg and checks connectivity, shared heights and structural bounds before replacing the view. Existing flat plans keep their v3 representation. Explicit 2D export omits the native fields. [Workflow and example](elevation-workshop.md) · [Profile decoder](../trackplanner/elevation.py) · [Native and flat serialization](../trackplanner/editing.py)
+A sectional elevation plan without board openings saved as a native library revision or `.trackplan` copy contains `nativeVersion: 1`, a `layout` object with the ordinary 2D version 3 records, and a `profiles` array. Each named profile retains ordered `[part ID, entry connector, exit connector]` legs, start/end railhead elevations and route-relative structures in meters. JSON null records an unavailable optional measurement. Import resolves every leg and checks connectivity, shared heights and structural bounds before replacing the view. Existing flat plans keep their v3 representation. Explicit 2D export omits the native fields. [Workflow and example](elevation-workshop.md) · [Profile decoder](../trackplanner/elevation.py) · [Native and flat serialization](../trackplanner/editing.py)
+
+
+### Native construction records
+
+A plan with board openings or flex uses `nativeVersion: 2`. It retains the `layout` and `profiles` fields and adds two arrays. Each entry in `openings` is a closed inner contour in world meters. The last vertex connects to the first. The importer validates each contour and its containment in the outer board.
+
+Each `flex` row is `[part ID, shape, dimensions]`. Its matching placement in `layout.parts` supplies the origin, rotation and catalog reference for track system, gauge and width. The shape supplies the actual geometry and material length. Connector 0 starts the centerline and connector 1 ends it.
+
+| Shape | Local dimensions |
+| --- | --- |
+| `straight` | Length in meters along +X |
+| `arc` | Centerline radius in meters and signed sweep in degrees, starting along +X |
+| `freehand` | Six meter values giving the first control point, second control point and end of a cubic Bézier relative to its start |
+
+Helix turns use ordinary indexed joints between distinct arc instances. The upper deck dimensions travel with their route profile. The library and native copy preserve the whole design. V3 export rejects openings and flex before writing the destination. [Construction example](examples/helix-board.trackplan) · [Editing and exchange](construction-workshop.md)

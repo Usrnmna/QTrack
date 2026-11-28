@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
 )
 
 from .canvas import LayoutCanvas
+from .construction_panel import BoardDialog, FlexDialog, GapDialog
 from .catalog import active_catalog
 from .catalog_browser import CatalogBrowser, ROLE
 from .editing import Editor, EditFailure, JointAlignmentError, empty_layout, quantities, serialize, write_atomic
@@ -25,7 +26,7 @@ from .editor_panel import EditorPanel
 from .profile_panel import ElevationPanel, MeasureDialog
 from .importer import ImportFailure, parse_plan, read_export
 from .library import LibraryFailure, PlanLibrary
-from .units import UNIT_NAMES
+from .units import UNIT_NAMES, length_text
 
 
 class MainWindow(QMainWindow):
@@ -416,6 +417,10 @@ class MainWindow(QMainWindow):
         self.preferences_action = action(edit, "Preferences…", self.preferences)
         self.group_copy_action = action(edit, "Copy track sections…", self.copy_sections, QKeySequence.StandardKey.Copy)
         self.paste_action = action(edit, "Paste track sections…", self.paste_sections, QKeySequence.StandardKey.Paste)
+        self.board_action = action(edit, "Shape board…", lambda: self.construction(BoardDialog))
+        self.flex_action = action(edit, "Draw flex track…", lambda: self.construction(FlexDialog))
+        self.reshape_action = action(edit, "Edit selected flex…", self.reshape_flex)
+        self.gap_action = action(edit, "Close track gap…", lambda: self.construction(GapDialog))
         self.inventory_action = action(view, "Personal track inventory…", self.inventory)
         self.undo_action = action(edit, "Undo", lambda: self.command(self.editor.undo),
                                   QKeySequence.StandardKey.Undo)
@@ -488,7 +493,7 @@ class MainWindow(QMainWindow):
         items = QListWidget()
         layout.addWidget(items)
         for part in self.canvas.plan.parts:
-            item = QListWidgetItem(f"{part.id} · {part.definition_id}",items)
+            item = QListWidgetItem(f"{part.id} · {'Flex track' if part.flex else part.definition_id}",items)
             item.setData(ROLE,str(part.id))
             item.setCheckState(Qt.CheckState.Checked if part.id == self.canvas.selected else Qt.CheckState.Unchecked)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
@@ -559,10 +564,22 @@ class MainWindow(QMainWindow):
         track = self.browser.definitions[part.definition_id]
         joined = any(e.part_id == key and e.point == part.connectors[index]
                      for joint in self.canvas.plan.joints for e in (joint.a, joint.b))
-        description = f"{track.name} {key} · Connector {index}" + (" is joined." if joined else "")
+        description = f"{'Flex track' if part.flex else track.name} {key} · Connector {index}" + (" is joined." if joined else "")
         self.canvas.selected, self.canvas.selected_connector = key, index
         self.browser.set_context(track.system, description, not joined, False)
         self.canvas.update()
+
+    def construction(self, dialog, *args):
+        """Open a modal preview tied to the current editable snapshot."""
+        if self.editor:
+            form = dialog(self,*args)
+            form.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+            form.open()
+
+    def reshape_flex(self):
+        key = self.panel.selected_id()
+        if self.editor and key is not None and self.editor.part(key).flex:
+            self.construction(FlexDialog,self.editor.part(key))
 
     def _actions(self):
         """Reflect library ownership, edit history and dirty state in the available commands."""
@@ -578,6 +595,10 @@ class MainWindow(QMainWindow):
         self.save_action.setEnabled(ed is not None and ed.dirty)
         self.undo_action.setEnabled(ed is not None and ed.can_undo)
         self.redo_action.setEnabled(ed is not None and ed.can_redo)
+        for action in (self.board_action,self.flex_action,self.gap_action):
+            action.setEnabled(ed is not None)
+        key = self.panel.selected_id()
+        self.reshape_action.setEnabled(bool(ed and key is not None and ed.part(key).flex))
         self.native_action.setEnabled(ed is not None)
         self.export_action.setEnabled(ed is not None)
         self.export_action.setText("Export 2D .trackapp as…" if ed and ed.plan.profiles else "Export .trackapp as…")
@@ -598,6 +619,14 @@ class MainWindow(QMainWindow):
             row.setData(0, ROLE, key)
             row.setToolTip(0, f"{track.system.series} · {track.number}")
             row.setIcon(0, self.browser.icons[key])
+        material = {}
+        for p in plan.parts:
+            if p.flex:
+                system = p.definition_id.split(".")[0]
+                material[system] = material.get(system,0.) + p.paths[0].samples[-1][0]
+        for system,length in sorted(material.items()):
+            unit = self.units.currentData()
+            QTreeWidgetItem(self.bill,[f"Flex track · {system}", f"{length_text(length,unit)} {unit}"])
         QTreeWidgetItem(self.bill, ["Total", str(len(plan.parts))])
         count = len(plan.joints)
         self.summary.setText(f"{len(plan.parts)} parts · {count} joint{'s' if count != 1 else ''}")
@@ -753,6 +782,9 @@ class MainWindow(QMainWindow):
 
     def choose_export(self):
         """Request explicit 2D exchange when a native layout contains elevations or structures."""
+        if self.editor.plan.openings or any(p.flex for p in self.editor.plan.parts):
+            self.statusBar().showMessage("Board openings and flex track require Save native copy as… (.trackplan).")
+            return
         if self.editor.plan.profiles:
             self._clear_joint_error()
             answer = QMessageBox.question(self,"Export 2D track plan",

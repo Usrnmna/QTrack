@@ -9,8 +9,9 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from . import elevation
+from . import board, elevation
 from .catalog import load_catalog
+from .flex import Flex
 from .importer import MAX_BYTES, MAX_METERS
 from .model import Endpoint, Joint, Layout, Part
 
@@ -68,7 +69,7 @@ def empty_layout(library="n-atlas-c80"):
 
 def quantities(plan):
     """Count placed tracks by full definition ID across the plan's libraries."""
-    return Counter(p.definition_id for p in plan.parts)
+    return Counter(p.definition_id for p in plan.parts if p.flex is None)
 
 
 def _alignment_delta(parts, a, b):
@@ -101,7 +102,13 @@ def serialize(plan, *, flat=False, limits=JointLimits()):
         parts=[[p.id, p.definition_id, *p.center, p.degrees] for p in plan.parts],
         connections=[[j.a.part_id, j.a.index, j.b.part_id, j.b.index] for j in plan.joints],
     )
-    if plan.profiles and not flat:
+    shapes = [[p.id, p.flex.kind, p.flex.values] for p in plan.parts if p.flex]
+    if plan.openings or shapes:
+        if flat:
+            raise EditFailure("Board openings and flex track require a native .trackplan file.")
+        record = dict(nativeVersion=2, layout=record, profiles=elevation.encode(plan),
+                      openings=plan.openings, flex=shapes)
+    elif plan.profiles and not flat:
         record = dict(nativeVersion=1, layout=record, profiles=elevation.encode(plan))
     raw = (json.dumps(record, separators=(",", ":"), allow_nan=False) + "\n").encode()
     if len(raw) > MAX_BYTES:
@@ -135,20 +142,6 @@ def _rotate(pt, degrees):
     c, s = math.cos(theta), math.sin(theta)
     x, y = pt
     return x * c - y * s, x * s + y * c
-
-
-def _turn(a, b, c):
-    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-
-
-def _intersects(a, b, c, d):
-    """Check closed segments, including non-adjacent vertices touching an edge."""
-    for axis in (0, 1):
-        if max(min(a[axis], b[axis]), min(c[axis], d[axis])) > min(
-            max(a[axis], b[axis]), max(c[axis], d[axis])
-        ):
-            return False
-    return _turn(a, b, c) * _turn(a, b, d) <= 0 and _turn(c, d, a) * _turn(c, d, b) <= 0
 
 
 @dataclass(frozen=True)
@@ -225,12 +218,38 @@ class Editor:
         self._commit(plan)
         return part.id
 
-    def _with_part(self, definition, center, angle):
+    def place_flex(self, definition, center, angle, flex):
+        """Place a shaped section using the selected catalog system for gauge and compatibility."""
+        plan, part = self._with_part(definition, center, angle, flex)
+        self._commit(plan)
+        return part.id
+
+    def edit_flex(self, key, flex):
+        """Reshape an instance, preserving indexed joints only if their connected ends stay put."""
+        old = self.part(key)
+        if old.flex is None:
+            raise EditFailure("Select a flex section.")
+        try:
+            new = Part.place(key, old.definition_id, old.center, old.degrees,
+                             self.definitions[old.definition_id], flex)
+        except ValueError as exc:
+            raise EditFailure(str(exc)) from exc
+        for part_id,i in self.occupied():
+            if key == part_id and (new.connectors[i] != old.connectors[i] or
+                    abs(math.remainder(new.headings[i]-old.headings[i],360)) > HEADING_LIMIT_DEG):
+                raise EditFailure("Disconnect the moving flex end before changing its shape.")
+        self._commit(replace(self.plan, parts=tuple(new if p.id == key else p for p in self.plan.parts)))
+        return key
+
+    def _with_part(self, definition, center, angle, flex=None):
         """Build a placement snapshot so attachment can commit the part and joint together."""
         if definition not in self.definitions or not math.isfinite(angle):
             raise EditFailure("Choose a packaged definition and a finite rotation.")
         key = max((p.id for p in self.plan.parts), default=0) + 1
-        part = Part.place(key, definition, _point(center), angle, self.definitions[definition])
+        try:
+            part = Part.place(key, definition, _point(center), angle, self.definitions[definition], flex)
+        except ValueError as exc:
+            raise EditFailure(str(exc)) from exc
         # On a new, unsaved empty board the first placement determines the exchange scale.
         prior = self.plan.libraries if self.plan.parts or self.saved is not None else ()
         libraries = tuple(dict.fromkeys((*prior, definition.split(".")[0])))
@@ -267,7 +286,7 @@ class Editor:
         for key, p in enumerate(group.parts, last + 1):
             center = _point((p.center[0] + dx, p.center[1] + dy))
             copies[p.id] = Part.place(key, p.definition_id, center, p.degrees,
-                                      self.definitions[p.definition_id])
+                                      self.definitions[p.definition_id], p.flex)
 
         def end(ref):
             part = copies[ref.part_id]
@@ -304,19 +323,27 @@ class Editor:
 
     def set_boundary(self, vertices):
         """Replace the board with an ordered simple polygon as a single undoable action."""
-        pts = tuple(_point(pt) for pt in vertices)
-        if len(pts) < 3 or len(set(pts)) != len(pts):
-            raise EditFailure("Enter at least three vertices without repeating a corner.")
-        edges = list(zip(pts, (*pts[1:], pts[0])))
-        if not sum(_turn(pts[0], a, b) for a, b in edges):
-            raise EditFailure("The boundary must enclose an area.")
-        for i, (a, b) in enumerate(edges):
-            for j in range(i + 2, len(edges)):
-                if (i or j != len(edges) - 1) and _intersects(a, b, *edges[j]):
-                    raise EditFailure(
-                        "Boundary edges cross or touch. Enter corners in perimeter order."
-                    )
-        self._commit(replace(self.plan, boundary=pts))
+        self.set_board(vertices, self.plan.openings)
+
+    def set_board(self, vertices, openings):
+        """Commit the entire board only after validating every contour together."""
+        outer = tuple(tuple(p) for p in vertices)
+        holes = tuple(tuple(tuple(p) for p in ring) for ring in openings)
+        try:
+            board.validate(outer, holes)
+        except ValueError as exc:
+            raise EditFailure(str(exc)) from exc
+        self._commit(replace(self.plan, boundary=outer, openings=holes))
+
+    def draft(self):
+        """Start an independent command history with the same first-placement library semantics."""
+        return Editor(self.plan, saved=self.saved is not None)
+
+    def apply_proposal(self, original, proposal):
+        """Publish a validated preview only while the layout still matches its source snapshot."""
+        if original is not self.plan:
+            raise EditFailure("The layout changed. Create a new preview.")
+        self._commit(proposal)
 
     def _component(self, key):
         """Follow saved endpoint identities to find the rigid group containing key."""
@@ -342,7 +369,7 @@ class Editor:
                 center = _point((dest[0] + dx, dest[1] + dy))
                 angle = (p.degrees % 360 + delta) % 360 if delta else p.degrees
                 p = Part.place(
-                    p.id, p.definition_id, center, angle, self.definitions[p.definition_id]
+                    p.id, p.definition_id, center, angle, self.definitions[p.definition_id], p.flex
                 )
             moved[p.id] = p
 
@@ -451,6 +478,45 @@ class Editor:
         if math.dist(a.point, b.point) > GAP_LIMIT_M:
             raise EditFailure("Cannot align these endpoints at this coordinate precision.")
         self._commit(replace(plan, joints=(*plan.joints, Joint(a, b))))
+
+    def join_aligned(self, first, second):
+        """Record a joint between already aligned free ends without moving either group."""
+        a, b = self._end(first), self._end(second)
+        parts = {p.id:p for p in self.plan.parts}
+        if (a.part_id == b.part_id or first in self.occupied() or second in self.occupied()
+                or not self.definitions[parts[a.part_id].definition_id].system.compatible(
+                    self.definitions[parts[b.part_id].definition_id].system)
+                or math.dist(a.point,b.point) > GAP_LIMIT_M
+                or abs(_alignment_delta(parts,a,b)) > HEADING_LIMIT_DEG):
+            raise EditFailure("The selected free ends must be compatible and precisely aligned.")
+        self._commit(replace(self.plan, joints=(*self.plan.joints,Joint(a,b))))
+
+    def helix(self, definition, start, radius, turns, start_z, rise, thickness, envelope):
+        """Build four quarter-circle flex sections per pass, joining successive indexed ends."""
+        if type(turns) is not int or not 2 <= turns <= 12 or not math.isfinite(rise) or not rise:
+            raise EditFailure("Choose 2–12 turns and a nonzero rise per revolution.")
+        if definition not in self.definitions:
+            raise EditFailure("Choose a track system.")
+        draft = self.draft()
+        profiles = list(self.plan.profiles)
+        previous = None
+        run = math.tau*radius
+        for i in range(turns):
+            legs = []
+            for j,(dx,dy) in enumerate(((0,0),(1,1),(0,2),(-1,1))):
+                point = start[0]+radius*dx, start[1]+radius*dy
+                key = draft.place_flex(definition, point, 90*j, Flex("arc",(radius,90)))
+                if previous is not None:
+                    draft.join_aligned((previous,1),(key,0))
+                legs.append((key,0,1))
+                previous = key
+            upper = i > 0 if rise > 0 else i < turns-1
+            deck = elevation.Structure("Bridge",0,run,self.definitions[definition].system.width_m,
+                                       thickness=thickness,envelope=envelope)
+            profiles.append(elevation.Profile(f"Helix {legs[0][0]} · turn {i+1}", tuple(legs),
+                            start_z+i*rise,start_z+(i+1)*rise,(deck,) if upper else ()))
+        self._commit(replace(draft.plan,profiles=tuple(profiles)))
+        return previous
 
     def disconnect(self, ref):
         """Release precisely the joint incident to the selected endpoint, retaining all poses."""

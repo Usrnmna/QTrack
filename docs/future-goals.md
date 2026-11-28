@@ -34,7 +34,7 @@ Candidate catalog additions include TT, additional Z track, Gauge 1, and wooden 
 
 ## Boards and elevations
 
-QTrack edits one polygonal boundary. Its profiles already measure rise over true route length and retain route-relative risers, piers, platforms and bridges. Bridge checks use transverse crossings and report unknown dimensions explicitly. These capabilities supply starting measurements for more extensive construction tools. [Boundary editor](../trackplanner/editing.py) · [Current elevation and clearance scope](elevation-workshop.md)
+The development checkout edits one polygonal outer board and closed inner openings. The board preview can follow trackbed margins and its control points remain editable. Flex geometry, bounded gap closure and helix design are available in the [construction workshop](construction-workshop.md). Its profiles measure rise over true route length and retain route-relative risers, piers, platforms and bridges. Bridge checks cover transverse crossings and coincident passes and report unknown dimensions explicitly. These capabilities supply starting measurements for more extensive construction tools. [Boundary editor](../trackplanner/editing.py) · [Current elevation and clearance scope](elevation-workshop.md)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |

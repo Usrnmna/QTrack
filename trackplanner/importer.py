@@ -4,8 +4,9 @@ import json
 import math
 from pathlib import Path
 
-from . import elevation
+from . import board, elevation
 from .catalog import load_catalog
+from .flex import Flex
 from .model import Endpoint, Joint, Layout, Part
 
 MAX_BYTES = 8 * 1024 * 1024
@@ -107,10 +108,23 @@ def parse_plan(raw: bytes) -> Layout:
     if not isinstance(data, dict):
         raise ImportFailure("Expected a JSON object containing a version 3 plan.")
     native = "nativeVersion" in data
+    openings = ()
+    shapes = {}
     if native:
-        if (type(data["nativeVersion"]) is not int or data["nativeVersion"] != 1
+        if (type(data["nativeVersion"]) is not int or data["nativeVersion"] not in (1, 2)
                 or not isinstance(data.get("layout"), dict) or "profiles" not in data):
             raise ImportFailure("Unsupported or incomplete native elevation plan.")
+        if data["nativeVersion"] == 2:
+            for row in _array(data.get("flex"), "flex"):
+                key, kind, values = _array(row, "flex section", 3)
+                if type(key) is not int or key in shapes or not isinstance(kind, str):
+                    raise ImportFailure("Invalid or duplicate flex identity.")
+                try:
+                    shapes[key] = Flex(kind, tuple(_array(values, "flex dimensions")))
+                except (TypeError, ValueError, OverflowError) as exc:
+                    raise ImportFailure(str(exc)) from exc
+            openings = tuple(tuple(_point(pt, "opening") for pt in _array(ring, "opening"))
+                             for ring in _array(data.get("openings"), "openings"))
         records = data["profiles"]
         data = data["layout"]
     version = data.get("version")
@@ -142,14 +156,21 @@ def parse_plan(raw: bytes) -> Layout:
             raise ImportFailure(f"{field}: duplicate part ID {key}.")
         if not isinstance(definition, str) or definition not in definitions:
             raise ImportFailure(f"{field}: no definition {definition!r} in declared local libraries.")
-        parts[key] = Part.place(key, definition, _point([x, y], field),
-                                _number(angle, field), definitions[definition])
+        try:
+            parts[key] = Part.place(key, definition, _point([x, y], field),
+                                    _number(angle, field), definitions[definition], shapes.pop(key, None))
+        except (ValueError, OverflowError) as exc:
+            raise ImportFailure(f"{field}: {exc}") from exc
+    if shapes:
+        raise ImportFailure("A flex section references a missing part.")
     joints = _joints(_array(data.get("connections"), "connections"), parts, definitions)
     plan = Layout(boundary, tuple(parts.values()), joints, tuple(data["libraries"]))
     if native:
         try:
-            plan = replace(plan, profiles=elevation.decode(records))
+            if openings:
+                board.validate(boundary, openings)
+            plan = replace(plan, profiles=elevation.decode(records), openings=openings)
             elevation.validate(plan)
         except (TypeError, KeyError, ValueError, OverflowError) as exc:
-            raise ImportFailure(f"Invalid elevation profile: {exc}") from exc
+            raise ImportFailure(f"Invalid native plan: {exc}") from exc
     return plan

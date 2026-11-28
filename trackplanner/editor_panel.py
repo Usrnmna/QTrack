@@ -21,6 +21,13 @@ from .length_input import AngleInput, LengthInput
 from .units import length_text, parse_length
 
 
+def placed_label(part, definitions, unit):
+    """Describe the actual installed shape using its true material length for flex."""
+    if part.flex:
+        return f"Flex · {length_text(part.paths[0].samples[-1][0],unit)} {unit}"
+    return definitions[part.definition_id].label(unit)
+
+
 class EditorPanel(QDockWidget):
     """Choose catalog tracks, exact poses and indexed joints, keeping stable IDs as item data."""
 
@@ -105,7 +112,7 @@ class EditorPanel(QDockWidget):
         if ed:
             for i in range(1, self.parts.count()):
                 part = ed.part(int(self.parts.itemData(i)))
-                self.parts.setItemText(i, f"{part.id} · {ed.definitions[part.definition_id].label(unit)}")
+                self.parts.setItemText(i, f"{part.id} · {placed_label(part,ed.definitions,unit)}")
             self._targets()
 
     @staticmethod
@@ -133,7 +140,7 @@ class EditorPanel(QDockWidget):
         self.parts.clear()
         self.parts.addItem("No track selected", None)
         for p in ed.plan.parts:
-            self.parts.addItem(f"{p.id} · {ed.definitions[p.definition_id].label(self.window.browser.unit)}", str(p.id))
+            self.parts.addItem(f"{p.id} · {placed_label(p,ed.definitions,self.window.browser.unit)}", str(p.id))
         index = self.parts.findData(str(selected)) if selected is not None else -1
         self.parts.setCurrentIndex(index if index >= 0 else (self.parts.count()-1 if selected is not None else 0))
         self.parts.blockSignals(False)
@@ -152,6 +159,7 @@ class EditorPanel(QDockWidget):
         self.window.canvas.update()
         self.moving.blockSignals(True)
         self.moving.clear()
+        self.window.reshape_action.setEnabled(bool(ed and key is not None and ed.part(key).flex))
         self.pose.setEnabled(key is not None)
         if ed and key is not None:
             p = ed.part(key)
@@ -178,11 +186,11 @@ class EditorPanel(QDockWidget):
             selected = ed.definitions[ed.part(key).definition_id]
             system = selected.system
             occupied = (key, index) in ed.occupied()
-            description = f"{selected.name} {key} · Connector {index}"
+            description = f"{'Flex track' if ed.part(key).flex else selected.name} {key} · Connector {index}"
             if occupied:
                 description += " is joined. Choose a free connector to add track."
             for part, target in ed.join_targets((key, index)):
-                name = ed.definitions[part.definition_id].label(window.browser.unit)
+                name = placed_label(part,ed.definitions,window.browser.unit)
                 self.fixed.addItem(f"{part.id} · {name} [{target}]", (str(part.id), target))
         if old_fixed is not None:
             self.fixed.setCurrentIndex(next((i for i in range(self.fixed.count())

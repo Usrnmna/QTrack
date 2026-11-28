@@ -59,8 +59,8 @@ Choose **Open…** (Ctrl+O) for read-only inspection or **Import to library…**
 
 1. Choose **File → New layout…** to start a board. For an inspected file, choose **File → Create editable local copy**. For a reopened library entry, choose **Edit → Edit library plan**.
 2. Choose a catalog definition, click **Place on canvas…**, then click its center. Click a track to see its connector indices. Drag it or enter X, Y and rotation and click **Apply pose**. Its connected group moves with it.
-3. Select the moving connector and the fixed part and connector, then click **Snap and join**. **Disconnect** releases the selected connector. **Edit boundary…** accepts one ordered meter pair per line. **View → Parts list** shows required, owned and missing counts by definition and the total number placed.
-4. Use **Edit → Undo** or **Redo** for a complete gesture. A title asterisk marks unsaved changes. **File → Save to library** commits them. **File → Export .trackapp as…** writes a separate file. **File → Recover original to file…** retrieves the exact original import, or the first save of a newly created layout.
+3. Select the moving connector and the fixed part and connector, then click **Snap and join**. **Disconnect** releases the selected connector. **Edit boundary…** accepts one ordered coordinate pair per line in the selected unit. **View → Parts list** shows required, owned and missing counts by definition and the total number placed.
+4. Use **Edit → Undo** or **Redo** for a complete gesture. A title asterisk marks unsaved changes. **File → Save to library** commits them. **File → Save native copy as…** writes a portable plan. **Export .trackapp as…** exchanges sectional layouts with v3 readers. **File → Recover original to file…** retrieves the exact original import, or the first save of a newly created layout.
 
 In the development checkout, **View → Measure track…** measures a route in an open or editable layout. Choose the first part and its direction, then **Add section**. At a turnout, choose the exit for the route. **Along track** follows the rail centerline. **Straight-line** measures between the same two endpoints. **Remove last** backs up one section. Closing the dialog discards the measurement draft.
 
@@ -69,6 +69,10 @@ If a recorded joint blocks a library save or export, **Locate joint** frames the
 **Edit → Preferences… → Layout** sets the maximum joint gap in millimeters or inches and the maximum heading error in degrees. The defaults are **0.0001 mm** (about **0.000003937 in**) and **0.000001°**. A recorded joint blocks Save or Export only when a measured discrepancy exceeds its limit. Matching the limit passes that check. Changing the display unit preserves the physical gap setting. **Restore default joint limits** restores both thresholds.
 
 ![Layout Preferences showing independent joint gap and heading limits and the gap unit selector](docs/images/joint-limits.png)
+
+### Design a board and route
+
+In the development checkout, **Edit → Shape board…** fits a board around the trackbeds and adds measured openings. **Draw flex track…** creates a straight, circular arc or freehand section. **Close track gap…** previews an indexed connection using sectional pieces or flex. In **View → Elevation workshop**, use **Design helix…** to lay out repeated turns and check the clearance between decks. Save these designs to the library or a native `.trackplan` file. [Construction controls and measurements](docs/construction-workshop.md) · [Two-turn helix with a board opening](docs/examples/helix-board.trackplan)
 
 ### Copy connected track
 
