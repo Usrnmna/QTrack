@@ -49,7 +49,8 @@ QTrack validates saved joints and profile continuity and calculates selected bri
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| Findings on the plan, refreshed after editing | Medium | Associate each finding with stable part or joint IDs, a measured value, limit and canvas marker. Group duplicates and retain ignored findings only while their cause applies. Start with joint gaps and heading errors using existing endpoints. |
+| Select a joint error after a blocked save or export | Medium | Include both part IDs and connector indices in the alignment error returned by the serializer. Connect the error in both workflows to the same canvas action. [Milestone 1 joint inspection](#milestone-1-joint-inspection) |
+| Findings from broader plan checks | Medium | Associate each finding with the affected parts, a measured value, a limit and a canvas marker. Group duplicates and retain ignored findings only while their cause applies. |
 | Basic and precision geometry checks | Medium for sectional geometry, High with flex and scenery | Compare footprint to board edge, detect duplicate sections, unjoined coincident ends and missing system transitions. Use signed curvature for S-curves and flex radius, and add accessory-specific checks for backdrop and turntable placement. |
 | Train-specific radius, usable length and operational checks | High | Store train length and minimum radius. Walk valid routes through stations and sidings, identifying runarounds, short reversing tails, missing staging or uncouplers, turnout orientation and reversing loops. Keep scale defaults available for plans without a roster. |
 | Height, structure and swept-clearance checks | High | Sample actual route heights and curve overhang, intersect envelopes with neighboring tracks, bridges, portals and motor footprints above and below the board. Use rolling-stock and structure dimensions for grade transitions, pier fit and clearances. Report unknown inputs. |
@@ -57,16 +58,16 @@ QTrack validates saved joints and profile continuity and calculates selected bri
 
 ### Milestone 1 joint inspection
 
-A **suspect joint** is a pair of track connectors that the plan explicitly records as joined and that fails either of QTrack’s existing 2D alignment checks for saving. An imported plan can retain such a connection. An open end, such as the end of a siding, has no recorded partner and is outside this check. [Joint import](../trackplanner/importer.py) · [Save checks](../trackplanner/editing.py)
+When **Save to library** or an export of the current layout fails an existing alignment check, the error would identify the recorded joint that blocked the operation. An imported plan can retain a misaligned connection. An intentionally open siding end has no recorded partner and is outside this check. [Joint import](../trackplanner/importer.py) · [Alignment checks](../trackplanner/editing.py) · [Library save](../trackplanner/library.py) · [Desktop export](../trackplanner/desktop.py)
 
 | Check | When to flag the recorded joint |
 | --- | --- |
 | Position | The straight-line distance between the two connector positions in plan view exceeds 0.0001 mm (0.0000001 m). This includes a sideways offset. |
 | Direction | The two outward track directions at the joint differ from the expected 180° opposition by more than 0.000001°. The ends can occupy the same point and still fail this check. |
 
-These limits describe numerical alignment in the digital plan. **Locating** a finding means selecting it to bring both connectors into view and highlight them on the layout. The finding identifies each part and connector, shows the measured gap in millimetres and angular error in degrees, and identifies which limit each failed measurement exceeds. A joint that fails both checks produces one finding.
+Selecting the error would bring both track ends into view and highlight them, even when they occupy the same point. The error would identify each part and connector and show which limit was exceeded, with the measured gap in millimetres or angular error in degrees. If both checks fail, the same error would show both measurements. Normal editing would skip routine joint scans. Retrying the save or export after a repair would validate the current layout.
 
-For acceptance, use a recorded joint with a 2 mm gap and correct headings, and another with coincident ends and a 1° heading error. Each selection should reveal its own connector pair and measured error. An aligned joint and an intentionally open siding end should produce no finding. After disconnecting and correctly reconnecting a flagged pair, its finding should clear.
+For acceptance, import one layout with a 2 mm joint gap and another with coincident ends and a 1° heading error. Edit an unrelated part and verify that neither layout triggers a joint scan. Attempt a library save on the first layout and an export on the second. Each operation should fail with a selectable error that highlights the correct connector pair and reports the measured discrepancy. Disconnect and correctly reconnect each pair, then verify that retrying the original operation succeeds.
 
 ## Parts inventory
 
