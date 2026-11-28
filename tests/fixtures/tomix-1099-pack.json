@@ -1,0 +1,11 @@
+{
+  "supplier": "TOMYTEC (TOMIX manufacturer list)",
+  "article": "1099",
+  "consulted": "2026-11-28",
+  "currency": "JPY",
+  "source": "https://www.tomytec.co.jp/support/faq.html",
+  "contents": [
+    {"id": "n-tomix-finetrack.1099A", "length_mm": 18.5, "pieces": 2},
+    {"id": "n-tomix-finetrack.1099B", "length_mm": 33, "pieces": 2}
+  ]
+}

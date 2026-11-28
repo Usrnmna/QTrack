@@ -25,6 +25,9 @@ class TrackSystem:
     power_system: str
     connector_profile: str | None = None
 
+    brand_id: str = ""
+    brand: str = ""
+
     def __post_init__(self):
         """Reject unclassified rails or power before a system can supply any joint targets."""
         if self.rail_count not in (2, 3) or self.power_system not in ("AC", "DC"):
@@ -325,7 +328,8 @@ def resolve_catalog(directory, disable=False):
         libraries = {}
         for lib, spec in data["libraries"].items():
             system = TrackSystem(spec["scale"], spec["series"], spec["gauge_m"],
-                                 spec["rail_count"], spec["width_m"], spec["power_system"], spec.get("connector_profile"))
+                                 spec["rail_count"], spec["width_m"], spec["power_system"], spec.get("connector_profile"),
+                                 spec["brand_id"], spec["brand"])
             libraries[lib] = {f"{lib}.{key}": _definition(item, system)
                               for key, item in spec["parts"].items()}
         return libraries

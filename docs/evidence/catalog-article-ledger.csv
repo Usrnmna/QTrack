@@ -1352,3 +1352,5 @@ lgb-g/10320,10320,straight,false,held: terminating routes,,https://www.lgb.com/p
 lgb-g/10520,10520,straight,false,held: pack or host track,,https://www.gbdb.info/data/weitere_dokumente/LGB/Kat_2000e.pdf,Manual uncoupler attaches to existing track. Establish whether the sale includes rails.
 lgb-g/10560,10560,straight,false,existing article,g-lgb.10560,,
 lgb-g/13100,13100,crossing,false,held: crossing geometry,,https://www.lgb.com/products/details/article/13100,Manufacturer gives 150 × 185 mm and 90°. Verify the intersection distances to the four rail ends.
+tomix-fine-track/1047,1047,straight,true,manufacturer qualified,n-tomix-finetrack.1047,https://www.tomytec.co.jp/tomix/products/n/1047.html,Single-track slab straight 140 mm. Indexed ends +X and -X at half length; one through route.
+tomix-fine-track/1048,1048,straight,true,manufacturer qualified,n-tomix-finetrack.1048,https://www.tomytec.co.jp/tomix/products/n/1048.html,Single-track slab straight 280 mm. Indexed ends +X and -X at half length; one through route.

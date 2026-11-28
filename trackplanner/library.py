@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import sqlite3
 
-from .editing import serialize
+from .editing import quantities, serialize
 from .importer import MAX_BYTES, parse_plan, read_export
 
 
@@ -48,6 +48,8 @@ class PlanLibrary:
                     id INTEGER PRIMARY KEY REFERENCES plans(id), content BLOB NOT NULL)""")
                 db.execute("""CREATE TABLE IF NOT EXISTS origins (
                     id INTEGER PRIMARY KEY REFERENCES plans(id), path TEXT)""")
+                db.execute("""CREATE TABLE IF NOT EXISTS stock (
+                    definition TEXT PRIMARY KEY, pieces INTEGER NOT NULL CHECK(pieces >= 0))""")
                 yield db
         except (OSError, sqlite3.Error) as exc:
             raise LibraryFailure(f"Cannot access {self.path}: {exc}") from exc
@@ -59,6 +61,30 @@ class PlanLibrary:
         with self._transaction() as db:
             return [Entry(*row) for row in db.execute(
                 "SELECT id, name, parts FROM plans ORDER BY name COLLATE NOCASE, id")]
+
+    def stock(self):
+        """Read shared piece counts without creating a file for a new profile."""
+        if not self.path.exists():
+            return {}
+        with self._transaction() as db:
+            return dict(db.execute("SELECT definition, pieces FROM stock"))
+
+    def set_stock(self, key, pieces):
+        """Change one qualified article count without overwriting other stock or plan revisions."""
+        if type(pieces) is not int or not 0 <= pieces <= 2**31 - 1:
+            raise LibraryFailure("Enter a whole quantity between 0 and 2147483647.")
+        with self._transaction() as db:
+            if pieces:
+                db.execute("INSERT INTO stock VALUES(?,?) ON CONFLICT(definition) DO UPDATE "
+                           "SET pieces=excluded.pieces", (key, pieces))
+            else:
+                db.execute("DELETE FROM stock WHERE definition=?", (key,))
+
+    def requirements(self, plan):
+        """Return required, owned and missing pieces for every definition in this plan."""
+        owned = self.stock()
+        return {key: (count, owned.get(key, 0), max(0, count - owned.get(key, 0)))
+                for key, count in quantities(plan).items()}
 
     def import_file(self, path: Path):
         """Validate once, then atomically save those same bytes, name and count."""

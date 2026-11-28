@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 
-SCHEMA = 4
+SCHEMA = 5
 SOURCE = Path(__file__).with_name("catalog.json")
 DATABASE = SOURCE.with_suffix(".sqlite3")
 MANIFEST = SOURCE.with_name("catalog-manifest.json")
@@ -29,9 +29,9 @@ def read_database(path, manifest):
         if (revision, source_hash) != (manifest["revision"], manifest["source_sha256"]):
             raise ValueError("stale catalog revision or source digest")
         libraries = {}
-        for lib, width, scale, series, gauge, rails, power, profile in db.execute(
-                "SELECT id,width_m,scale,series,gauge_m,rail_count,power_system,connector_profile FROM libraries"):
-            spec = dict(width_m=width, scale=scale, series=series, gauge_m=gauge, rail_count=rails, power_system=power, parts={})
+        for lib, width, scale, series, gauge, rails, power, profile, brand_id, brand in db.execute(
+                "SELECT id,width_m,scale,series,gauge_m,rail_count,power_system,connector_profile,brand_id,brand FROM libraries"):
+            spec = dict(width_m=width, scale=scale, series=series, gauge_m=gauge, rail_count=rails, power_system=power, brand_id=brand_id, brand=brand, parts={})
             if profile is not None:
                 spec["connector_profile"] = profile
             libraries[lib] = spec
@@ -61,7 +61,8 @@ def generate(source, database, manifest):
                 CREATE TABLE metadata(revision TEXT, source_sha256 TEXT);
                 CREATE TABLE libraries(id TEXT PRIMARY KEY, width_m REAL NOT NULL, scale TEXT NOT NULL,
                                       series TEXT NOT NULL, gauge_m REAL NOT NULL, rail_count INTEGER NOT NULL,
-                                      power_system TEXT NOT NULL CHECK(power_system IN ('AC','DC')), connector_profile TEXT);
+                                      power_system TEXT NOT NULL CHECK(power_system IN ('AC','DC')), connector_profile TEXT,
+                                      brand_id TEXT NOT NULL, brand TEXT NOT NULL);
                 CREATE TABLE definitions(library TEXT REFERENCES libraries(id), id TEXT PRIMARY KEY,
                                          dimensions TEXT NOT NULL);
                 CREATE INDEX by_library ON definitions(library,id);
@@ -69,9 +70,10 @@ def generate(source, database, manifest):
             db.execute("INSERT INTO metadata VALUES(?,?)",
                        (data["revision"], digest(source)))
             for lib, spec in sorted(data["libraries"].items()):
-                db.execute("INSERT INTO libraries VALUES(?,?,?,?,?,?,?,?)",
+                db.execute("INSERT INTO libraries VALUES(?,?,?,?,?,?,?,?,?,?)",
                            (lib, spec["width_m"], spec["scale"], spec["series"], spec["gauge_m"],
-                            spec["rail_count"], spec["power_system"], spec.get("connector_profile")))
+                            spec["rail_count"], spec["power_system"], spec.get("connector_profile"),
+                            spec["brand_id"], spec["brand"]))
                 for key, item in sorted(spec["parts"].items()):
                     full_id = f"{lib}.{key}"
                     index.append(full_id)

@@ -1,7 +1,9 @@
 {
-  "revision": "sectional-12",
+  "revision": "sectional-13",
   "libraries": {
     "g-lgb": {
+      "brand_id": "lgb",
+      "brand": "LGB",
       "scale": "G",
       "series": "LGB brass track",
       "gauge_m": 0.045,
@@ -292,6 +294,8 @@
       }
     },
     "g-piko": {
+      "brand_id": "piko",
+      "brand": "PIKO",
       "scale": "G",
       "series": "PIKO G-Track",
       "gauge_m": 0.045,
@@ -558,6 +562,8 @@
       }
     },
     "ho-hornby": {
+      "brand_id": "hornby",
+      "brand": "Hornby",
       "scale": "OO",
       "series": "Hornby",
       "gauge_m": 0.0165,
@@ -865,6 +871,8 @@
       }
     },
     "n-atlas-c80": {
+      "brand_id": "atlas",
+      "brand": "Atlas",
       "width_m": 0.016,
       "scale": "N",
       "series": "Atlas Code 80",
@@ -1645,6 +1653,8 @@
       }
     },
     "n-kato-unitrack": {
+      "brand_id": "kato",
+      "brand": "Kato",
       "width_m": 0.025,
       "scale": "N",
       "series": "Kato Unitrack",
@@ -2216,6 +2226,8 @@
       }
     },
     "o-lionel-fastrack": {
+      "brand_id": "lionel",
+      "brand": "Lionel",
       "scale": "O",
       "series": "Lionel FasTrack",
       "gauge_m": 0.03175,
@@ -2580,6 +2592,8 @@
       }
     },
     "o-lionel-fastrack-dc": {
+      "brand_id": "lionel",
+      "brand": "Lionel",
       "scale": "O",
       "series": "Lionel FasTrack",
       "gauge_m": 0.03175,
@@ -2730,6 +2744,8 @@
       }
     },
     "o-lionel-tubular": {
+      "brand_id": "lionel",
+      "brand": "Lionel",
       "scale": "O",
       "series": "Lionel tubular O",
       "gauge_m": 0.03175,
@@ -2845,6 +2861,8 @@
       }
     },
     "o-mth-realtrax": {
+      "brand_id": "mth",
+      "brand": "MTH",
       "scale": "O",
       "series": "MTH RealTrax",
       "gauge_m": 0.03175,
@@ -3040,6 +3058,8 @@
       }
     },
     "o-mth-scaletrax": {
+      "brand_id": "mth",
+      "brand": "MTH",
       "scale": "O",
       "series": "MTH ScaleTrax",
       "gauge_m": 0.03175,
@@ -3078,6 +3098,8 @@
       }
     },
     "n-bachmann-ez": {
+      "brand_id": "bachmann",
+      "brand": "Bachmann",
       "scale": "N",
       "series": "Bachmann E-Z Track (nickel silver)",
       "gauge_m": 0.009,
@@ -3310,6 +3332,8 @@
       }
     },
     "n-tomix-finetrack": {
+      "brand_id": "tomix",
+      "brand": "TOMIX",
       "scale": "N",
       "series": "Tomix Fine Track",
       "gauge_m": 0.009,
@@ -3993,10 +4017,28 @@
           "sweep": 15,
           "entry_lead": 0.03436,
           "exit_lead": 0.03436
+        },
+        "1047": {
+          "name": "Slab straight",
+          "number": "1047",
+          "category": "Straights",
+          "family": "Slab straights",
+          "shape": "straight",
+          "length": 0.14
+        },
+        "1048": {
+          "name": "Slab straight",
+          "number": "1048",
+          "category": "Straights",
+          "family": "Slab straights",
+          "shape": "straight",
+          "length": 0.28
         }
       }
     },
     "n-fleischmann-unballasted": {
+      "brand_id": "fleischmann",
+      "brand": "Fleischmann",
       "scale": "N",
       "series": "Fleischmann N without roadbed",
       "gauge_m": 0.009,
@@ -4244,6 +4286,8 @@
       }
     },
     "n-minitrix-code60": {
+      "brand_id": "minitrix",
+      "brand": "Minitrix",
       "scale": "N",
       "series": "Minitrix Code 60, concrete ties",
       "gauge_m": 0.009,
@@ -4520,6 +4564,8 @@
       }
     },
     "n-minitrix": {
+      "brand_id": "minitrix",
+      "brand": "Minitrix",
       "scale": "N",
       "series": "Minitrix Code 80",
       "gauge_m": 0.009,
@@ -4761,6 +4807,8 @@
       }
     },
     "ho-atlas-code83": {
+      "brand_id": "atlas",
+      "brand": "Atlas",
       "scale": "HO",
       "series": "Atlas Code 83 Snap-Track",
       "gauge_m": 0.0165,
@@ -5225,6 +5273,8 @@
       }
     },
     "ho-atlas-code100": {
+      "brand_id": "atlas",
+      "brand": "Atlas",
       "scale": "HO",
       "series": "Atlas Code 100 Snap-Track",
       "gauge_m": 0.0165,
@@ -5695,6 +5745,8 @@
       }
     },
     "ho-bachmann-ez": {
+      "brand_id": "bachmann",
+      "brand": "Bachmann",
       "scale": "HO",
       "series": "Bachmann E-Z Track (nickel silver)",
       "gauge_m": 0.0165,
@@ -5913,6 +5965,8 @@
       }
     },
     "ho-kato-unitrack": {
+      "brand_id": "kato",
+      "brand": "Kato",
       "scale": "HO",
       "series": "Kato Unitrack",
       "gauge_m": 0.0165,
@@ -6230,6 +6284,8 @@
       }
     },
     "ho-peco-code75": {
+      "brand_id": "peco",
+      "brand": "PECO",
       "scale": "HO",
       "series": "Peco Streamline Code 75",
       "gauge_m": 0.0165,
@@ -6257,6 +6313,8 @@
       }
     },
     "ho-roco-geoline": {
+      "brand_id": "roco",
+      "brand": "Roco",
       "scale": "HO",
       "series": "Roco geoLINE",
       "gauge_m": 0.0165,
@@ -6411,6 +6469,8 @@
       }
     },
     "ho-roco-rocoline": {
+      "brand_id": "roco",
+      "brand": "Roco",
       "scale": "HO",
       "series": "Roco RocoLine",
       "gauge_m": 0.0165,
@@ -6681,6 +6741,8 @@
       }
     },
     "ho-tillig-elite": {
+      "brand_id": "tillig",
+      "brand": "Tillig",
       "scale": "HO",
       "series": "Tillig Elite (Code 83)",
       "gauge_m": 0.0165,
@@ -6782,6 +6844,8 @@
       }
     },
     "ho-piko-a": {
+      "brand_id": "piko",
+      "brand": "PIKO",
       "scale": "HO",
       "series": "Piko A-Track",
       "gauge_m": 0.0165,
@@ -7000,6 +7064,8 @@
       }
     },
     "oo-peco-setrack": {
+      "brand_id": "peco",
+      "brand": "PECO",
       "scale": "OO",
       "series": "Peco Setrack (Code 100)",
       "gauge_m": 0.0165,
@@ -7153,6 +7219,8 @@
       }
     },
     "s-american-flyer-fastrack": {
+      "brand_id": "american-flyer",
+      "brand": "American Flyer",
       "scale": "S",
       "series": "American Flyer FasTrack (S gauge, by Lionel)",
       "gauge_m": 0.022225,
@@ -7272,6 +7340,8 @@
       }
     },
     "n-atlas-code55": {
+      "brand_id": "atlas",
+      "brand": "Atlas",
       "scale": "N",
       "series": "Atlas Code 55",
       "gauge_m": 0.009,
@@ -7751,6 +7821,8 @@
       }
     },
     "n-atlas-truetrack": {
+      "brand_id": "atlas",
+      "brand": "Atlas",
       "scale": "N",
       "series": "Atlas True-Track Code 65",
       "gauge_m": 0.009,
@@ -7966,6 +8038,8 @@
       }
     },
     "ho-atlas-truetrack": {
+      "brand_id": "atlas",
+      "brand": "Atlas",
       "scale": "HO",
       "series": "Atlas True-Track Code 83",
       "gauge_m": 0.0165,
@@ -8147,6 +8221,8 @@
       }
     },
     "o-atlas-3rail": {
+      "brand_id": "atlas",
+      "brand": "Atlas",
       "scale": "O",
       "series": "Atlas O Code 215",
       "gauge_m": 0.03175,
@@ -8523,6 +8599,8 @@
       }
     },
     "o-atlas-2rail": {
+      "brand_id": "atlas",
+      "brand": "Atlas",
       "scale": "O",
       "series": "Atlas O Code 148",
       "gauge_m": 0.03175,
@@ -8839,6 +8917,8 @@
       }
     },
     "o-lionel-o27-tubular": {
+      "brand_id": "lionel",
+      "brand": "Lionel",
       "scale": "O",
       "series": "Lionel tubular O27",
       "gauge_m": 0.03175,
@@ -8952,6 +9032,8 @@
       }
     },
     "s-mth-strax": {
+      "brand_id": "mth",
+      "brand": "MTH",
       "scale": "S",
       "series": "MTH S-Trax",
       "gauge_m": 0.022225,
@@ -9058,6 +9140,8 @@
       }
     },
     "ho-fleischmann-profi": {
+      "brand_id": "fleischmann",
+      "brand": "Fleischmann",
       "scale": "HO",
       "series": "Fleischmann PROFI track",
       "gauge_m": 0.0165,
@@ -9282,6 +9366,8 @@
       }
     },
     "n-peco-setrack": {
+      "brand_id": "peco",
+      "brand": "PECO",
       "scale": "N",
       "series": "PECO Setrack Code 80",
       "gauge_m": 0.009,
@@ -9374,6 +9460,8 @@
       }
     },
     "n-peco-code55": {
+      "brand_id": "peco",
+      "brand": "PECO",
       "scale": "N",
       "series": "PECO Streamline Code 55",
       "gauge_m": 0.009,
@@ -9401,6 +9489,8 @@
       }
     },
     "ho-peco-code83": {
+      "brand_id": "peco",
+      "brand": "PECO",
       "scale": "HO",
       "series": "PECO Streamline Code 83",
       "gauge_m": 0.0165,
@@ -9576,6 +9666,8 @@
       }
     },
     "ho-peco-streamline-100": {
+      "brand_id": "peco",
+      "brand": "PECO",
       "scale": "HO",
       "series": "PECO Streamline Code 100",
       "gauge_m": 0.0165,
@@ -9603,6 +9695,8 @@
       }
     },
     "n-life-like-power-loc": {
+      "brand_id": "life-like",
+      "brand": "Life-Like",
       "scale": "N",
       "series": "Life-Like Power-Loc",
       "gauge_m": 0.009,
@@ -9621,6 +9715,8 @@
       }
     },
     "ho-life-like-power-loc": {
+      "brand_id": "life-like",
+      "brand": "Life-Like",
       "scale": "HO",
       "series": "Life-Like Power-Loc",
       "gauge_m": 0.0165,
@@ -9646,6 +9742,8 @@
       }
     },
     "ho-life-like-code100": {
+      "brand_id": "life-like",
+      "brand": "Life-Like",
       "scale": "HO",
       "series": "Life-Like Code 100",
       "gauge_m": 0.0165,
@@ -9664,6 +9762,8 @@
       }
     },
     "z-atlas-code55": {
+      "brand_id": "atlas",
+      "brand": "Atlas",
       "scale": "Z",
       "series": "Atlas Z Code 55",
       "gauge_m": 0.0065,

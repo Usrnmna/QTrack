@@ -1,7 +1,7 @@
 """Portable commands for sectional track in Cartesian meters and counterclockwise degrees."""
 
 from collections import Counter
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from decimal import Decimal
 import json
 import math
@@ -140,6 +140,16 @@ def _intersects(a, b, c, d):
     return _turn(a, b, c) * _turn(a, b, d) <= 0 and _turn(c, d, a) * _turn(c, d, b) <= 0
 
 
+@dataclass(frozen=True)
+class TrackGroup:
+    """Detached selection retaining source poses and only self-contained references."""
+    parts: tuple[Part, ...]
+    joints: tuple[Joint, ...]
+    profiles: tuple[elevation.Profile, ...]
+    external_joints: int
+    omitted_profiles: tuple[str, ...]
+
+
 class Editor:
     """Hold immutable snapshots. One completed command adds at most one undo step."""
 
@@ -214,6 +224,73 @@ class Editor:
         prior = self.plan.libraries if self.plan.parts or self.saved is not None else ()
         libraries = tuple(dict.fromkeys((*prior, definition.split(".")[0])))
         return replace(self.plan, parts=(*self.plan.parts, part), libraries=libraries), part
+
+    def copy_group(self, keys):
+        """Capture selected instances and count references that leave the selection."""
+        keys = set(keys)
+        parts = tuple(p for p in self.plan.parts if p.id in keys)
+        if not parts or len(parts) != len(keys):
+            raise EditFailure("Select one or more existing track sections.")
+        joints = []
+        external = 0
+        for joint in self.plan.joints:
+            inside = (joint.a.part_id in keys, joint.b.part_id in keys)
+            if all(inside):
+                joints.append(joint)
+            elif any(inside):
+                external += 1
+        profiles, omitted = [], []
+        for profile in self.plan.profiles:
+            route = {leg[0] for leg in profile.legs}
+            if route <= keys:
+                profiles.append(profile)
+            elif route & keys:
+                omitted.append(profile.name)
+        return TrackGroup(parts, tuple(joints), tuple(profiles), external, tuple(omitted))
+
+    def paste_group(self, group, offset):
+        """Translate a detached group, remap indexed references and commit one snapshot."""
+        dx, dy = _point(offset)
+        last = max(p.id for p in (*self.plan.parts, *group.parts))
+        copies = {}
+        for key, p in enumerate(group.parts, last + 1):
+            center = _point((p.center[0] + dx, p.center[1] + dy))
+            copies[p.id] = Part.place(key, p.definition_id, center, p.degrees,
+                                      self.definitions[p.definition_id])
+
+        def end(ref):
+            part = copies[ref.part_id]
+            return Endpoint(part.id, ref.index, part.connectors[ref.index])
+
+        joints = tuple(Joint(end(j.a), end(j.b)) for j in group.joints)
+        profiles = list(self.plan.profiles)
+        names = {p.name for p in profiles}
+        for profile in group.profiles:
+            name, suffix = profile.name, 2
+            while name in names:
+                name = f"{profile.name} ({suffix})"
+                suffix += 1
+            names.add(name)
+            legs = tuple((copies[key].id, a, b) for key, a, b in profile.legs)
+            profiles.append(replace(profile, name=name, legs=legs))
+        prior = self.plan.libraries if self.plan.parts or self.saved is not None else ()
+        libs = tuple(dict.fromkeys((*prior, *(p.definition_id.split(".")[0] for p in group.parts))))
+        self._commit(replace(self.plan, parts=(*self.plan.parts, *copies.values()),
+                             joints=(*self.plan.joints, *joints), libraries=libs, profiles=tuple(profiles)))
+        return next(iter(copies.values())).id
+
+    def drop_target(self, definition, point, radius):
+        """Find the nearest compatible open connector within the pointer's hit radius.
+
+        Resolve equal distances by stable part ID and indexed connector, independent of draw order.
+        """
+        used = self.occupied()
+        source = self.definitions[definition].system
+        matches = ((math.dist(point, pos), p.id, i) for p in self.plan.parts
+                   if source.compatible(self.definitions[p.definition_id].system)
+                   for i, pos in enumerate(p.connectors) if (p.id, i) not in used)
+        nearest = min((item for item in matches if item[0] <= radius), default=None)
+        return nearest[1:] if nearest else None
 
     def set_boundary(self, vertices):
         """Replace the board with an ordered simple polygon as a single undoable action."""
@@ -313,8 +390,8 @@ class Editor:
                     continue
                 yield part, index
 
-    def attach(self, definition, index, fixed):
-        """Place one new track against a free endpoint and record the indexed joint in one undo step."""
+    def attachment_pose(self, definition, index, fixed):
+        """Resolve the final snap pose without changing the plan or history."""
         target = self._end(fixed)
         base = self.part(target.part_id)
         track = self.definitions.get(definition)
@@ -326,7 +403,13 @@ class Editor:
             raise EditFailure("Select a connector on the new track.")
         angle = (base.headings[target.index] + 180 - track.headings[index]) % 360
         dx, dy = _rotate(track.connectors[index], angle)
-        plan, part = self._with_part(definition, (target.point[0]-dx, target.point[1]-dy), angle)
+        return (target.point[0]-dx, target.point[1]-dy), angle
+
+    def attach(self, definition, index, fixed):
+        """Place one new track against a free endpoint and record the indexed joint in one undo step."""
+        center, angle = self.attachment_pose(definition, index, fixed)
+        target = self._end(fixed)
+        plan, part = self._with_part(definition, center, angle)
         end = Endpoint(part.id, index, part.connectors[index])
         if math.dist(end.point, target.point) > GAP_LIMIT_M:
             raise EditFailure("Cannot align these endpoints at this coordinate precision.")

@@ -683,3 +683,19 @@ second_radius = 0.28
 sweep = 15
 entry_lead = 0.03436
 exit_lead = 0.03436
+
+[parts."1047"]
+name = "Slab straight"
+number = "1047"
+category = "Straights"
+family = "Slab straights"
+shape = "straight"
+length = 0.14
+
+[parts."1048"]
+name = "Slab straight"
+number = "1048"
+category = "Straights"
+family = "Slab straights"
+shape = "straight"
+length = 0.28

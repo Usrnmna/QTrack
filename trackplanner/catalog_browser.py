@@ -2,7 +2,7 @@
 from PySide6.QtCore import QPointF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPen, QPixmap, QPolygonF
 from PySide6.QtWidgets import (
-    QAbstractItemView, QListView, QListWidget, QListWidgetItem, QStackedWidget, QComboBox, QGridLayout, QTabBar, QToolButton, QSizePolicy, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QPushButton,
+    QApplication, QAbstractItemView, QListView, QListWidget, QListWidgetItem, QStackedWidget, QComboBox, QGridLayout, QTabBar, QToolButton, QSizePolicy, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QPushButton,
     QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
@@ -16,8 +16,45 @@ SEARCH_TERMS = {"Turnouts": "switch switched curve junction points diverging",
 CATEGORIES = ("Straights", "Curves", "Turnouts", "Crossings", "Accessory tracks")
 
 
-TYPE_LABELS = {"Straights": "Straight", "Curves": "Curve", "Turnouts": "Switch / junction",
-               "Curved turnouts": "Curved switch", "Crossings": "Crossing", "Accessory tracks": "Accessory"}
+TYPE_LABELS = {None: "All tracks", "Straights": "Straight", "Curves": "Curved",
+               "Turnouts": "Switches", "Curved turnouts": "Curved switches",
+               "Crossings": "Intersections", "Accessory tracks": "Accessories"}
+NAV = ROLE + 1
+
+
+class TrackTiles(QListWidget):
+    """Keep the implicit Qt mouse grab until a local canvas drag ends or is cancelled."""
+    drag_position = Signal(str, object, bool)
+
+    def __init__(self):
+        super().__init__()
+        self.press = self.drag_key = None
+
+    def mousePressEvent(self, event):
+        super().mousePressEvent(event)
+        item = self.itemAt(event.position().toPoint())
+        if event.button() == Qt.MouseButton.LeftButton and item and item.data(ROLE):
+            self.press = event.position()
+            self.drag_key = item.data(ROLE)
+
+    def mouseMoveEvent(self, event):
+        if self.press is not None and self.drag_key:
+            if (self.press - event.position()).manhattanLength() >= QApplication.startDragDistance():
+                self.press = None
+        if self.drag_key and self.press is None:
+            self.drag_position.emit(self.drag_key, event.globalPosition().toPoint(), False)
+        else:
+            super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        key, dragging = self.drag_key, self.press is None
+        self.cancel_drag()
+        super().mouseReleaseEvent(event)
+        if key and dragging and event.button() == Qt.MouseButton.LeftButton:
+            self.drag_position.emit(key, event.globalPosition().toPoint(), True)
+
+    def cancel_drag(self):
+        self.press = self.drag_key = None
 
 
 def browse_type(track):
@@ -77,6 +114,10 @@ class CatalogBrowser(QWidget):
         self.unit = "mm"
         self.icons = {key: track_icon(d) for key, d in definitions.items()}
         self.system = None
+        self.excluded_brands = set()
+        self.excluded_systems = set()
+        self.session_filters = None
+        self.path = []
         self.available = True
         self.editable = False
         layout = QVBoxLayout(self)
@@ -87,24 +128,27 @@ class CatalogBrowser(QWidget):
         font.setWeight(QFont.Weight.DemiBold)
         title.setFont(font)
         layout.addWidget(title)
-        filters = QHBoxLayout()
+        filters = QGridLayout()
         layout.addLayout(filters)
         self.scale = QComboBox()
+        self.scale.addItem("Any scale")
         self.scale.addItems(sorted({d.system.scale for d in definitions.values()}))
-        self.scale.setCurrentText("N")
         self.circuit = QComboBox()
         self.series = QComboBox()
-        for text, box in (("Scale", self.scale), ("Circuit", self.circuit), ("Track system", self.series)):
+        for col, (text, box) in enumerate((("Scale", self.scale), ("Circuit", self.circuit),
+                                           ("Track system", self.series))):
             label = QLabel(text)
             label.setBuddy(box)
             box.setAccessibleName(text)
-            filters.addWidget(label)
-            filters.addWidget(box)
+            box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            filters.addWidget(label, 0, col)
+            filters.addWidget(box, 1, col)
+        filters.setColumnStretch(2, 2)
         self.search = QLineEdit()
         self.search.setClearButtonEnabled(True)
         self.search.setPlaceholderText("Search type, size or part number")
         self.search.setAccessibleName("Search catalog")
-        filters.addWidget(self.search, 1)
+        layout.addWidget(self.search)
         context = QHBoxLayout()
         layout.addLayout(context)
         self.context = QLabel()
@@ -120,7 +164,7 @@ class CatalogBrowser(QWidget):
         self.tabs.addTab(action_icon("grid"), "Type grid")
         layout.addWidget(self.tabs)
         self.type_grid = QWidget()
-        self.type_layout = QGridLayout(self.type_grid)
+        self.type_layout = QVBoxLayout(self.type_grid)
         self.type_layout.setContentsMargins(0, 0, 0, 0)
         self.type_buttons = {}
         self.active_type = None
@@ -129,13 +173,13 @@ class CatalogBrowser(QWidget):
             tile.setText(label)
             tile.setAccessibleName(label)
             tile.setCheckable(True)
-            tile.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-            tile.setIconSize(QSize(72,40))
+            tile.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
+            tile.setIconSize(QSize(54,30))
             tile.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Fixed)
-            tile.clicked.connect(lambda checked, kind=category: self._choose_type(kind if checked else None))
+            tile.clicked.connect(lambda checked, kind=category: self._choose_type(kind))
             self.type_buttons[category] = tile
             self.type_layout.addWidget(tile)
-        layout.addWidget(self.type_grid)
+        self.type_layout.addStretch()
         self.tree = QTreeWidget()
         self.tree.setAccessibleName("Available track")
         self.tree.setHeaderLabels(["Track", "Dimensions", "Product number"])
@@ -147,7 +191,7 @@ class CatalogBrowser(QWidget):
         self.tree.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.tree.setAlternatingRowColors(True)
         self.tree.setIndentation(14)
-        self.gallery = QListWidget()
+        self.gallery = TrackTiles()
         self.gallery.setAccessibleName("Track thumbnails")
         self.gallery.setViewMode(QListView.ViewMode.IconMode)
         self.gallery.setMovement(QListView.Movement.Static)
@@ -155,13 +199,38 @@ class CatalogBrowser(QWidget):
         self.gallery.setUniformItemSizes(True)
         self.gallery.setWordWrap(True)
         self.gallery.setIconSize(QSize(105,53))
-        self.gallery.setGridSize(QSize(164,99))
+        self.gallery.setGridSize(QSize(136,136))
+        table_page = QWidget()
+        table_layout = QHBoxLayout(table_page)
+        table_layout.setContentsMargins(0,0,0,0)
+        table_layout.addWidget(self.type_grid)
+        table_layout.addWidget(self.tree, 1)
+        grid_page = QWidget()
+        grid_layout = QVBoxLayout(grid_page)
+        grid_layout.setContentsMargins(0,0,0,0)
+        navigation = QHBoxLayout()
+        grid_layout.addLayout(navigation)
+        self.back, self.home = QToolButton(), QToolButton()
+        for button, text, symbol, callback in ((self.back,"Back","←",self.go_back),
+                                                (self.home,"Home","⌂",self.go_home)):
+            button.setText(symbol)
+            button.setAccessibleName(text)
+            button.setToolTip(text + (" one catalog level" if text == "Back" else " to categories"))
+            button.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            button.clicked.connect(callback)
+            navigation.addWidget(button)
+        self.breadcrumb = QLabel()
+        self.breadcrumb.setWordWrap(True)
+        navigation.addWidget(self.breadcrumb, 1)
+        grid_layout.addWidget(self.gallery)
         self.results = QStackedWidget()
-        self.results.addWidget(self.tree)
-        self.results.addWidget(self.gallery)
+        self.results.addWidget(table_page)
+        self.results.addWidget(grid_page)
         layout.addWidget(self.results, 1)
         self.items_by_key = {}
         self.gallery.currentItemChanged.connect(self._gallery_pick)
+        self.gallery.itemClicked.connect(self._enter)
+        self.gallery.itemActivated.connect(self._enter)
         info = QHBoxLayout()
         layout.addLayout(info)
         self.preview = QLabel()
@@ -188,7 +257,7 @@ class CatalogBrowser(QWidget):
         self.scale.currentTextChanged.connect(self._scale_changed)
         self.circuit.currentIndexChanged.connect(self._change_circuit)
         self.series.currentIndexChanged.connect(self._filter_changed)
-        self.search.textChanged.connect(self._populate)
+        self.search.textChanged.connect(self._filter_changed)
         self.tree.currentItemChanged.connect(self._details)
         self.set_context(None, "", True, False)
 
@@ -200,37 +269,44 @@ class CatalogBrowser(QWidget):
     def _choose_type(self, category):
         """Apply a tile, or clear it on a second click, to the shared placement choices."""
         self.active_type = category
+        self.path = [("category", category)]
         self._filter_changed()
 
     def _filter_changed(self, *unused):
-        """Synchronize the result tree and quick placement after a category or series change."""
+        """Refresh the two views and their shared quick-placement choices."""
         self._populate()
         self.filters_changed.emit()
 
-    def _tiles(self):
-        """Draw one representative of each available shape using actual compatible rails."""
-        self.type_grid.setVisible(self.tabs.currentIndex() == 1)
-        options = {}
-        for key, track in self.candidates(by_type=False):
-            if self.series.currentIndex()>0 and track.system.series != self.series.currentText():
-                continue
-            kind = browse_type(track)
-            options.setdefault(kind, []).append(key)
-        if self.active_type not in options:
-            self.active_type = None
-        position = 0
-        for category,tile in self.type_buttons.items():
-            keys = options.get(category, [])
-            tile.setVisible(bool(keys))
-            tile.setChecked(category == self.active_type)
-            if keys:
-                # Prefer a long-sweep curve so the tile is legible even in small icon sizes.
-                representative = max(keys, key=lambda k: abs(self.definitions[k].headings[0]-270)
-                                     if category=="Curves" else 0)
-                tile.setIcon(self.icons[representative])
-                tile.setToolTip(f"{TYPE_LABELS[category]} · {len(keys)} available. Click again to show all types.")
-                self.type_layout.addWidget(tile, position//3, position%3)
-                position += 1
+    def _enter(self, item):
+        """Only navigation tiles descend. Product tiles remain selected for repeated use."""
+        step = item.data(NAV)
+        if step:
+            self.path.append(tuple(step))
+            if step[0] == "category":
+                self.active_type = step[1]
+            self._filter_changed()
+            self.gallery.setFocus()
+
+    def go_back(self):
+        """Restore keyboard focus to the tile that opened the departing page."""
+        if self.path:
+            step = self.path.pop()
+            if not self.path:
+                self.active_type = None
+            self._filter_changed()
+            for i in range(self.gallery.count()):
+                item = self.gallery.item(i)
+                if item.data(NAV) and tuple(item.data(NAV)) == step:
+                    self.gallery.setCurrentItem(item)
+                    break
+            self.gallery.setFocus()
+
+    def go_home(self):
+        """Return to categories while retaining all non-category filters."""
+        self.path.clear()
+        self.active_type = None
+        self._filter_changed()
+        self.gallery.setFocus()
 
     def set_unit(self, unit):
         """Redisplay search results and preview dimensions in the chosen unit."""
@@ -244,88 +320,154 @@ class CatalogBrowser(QWidget):
     def _circuits(self):
         """Choose exactly one rail-count/power pair before listing any families or quick picks."""
         old = self.system.electrical_group if self.system else self.circuit.currentText()
-        groups = {d.system.electrical_group for d in self.definitions.values()
-                  if d.system.scale == self.scale.currentText()}
+        scale = self.scale.currentText()
+        groups = {d.system.electrical_group for key, d in self.definitions.items()
+                  if self.included(key, d) and scale in ("Any scale", d.system.scale)}
+        if self.system:
+            groups.add(old)
         self.circuit.blockSignals(True)
         self.circuit.clear()
+        if scale == "Any scale":
+            self.circuit.addItem("Any circuit")
         self.circuit.addItems(sorted(groups))
         self.circuit.setCurrentIndex(max(0, self.circuit.findText(old)))
-        self.circuit.setEnabled(self.system is None and len(groups) > 1)
+        self.circuit.setEnabled(self.system is None and self.circuit.count() > 1)
         self.circuit.blockSignals(False)
         self._change_circuit()
 
     def _change_circuit(self):
-        """Refresh the catalog tree before notifying the quick-placement dock."""
         self._systems()
         self.filters_changed.emit()
 
     def set_context(self, system, description, available, editable):
-        """Constrain browsing to a part's system and free connector, or restore standalone browsing."""
+        """Temporarily constrain the session to the selected endpoint's interface."""
+        restore = self.session_filters if self.system and system is None else None
+        if system and self.system is None:
+            self.session_filters = (self.scale.currentText(), self.circuit.currentText(), self.series.currentData())
+        changed = (system, available, editable) != (self.system, self.available, self.editable)
         self.system, self.available, self.editable = system, available, editable
-        if system:
-            self.scale.setCurrentText(system.scale)
         self.scale.setEnabled(system is None)
         self.context.setText(description)
         self.context.setVisible(bool(description))
         self.clear.setVisible(system is not None)
+        if not changed and self.circuit.count():
+            return
+        if system or restore:
+            self.scale.blockSignals(True)
+            self.scale.setCurrentText(system.scale if system else restore[0])
+            self.scale.blockSignals(False)
         self._circuits()
+        if restore:
+            self.circuit.setCurrentText(restore[1])
+            self.series.setCurrentIndex(max(0, self.series.findData(restore[2])))
+            self.session_filters = None
 
-    def candidates(self, *, by_type=True):
-        """Yield compatible options independently of the product/search filters for quick placement."""
+    def included(self, key, track):
+        return (track.system.brand_id not in self.excluded_brands and
+                key.partition(".")[0] not in self.excluded_systems)
+
+    def _eligible(self):
+        """Apply persistent exclusions and the current scale, circuit and connector."""
         if self.available:
             for key, d in self.definitions.items():
-                if (d.system.scale == self.scale.currentText() and
-                        d.system.electrical_group == self.circuit.currentText() and
-                        (self.system is None or self.system.compatible(d.system))):
-                    if by_type and self.tabs.currentIndex()==1:
-                        if self.active_type and browse_type(d)!=self.active_type:
-                            continue
-                        if self.series.currentIndex()>0 and d.system.series!=self.series.currentText():
-                            continue
+                if (self.included(key, d) and self.scale.currentText() in ("Any scale", d.system.scale)
+                        and self.circuit.currentText() in ("Any circuit", d.system.electrical_group)
+                        and (self.system is None or self.system.compatible(d.system))):
                     yield key, d
 
+    def candidates(self, *, by_type=True):
+        """Apply the same system, search and category eligibility to all placement surfaces."""
+        words = self.search.text().casefold().split()
+        for key, d in self._eligible():
+            if self.series.currentData() and key.partition(".")[0] != self.series.currentData():
+                continue
+            if by_type and self.active_type and browse_type(d) != self.active_type:
+                continue
+            terms = " ".join((d.label(self.unit), d.system.series, d.family, d.category,
+                              d.number, d.designation, SEARCH_TERMS.get(d.category, ""), key)).casefold()
+            if all(word in terms for word in words):
+                yield key, d
+
     def _systems(self):
-        """Rebuild the series list from the active circuit, retaining the prior choice when available."""
-        old = self.series.currentText()
+        """Use stable IDs even for identically named systems at different scales or circuits."""
+        old = self.series.currentData()
+        systems = {k.partition(".")[0]: d.system for k, d in self._eligible()}
+        names = [s.series for s in systems.values()]
         self.series.blockSignals(True)
         self.series.clear()
         self.series.addItem("All systems")
-        self.series.addItems(sorted({d.system.series for _, d in self.candidates(by_type=False)}))
-        self.series.setCurrentIndex(max(0, self.series.findText(old)))
+        for key, system in sorted(systems.items(), key=lambda row: (row[1].series,row[0])):
+            label = system.series
+            if names.count(label) > 1:
+                label += f" · {system.scale} · {system.electrical_group}"
+            self.series.addItem(label, key)
+        self.series.setCurrentIndex(max(0, self.series.findData(old)))
         self.series.blockSignals(False)
         self._populate()
 
     def _gallery_pick(self, item, previous):
-        """Select the same definition in the list, which owns the shared preview and actions."""
-        if item is not None:
+        """Product tiles and list rows share a selection for preview and placement."""
+        if item and item.data(ROLE) in self.items_by_key:
             self.tree.setCurrentItem(self.items_by_key[item.data(ROLE)][0])
+        self._details()
 
     def selected_key(self):
-        """Return the current leaf definition ID, or None for an empty tree or a heading."""
+        if self.tabs.currentIndex() == 1:
+            tile = self.gallery.currentItem()
+            return tile.data(ROLE) if tile else None
         item = self.tree.currentItem()
         return item.data(0, ROLE) if item else None
 
+    def _grid_rows(self, rows):
+        """Yield a navigation step or product for this level, skipping unnamed families."""
+        groups = {}
+        products = []
+        systems = {key.partition(".")[0] for key, d in rows}
+        steps = dict(self.path)
+        for key, d in rows:
+            lib = key.partition(".")[0]
+            if not self.path:
+                groups.setdefault(("category", None), (TYPE_LABELS[None],key))
+                kind = browse_type(d)
+                groups.setdefault(("category", kind), (TYPE_LABELS[kind],key))
+            elif "system" not in steps and len(systems) > 1:
+                groups.setdefault(("system",lib), (f"{d.system.series} · {d.system.scale} · {d.system.electrical_group}",key))
+            elif steps.get("system", lib) == lib:
+                if "family" not in steps and d.family:
+                    groups.setdefault(("family", d.family), (d.family,key))
+                elif steps.get("family", d.family) == d.family:
+                    caption = d.designation or d.name
+                    if d.shape == "straight":
+                        caption = d.dimensions(self.unit)
+                    products.append((None, f"{caption}\n{d.number}",key))
+        for step, (label,key) in groups.items():
+            yield step,label,key
+        yield from products
+
     def _populate(self):
-        """Group matches by track function and series/curve family; headers cannot be placed."""
-        self._tiles()
-        old = self.selected_key()
+        """Rebuild filtered product rows and the current grid page without losing its position."""
+        old_item = self.tree.currentItem()
+        old = old_item.data(0, ROLE) if old_item else None
+        old_scroll = self.gallery.verticalScrollBar().value()
+        old_nav = self.gallery.currentItem().data(NAV) if self.gallery.currentItem() else None
         self.tree.blockSignals(True)
         self.gallery.blockSignals(True)
         self.tree.clear()
         self.gallery.clear()
         self.items_by_key.clear()
-        groups, families = {}, {}
-        current = first = None
-        words = self.search.text().casefold().split()
+        representatives = {}
+        for key, track in self.candidates(by_type=False):
+            representatives.setdefault(None, key)
+            representatives.setdefault(browse_type(track), key)
+        for kind, tile in self.type_buttons.items():
+            tile.setChecked(kind == self.active_type)
+            tile.setEnabled(kind is None or kind in representatives)
+            if kind in representatives:
+                tile.setIcon(self.icons[representatives[kind]])
         rows = sorted(self.candidates(), key=lambda row: (CATEGORIES.index(row[1].category),
-                      row[1].system.series, row[1].family, row[1].name, row[1].size_m))
-        for key, d in rows:
-            if self.series.currentIndex() > 0 and d.system.series != self.series.currentText():
-                continue
-            terms = " ".join((d.label(self.unit), d.system.series, d.family, d.category, d.number, d.designation,
-                              SEARCH_TERMS.get(d.category, ""), key)).casefold()
-            if not all(word in terms for word in words):
-                continue
+                      row[1].system.series, row[1].family, row[1].name, row[1].size_m, row[0]))
+        groups, families = {}, {}
+        for key,d in rows:
             if d.category not in groups:
                 groups[d.category] = self._heading(self.tree, d.category)
             family = " · ".join(filter(None, (d.system.series, d.family)))
@@ -334,26 +476,31 @@ class CatalogBrowser(QWidget):
             item = QTreeWidgetItem(families[d.category, family], [d.name, d.dimensions(self.unit), d.number])
             item.setData(0, ROLE, key)
             item.setIcon(0, self.icons[key])
-            # Keep tile captions scannable. The shared preview carries compound route dimensions.
-            caption = d.dimensions(self.unit)
-            if d.category == "Turnouts":
-                caption = " · ".join(filter(None,(d.family,d.number)))
-            elif d.category == "Curves":
-                radius = length_text(d.size_m,self.unit)
-                caption = " · ".join(filter(None,(d.family, f"R {radius} {self.unit}")))
-            elif d.category == "Accessory tracks":
-                caption = d.number
-            tile = QListWidgetItem(self.icons[key], f"{d.name}\n{caption}", self.gallery)
-            tile.setData(ROLE, key)
-            tile.setToolTip(f"{d.system.series} · {d.number}\n{d.label(self.unit)}")
+            self.items_by_key[key] = (item, None)
+        selected = None
+        for step, label, key in self._grid_rows(rows):
+            tile = QListWidgetItem(self.icons[key], label, self.gallery)
+            tile.setSizeHint(QSize(132,132))
             tile.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
-            self.items_by_key[key] = (item, tile)
-            if first is None:
-                first = item
-            if key == old:
-                current = item
+            if step:
+                tile.setData(NAV,list(step))
+                if old_nav and tuple(old_nav) == step:
+                    selected = tile
+            else:
+                tile.setData(ROLE,key)
+                tile.setToolTip(self.definitions[key].label(self.unit))
+                self.items_by_key[key] = (self.items_by_key[key][0], tile)
+                if key == old:
+                    selected = tile
         self.tree.expandAll()
-        self.tree.setCurrentItem(current or first)
+        if rows:
+            self.tree.setCurrentItem(self.items_by_key.get(old,self.items_by_key[rows[0][0]])[0])
+        self.gallery.setCurrentItem(selected or self.gallery.item(0))
+        self.gallery.verticalScrollBar().setValue(old_scroll)
+        self.back.setEnabled(bool(self.path))
+        self.home.setEnabled(bool(self.path))
+        labels = [TYPE_LABELS[value] if kind == "category" else value for kind,value in self.path]
+        self.breadcrumb.setText(" / ".join(["Track types", *labels]))
         self.tree.blockSignals(False)
         self.gallery.blockSignals(False)
         self._details()
@@ -373,7 +520,8 @@ class CatalogBrowser(QWidget):
         self.preview.clear()
         self.end.clear()
         if d:
-            self.gallery.setCurrentItem(self.items_by_key[key][1])
+            if self.tabs.currentIndex() == 0 and self.items_by_key[key][1]:
+                self.gallery.setCurrentItem(self.items_by_key[key][1])
             self.preview.setPixmap(self.icons[key].pixmap(QSize(138, 78)))
             series = " · ".join(filter(None, (d.system.series, d.number, d.designation, d.system.connector_profile)))
             self.details.setText(f"{d.name} · {d.dimensions(self.unit)}\n{series} · "
@@ -381,7 +529,8 @@ class CatalogBrowser(QWidget):
                                  f"{len(set(d.connectors))} connectors")
             self.end.addItems([str(i) for i in range(len(d.connectors))])
         else:
-            self.details.setText("No matching tracks" if self.definitions else "Catalog unavailable")
+            self.details.setText("Choose a category, system or family." if self.gallery.count() and self.tabs.currentIndex() else
+                                 "No matching tracks. Check the filters and Edit → Preferences.")
         self.place.setVisible(self.editable)
         self.place.setEnabled(d is not None)
         for widget in (self.end_label, self.end, self.attach):
