@@ -148,3 +148,77 @@ category = "Curves"
 shape = "curve"
 radius = 0.4196
 sweep = 7.5
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."42464"]
+name = "Curved Turnout BWL R2/R3, left"
+number = "42464"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.358
+outer_sweep = 30
+inner_radius = 0.358
+inner_sweep = 30
+hand = "left"
+outer_lead = 0.0616
+
+[parts."42465"]
+name = "Curved Turnout BWR R2/R3, right"
+number = "42465"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.358
+outer_sweep = 30
+inner_radius = 0.358
+inner_sweep = 30
+hand = "right"
+outer_lead = 0.0616
+
+[parts."42470"]
+name = "Curved Turnout BWL R5/R6, left"
+number = "42470"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.5428
+outer_sweep = 30
+inner_radius = 0.5428
+inner_sweep = 30
+hand = "left"
+outer_lead = 0.0616
+
+[parts."42471"]
+name = "Curved Turnout BWR R5/R6, right"
+number = "42471"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.5428
+outer_sweep = 30
+inner_radius = 0.5428
+inner_sweep = 30
+hand = "right"
+outer_lead = 0.0616
+
+[parts."42476"]
+name = "Curved Turnout BWL R9/R10, left"
+number = "42476"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.8264
+outer_sweep = 30
+inner_radius = 0.8264
+inner_sweep = 30
+hand = "left"
+outer_lead = 0.0616
+
+[parts."42477"]
+name = "Curved Turnout BWR R9/R10, right"
+number = "42477"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.8264
+outer_sweep = 30
+inner_radius = 0.8264
+inner_sweep = 30
+hand = "right"
+outer_lead = 0.0616

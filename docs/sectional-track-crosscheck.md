@@ -14,7 +14,8 @@ All 58 distinct entries on the four pages of LGB’s English Railtracks index we
 | 18000, 18020 | R5 2320 mm / 15° and 7.5°. PIKO R5 is 1243.08 mm. |
 | 10007, 10152, 10153, 10560, 11152 | Selectable road crossing (300 mm), separation, interrupter and uncoupler straights (150 mm), and R1 separation curve (600 mm / 15°). Icons show the rail paths. The separation/uncoupling hardware and circuit operation are outside the model. |
 | 13000, 13200 | Selectable diamonds. The 30° piece has 341 and 300 mm routes. The 22.5° piece has two 375 mm routes. Each has four ends with the two through paths indexed 0–1 and 2–3. |
-| 12000, 12050, 12100, 12150, 16040, 16050, 16140, 16150 | R1 and R3 manual/electric turnouts. PIKO shows layout combinations, including 12150 and 16150. The hosted and independent CAD routes use different straight lead lengths near the points. Held for dimensioned route drawings. |
+| 12000, 12050, 12100, 12150 | Selectable R1 manual/electric turnouts from the LGB planning equivalence to 10000 and 11000. [Turnout drawing review](pikeplanner-turnouts.md#qualified-turnouts) |
+| 16040, 16050, 16140, 16150 | R3 manual/electric turnouts. PIKO shows layout combinations including 16150. The hosted and independent CAD routes use different straight lead lengths near the points. Held for dimensioned route drawings. |
 | 18050, 18150, 12260, 12360, 13100 | R5 right/left turnout, double slip, three-way, 90° crossing. Branch geometry, route ordering or intersection offset still needs independent qualification. |
 | 10090, 10320 | The adjustable straight covers 88–120 mm. The old-style buffer stop terminates a route. Neither has the fixed two-ended through geometry of a standard straight. |
 | 10003, 10005, 10210, 10220 | Flex components, rack and rack holders. Installed shape depends on assembly or supporting track. |

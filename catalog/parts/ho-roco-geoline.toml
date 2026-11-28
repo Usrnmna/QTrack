@@ -93,3 +93,58 @@ number = "61119"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.1
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."61140"]
+name = "Left Turnout"
+number = "61140"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2
+radius = 0.5027
+sweep = 22.5
+hand = "left"
+
+[parts."61141"]
+name = "Right Turnout"
+number = "61141"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2
+radius = 0.5027
+sweep = 22.5
+hand = "right"
+
+[parts."61160"]
+name = "Three-way Turnout"
+number = "61160"
+category = "Turnouts"
+shape = "three_way_turnout"
+radius = 0.5027
+sweep = 22.5
+length = 0.2
+
+[parts."61154"]
+name = "Left Curved Turnout"
+number = "61154"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.4345
+outer_sweep = 30
+inner_radius = 0.4345
+inner_sweep = 30
+hand = "left"
+outer_lead = 0.0765
+
+[parts."61155"]
+name = "Right Curved Turnout"
+number = "61155"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.4345
+outer_sweep = 30
+inner_radius = 0.4345
+inner_sweep = 30
+hand = "right"
+outer_lead = 0.0765

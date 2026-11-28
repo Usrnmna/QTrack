@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-7",
+  "revision": "sectional-8",
   "libraries": {
     "g-lgb": {
       "scale": "G",
@@ -182,6 +182,46 @@
           "category": "Straights",
           "shape": "straight",
           "length": 1.2
+        },
+        "12100": {
+          "name": "R1 manual switch, left",
+          "number": "12100",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.3,
+          "radius": 0.6,
+          "sweep": 30,
+          "hand": "left"
+        },
+        "12000": {
+          "name": "R1 manual switch, right",
+          "number": "12000",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.3,
+          "radius": 0.6,
+          "sweep": 30,
+          "hand": "right"
+        },
+        "12150": {
+          "name": "R1 electric switch, left",
+          "number": "12150",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.3,
+          "radius": 0.6,
+          "sweep": 30,
+          "hand": "left"
+        },
+        "12050": {
+          "name": "R1 electric switch, right",
+          "number": "12050",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.3,
+          "radius": 0.6,
+          "sweep": 30,
+          "hand": "right"
         }
       }
     },
@@ -611,6 +651,26 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.168
+        },
+        "R8072": {
+          "name": "Left Hand Point",
+          "number": "R8072",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.168,
+          "radius": 0.438,
+          "sweep": 22.5,
+          "hand": "left"
+        },
+        "R8073": {
+          "name": "Right Hand Point",
+          "number": "R8073",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.168,
+          "radius": 0.438,
+          "sweep": 22.5,
+          "hand": "right"
         }
       }
     },
@@ -1246,6 +1306,74 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.124
+        },
+        "20-202": {
+          "name": "#6 turnout, left",
+          "number": "20-202",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.186,
+          "radius": 0.718,
+          "sweep": 15,
+          "hand": "left"
+        },
+        "20-203": {
+          "name": "#6 turnout, right",
+          "number": "20-203",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.186,
+          "radius": 0.718,
+          "sweep": 15,
+          "hand": "right"
+        },
+        "20-220": {
+          "name": "#4 turnout, left",
+          "number": "20-220",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.126,
+          "radius": 0.481,
+          "sweep": 15,
+          "hand": "left"
+        },
+        "20-221": {
+          "name": "#4 turnout, right",
+          "number": "20-221",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.126,
+          "radius": 0.481,
+          "sweep": 15,
+          "hand": "right"
+        },
+        "20-240": {
+          "name": "Compact left turnout",
+          "number": "20-240",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.124,
+          "radius": 0.15,
+          "sweep": 45,
+          "hand": "left"
+        },
+        "20-241": {
+          "name": "Compact right turnout",
+          "number": "20-241",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.124,
+          "radius": 0.15,
+          "sweep": 45,
+          "hand": "right"
+        },
+        "20-222": {
+          "name": "Turnout 2-WYE",
+          "number": "20-222",
+          "category": "Turnouts",
+          "shape": "wye_turnout",
+          "radius": 0.481,
+          "sweep": 15
         }
       }
     },
@@ -2771,6 +2899,14 @@
           "shape": "angled_crossing",
           "length": 0.037,
           "angle": 90
+        },
+        "1240": {
+          "name": "Wye Turnout R280mm 15° (electric)",
+          "number": "1240",
+          "category": "Turnouts",
+          "shape": "wye_turnout",
+          "radius": 0.28,
+          "sweep": 15
         }
       }
     },
@@ -2934,6 +3070,46 @@
           "shape": "curve",
           "radius": 0.2282,
           "sweep": 6
+        },
+        "22249": {
+          "name": "Turnout #2 R1 24° Left Remote",
+          "number": "22249",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1042,
+          "radius": 0.1946,
+          "sweep": 24,
+          "hand": "left"
+        },
+        "22251": {
+          "name": "Turnout #2 R1 24° Right Remote",
+          "number": "22251",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1042,
+          "radius": 0.1946,
+          "sweep": 24,
+          "hand": "right"
+        },
+        "22253": {
+          "name": "Turnout #2 R1 24° Left Man",
+          "number": "22253",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1042,
+          "radius": 0.1946,
+          "sweep": 24,
+          "hand": "left"
+        },
+        "22255": {
+          "name": "Turnout #2 R1 24° Right Man",
+          "number": "22255",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1042,
+          "radius": 0.1946,
+          "sweep": 24,
+          "hand": "right"
         }
       }
     },
@@ -3188,6 +3364,28 @@
           "shape": "curve",
           "radius": 0.2954,
           "sweep": 30
+        },
+        "14538": {
+          "name": "Turnout R4 15°, left",
+          "number": "14538",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1126,
+          "radius": 0.3626,
+          "sweep": 15,
+          "hand": "left",
+          "exit_lead": 0.0175
+        },
+        "14539": {
+          "name": "Turnout R4 15°, right",
+          "number": "14539",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1126,
+          "radius": 0.3626,
+          "sweep": 15,
+          "hand": "right",
+          "exit_lead": 0.0175
         }
       }
     },
@@ -3387,6 +3585,48 @@
           "shape": "curve",
           "radius": 0.1946,
           "sweep": 30
+        },
+        "14951": {
+          "name": "Turnout R1 24°, left",
+          "number": "14951",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1042,
+          "radius": 0.1946,
+          "sweep": 24,
+          "hand": "left"
+        },
+        "14952": {
+          "name": "Turnout R1 24°, right",
+          "number": "14952",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1042,
+          "radius": 0.1946,
+          "sweep": 24,
+          "hand": "right"
+        },
+        "14938": {
+          "name": "Turnout R4 15°, left",
+          "number": "14938",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1126,
+          "radius": 0.3626,
+          "sweep": 15,
+          "hand": "left",
+          "exit_lead": 0.0175
+        },
+        "14939": {
+          "name": "Turnout R4 15°, right",
+          "number": "14939",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.1126,
+          "radius": 0.3626,
+          "sweep": 15,
+          "hand": "right",
+          "exit_lead": 0.0175
         }
       }
     },
@@ -3511,6 +3751,50 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.2286
+        },
+        "0540": {
+          "name": "Remote Snap-Switch 18″, left",
+          "number": "0540",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 20,
+          "hand": "left",
+          "entry_lead": 0.0381
+        },
+        "0541": {
+          "name": "Remote Snap-Switch 18″, right",
+          "number": "0541",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 20,
+          "hand": "right",
+          "entry_lead": 0.0381
+        },
+        "0542": {
+          "name": "Manual Snap-Switch 18″, left",
+          "number": "0542",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 20,
+          "hand": "left",
+          "entry_lead": 0.0381
+        },
+        "0543": {
+          "name": "Manual Snap-Switch 18″, right",
+          "number": "0543",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 20,
+          "hand": "right",
+          "entry_lead": 0.0381
         }
       }
     },
@@ -3685,6 +3969,50 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.2286
+        },
+        "0850": {
+          "name": "Remote Snap-Switch, left",
+          "number": "0850",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 20,
+          "hand": "left",
+          "entry_lead": 0.0381
+        },
+        "0851": {
+          "name": "Remote Snap-Switch, right",
+          "number": "0851",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 20,
+          "hand": "right",
+          "entry_lead": 0.0381
+        },
+        "0860": {
+          "name": "Manual Snap-Switch, left",
+          "number": "0860",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 20,
+          "hand": "left",
+          "entry_lead": 0.0381
+        },
+        "0861": {
+          "name": "Manual Snap-Switch, right",
+          "number": "0861",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 20,
+          "hand": "right",
+          "entry_lead": 0.0381
         }
       }
     },
@@ -4156,6 +4484,26 @@
           "shape": "angled_crossing",
           "length": 0.06,
           "angle": 90
+        },
+        "2-852": {
+          "name": "Turnout #4 R550 mm 19°, left (manual, wood ties)",
+          "number": "2-852",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.185,
+          "radius": 0.55,
+          "sweep": 19,
+          "hand": "left"
+        },
+        "2-853": {
+          "name": "Turnout #4 R550 mm 19°, right (manual, wood ties)",
+          "number": "2-853",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.185,
+          "radius": 0.55,
+          "sweep": 19,
+          "hand": "right"
         }
       }
     },
@@ -4284,6 +4632,59 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.1
+        },
+        "61140": {
+          "name": "Left Turnout",
+          "number": "61140",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2,
+          "radius": 0.5027,
+          "sweep": 22.5,
+          "hand": "left"
+        },
+        "61141": {
+          "name": "Right Turnout",
+          "number": "61141",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2,
+          "radius": 0.5027,
+          "sweep": 22.5,
+          "hand": "right"
+        },
+        "61160": {
+          "name": "Three-way Turnout",
+          "number": "61160",
+          "category": "Turnouts",
+          "shape": "three_way_turnout",
+          "radius": 0.5027,
+          "sweep": 22.5,
+          "length": 0.2
+        },
+        "61154": {
+          "name": "Left Curved Turnout",
+          "number": "61154",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.4345,
+          "outer_sweep": 30,
+          "inner_radius": 0.4345,
+          "inner_sweep": 30,
+          "hand": "left",
+          "outer_lead": 0.0765
+        },
+        "61155": {
+          "name": "Right Curved Turnout",
+          "number": "61155",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.4345,
+          "outer_sweep": 30,
+          "inner_radius": 0.4345,
+          "inner_sweep": 30,
+          "hand": "right",
+          "outer_lead": 0.0765
         }
       }
     },
@@ -4440,6 +4841,78 @@
           "shape": "curve",
           "radius": 0.4196,
           "sweep": 7.5
+        },
+        "42464": {
+          "name": "Curved Turnout BWL R2/R3, left",
+          "number": "42464",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.358,
+          "outer_sweep": 30,
+          "inner_radius": 0.358,
+          "inner_sweep": 30,
+          "hand": "left",
+          "outer_lead": 0.0616
+        },
+        "42465": {
+          "name": "Curved Turnout BWR R2/R3, right",
+          "number": "42465",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.358,
+          "outer_sweep": 30,
+          "inner_radius": 0.358,
+          "inner_sweep": 30,
+          "hand": "right",
+          "outer_lead": 0.0616
+        },
+        "42470": {
+          "name": "Curved Turnout BWL R5/R6, left",
+          "number": "42470",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.5428,
+          "outer_sweep": 30,
+          "inner_radius": 0.5428,
+          "inner_sweep": 30,
+          "hand": "left",
+          "outer_lead": 0.0616
+        },
+        "42471": {
+          "name": "Curved Turnout BWR R5/R6, right",
+          "number": "42471",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.5428,
+          "outer_sweep": 30,
+          "inner_radius": 0.5428,
+          "inner_sweep": 30,
+          "hand": "right",
+          "outer_lead": 0.0616
+        },
+        "42476": {
+          "name": "Curved Turnout BWL R9/R10, left",
+          "number": "42476",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.8264,
+          "outer_sweep": 30,
+          "inner_radius": 0.8264,
+          "inner_sweep": 30,
+          "hand": "left",
+          "outer_lead": 0.0616
+        },
+        "42477": {
+          "name": "Curved Turnout BWR R9/R10, right",
+          "number": "42477",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.8264,
+          "outer_sweep": 30,
+          "inner_radius": 0.8264,
+          "inner_sweep": 30,
+          "hand": "right",
+          "outer_lead": 0.0616
         }
       }
     },
@@ -4686,6 +5159,79 @@
           "shape": "angled_crossing",
           "length": 0.11954,
           "angle": 30
+        },
+        "55222": {
+          "name": "BWL R2 30°",
+          "number": "55222",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.42188,
+          "outer_sweep": 30,
+          "inner_radius": 0.42188,
+          "inner_sweep": 30,
+          "hand": "left",
+          "outer_lead": 0.06188
+        },
+        "55223": {
+          "name": "BWR R2 30°",
+          "number": "55223",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.42188,
+          "outer_sweep": 30,
+          "inner_radius": 0.42188,
+          "inner_sweep": 30,
+          "hand": "right",
+          "outer_lead": 0.06188
+        },
+        "55227": {
+          "name": "BWL-R3 R3 30°",
+          "number": "55227",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.48375,
+          "outer_sweep": 30,
+          "inner_radius": 0.48375,
+          "inner_sweep": 30,
+          "hand": "left",
+          "outer_lead": 0.06188
+        },
+        "55228": {
+          "name": "BWR-R3 R3 30°",
+          "number": "55228",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.48375,
+          "outer_sweep": 30,
+          "inner_radius": 0.48375,
+          "inner_sweep": 30,
+          "hand": "right",
+          "outer_lead": 0.06188
+        },
+        "55226": {
+          "name": "WY R9/239mm 15°",
+          "number": "55226",
+          "category": "Turnouts",
+          "shape": "wye_turnout",
+          "radius": 0.90797,
+          "sweep": 15
+        },
+        "55225": {
+          "name": "W3 R9/239mm 15°",
+          "number": "55225",
+          "category": "Turnouts",
+          "shape": "three_way_turnout",
+          "radius": 0.90797,
+          "sweep": 15,
+          "length": 0.23907
+        },
+        "55224": {
+          "name": "15° double slip",
+          "number": "55224",
+          "category": "Turnouts",
+          "shape": "double_slip",
+          "length": 0.23907,
+          "angle": 15
         }
       }
     },
@@ -5343,6 +5889,50 @@
           "shape": "curve",
           "radius": 0.6096,
           "sweep": 22.5
+        },
+        "0478": {
+          "name": "Manual Snap-Switch, left",
+          "number": "0478",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 30,
+          "hand": "left",
+          "entry_lead": 0.0381
+        },
+        "0479": {
+          "name": "Manual Snap-Switch, right",
+          "number": "0479",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 30,
+          "hand": "right",
+          "entry_lead": 0.0381
+        },
+        "0480": {
+          "name": "Remote Snap-Switch, left",
+          "number": "0480",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 30,
+          "hand": "left",
+          "entry_lead": 0.0381
+        },
+        "0481": {
+          "name": "Remote Snap-Switch, right",
+          "number": "0481",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 30,
+          "hand": "right",
+          "entry_lead": 0.0381
         }
       }
     },
@@ -5820,6 +6410,112 @@
           "shape": "angled_crossing",
           "length": 0.105,
           "angle": 36
+        },
+        "6170": {
+          "name": "Turnout Left",
+          "number": "6170",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2,
+          "radius": 0.647,
+          "sweep": 18,
+          "hand": "left"
+        },
+        "6171": {
+          "name": "Turnout Right",
+          "number": "6171",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2,
+          "radius": 0.647,
+          "sweep": 18,
+          "hand": "right"
+        },
+        "6172": {
+          "name": "Turnout Left Elec",
+          "number": "6172",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2,
+          "radius": 0.647,
+          "sweep": 18,
+          "hand": "left"
+        },
+        "6173": {
+          "name": "Turnout Right Elec",
+          "number": "6173",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.2,
+          "radius": 0.647,
+          "sweep": 18,
+          "hand": "right"
+        },
+        "6157": {
+          "name": "3-Way Turnout",
+          "number": "6157",
+          "category": "Turnouts",
+          "shape": "three_way_turnout",
+          "radius": 0.647,
+          "sweep": 18,
+          "length": 0.2
+        },
+        "6158": {
+          "name": "3-Way Turnout Elec",
+          "number": "6158",
+          "category": "Turnouts",
+          "shape": "three_way_turnout",
+          "radius": 0.647,
+          "sweep": 18,
+          "length": 0.2
+        },
+        "6174": {
+          "name": "Curved Left",
+          "number": "6174",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.3565,
+          "outer_sweep": 36,
+          "inner_radius": 0.3565,
+          "inner_sweep": 36,
+          "hand": "left",
+          "outer_lead": 0.0635
+        },
+        "6175": {
+          "name": "Curved Right",
+          "number": "6175",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.3565,
+          "outer_sweep": 36,
+          "inner_radius": 0.3565,
+          "inner_sweep": 36,
+          "hand": "right",
+          "outer_lead": 0.0635
+        },
+        "6176": {
+          "name": "Curved Left Elec",
+          "number": "6176",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.3565,
+          "outer_sweep": 36,
+          "inner_radius": 0.3565,
+          "inner_sweep": 36,
+          "hand": "left",
+          "outer_lead": 0.0635
+        },
+        "6177": {
+          "name": "Curved Right Elec",
+          "number": "6177",
+          "category": "Turnouts",
+          "shape": "two_radius_turnout",
+          "outer_radius": 0.3565,
+          "outer_sweep": 36,
+          "inner_radius": 0.3565,
+          "inner_sweep": 36,
+          "hand": "right",
+          "outer_lead": 0.0635
         }
       }
     },

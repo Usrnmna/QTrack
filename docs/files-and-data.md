@@ -95,7 +95,7 @@ The native import limit is 8 MiB and coordinate magnitudes are limited to 10⁹ 
 
 ## Native compatibility
 
-Version 3 is verified with two disposable hosted exports. The working catalog revision is `sectional-7`. Its manifest records both resource hashes. The [manufacturer review](pikeplanner-manufacturer-review.md) identifies the source of the new geometry and the [PikePlanner inventory](pikeplanner-review.md) maps the source systems. The table lists the original 17 hosted endpoint fixtures. The [PIKO G-Track table](piko-g-track.md#sectional-dimensions) covers the 27 native PIKO definitions. The LGB and O sets have a separate [coverage table](sectional-track-crosscheck.md). Connector indices start at zero. Geometry uses Cartesian meters about the exported placement origin, followed by counterclockwise rotation and translation. [Packaged dimensions](../trackplanner/catalog.json) · [Independent geometry construction](../trackplanner/catalog.py)
+Version 3 is verified with two disposable hosted exports. The working catalog revision is `sectional-8`. Its manifest records both resource hashes. The [turnout drawings](pikeplanner-turnouts.md) and [earlier manufacturer review](pikeplanner-manufacturer-review.md) identify the sources of the new geometry and the [PikePlanner inventory](pikeplanner-review.md) maps the source systems. The table lists the original 17 hosted endpoint fixtures. The [PIKO G-Track table](piko-g-track.md#sectional-dimensions) covers the 27 native PIKO definitions. The LGB and O sets have a separate [coverage table](sectional-track-crosscheck.md). Connector indices start at zero. Geometry uses Cartesian meters about the exported placement origin, followed by counterclockwise rotation and translation. [Packaged dimensions](../trackplanner/catalog.json) · [Independent geometry construction](../trackplanner/catalog.py)
 
 | Full definition ID | Verified routes and dimensions | Local connector order |
 | --- | --- | --- |
@@ -120,8 +120,8 @@ The ordered coordinates in the catalog regression fixture were measured by impor
 
 | Catalog storage | Revision and verified coverage |
 | --- | --- |
-| Embedded SQLite (default) | Schema 4, `sectional-7`. Both hosted N-scale fixtures and all 720 definition IDs resolve in-process. |
-| Packaged JSON | The same 720 definitions, system metadata, routes and ordered endpoints. Both backends reopen each other's saved revisions. A missing or invalid database selects JSON with a visible backend indicator. |
+| Embedded SQLite (default) | Schema 4, `sectional-8`. Both hosted N-scale fixtures and all 786 definition IDs resolve in-process. |
+| Packaged JSON | The same 786 definitions, system metadata, routes and ordered endpoints. Both backends reopen each other's saved revisions. A missing or invalid database selects JSON with a visible backend indicator. |
 
 Maintain system metadata in [YAML](../catalog/systems.yaml) and sectional dimensions in the [TOML parts tables](../catalog/parts). Regenerate both runtime formats with the [catalog authoring command](../tools/catalog_records.py). The install places both catalog resources in the version's `packages/trackplanner/` directory. The writable library remains under Qt AppDataLocation. [Catalog manifest](../trackplanner/catalog-manifest.json) · [Catalog validation and installed verification](phase-4-review.md)
 

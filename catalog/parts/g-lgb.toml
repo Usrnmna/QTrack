@@ -173,3 +173,45 @@ number = "10610"
 category = "Straights"
 shape = "straight"
 length = 1.2
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."12100"]
+name = "R1 manual switch, left"
+number = "12100"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.3
+radius = 0.6
+sweep = 30
+hand = "left"
+
+[parts."12000"]
+name = "R1 manual switch, right"
+number = "12000"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.3
+radius = 0.6
+sweep = 30
+hand = "right"
+
+[parts."12150"]
+name = "R1 electric switch, left"
+number = "12150"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.3
+radius = 0.6
+sweep = 30
+hand = "left"
+
+[parts."12050"]
+name = "R1 electric switch, right"
+number = "12050"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.3
+radius = 0.6
+sweep = 30
+hand = "right"

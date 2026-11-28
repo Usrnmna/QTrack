@@ -67,8 +67,10 @@ class SectionalTests(unittest.TestCase):
         curves = {11000:(600,30),11020:(600,15),11040:(600,7.5),11152:(600,15),
                   15000:(780,30),16000:(1195,22.5),18000:(2320,15),18020:(2320,7.5)}
         crossings = {13000:(341,300,30),13200:(375,375,22.5)}
+        switches = {12000:-1, 12050:-1, 12100:1, 12150:1}
         parts = load_catalog()["g-lgb"]
-        self.assertEqual({int(d.number) for d in parts.values()}, straight.keys()|curves.keys()|crossings.keys())
+        self.assertEqual({int(d.number) for d in parts.values()},
+                         straight.keys()|curves.keys()|crossings.keys()|switches.keys())
         self.assertTrue({"g-lgb.S-410", "g-lgb.S-520"}.isdisjoint(parts))
         for d in parts.values():
             sku = int(d.number)
@@ -78,11 +80,72 @@ class SectionalTests(unittest.TestCase):
                 r, a = curves[sku]
                 self.assertAlmostEqual(d.size_m*1000, r)
                 self.assertAlmostEqual(math.dist(*d.connectors)*1000, 2*r*math.sin(math.radians(a/2)))
+            elif sku in switches:
+                throat, through, branch = d.connectors
+                self.assertEqual(d.headings, (180, 0, switches[sku]*30))
+                self.assertAlmostEqual(through[0]-throat[0], .300)
+                self.assertAlmostEqual(branch[0]-throat[0], .300)
+                self.assertAlmostEqual(branch[1], switches[sku]*.600*(1-math.cos(math.pi/6)))
             else:
                 a, b, angle = crossings[sku]
                 self.assertEqual(d.headings, (180,0,180+angle,angle))
                 self.assertAlmostEqual(math.dist(*d.connectors[:2])*1000, a)
                 self.assertAlmostEqual(math.dist(*d.connectors[2:])*1000, b)
+
+    def test_turnout_leads_and_routes(self):
+        """Compare both hands and all permitted traversals with catalog planning dimensions."""
+        definitions = Editor(empty_layout()).definitions
+        # Atlas positions use inches. The bare Snap-Switch ends 10° before the
+        # roadbed version. Trix includes a straight after its R4 curve.
+        cases = [
+            ("ho-atlas-code83", "0540", "0541", 38.1, 457.2, 20, 0),
+            ("ho-atlas-truetrack", "0478", "0479", 38.1, 457.2, 30, 0),
+            ("n-minitrix", "14938", "14939", 0, 362.6, 15, 17.5),
+            ("n-kato-unitrack", "20-240", "20-241", 0, 150, 45, 0),
+        ]
+        for lib, left, right, lead, radius, angle, tail in cases:
+            a = math.radians(angle)
+            for sku, sign in ((left, 1), (right, -1)):
+                d = definitions[f"{lib}.{sku}"]
+                throat, _, branch = d.connectors
+                self.assertEqual(d.headings, (180, 0, sign*angle))
+                self.assertEqual([(p.start, p.end) for p in d.paths], [(0, 1), (0, 2)])
+                self.assertAlmostEqual(1000*(branch[0]-throat[0]), lead+radius*math.sin(a)+tail*math.cos(a))
+                self.assertAlmostEqual(1000*branch[1], sign*(radius*(1-math.cos(a))+tail*math.sin(a)))
+                self.assertAlmostEqual(1000*d.paths[1].samples[-1][0], lead+radius*a+tail)
+
+        for sku, sign in (("55222", 1), ("55223", -1)):
+            d = definitions[f"ho-piko-a.{sku}"]
+            throat, outer, inner = d.connectors
+            self.assertEqual(d.headings, (180, sign*30, sign*30))
+            self.assertAlmostEqual(1000*(inner[0]-throat[0]), 210.94)
+            self.assertAlmostEqual(1000*(outer[0]-inner[0]), 61.88)
+            self.assertAlmostEqual(outer[1], inner[1])
+            self.assertAlmostEqual(1000*(d.paths[0].samples[-1][0]-d.paths[1].samples[-1][0]), 61.88)
+
+    def test_wye_three_way_and_double_slip(self):
+        """Verify turnout exit order, distinct route lengths and paired slip connections."""
+        defs = Editor(empty_layout()).definitions
+        wye = defs["n-tomix-finetrack.1240"]
+        self.assertEqual(wye.headings, (180, 15, -15))
+        self.assertAlmostEqual(wye.connectors[1][0]*1000, 72.5, delta=.05)
+        self.assertAlmostEqual(wye.connectors[1][1], -wye.connectors[2][1])
+        three_way = defs["ho-fleischmann-profi.6157"]
+        self.assertEqual(three_way.headings, (180, 0, 18, -18))
+        self.assertEqual([(p.start, p.end) for p in three_way.paths], [(0, 1), (0, 2), (0, 3)])
+        self.assertAlmostEqual(three_way.paths[0].samples[-1][0], .200)
+        for path in three_way.paths[1:]:
+            self.assertAlmostEqual(path.samples[-1][0], .647*math.pi/10)
+
+        slip = defs["ho-piko-a.55224"]
+        self.assertEqual([(p.start, p.end) for p in slip.paths], [(0, 1), (2, 3), (0, 3), (2, 1)])
+        for path in slip.paths:
+            self.assertLess(math.dist(path.samples[0][1], slip.connectors[path.start]), 1e-12)
+            self.assertLess(math.dist(path.samples[-1][1], slip.connectors[path.end]), 1e-12)
+        for path in slip.paths[:2]:
+            self.assertAlmostEqual(path.samples[-1][0], .23907)
+        for path in slip.paths[2:]:
+            self.assertAlmostEqual(path.samples[-1][0], .90797*math.pi/12, delta=.000004)
 
     def test_pikeplanner_parts(self):
         """Check mirrored crossings, assortment identity and series isolation after a native save."""

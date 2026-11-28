@@ -497,3 +497,73 @@ number = "20-605-1"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.124
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."20-202"]
+name = "#6 turnout, left"
+number = "20-202"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.186
+radius = 0.718
+sweep = 15
+hand = "left"
+
+[parts."20-203"]
+name = "#6 turnout, right"
+number = "20-203"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.186
+radius = 0.718
+sweep = 15
+hand = "right"
+
+[parts."20-220"]
+name = "#4 turnout, left"
+number = "20-220"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.126
+radius = 0.481
+sweep = 15
+hand = "left"
+
+[parts."20-221"]
+name = "#4 turnout, right"
+number = "20-221"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.126
+radius = 0.481
+sweep = 15
+hand = "right"
+
+[parts."20-240"]
+name = "Compact left turnout"
+number = "20-240"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.124
+radius = 0.15
+sweep = 45
+hand = "left"
+
+[parts."20-241"]
+name = "Compact right turnout"
+number = "20-241"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.124
+radius = 0.15
+sweep = 45
+hand = "right"
+
+[parts."20-222"]
+name = "Turnout 2-WYE"
+number = "20-222"
+category = "Turnouts"
+shape = "wye_turnout"
+radius = 0.481
+sweep = 15

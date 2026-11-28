@@ -155,3 +155,45 @@ category = "Curves"
 shape = "curve"
 radius = 0.2282
 sweep = 6
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."22249"]
+name = "Turnout #2 R1 24° Left Remote"
+number = "22249"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.1042
+radius = 0.1946
+sweep = 24
+hand = "left"
+
+[parts."22251"]
+name = "Turnout #2 R1 24° Right Remote"
+number = "22251"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.1042
+radius = 0.1946
+sweep = 24
+hand = "right"
+
+[parts."22253"]
+name = "Turnout #2 R1 24° Left Man"
+number = "22253"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.1042
+radius = 0.1946
+sweep = 24
+hand = "left"
+
+[parts."22255"]
+name = "Turnout #2 R1 24° Right Man"
+number = "22255"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.1042
+radius = 0.1946
+sweep = 24
+hand = "right"

@@ -135,3 +135,78 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.11954
 angle = 30
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."55222"]
+name = "BWL R2 30°"
+number = "55222"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.42188
+outer_sweep = 30
+inner_radius = 0.42188
+inner_sweep = 30
+hand = "left"
+outer_lead = 0.06188
+
+[parts."55223"]
+name = "BWR R2 30°"
+number = "55223"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.42188
+outer_sweep = 30
+inner_radius = 0.42188
+inner_sweep = 30
+hand = "right"
+outer_lead = 0.06188
+
+[parts."55227"]
+name = "BWL-R3 R3 30°"
+number = "55227"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.48375
+outer_sweep = 30
+inner_radius = 0.48375
+inner_sweep = 30
+hand = "left"
+outer_lead = 0.06188
+
+[parts."55228"]
+name = "BWR-R3 R3 30°"
+number = "55228"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.48375
+outer_sweep = 30
+inner_radius = 0.48375
+inner_sweep = 30
+hand = "right"
+outer_lead = 0.06188
+
+[parts."55226"]
+name = "WY R9/239mm 15°"
+number = "55226"
+category = "Turnouts"
+shape = "wye_turnout"
+radius = 0.90797
+sweep = 15
+
+[parts."55225"]
+name = "W3 R9/239mm 15°"
+number = "55225"
+category = "Turnouts"
+shape = "three_way_turnout"
+radius = 0.90797
+sweep = 15
+length = 0.23907
+
+[parts."55224"]
+name = "15° double slip"
+number = "55224"
+category = "Turnouts"
+shape = "double_slip"
+length = 0.23907
+angle = 15

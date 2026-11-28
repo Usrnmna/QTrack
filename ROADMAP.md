@@ -6,7 +6,7 @@ QTrack is an offline Qt layout planner for Ubuntu GNOME. The first milestone wou
 
 The QTrack 0.8.1 release browses 88 sectional definitions across ten system records (including separate AC and DC records for Lionel FasTrack), filters compatible connectors, places and joins track, moves connected groups, counts parts and edits a polygonal board. It saves plans locally, preserves imported originals and supports undo and redo during editing. Its elevation workshop calculates constant-grade routes, sizes supports and checks vertical clearance at transverse bridge crossings. Existing fixtures verify 2D v3 exchange for specific sectional layouts. [Desktop guide](README.md) · [Exchange coverage](docs/files-and-data.md) · [Elevation scope and measurements](docs/elevation-workshop.md)
 
-The working catalog contains 720 definitions in 41 system records. The manufacturer review qualified 350 previously deferred PikePlanner records and documented the evidence still needed for 682. [System inventory](docs/pikeplanner-review.md#system-index) · [Manufacturer review](docs/pikeplanner-manufacturer-review.md)
+The working catalog contains 786 definitions in 41 system records. The first manufacturer review qualified 350 deferred PikePlanner records. The turnout review added another 66. Of the 616 records still held, 246 are turnouts. [Turnout drawings and outstanding measurements](docs/pikeplanner-turnouts.md) [System inventory](docs/pikeplanner-review.md#system-index) · [Manufacturer review](docs/pikeplanner-manufacturer-review.md)
 
 ## Proposed order
 
@@ -20,6 +20,30 @@ Each milestone has a user-visible result and a check for completion. Difficulty 
 | 4. Check a layout against the trains that will use it | Check rolling stock against sidings, curves and structures, preview repairs, and try a shunting move in 2D. **High**. | Introduce train profiles and turnout state, then add route-aware checks and reversible repairs. [Plan checks](docs/future-goals.md#plan-checks) · [Operations](docs/future-goals.md#operations-and-visualization) | A long train flags a siding that fits a short train. Preview and undo a repair, then verify that the train follows the selected turnout branch. |
 | 5. Import layouts from other programs | Open layouts from one additional format at a time. **Medium** for sectional XTrackCAD layouts, **High** for broader coverage. | Start with an XTrackCAD turnout and adjoining tracks. Map source articles and coordinates to QTrack geometry, then qualify each additional format separately. [Import goals](docs/future-goals.md#opening-plans-from-other-programs) | Compare the imported turnout and adjoining endpoints with the source layout and account for each unsupported record in the import preview. |
 
+## Track catalog category tabs
+
+Place a single vertical column of category tabs immediately to the left of the catalog results, with the first tab aligned to the table header. Give each tab a large icon above a smaller label and highlight the active tab. The proposed order is **All tracks**, **Straight**, **Curved**, **Switches**, **Curved switches**, **Intersections**, and **Accessories**. Keep **Curved switches** as a separate category for curved turnouts.
+
+![Proposed catalog layout with Curved selected in the left column and matching PIKO G-Track parts listed to the right](docs/images/catalog-category-tabs-proposal.png)
+
+Reuse the catalog browser’s existing category buttons and track drawings for the **Catalog list** column. The **Type grid** presents the same categories as square tiles on its home page. Switching views preserves the selected category. **All tracks** clears only the category filter, preserving the scale, circuit, track system, search text and any connector compatibility constraints.
+
+**Completion check.** Select PIKO G-Track and compare **Switches** with **Curved switches**. Verify that curved turnouts appear only under **Curved switches** when filtering by switch type. Change from list to grid and confirm that the same product numbers are available. Enter a search term, select **All tracks**, and verify that the remaining filters still apply.
+
+### Type grid browsing and repeated placement
+
+Fill the grid with square tiles showing a large track drawing above a short label. Selecting a category opens its families in the same pane. When several track systems match, show system tiles before their families so that designations such as R3 identify a family within one system. Skip the family level for tracks without a named family. Individual track tiles show the distinguishing dimension or name and the manufacturer’s part number.
+
+![Three successive views of the same grid showing the Curved category, PIKO radius families and the two individual R3 curves](docs/images/catalog-grid-drilldown-proposal.png)
+
+Keep a small back-arrow button and a house button at the top left of every grid page, beside the current catalog path. Use subtle borders, visible keyboard focus and descriptive tooltips. **Back** moves up one level and restores focus to the tile used to enter it. **Home** returns to the category tiles. Both retain the scale, circuit, track system, search text and connector compatibility constraints.
+
+During editing, keep the **grid visible beside the layout canvas**. Selecting an individual track enables **Place on canvas…** for click-to-place. Dragging a track tile onto the canvas shows a track outline at the pointer. A successful drop adds one copy at the drop position as one undoable edit. Keep the current family, scroll position and tile selection after each drop so the same part or its neighbor can be dragged immediately. Category and family tiles open their contents. Escape cancels an in-progress drag.
+
+![Side-by-side placement mockup showing the R3 grid on the left and the canvas with two placed curves and a third curve under the pointer on the right](docs/images/catalog-grid-placement-proposal.svg)
+
+**Completion check.** In an editable PIKO G-Track layout, open **Curved → R3** and verify that the 30° curve (35213) and 7.5° curve (35214) are individually selectable. Drop 35213 twice and then 35214 once, keeping both panes visible throughout. Undo the last drop and verify that the two earlier pieces remain. Cancel another drag with Escape and confirm the part count stays at two. Exercise click-to-place, then verify that Back returns to the radius families with R3 focused and Home returns to the category tiles with the current filters intact.
+
 ## Phase 6. Offline reference collections
 
 Build on the inventory, construction and operating features in milestones 2–4. This proposed phase covers reference data that the existing sectional catalog and saved-layout library cannot represent. The first deliverable is a local pack and inventory reference. Later collections can be qualified independently. [Source locations, available fields and examples](docs/pikeplanner-review.md#data-for-future-phases)
@@ -32,7 +56,7 @@ Build on the inventory, construction and operating features in milestones 2–4.
 | Equipment profiles and planning rules | Record rolling-stock dimensions, measured operating limits, units and sources. Compare two trains on the same route and identify which limit produced a warning. |
 | Wiring components | Model rail gaps, feeders, blocks or districts and reversing sections. Reopen a small wired layout and verify its circuit boundaries independently of geometric joins. |
 | Fixed sections and legacy articles | Start with the 59 crossings, 58 curves and 50 article or length questions. Resolve both through lengths and the intersection position on Hornby R614/R615 and LGB 13100. Obtain center-rail drawings for the Atlas three-rail curves. Record each qualified article and production version. |
-| Turnouts and compound routes | Review 312 turnout drawings and 79 parallel or compound records. Compare the throat, leads, exit tangents and route membership with existing shapes. Verify both hands and reopen a plan from each backend before enabling placement. |
+| Turnouts and compound routes | Complete the 246 remaining turnout records. Measure leads and exits for 118, calibrate or obtain exact templates for 64, resolve the article or fitter configuration for 41 and trace compound routes for 23. Record rail-center coordinates and headings for each permitted route, then reopen joined layouts across backends. The 79 earlier parallel or compound records are a separate work item. [Drawing review and article-level follow-up](docs/pikeplanner-turnouts.md#remaining-work) |
 | Track that needs a different end or operating model | Review 44 Märklin center-stud records, 33 terminating routes, 14 cant/transition records, 13 interface or circuit cases, 10 variable geometries, six pack or host-track cases and four turntable interfaces. Specify the required end states, pack contents or moving geometry for each group before implementation. [Qualification criteria](docs/pikeplanner-manufacturer-review.md#remaining-work) · [Article ledger](docs/evidence/pikeplanner-catalog.csv) |
 
 ## Native desktop releases

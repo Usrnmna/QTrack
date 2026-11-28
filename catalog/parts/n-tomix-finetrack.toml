@@ -645,3 +645,13 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.037
 angle = 90
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."1240"]
+name = "Wye Turnout R280mm 15° (electric)"
+number = "1240"
+category = "Turnouts"
+shape = "wye_turnout"
+radius = 0.28
+sweep = 15

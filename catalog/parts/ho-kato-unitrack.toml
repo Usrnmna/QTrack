@@ -245,3 +245,25 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.06
 angle = 90
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."2-852"]
+name = "Turnout #4 R550 mm 19°, left (manual, wood ties)"
+number = "2-852"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.185
+radius = 0.55
+sweep = 19
+hand = "left"
+
+[parts."2-853"]
+name = "Turnout #4 R550 mm 19°, right (manual, wood ties)"
+number = "2-853"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.185
+radius = 0.55
+sweep = 19
+hand = "right"

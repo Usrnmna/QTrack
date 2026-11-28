@@ -116,3 +116,49 @@ number = "0591"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.2286
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."0540"]
+name = "Remote Snap-Switch 18″, left"
+number = "0540"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2286
+radius = 0.4572
+sweep = 20
+hand = "left"
+entry_lead = 0.0381
+
+[parts."0541"]
+name = "Remote Snap-Switch 18″, right"
+number = "0541"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2286
+radius = 0.4572
+sweep = 20
+hand = "right"
+entry_lead = 0.0381
+
+[parts."0542"]
+name = "Manual Snap-Switch 18″, left"
+number = "0542"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2286
+radius = 0.4572
+sweep = 20
+hand = "left"
+entry_lead = 0.0381
+
+[parts."0543"]
+name = "Manual Snap-Switch 18″, right"
+number = "0543"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2286
+radius = 0.4572
+sweep = 20
+hand = "right"
+entry_lead = 0.0381

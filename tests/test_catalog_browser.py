@@ -44,6 +44,8 @@ class BrowserTests(unittest.TestCase):
         self.assertFalse(item.icon(0).isNull())
         b.scale.setCurrentText("OO")
         b.search.setText("switched curve left")
+        self.assertIn(CURVED, b.items_by_key)
+        b.tree.setCurrentItem(b.items_by_key[CURVED][0])
         self.assertEqual(b.selected_key(), CURVED)
         self.assertEqual(b.tree.currentItem().parent().text(0), "Hornby · Curved points")
         self.assertFalse(b.place.isVisible())
@@ -197,7 +199,8 @@ class BrowserTests(unittest.TestCase):
         self.assertIn(chosen.split(".")[-1],b.details.text())
         b.tabs.setCurrentIndex(0)
         self.assertEqual(b.selected_key(),chosen)
-        self.assertEqual(len(dict(b.candidates())),49)
+        self.assertEqual(set(dict(b.candidates())),
+                         {key for key in b.definitions if key.startswith(("g-piko.", "g-lgb."))})
         self.assertIs(w.canvas.plan,before)
         b.tabs.setCurrentIndex(1)
         b.type_buttons["Curves"].click()

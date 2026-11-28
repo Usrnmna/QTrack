@@ -157,3 +157,25 @@ number = "R8241"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.168
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."R8072"]
+name = "Left Hand Point"
+number = "R8072"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.168
+radius = 0.438
+sweep = 22.5
+hand = "left"
+
+[parts."R8073"]
+name = "Right Hand Point"
+number = "R8073"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.168
+radius = 0.438
+sweep = 22.5
+hand = "right"

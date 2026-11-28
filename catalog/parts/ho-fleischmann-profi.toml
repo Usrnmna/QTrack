@@ -108,3 +108,111 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.105
 angle = 36
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."6170"]
+name = "Turnout Left"
+number = "6170"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2
+radius = 0.647
+sweep = 18
+hand = "left"
+
+[parts."6171"]
+name = "Turnout Right"
+number = "6171"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2
+radius = 0.647
+sweep = 18
+hand = "right"
+
+[parts."6172"]
+name = "Turnout Left Elec"
+number = "6172"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2
+radius = 0.647
+sweep = 18
+hand = "left"
+
+[parts."6173"]
+name = "Turnout Right Elec"
+number = "6173"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2
+radius = 0.647
+sweep = 18
+hand = "right"
+
+[parts."6157"]
+name = "3-Way Turnout"
+number = "6157"
+category = "Turnouts"
+shape = "three_way_turnout"
+radius = 0.647
+sweep = 18
+length = 0.2
+
+[parts."6158"]
+name = "3-Way Turnout Elec"
+number = "6158"
+category = "Turnouts"
+shape = "three_way_turnout"
+radius = 0.647
+sweep = 18
+length = 0.2
+
+[parts."6174"]
+name = "Curved Left"
+number = "6174"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.3565
+outer_sweep = 36
+inner_radius = 0.3565
+inner_sweep = 36
+hand = "left"
+outer_lead = 0.0635
+
+[parts."6175"]
+name = "Curved Right"
+number = "6175"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.3565
+outer_sweep = 36
+inner_radius = 0.3565
+inner_sweep = 36
+hand = "right"
+outer_lead = 0.0635
+
+[parts."6176"]
+name = "Curved Left Elec"
+number = "6176"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.3565
+outer_sweep = 36
+inner_radius = 0.3565
+inner_sweep = 36
+hand = "left"
+outer_lead = 0.0635
+
+[parts."6177"]
+name = "Curved Right Elec"
+number = "6177"
+category = "Turnouts"
+shape = "two_radius_turnout"
+outer_radius = 0.3565
+outer_sweep = 36
+inner_radius = 0.3565
+inner_sweep = 36
+hand = "right"
+outer_lead = 0.0635

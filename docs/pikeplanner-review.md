@@ -1,6 +1,6 @@
 # PikePlanner catalog and planning data
 
-PikePlanner 1.50.0 contains 1,353 built-in track records in 40 systems. The initial import mapped 321 records. Manufacturer catalogs and drawings subsequently qualified 350 of the 1,032 deferred records. QTrack now maps 671 source records and holds 682 for follow-up. The working catalog is `sectional-7`. [Manufacturer review and open geometry questions](pikeplanner-manufacturer-review.md) · [Article ledger (CSV)](evidence/pikeplanner-catalog.csv) · [Catalog manifest](../trackplanner/catalog-manifest.json)
+PikePlanner 1.50.0 contains 1,353 built-in track records in 40 systems. The initial import mapped 321 records. Manufacturer catalogs and drawings subsequently qualified 350 of the 1,032 deferred records. A drawing review then qualified 66 of the 312 deferred turnouts. QTrack now maps 737 source records and holds 616, including 246 turnouts. The working catalog is `sectional-8`. [Turnout decisions and remaining measurements](pikeplanner-turnouts.md) [Manufacturer review and open geometry questions](pikeplanner-manufacturer-review.md) · [Article ledger (CSV)](evidence/pikeplanner-catalog.csv) · [Catalog manifest](../trackplanner/catalog-manifest.json)
 
 ## Source and coverage
 
@@ -24,11 +24,11 @@ The CSV preserves the upstream flag for every row. A checked flag describes Pike
 
 ## System index
 
-Use the source system ID to filter the CSV. The references below identify the corresponding catalog, product listing or track-library file for follow-up. The two addition columns count source rows. Existing matches and additional FasTrack DC identities are excluded from those columns.
+Use the source system ID to filter the CSV. The references below identify the corresponding catalog, product listing or track-library file for follow-up. The addition columns count source rows. Manufacturer additions include both drawing reviews. Existing matches and additional FasTrack DC identities are excluded from those columns.
 
 | Source system ID | Source pieces | Initial additions | Manufacturer additions | Still held | QTrack parts table | Initial source reference |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| `kato-n-unitrack` | 112 | 32 | 31 | 47 | [n-kato-unitrack](../catalog/parts/n-kato-unitrack.toml) | [Kato N and HO catalog](https://katousa.com/wp-content/uploads/2023/12/Unitrack-Catalog-final.pdf) |
+| `kato-n-unitrack` | 112 | 32 | 38 | 40 | [n-kato-unitrack](../catalog/parts/n-kato-unitrack.toml) | [Kato N and HO catalog](https://katousa.com/wp-content/uploads/2023/12/Unitrack-Catalog-final.pdf) |
 | `atlas-n-code80` | 43 | 5 | 6 | 27 | [n-atlas-c80](../catalog/parts/n-atlas-c80.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-Atlas%20Code%2080%20Track.xtp) |
 | `atlas-n-code55` | 49 | 0 | 28 | 21 | [n-atlas-code55](../catalog/parts/n-atlas-code55.toml) | [Track catalog](https://download.atlasrr.com/AtlasTrackCatalog2024.pdf) |
 | `atlas-n-truetrack` | 25 | 0 | 13 | 12 | [n-atlas-truetrack](../catalog/parts/n-atlas-truetrack.toml) | [Track catalog](https://download.atlasrr.com/AtlasTrackCatalog2024.pdf) |
@@ -36,15 +36,15 @@ Use the source system ID to filter the CSV. The references below identify the co
 | `peco-n-code55` | 18 | 0 | 2 | 16 | [n-peco-code55](../catalog/parts/n-peco-code55.toml) | [N-PecoCode55Finescale.xtp](https://sourceforge.net/projects/xtrkcad-fork/files/) |
 | `bachmann-n-ez` | 46 | 9 | 20 | 17 | [n-bachmann-ez](../catalog/parts/n-bachmann-ez.toml) | [Source listing](https://shop.bachmanntrains.com/index.php?main_page=product_info&products_id=4909) |
 | `life-like-n-power-loc` | 6 | 0 | 1 | 5 | [n-life-like-power-loc](../catalog/parts/n-life-like-power-loc.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-LifeLike%20Power-Loc.xtp) |
-| `tomix-n-finetrack` | 129 | 24 | 59 | 46 | [n-tomix-finetrack](../catalog/parts/n-tomix-finetrack.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-Tomix%20Track.xtp) |
-| `fleischmann-n-bedded` | 35 | 6 | 14 | 15 | [n-fleischmann-unballasted](../catalog/parts/n-fleischmann-unballasted.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-fl.xtp) |
-| `minitrix-n-code60` | 39 | 29 | 3 | 7 | [n-minitrix-code60](../catalog/parts/n-minitrix-code60.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-MiniTrix%20Code%2060%20Concrete%20Tie%20Track.xtp) |
-| `minitrix-n` | 39 | 19 | 6 | 14 | [n-minitrix](../catalog/parts/n-minitrix.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-MiniTrix%20Track.xtp) |
-| `atlas-ho-code83` | 48 | 13 | 2 | 33 | [ho-atlas-code83](../catalog/parts/ho-atlas-code83.toml) | [Track catalog](https://download.atlasrr.com/AtlasTrackCatalog2024.pdf) |
-| `atlas-ho-code100` | 48 | 12 | 10 | 26 | [ho-atlas-code100](../catalog/parts/ho-atlas-code100.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-Atlas%20Code%20100%20Track.xtp) |
-| `atlas-ho-truetrack` | 21 | 0 | 11 | 10 | [ho-atlas-truetrack](../catalog/parts/ho-atlas-truetrack.toml) | [Track catalog](https://download.atlasrr.com/AtlasTrackCatalog2024.pdf) |
+| `tomix-n-finetrack` | 129 | 24 | 60 | 45 | [n-tomix-finetrack](../catalog/parts/n-tomix-finetrack.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-Tomix%20Track.xtp) |
+| `fleischmann-n-bedded` | 35 | 6 | 18 | 11 | [n-fleischmann-unballasted](../catalog/parts/n-fleischmann-unballasted.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-fl.xtp) |
+| `minitrix-n-code60` | 39 | 29 | 5 | 5 | [n-minitrix-code60](../catalog/parts/n-minitrix-code60.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-MiniTrix%20Code%2060%20Concrete%20Tie%20Track.xtp) |
+| `minitrix-n` | 39 | 19 | 10 | 10 | [n-minitrix](../catalog/parts/n-minitrix.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/N-MiniTrix%20Track.xtp) |
+| `atlas-ho-code83` | 48 | 13 | 6 | 29 | [ho-atlas-code83](../catalog/parts/ho-atlas-code83.toml) | [Track catalog](https://download.atlasrr.com/AtlasTrackCatalog2024.pdf) |
+| `atlas-ho-code100` | 48 | 12 | 14 | 22 | [ho-atlas-code100](../catalog/parts/ho-atlas-code100.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-Atlas%20Code%20100%20Track.xtp) |
+| `atlas-ho-truetrack` | 21 | 0 | 15 | 6 | [ho-atlas-truetrack](../catalog/parts/ho-atlas-truetrack.toml) | [Track catalog](https://download.atlasrr.com/AtlasTrackCatalog2024.pdf) |
 | `bachmann-ho-ez` | 45 | 18 | 9 | 18 | [ho-bachmann-ez](../catalog/parts/ho-bachmann-ez.toml) | [Track catalog](https://resources.bachmanntrains.com/bachmann2017/offline/download.pdf) |
-| `kato-ho-unitrack` | 48 | 19 | 13 | 16 | [ho-kato-unitrack](../catalog/parts/ho-kato-unitrack.toml) | [Kato N and HO catalog](https://katousa.com/wp-content/uploads/2023/12/Unitrack-Catalog-final.pdf) |
+| `kato-ho-unitrack` | 48 | 19 | 15 | 14 | [ho-kato-unitrack](../catalog/parts/ho-kato-unitrack.toml) | [Kato N and HO catalog](https://katousa.com/wp-content/uploads/2023/12/Unitrack-Catalog-final.pdf) |
 | `life-like-ho-code100` | 5 | 0 | 1 | 4 | [ho-life-like-code100](../catalog/parts/ho-life-like-code100.toml) | [Source listing](https://walthers.com/collections/life-like-products) |
 | `life-like-ho-power-loc` | 9 | 0 | 2 | 7 | [ho-life-like-power-loc](../catalog/parts/ho-life-like-power-loc.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-LifeLike-Power-Loc.xtp) |
 | `marklin-h0-c` | 44 | 0 | 0 | 44 | — | [Source listing](https://ajckids.com/blogs/charlies-blog/marklin-c-track-curves-and-radii) |
@@ -52,13 +52,13 @@ Use the source system ID to filter the CSV. The references below identify the co
 | `peco-ho-streamline-100` | 23 | 0 | 2 | 21 | [ho-peco-streamline-100](../catalog/parts/ho-peco-streamline-100.toml) | [HO-Peco-Code100Streamline.xtp](https://sourceforge.net/projects/xtrkcad-fork/files/) |
 | `peco-ho-code75` | 17 | 2 | 0 | 15 | [ho-peco-code75](../catalog/parts/ho-peco-code75.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-Peco-Code75Finescale.xtp) |
 | `atlas-z-code55` | 3 | 0 | 0 | 3 | — | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/Z-Atlas55.xtp) |
-| `roco-ho-geoline` | 20 | 8 | 4 | 8 | [ho-roco-geoline](../catalog/parts/ho-roco-geoline.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/RocoGeoLineHO.xtp) |
-| `roco-ho-rocoline` | 34 | 14 | 5 | 15 | [ho-roco-rocoline](../catalog/parts/ho-roco-rocoline.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-Roco%20HO%20Code%2083.xtp) |
+| `roco-ho-geoline` | 20 | 8 | 9 | 3 | [ho-roco-geoline](../catalog/parts/ho-roco-geoline.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/RocoGeoLineHO.xtp) |
+| `roco-ho-rocoline` | 34 | 14 | 11 | 9 | [ho-roco-rocoline](../catalog/parts/ho-roco-rocoline.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-Roco%20HO%20Code%2083.xtp) |
 | `tillig-ho-elite` | 35 | 10 | 2 | 23 | [ho-tillig-elite](../catalog/parts/ho-tillig-elite.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/TilligH0EliteCode83.xtp) |
-| `piko-ho-a` | 26 | 17 | 0 | 9 | [ho-piko-a](../catalog/parts/ho-piko-a.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-Piko-A.xtp) |
-| `fleischmann-ho-profi` | 37 | 0 | 14 | 23 | [ho-fleischmann-profi](../catalog/parts/ho-fleischmann-profi.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-fl-profi.xtp) |
+| `piko-ho-a` | 26 | 17 | 7 | 2 | [ho-piko-a](../catalog/parts/ho-piko-a.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-Piko-A.xtp) |
+| `fleischmann-ho-profi` | 37 | 0 | 24 | 13 | [ho-fleischmann-profi](../catalog/parts/ho-fleischmann-profi.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-fl-profi.xtp) |
 | `peco-oo-setrack` | 20 | 1 | 17 | 2 | [oo-peco-setrack](../catalog/parts/oo-peco-setrack.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/HO-Peco-Code100Setrack.xtp) |
-| `hornby-oo` | 33 | 12 | 4 | 14 | [ho-hornby](../catalog/parts/ho-hornby.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/OO-HornbyOO.xtp) |
+| `hornby-oo` | 33 | 12 | 6 | 12 | [ho-hornby](../catalog/parts/ho-hornby.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/OO-HornbyOO.xtp) |
 | `american-flyer-s-fastrack` | 27 | 2 | 6 | 19 | [s-american-flyer-fastrack](../catalog/parts/s-american-flyer-fastrack.toml) | [Lionel S catalog](https://catalogs.lionel.com/archives/12af.pdf) |
 | `mth-s-trax` | 15 | 0 | 10 | 5 | [s-mth-strax](../catalog/parts/s-mth-strax.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/S-MTH%20S-Trax.xtp) |
 | `lionel-o-fastrack` | 49 | 8 | 12 | 18 | [o-lionel-fastrack](../catalog/parts/o-lionel-fastrack.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/O-LionelFasTrack.xtp) |
@@ -67,7 +67,7 @@ Use the source system ID to filter the CSV. The references below identify the co
 | `atlas-o-2rail` | 20 | 0 | 13 | 7 | [o-atlas-2rail](../catalog/parts/o-atlas-2rail.toml) | [Track catalog](https://download.atlasrr.com/AtlasTrackCatalog2024.pdf) |
 | `lionel-o27-tubular` | 18 | 0 | 8 | 10 | [o-lionel-o27-tubular](../catalog/parts/o-lionel-o27-tubular.toml) | [XTrackCAD parameter file](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params/Lionel-O-O27.xtp) |
 | `lionel-o-tubular` | 19 | 7 | 0 | 11 | [o-lionel-tubular](../catalog/parts/o-lionel-tubular.toml) | [Lionel O catalog](https://catalogs.lionel.com/13signature/offline/download.pdf) |
-| `lgb-g` | 37 | 0 | 0 | 17 | [g-lgb](../catalog/parts/g-lgb.toml) | [Source listing](https://www.lgb.com/products/product-information/overview-of-the-track-system) |
+| `lgb-g` | 37 | 0 | 4 | 13 | [g-lgb](../catalog/parts/g-lgb.toml) | [Source listing](https://www.lgb.com/products/product-information/overview-of-the-track-system) |
 
 ## Catalog decisions
 

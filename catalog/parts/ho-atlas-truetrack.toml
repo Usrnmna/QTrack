@@ -83,3 +83,49 @@ category = "Curves"
 shape = "curve"
 radius = 0.6096
 sweep = 22.5
+
+# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+
+[parts."0478"]
+name = "Manual Snap-Switch, left"
+number = "0478"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2286
+radius = 0.4572
+sweep = 30
+hand = "left"
+entry_lead = 0.0381
+
+[parts."0479"]
+name = "Manual Snap-Switch, right"
+number = "0479"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2286
+radius = 0.4572
+sweep = 30
+hand = "right"
+entry_lead = 0.0381
+
+[parts."0480"]
+name = "Remote Snap-Switch, left"
+number = "0480"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2286
+radius = 0.4572
+sweep = 30
+hand = "left"
+entry_lead = 0.0381
+
+[parts."0481"]
+name = "Remote Snap-Switch, right"
+number = "0481"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.2286
+radius = 0.4572
+sweep = 30
+hand = "right"
+entry_lead = 0.0381
