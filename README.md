@@ -1,5 +1,10 @@
 # QTrack
 
+[![QTrack CI status on main](https://github.com/Usrnmna/QTrack/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Usrnmna/QTrack/actions/workflows/ci.yml)
+[![Python 3.14.4](https://img.shields.io/badge/Python-3.14.4-3776AB)](.python-version)
+[![Qt 6.12.0](https://img.shields.io/badge/Qt-6.12.0-2C7A36)](requirements.txt)
+[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE)
+
 QTrack lets model railroad planners browse sectional track, see how each part is shaped, and assemble a layout on Ubuntu GNOME. Select a scale, browse related parts, and compare dimensions in metric or imperial units. Plan inclines and declines, dimension risers and decks, and check bridge clearance. Plans, catalog definitions and icons are available offline.
 
 | Scale | Available track |
