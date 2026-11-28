@@ -65,6 +65,8 @@ Open the [Garden overpass example](docs/examples/garden-overpass.trackplan) and 
 
 ## Verification and documentation
 
+[QTrack CI](.github/workflows/ci.yml) runs on pushes and pull requests. One job checks the editable catalog records against the packaged catalogs. Two regression jobs run the portable and Qt tests offscreen, once with SQLite and once with the JSON file backend. The [installed GNOME checks](tools/gnome/verify_installed.sh) exercise the desktop session and trace socket use separately.
+
 The 0.8.0 → QTrack 0.8.1 upgrade passed on GNOME 50.1 with Qt 6.12.0 on Wayland. Each catalog backend reopened the same nine-part plan with all three joints after the source copy was moved. Both launches displayed **Atlas and Kato junction — QTrack** and recorded zero IP socket attempts or listeners. To repeat the [installed upgrade check](tools/gnome/verify_installed.sh), place both bundles in `dist/` and run `bash tools/gnome/verify_installed.sh qtrack`. Build the current bundle with `.venv/bin/python tools/package/build.py 0.8.1` in the [pinned Ubuntu build environment](docs/phase-4-review.md#build-and-reproduce).
 
 The 0.7.0 catalog has 88 planning definitions. Edit [track systems in YAML](catalog/systems.yaml) and [section dimensions in TOML](catalog/parts). See the [manufacturer cross-check, circuit rules and installed verification](docs/sectional-track-crosscheck.md) and the [Qt and editable catalog maintenance guide](docs/qt-and-catalog-review.md).
