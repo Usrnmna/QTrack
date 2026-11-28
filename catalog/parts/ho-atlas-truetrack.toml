@@ -129,3 +129,49 @@ radius = 0.4572
 sweep = 30
 hand = "right"
 entry_lead = 0.0381
+
+# Atlas 22-inch-radius Snap-Switch article measurements are indexed in the manufacturer ledger.
+
+[parts."0482"]
+name = "22-inch-radius manual left-hand Snap-Switch"
+number = "0482"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.2667
+entry_lead = 0.0521
+radius = 0.5588
+sweep = 30
+
+[parts."0483"]
+name = "22-inch-radius manual right-hand Snap-Switch"
+number = "0483"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.2667
+entry_lead = 0.0521
+radius = 0.5588
+sweep = 30
+
+[parts."0484"]
+name = "22-inch-radius remote left-hand Snap-Switch"
+number = "0484"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.2667
+entry_lead = 0.0521
+radius = 0.5588
+sweep = 30
+
+[parts."0485"]
+name = "22-inch-radius remote right-hand Snap-Switch"
+number = "0485"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.2667
+entry_lead = 0.0521
+radius = 0.5588
+sweep = 30
