@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, peco-oo-setrack. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, peco-oo-setrack. See docs/source-catalog-review.md.
 
 [parts."ST-235"]
 name = "22.5° curve"
@@ -10,7 +10,7 @@ shape = "curve"
 radius = 0.5715
 sweep = 22.5
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."ST-200"]
 name = "Straight"

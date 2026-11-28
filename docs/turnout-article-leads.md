@@ -1,6 +1,6 @@
 # Rail-end measurements for the 24 turnouts identified by the article review
 
-Revision `sectional-12` adds **18 of the 24 turnouts** referred for lead and exit measurements. Six remain deferred. This group comes from the 41-article identification review and is separate from the earlier 118-record lead review. Measurements refer to the bare mating rail ends. Positions below give forward travel from the throat and unsigned lateral offset in millimeters. Each qualified turnout has two routes, from the throat to the through exit or the branch exit. [Article ledger](evidence/pikeplanner-catalog.csv) · [Identification review](pikeplanner-turnout-articles.md) · [Phase 6](../ROADMAP.md#phase-6-offline-reference-collections)
+Revision `sectional-12` adds **18 of the 24 turnouts** referred for lead and exit measurements. Six remain deferred. This group comes from the 41-article identification review and is separate from the earlier 118-record lead review. Measurements refer to the bare mating rail ends. Positions below give forward travel from the throat and unsigned lateral offset in millimeters. Each qualified turnout has two routes, from the throat to the through exit or the branch exit. [Article ledger](evidence/catalog-article-ledger.csv) · [Identification review](turnout-article-review.md) · [Phase 6](../ROADMAP.md#phase-6-offline-reference-collections)
 
 | Articles | Added | Remaining evidence |
 | --- | ---: | --- |
@@ -12,7 +12,7 @@ Revision `sectional-12` adds **18 of the 24 turnouts** referred for lead and exi
 
 ## Atlas HO 22-inch-radius Snap-Switches
 
-All eight articles have a nominal 266.7 mm (10½ inch) through road. The equivalent branch begins 52.1 mm forward of the throat and curves at R558.8 to the joint, with zero terminal straight. Atlas’s bare Code 83 Snap-Track takes one 22.5° sector. The molded True-Track roadbed extends through 30°. PikePlanner models both as a 30° sector with a 69.358 mm entry, placing the bare and roadbed exits about 82.8 mm and 17.3 mm too far forward, respectively. Each part has two reversible routes from the throat. Physical fit was not tested. [Atlas bare article identities](https://shop.atlasrr.com/c-498-h0-code-83-snap-switches.aspx) · [Atlas roadbed article identities](https://shop.atlasrr.com/c-507-h0-scale-true-track-snap-switches.aspx)
+All eight articles have a nominal 266.7 mm (10½ inch) through road. The equivalent branch begins 52.1 mm forward of the throat and curves at R558.8 to the joint, with zero terminal straight. Atlas’s bare Code 83 Snap-Track takes one 22.5° sector. The molded True-Track roadbed extends through 30°. The source catalog models both as a 30° sector with a 69.358 mm entry, placing the bare and roadbed exits about 82.8 mm and 17.3 mm too far forward, respectively. Each part has two reversible routes from the throat. Physical fit was not tested. [Atlas bare article identities](https://shop.atlasrr.com/c-498-h0-code-83-snap-switches.aspx) · [Atlas roadbed article identities](https://shop.atlasrr.com/c-507-h0-scale-true-track-snap-switches.aspx)
 
 | Series and articles | Branch end (forward, absolute lateral) | Heading | Measured branch end on Atlas photograph |
 | --- | --- | ---: | --- |
@@ -75,7 +75,7 @@ MTH identifies 40-1004 as right and 40-1005 as left. Both listings specify a 10-
 | [40-1004 right](https://d2frr7198pxftr.cloudfront.net/production/public/2025-07/40-1004.JPG) | (391, 689), (390, 100), (633, 91) | (257.7, 104.8) |
 | [40-1005 left](https://d2frr7198pxftr.cloudfront.net/production/public/2025-07/40-1005_0.JPG) | (333, 679), (335, 110), (98, 99) | (258.5, 105.8) |
 
-Rotate each photo into the through-axis frame and scale its through span to 254 mm. At forward stations 150, 200 and 240 mm the two branch center rails give approximately (32, 59, 89) mm of lateral travel. The 45° sector that matches the mean forward endpoint has an effective planning radius of 365 mm. It gives (32.2, 59.7, 90.0) mm at those same stations and ends at (258.09, 106.91) mm. The continuous curved running rail also follows the arc near the throat within the roughly 2–3 mm photo uncertainty. The planning model uses zero entry and terminal straight. PikePlanner's two 31.8 mm straights and R317 sector would end at (278.44, 115.33) mm. The measured radius describes these switches only.
+Rotate each photo into the through-axis frame and scale its through span to 254 mm. At forward stations 150, 200 and 240 mm the two branch center rails give approximately (32, 59, 89) mm of lateral travel. The 45° sector that matches the mean forward endpoint has an effective planning radius of 365 mm. It gives (32.2, 59.7, 90.0) mm at those same stations and ends at (258.09, 106.91) mm. The continuous curved running rail also follows the arc near the throat within the roughly 2–3 mm photo uncertainty. The planning model uses zero entry and terminal straight. The source catalog's two 31.8 mm straights and R317 sector would end at (278.44, 115.33) mm. The measured radius describes these switches only.
 
 ## Life-Like Power-Loc remote turnouts
 

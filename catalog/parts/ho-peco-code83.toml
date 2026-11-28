@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."SL-8390"]
 name = "Diamond crossing"

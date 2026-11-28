@@ -1,6 +1,6 @@
 # O- and S-scale turnout leads and exits
 
-Of the 36 O- and S-scale articles in the original leads-and-exits cohort, 34 have nominal planning centerlines. The two Lionel O-height O42 switches still need an article-specific length and a confirmed rail-end plane. All 34 definitions have three mating connectors and two reversible routes, each joining the throat to one exit. Dimensions here are millimeters. Coordinates are forward travel and **unsigned** lateral displacement from the mating throat. The part's hand determines the lateral sign. Physical samples were not measured. [Article ledger](evidence/pikeplanner-catalog.csv)
+Of the 36 O- and S-scale articles in the original leads-and-exits cohort, 34 have nominal planning centerlines. The two Lionel O-height O42 switches still need an article-specific length and a confirmed rail-end plane. All 34 definitions have three mating connectors and two reversible routes, each joining the throat to one exit. Dimensions here are millimeters. Coordinates are forward travel and **unsigned** lateral displacement from the mating throat. The part's hand determines the lateral sign. Physical samples were not measured. [Article ledger](evidence/catalog-article-ledger.csv)
 
 ## Atlas O
 

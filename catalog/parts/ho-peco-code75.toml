@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, peco-ho-code75. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, peco-ho-code75. See docs/source-catalog-review.md.
 
 [parts."SL-193"]
 name = "24° crossing"

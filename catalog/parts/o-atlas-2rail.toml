@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."7050"]
 name = "Straight"
@@ -107,7 +107,7 @@ category = "Accessory tracks"
 shape = "straight"
 length = 0.4572
 
-# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+# Nominal rail-center measurements: docs/turnout-leads-os.md
 
 [parts."7024"]
 name = "No. 5 left-hand turnout"

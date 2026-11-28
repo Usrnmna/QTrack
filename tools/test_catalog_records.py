@@ -46,7 +46,7 @@ class CatalogRecordTests(unittest.TestCase):
         """Every qualified source record must resolve offline and every deferred row must retain its evidence pointer."""
         catalog = read_records(ROOT / "catalog")["libraries"]
         parts = {f"{lib}.{key}" for lib, system in catalog.items() for key in system["parts"]}
-        with (ROOT / "docs/evidence/pikeplanner-catalog.csv").open(newline="", encoding="utf-8") as stream:
+        with (ROOT / "docs/evidence/catalog-article-ledger.csv").open(newline="", encoding="utf-8") as stream:
             rows = list(csv.DictReader(stream))
         self.assertEqual(len({r["source_piece_id"] for r in rows}), len(rows))
         for row in rows:

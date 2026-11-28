@@ -32,7 +32,7 @@ lead = 0.067
 closed_sweep = 22.5
 thrown_sweep = 33.75
 
-# PikePlanner 1.50.0, hornby-oo. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, hornby-oo. See docs/source-catalog-review.md.
 
 [parts."R604"]
 name = "22.5° curve"
@@ -127,7 +127,7 @@ category = "Straights"
 shape = "straight"
 length = 0.038
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."R618"]
 name = "Isolating track"
@@ -158,7 +158,7 @@ category = "Accessory tracks"
 shape = "straight"
 length = 0.168
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."R8072"]
 name = "Left Hand Point"

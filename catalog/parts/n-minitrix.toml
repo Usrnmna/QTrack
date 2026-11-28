@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, minitrix-n. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, minitrix-n. See docs/source-catalog-review.md.
 
 [parts."14903"]
 name = "Straight"
@@ -146,7 +146,7 @@ shape = "angled_crossing"
 length = 0.1298
 angle = -15
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."14979"]
 name = "Contact track"
@@ -192,7 +192,7 @@ shape = "curve"
 radius = 0.1946
 sweep = 30
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."14951"]
 name = "Turnout R1 24°, left"

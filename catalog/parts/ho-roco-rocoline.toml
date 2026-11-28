@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, roco-ho-rocoline. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, roco-ho-rocoline. See docs/source-catalog-review.md.
 
 [parts."42410"]
 name = "Straight"
@@ -110,7 +110,7 @@ shape = "angled_crossing"
 length = 0.119
 angle = -30
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."42406"]
 name = "Straight"
@@ -149,7 +149,7 @@ shape = "curve"
 radius = 0.4196
 sweep = 7.5
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."42464"]
 name = "Curved Turnout BWL R2/R3, left"
@@ -223,7 +223,7 @@ inner_sweep = 30
 hand = "right"
 outer_lead = 0.0616
 
-# Article and fitter verification: docs/pikeplanner-turnout-articles.md
+# Article and fitter verification: docs/turnout-article-review.md
 
 [parts."42440"]
 name = "15° left turnout"

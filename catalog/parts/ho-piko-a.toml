@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, piko-ho-a. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, piko-ho-a. See docs/source-catalog-review.md.
 
 [parts."55200"]
 name = "Straight"
@@ -136,7 +136,7 @@ shape = "angled_crossing"
 length = 0.11954
 angle = 30
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."55222"]
 name = "BWL R2 30°"

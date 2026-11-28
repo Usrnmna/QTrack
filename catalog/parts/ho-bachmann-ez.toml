@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, bachmann-ho-ez. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, bachmann-ho-ez. See docs/source-catalog-review.md.
 
 [parts."44511"]
 name = "Straight"
@@ -146,7 +146,7 @@ length = 0.2286
 radius = 0.4572
 sweep = 30
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."44584"]
 name = "Straight"

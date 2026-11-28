@@ -101,7 +101,7 @@ category = "Straights"
 shape = "straight"
 length = 0.127
 
-# PikePlanner 1.50.0, lionel-o-fastrack. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, lionel-o-fastrack. See docs/source-catalog-review.md.
 
 [parts."6-12042"]
 name = "Straight"
@@ -177,7 +177,7 @@ radius = 0.4572
 sweep = 33.75
 family = "O36"
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."6-12073"]
 name = "Straight"
@@ -268,7 +268,7 @@ category = "Accessory tracks"
 shape = "straight"
 length = 0.254
 
-# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+# Nominal rail-center measurements: docs/turnout-leads-os.md
 
 [parts."6-81949"]
 name = "Left O48 remote/command turnout"

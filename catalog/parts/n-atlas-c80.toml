@@ -35,7 +35,7 @@ sweep = 15
 exit_start = [0.04402, 0.01179]
 branch_exit = [0.06141, 0.01644]
 
-# PikePlanner 1.50.0, atlas-n-code80. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, atlas-n-code80. See docs/source-catalog-review.md.
 
 [parts."2511"]
 name = "15° curve"
@@ -77,7 +77,7 @@ shape = "curve"
 radius = 0.4826
 sweep = 15
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."2509A"]
 name = "Assortment straight"
@@ -121,7 +121,7 @@ category = "Accessory tracks"
 shape = "straight"
 length = 0.127
 
-# Turnout profiles and calibration: docs/pikeplanner-leads-atlas.md.
+# Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."2701"]
 name = "Standard remote right-hand turnout"

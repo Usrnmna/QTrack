@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."G2401"]
 name = "Straight"
@@ -100,7 +100,7 @@ shape = "curve"
 radius = 0.4318
 sweep = 22.5
 
-# Turnout profiles and calibration: docs/pikeplanner-leads-atlas.md.
+# Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."G2430"]
 name = "12½-inch-radius left-hand turnout"

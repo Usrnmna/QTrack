@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, minitrix-n-code60. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, minitrix-n-code60. See docs/source-catalog-review.md.
 
 [parts."14503"]
 name = "Straight"
@@ -223,7 +223,7 @@ shape = "angled_crossing"
 length = 0.1042
 angle = -30
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."14574"]
 name = "Rerailer"
@@ -247,7 +247,7 @@ shape = "curve"
 radius = 0.2954
 sweep = 30
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."14538"]
 name = "Turnout R4 15°, left"

@@ -174,7 +174,7 @@ category = "Straights"
 shape = "straight"
 length = 1.2
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."12100"]
 name = "R1 manual switch, left"

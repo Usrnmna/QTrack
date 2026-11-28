@@ -1,6 +1,6 @@
-# PikePlanner turnout article and configuration review
+# Turnout article and configuration review
 
-This pass reviewed all 41 turnouts held at `sectional-8` for article, hand, drive version or included track. Eight were added in `sectional-10`. Of the 33 deferred at that stage, 31 had a specific measurement or route to verify. Two Lionel No. 1122 records still need the tooling version confirmed. [Article ledger](evidence/pikeplanner-catalog.csv) · [Remaining turnout work](pikeplanner-turnouts.md#remaining-work)
+This pass reviewed all 41 turnouts held at `sectional-8` for article, hand, drive version or included track. Eight were added in `sectional-10`. Of the 33 deferred at that stage, 31 had a specific measurement or route to verify. Two Lionel No. 1122 records still need the tooling version confirmed. [Article ledger](evidence/catalog-article-ledger.csv) · [Remaining turnout work](turnout-drawing-review.md#remaining-work)
 
 ## Catalog additions
 
@@ -17,7 +17,7 @@ The Kato exit tangent follows from the assembled lateral offset. Subtract the la
 
 ## Articles still deferred
 
-The following table records the handoff from the article review. The subsequent 24-article measurement pass added all eight Atlas articles, all six handed Lionel O FasTrack switches, the American Flyer R27 manual pair and both MTH switches. Four Power-Loc and two American Flyer R20 command articles remain in the lead-and-exit queue. The Lionel 6-81954 wye still needs both routes traced. Shean identifies the corresponding 6-12047 body and gives measurements for the next comparison. [Measurements and remaining evidence](pikeplanner-article-leads.md) · [Wye specimen drawing](https://maine3railers.org/wp-content/uploads/Lionel-FasTrack-Track-Design-Application-June-2021-by-Art-Shean.pdf#page=19)
+The following table records the handoff from the article review. The subsequent 24-article measurement pass added all eight Atlas articles, all six handed Lionel O FasTrack switches, the American Flyer R27 manual pair and both MTH switches. Four Power-Loc and two American Flyer R20 command articles remain in the lead-and-exit queue. The Lionel 6-81954 wye still needs both routes traced. Shean identifies the corresponding 6-12047 body and gives measurements for the next comparison. [Measurements and remaining evidence](turnout-article-leads.md) · [Wye specimen drawing](https://maine3railers.org/wp-content/uploads/Lionel-FasTrack-Track-Design-Application-June-2021-by-Art-Shean.pdf#page=19)
 
 | Articles | Rows | Finding and remaining work |
 | --- | ---: | --- |

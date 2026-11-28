@@ -1,6 +1,6 @@
 # PECO No. 5 and TOMIX three-way turnout measurements
 
-Catalog revision `sectional-9` adds four nominal planning definitions. Coordinates below are in millimeters from the mating rail center at the throat. Forward follows the through tangent and positive lateral is left when facing the exits. Each exit connects to the throat by one reversible route. There is no direct exit-to-exit route. [Article ledger](evidence/pikeplanner-catalog.csv) · [Remaining turnout work](pikeplanner-turnouts.md#remaining-work)
+Catalog revision `sectional-9` adds four nominal planning definitions. Coordinates below are in millimeters from the mating rail center at the throat. Forward follows the through tangent and positive lateral is left when facing the exits. Each exit connects to the throat by one reversible route. There is no direct exit-to-exit route. [Article ledger](evidence/catalog-article-ledger.csv) · [Remaining turnout work](turnout-drawing-review.md#remaining-work)
 
 | Article | Through exit | First diverging exit (forward, lateral, heading) | Second diverging exit |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, kato-ho-unitrack. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, kato-ho-unitrack. See docs/source-catalog-review.md.
 
 [parts."2-180"]
 name = "Straight"
@@ -149,7 +149,7 @@ length = 0.246
 radius = 0.49
 sweep = 22.5
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."2-142"]
 name = "Rerailer"
@@ -246,7 +246,7 @@ shape = "angled_crossing"
 length = 0.06
 angle = 90
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."2-852"]
 name = "Turnout #4 R550 mm 19°, left (manual, wood ties)"
@@ -268,7 +268,7 @@ radius = 0.55
 sweep = 19
 hand = "right"
 
-# Article and fitter verification: docs/pikeplanner-turnout-articles.md
+# Article and fitter verification: docs/turnout-article-review.md
 
 [parts."2-860"]
 name = "Powered No. 6 left turnout"
@@ -292,7 +292,7 @@ radius = 0.867
 sweep = 10
 exit_lead = 0.099820886
 
-# Siding dimensions and rail-end checks: docs/pikeplanner-leads-n-ho.md
+# Siding dimensions and rail-end checks: docs/turnout-leads-n-ho.md
 
 [parts."2-862"]
 name = "Manual No. 6 left turnout"

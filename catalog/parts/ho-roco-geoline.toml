@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, roco-ho-geoline. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, roco-ho-geoline. See docs/source-catalog-review.md.
 
 [parts."61110"]
 name = "Straight"
@@ -62,7 +62,7 @@ shape = "curve"
 radius = 0.4345
 sweep = 7.5
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."61128"]
 name = "22.5° curve"
@@ -94,7 +94,7 @@ category = "Accessory tracks"
 shape = "straight"
 length = 0.1
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."61140"]
 name = "Left Turnout"

@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, tomix-n-finetrack. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, tomix-n-finetrack. See docs/source-catalog-review.md.
 
 [parts."1801"]
 name = "Straight"
@@ -184,7 +184,7 @@ category = "Accessory tracks"
 shape = "straight"
 length = 0.14
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."1730"]
 name = "Wide PC straight"
@@ -646,7 +646,7 @@ shape = "angled_crossing"
 length = 0.037
 angle = 90
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."1240"]
 name = "Wye Turnout R280mm 15° (electric)"

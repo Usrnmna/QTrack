@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."0450"]
 name = "Straight"
@@ -84,7 +84,7 @@ shape = "curve"
 radius = 0.6096
 sweep = 22.5
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."0478"]
 name = "Manual Snap-Switch, left"

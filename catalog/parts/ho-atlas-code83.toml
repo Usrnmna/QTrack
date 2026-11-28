@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, atlas-ho-code83. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, atlas-ho-code83. See docs/source-catalog-review.md.
 
 [parts."0520"]
 name = "Straight"
@@ -101,7 +101,7 @@ shape = "curve"
 radius = 0.5588
 sweep = 7.5
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."0590"]
 name = "Bridge track"
@@ -117,7 +117,7 @@ category = "Accessory tracks"
 shape = "straight"
 length = 0.2286
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."0540"]
 name = "Remote Snap-Switch 18″, left"
@@ -163,7 +163,7 @@ sweep = 20
 hand = "right"
 entry_lead = 0.0381
 
-# Turnout profiles and calibration: docs/pikeplanner-leads-atlas.md.
+# Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."0561"]
 name = "Customline No. 4 left-hand turnout"

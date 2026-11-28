@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, fleischmann-n-bedded. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, fleischmann-n-bedded. See docs/source-catalog-review.md.
 
 [parts."22202"]
 name = "Straight"
@@ -48,7 +48,7 @@ shape = "curve"
 radius = 0.1946
 sweep = 6
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."22204"]
 name = "Straight"
@@ -156,7 +156,7 @@ shape = "curve"
 radius = 0.2282
 sweep = 6
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."22249"]
 name = "Turnout #2 R1 24° Left Remote"
@@ -198,7 +198,7 @@ radius = 0.1946
 sweep = 24
 hand = "right"
 
-# Siding dimensions and rail-end checks: docs/pikeplanner-leads-n-ho.md
+# Siding dimensions and rail-end checks: docs/turnout-leads-n-ho.md
 
 [parts."22261"]
 name = "Electric 15° left turnout"

@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."6-65019"]
 name = "Straight"
@@ -60,7 +60,7 @@ shape = "angled_crossing"
 length = 0.26035
 angle = 45
 
-# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+# Nominal rail-center measurements: docs/turnout-leads-os.md
 
 [parts."6-65021"]
 name = "Left O27 manual turnout"

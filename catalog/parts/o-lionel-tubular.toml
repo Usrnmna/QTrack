@@ -10,7 +10,7 @@ shape = "curve"
 radius = 0.359210244843
 sweep = 45
 
-# PikePlanner 1.50.0, lionel-o-tubular. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, lionel-o-tubular. See docs/source-catalog-review.md.
 
 [parts."6-65523"]
 name = "Straight"
@@ -63,7 +63,7 @@ category = "Accessory tracks"
 shape = "straight"
 length = 0.254
 
-# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+# Nominal rail-center measurements: docs/turnout-leads-os.md
 
 [parts."6-14062"]
 name = "Left O31 remote turnout"

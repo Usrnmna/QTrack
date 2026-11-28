@@ -98,8 +98,8 @@ systems:
   width_m: 0.055
   connector_profile: ScaleTrax rail joint
   power_system: AC
-# PikePlanner additions use schematic drawing bands and series-specific connection profiles.
-# See docs/pikeplanner-review.md for dimensional sources and compatibility limits.
+# Additions from the upstream catalog use schematic drawing bands and series-specific connection profiles.
+# See docs/source-catalog-review.md for dimensional sources and compatibility limits.
 - id: n-bachmann-ez
   scale: N
   series: Bachmann E-Z Track (nickel silver)

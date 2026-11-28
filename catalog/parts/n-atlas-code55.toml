@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."2001"]
 name = "Rerailer"
@@ -218,7 +218,7 @@ shape = "curve"
 radius = 0.53975
 sweep = 11.25
 
-# Turnout profiles and calibration: docs/pikeplanner-leads-atlas.md.
+# Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."2050"]
 name = "No. 5 left-hand turnout"

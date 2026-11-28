@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# Turnout profiles and calibration: docs/pikeplanner-leads-atlas.md.
+# Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."2811"]
 name = "No. 6 left-hand turnout"

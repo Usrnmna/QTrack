@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, american-flyer-s-fastrack. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, american-flyer-s-fastrack. See docs/source-catalog-review.md.
 
 [parts."6-49852"]
 name = "Straight"
@@ -17,7 +17,7 @@ shape = "curve"
 radius = 0.508
 sweep = 30
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."6-49854"]
 name = "Terminal track"
@@ -68,7 +68,7 @@ radius = 0.508
 sweep = 30
 hand = "right"
 
-# Article and fitter verification: docs/pikeplanner-turnout-articles.md
+# Article and fitter verification: docs/turnout-article-review.md
 
 [parts."6-49885"]
 name = "Left R27 command/remote switch"

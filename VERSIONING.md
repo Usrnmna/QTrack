@@ -36,6 +36,6 @@ Use a suffix such as `0.9.0-rc.1` for a distributed release candidate. Increment
 ## Worked example — `0.8.1` to `0.9.0`
 
 1. **Baseline.** The `0.8.1` Ubuntu amd64 bundle contains 88 track definitions across 10 system records. [Release baseline](ROADMAP.md#starting-point)
-2. **Candidate changes.** Catalog revision `sectional-11` contains 886 definitions across 42 system records. It adds track in HO, S, and Z and supports new junction types, including three-way turnouts and double slips. [Catalog coverage](docs/files-and-data.md#native-compatibility) · [Turnout geometry](docs/pikeplanner-turnouts.md)
+2. **Candidate changes.** Catalog revision `sectional-11` contains 886 definitions across 42 system records. It adds track in HO, S, and Z and supports new junction types, including three-way turnouts and double slips. [Catalog coverage](docs/files-and-data.md#native-compatibility) · [Turnout geometry](docs/turnout-drawing-review.md)
 3. **Compatibility evidence.** All 88 baseline definitions retain identical geometry and connector ordering in SQLite and JSON. The plan reader, writer, and installer match the `0.8.1` bundle. The 55 regression tests passed with each backend. An installed upgrade from `0.8.1` was unverified when the version was selected.
 4. **Decision.** Assign `0.9.0`. The new scales and junction types substantially expand the layouts users can plan, and the compatibility review found no breaking change.

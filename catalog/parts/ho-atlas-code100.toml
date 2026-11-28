@@ -1,6 +1,6 @@
 # Fixed sectional geometry in meters and degrees.
 
-# PikePlanner 1.50.0, atlas-ho-code100. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, atlas-ho-code100. See docs/source-catalog-review.md.
 
 [parts."0821"]
 name = "Straight"
@@ -94,7 +94,7 @@ shape = "angled_crossing"
 length = 0.1524
 angle = -30
 
-# Manufacturer dimensions and article references: docs/evidence/pikeplanner-catalog.csv.
+# Manufacturer dimensions and article references: docs/evidence/catalog-article-ledger.csv.
 
 [parts."0847a"]
 name = "Assortment straight"
@@ -167,7 +167,7 @@ category = "Accessory tracks"
 shape = "straight"
 length = 0.2286
 
-# Sectional-8 turnout drawings and dimensions: docs/pikeplanner-turnouts.md
+# Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."0850"]
 name = "Remote Snap-Switch, left"
@@ -213,7 +213,7 @@ sweep = 20
 hand = "right"
 entry_lead = 0.0381
 
-# Turnout profiles and calibration: docs/pikeplanner-leads-atlas.md.
+# Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."0391"]
 name = "Customline No. 4 left-hand turnout"

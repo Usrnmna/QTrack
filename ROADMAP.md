@@ -6,7 +6,7 @@ QTrack is an offline Qt layout planner for Ubuntu GNOME. The first milestone wou
 
 The QTrack 0.8.1 release browses 88 sectional definitions across ten system records (including separate AC and DC records for Lionel FasTrack), filters compatible connectors, places and joins track, moves connected groups, counts parts and edits a polygonal board. It saves plans locally, preserves imported originals and supports undo and redo during editing. Its elevation workshop calculates constant-grade routes, sizes supports and checks vertical clearance at transverse bridge crossings. Existing fixtures verify 2D v3 exchange for specific sectional layouts. [Desktop guide](README.md) · [Exchange coverage](docs/files-and-data.md) · [Elevation scope and measurements](docs/elevation-workshop.md)
 
-The working catalog contains 904 definitions in 42 system records. The first manufacturer review qualified 350 deferred PikePlanner records. The turnout reviews qualified another 184, including 88 from the original lead review and 18 from the 24 records identified by the article review. Of the 498 records still held, 128 are turnouts. [Turnout drawings and outstanding measurements](docs/pikeplanner-turnouts.md) · [System inventory](docs/pikeplanner-review.md#system-index) · [Manufacturer review](docs/pikeplanner-manufacturer-review.md)
+The working catalog contains 904 definitions in 42 system records. The first manufacturer review qualified 350 deferred source records. The turnout reviews qualified another 184, including 88 from the original lead review and 18 from the 24 records identified by the article review. Of the 498 records still held, 128 are turnouts. [Turnout drawings and outstanding measurements](docs/turnout-drawing-review.md) · [System inventory](docs/source-catalog-review.md#system-index) · [Manufacturer review](docs/manufacturer-track-review.md)
 
 ## Release candidate version check
 
@@ -28,8 +28,51 @@ Start with milestone 1. Prepare the milestone 5 XTrackCAD fixture and begin Phas
 
 **Medium.** Measure a siding and select a save or export error to highlight both ends of a misaligned joint. The measurement and joint inspection can be verified independently. [Editing goals](docs/future-goals.md#editing-and-projects) · [Joint error behavior](docs/future-goals.md#milestone-1-joint-inspection)
 
-1. Use directed rail paths for route length and endpoint coordinates for straight-line distance. Compare both measurements on a known siding.
-2. Return both connector identities and the measured discrepancy from the shared save and export validation. Use the same canvas action in both workflows. Exercise a blocked save with a positional gap and a blocked export with coincident ends and a heading error. Select each error, verify the highlighted ends, reconnect them and retry successfully. Confirm that ordinary editing skips the joint scan.
+#### Milestone 1 implementation plan
+
+The proposed **View → Measure track…** dialog shows both distances for the endpoints of one chosen route. When a save or export fails on a recorded joint, a keyboard-accessible **Locate joint** action frames and marks both connectors. The planner can then use the existing editor controls to reconnect them and retry.
+
+##### Test fixtures
+
+Use Atlas N Code 80 parts. World coordinates are in meters and rotations are in degrees. Connector references use the form `part ID[index]`. [Catalog dimensions](catalog/parts/n-atlas-c80.toml)
+
+| Fixture | Construction | Expected result |
+| --- | --- | --- |
+| Curved siding | Place a `T-4L` as part 1. Attach connector 0 of a `C-248-30` curve, part 2, to turnout connector 2. Attach connector 1 of an `S-127` straight, part 3, to curve connector 1. Add an approach `S-127` as part 4 by attaching its connector 0 to turnout connector 0. Measure from `2[0]` through `2[1]` and `3[1]` to `3[0]`. | **256.669237 mm** along the rail centerline and **253.009909 mm** straight-line. Derive the expected values independently from a 247.65 mm radius, a 30° arc, and a 127 mm tangent straight. The approach offers both turnout paths. |
+| Positional gap | Record joint `1[0] ↔ 2[1]` between two `S-127` straights. Place part 1 at `(0, 0)`, 0°, and part 2 at `(0.127, 0.002)`, 0°. | The connectors have a **2 mm** sideways gap and correct opposing headings. Use this fixture for blocked **Save to library**. |
+| Heading error | Use the same joint and part 1 pose. Place part 2 at `(0.12699032864243084, 0.001108227808767503)`, rotated 1°. | The connectors coincide at `(0.0635, 0)`. The outward headings differ from opposition by **1°**. Use this fixture for blocked **Export**. |
+| Both errors and open-end control | Add 0.002 m to part 2’s Y coordinate in the heading fixture. For the open-end control, omit the joint and retain the poses. | The combined case reports **2 mm** and **1°** for the same joint. The open-end control saves and exports successfully. |
+
+Write the malformed fixtures directly as version 3 JSON in temporary test directories and load them through the normal importer. The editor aligns ends when joining, and the serializer rejects misaligned snapshots. Add an unrelated third straight at `(0, 0.20)` to each malformed fixture. Move it to `(0.02, 0.20)` after import to enable the normal Save action and verify that the edit leaves the recorded joint intact. The current SQLite and JSON catalogs reproduce the fixture measurements and support disconnecting and reconnecting the test pair. [Joint importer](trackplanner/importer.py) · [Editor join commands](trackplanner/editing.py)
+
+##### 1. Implement route measurement
+
+- Add a portable calculation for a nonempty sequence of directed rail legs. Sum their terminal stations in meters for **Along track**. Compute the distance between the first and last connectors in world coordinates for **Straight-line**. Reuse the existing directed paths and continuation rules. [Route helpers](trackplanner/elevation.py)
+- Expose the dialog for read-only and editable layouts. Let the user add a directed first section, choose a connected continuation or turnout branch, and remove the last section. Prompt for a first section when the route is empty. Stop offering continuations at an open end. Format both readings with the existing units selector. Keep the draft in the dialog so measuring leaves the layout, undo history, and saved revision intact. [Existing route picker](trackplanner/profile_panel.py) · [Unit formatting](trackplanner/units.py)
+- **Acceptance.** Match both independent siding distances within `1e-9 m` before display rounding. Verify that reversing the same route preserves both distances, the approach offers both turnout paths, and a diamond crossing offers only the connected through path from the selected entry. Open the dialog from **View** in read-only and editable layouts. Verify approximately `256.6692 mm` and `253.0099 mm`, or `10.10509 in` and `9.96102 in` with inches selected.
+
+##### 2. Return a structured joint error from the serializer
+
+- Add an `EditFailure` subtype carrying the recorded `Joint`, the positional gap in meters, and the absolute heading error in degrees. Preserve the existing comparison rules and first-failure order. Flag a gap greater than **0.0001 mm** or a heading error greater than **0.000001°**. Preserve the existing same-part rejection and generic error handling. Check alignment at the shared serialization boundary for library saves and current-layout exports. [Serializer](trackplanner/editing.py) · [Library save](trackplanner/library.py)
+- **Acceptance.** Verify that the gap, heading, and combined fixtures return the exact connector pair and measured discrepancies. Test values below and above both limits, including a heading comparison across 0° and 360°. Verify that the open-end control round-trips. Instrument the serializer’s alignment check and confirm that import, measurement, an unrelated edit, undo, and redo invoke it zero times. The importer still performs its structural checks.
+
+##### 3. Connect Save and Export to the same canvas action
+
+- Use one handler to present the typed error from **Save to library**, **Export .trackapp**, and **Save native copy**. Show both part IDs and connector indices. Show the measured gap in millimeters, the heading error in degrees, or both when both limits fail. Preserve enough precision to explain a near-limit failure. **Recover original** continues to copy the imported bytes through its existing path. [Save and export entry points](trackplanner/desktop.py)
+- On **Locate joint**, bring the canvas forward and frame both endpoints with room for their markers. Give the markers distinct shapes and labels so they remain identifiable when the endpoints map to the same pixel. Clear the action and markers when the layout snapshot changes or the operation is retried. Use the existing **Disconnect** and **Snap and join** controls for repair. [Canvas transforms and markers](trackplanner/canvas.py) · [Editor repair controls](trackplanner/editor_panel.py)
+- **Save acceptance.** Import the gap fixture and make the unrelated edit. Pan away, attempt **Save to library**, and activate **Locate joint**. Verify that the camera brings both connectors into view, the library revision stays intact, and the unsaved edit remains available. Reconnect `2[1]` to `1[0]`, retry Save, and reopen the repaired library plan.
+- **Export acceptance.** Import the heading fixture and use the regular export action and file picker. Verify that the failed export leaves the destination untouched. Locate the joint and distinguish both markers at the coincident point. Repair it, retry Export, and reopen the output to verify the recorded joint. Verify keyboard activation and clearing the old error when switching layouts.
+
+##### 4. Integrate and verify
+
+Run the focused measurement, editing, and Qt desktop tests as each task is completed. Measurement and the structured serializer error can proceed independently. The shared Save and Export UI follows the structured error. Once both features are integrated, run one command per terminal concurrently against the same stable checkout. [Verification cadence](#verification-cadence)
+
+```bash
+QT_QPA_PLATFORM=offscreen TRACKPLANNER_CATALOG=sqlite .venv/bin/python -m unittest discover -s tests -v
+TRACKPLANNER_CATALOG=file QT_QPA_PLATFORM=offscreen .venv/bin/python -m unittest discover -s tests -v
+```
+
+On GNOME Wayland, measure the siding, repair and retry Save, and repair and retry Export. Verify keyboard access and both coincident markers at fractional display scaling. When a release candidate includes the milestone, use the frozen candidate for the installed upgrade, both-backend reopen, and socket-trace checks. [Installed acceptance procedure](docs/phase-4-review.md#installed-acceptance)
 
 ### Milestone 2. Lay and reuse sectional track faster
 
@@ -118,16 +161,16 @@ Preserve existing saved choices for measurement units, grid visibility, and cata
 
 ## Phase 6. Offline reference collections
 
-Begin catalog research and fixture preparation while milestones 1–5 are in progress. The first integrated reference collection adds local retail pack data and phase costs to the saved personal track inventory from milestone 2. Each later collection can be qualified as its own prerequisites become available. [Source locations, available fields and examples](docs/pikeplanner-review.md#data-for-future-phases)
+Begin catalog research and fixture preparation while milestones 1–5 are in progress. The first integrated reference collection adds local retail pack data and phase costs to the saved personal track inventory from milestone 2. Each later collection can be qualified as its own prerequisites become available. [Source locations, available fields and examples](docs/source-catalog-review.md#data-for-future-phases)
 
 ### Catalog qualification using existing geometry
 
-Qualify manufacturer evidence in batches. Enter each article, production version where relevant, rail-end positions, headings, and routes in the ledger. Record unresolved measurements there as well. For a qualified batch, check the geometry and reopen representative joined layouts with both SQLite and JSON. [Catalog authoring and checks](docs/qt-and-catalog-review.md#edit-a-catalog-record) · [Article ledger](docs/evidence/pikeplanner-catalog.csv)
+Qualify manufacturer evidence in batches. Enter each article, production version where relevant, rail-end positions, headings, and routes in the ledger. Record unresolved measurements there as well. For a qualified batch, check the geometry and reopen representative joined layouts with both SQLite and JSON. [Catalog authoring and checks](docs/qt-and-catalog-review.md#edit-a-catalog-record) · [Article ledger](docs/evidence/catalog-article-ledger.csv)
 
 | Work | Next evidence to obtain |
 | --- | --- |
 | Fixed sections and legacy articles | Start with the 59 crossings, 58 curves and 50 article or length questions. Resolve both through lengths and the intersection position on Hornby R614/R615 and LGB 13100. Obtain center-rail drawings for the Atlas three-rail curves. |
-| Turnouts and compound routes | **128 of 312 turnout records remain open.** Measure bare leads and exits for 36, calibrate templates for 65, trace compound routes for 25, and identify the tooling on two Lionel 1122 records. The latest six lead holds are Life-Like Power-Loc N 7810/7811 and HO 21305/21306, and American Flyer R20 command 6-47940/6-47941. Assess the 79 earlier parallel or compound records separately against the current route model and retain their ledger dispositions. [Turnout work by blocker and article](docs/pikeplanner-turnouts.md#remaining-work) · [Open questions on placeable parts](docs/pikeplanner-turnouts.md#evidence-gaps-on-placeable-parts) · [24-article measurements](docs/pikeplanner-article-leads.md) |
+| Turnouts and compound routes | **128 of 312 turnout records remain open.** Measure bare leads and exits for 36, calibrate templates for 65, trace compound routes for 25, and identify the tooling on two Lionel 1122 records. The latest six lead holds are Life-Like Power-Loc N 7810/7811 and HO 21305/21306, and American Flyer R20 command 6-47940/6-47941. Assess the 79 earlier parallel or compound records separately against the current route model and retain their ledger dispositions. [Turnout work by blocker and article](docs/turnout-drawing-review.md#remaining-work) · [Open questions on placeable parts](docs/turnout-drawing-review.md#evidence-gaps-on-placeable-parts) · [24-article measurements](docs/turnout-article-leads.md) |
 
 ### Reference collections and their prerequisites
 
@@ -140,7 +183,7 @@ Qualify manufacturer evidence in batches. Enter each article, production version
 
 ### Wiring and track needing new models
 
-Collect requirements and fixtures early. Schedule implementation for each group once its required representation is defined. [Qualification criteria](docs/pikeplanner-manufacturer-review.md#remaining-work) · [Article ledger](docs/evidence/pikeplanner-catalog.csv)
+Collect requirements and fixtures early. Schedule implementation for each group once its required representation is defined. [Qualification criteria](docs/manufacturer-track-review.md#remaining-work) · [Article ledger](docs/evidence/catalog-article-ledger.csv)
 
 - **Wiring components.** Define electrical terminals and insulated rail boundaries. Model gaps, feeders, blocks or districts, and reversing sections. Reopen a small wired layout and verify its circuit boundaries independently of geometric joins.
 - **Track needing a different end or operating model.** Review 44 Märklin center-stud records, 33 terminating routes, 14 cant/transition records, 13 interface or circuit cases, 10 variable geometries, six pack or host-track cases and four turntable interfaces. Specify the required end states, pack contents or moving geometry for each group before implementation.

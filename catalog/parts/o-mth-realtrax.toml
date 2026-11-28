@@ -37,7 +37,7 @@ shape = "curve"
 radius = 0.6858
 sweep = 30
 
-# PikePlanner 1.50.0, mth-o-realtrax. See docs/pikeplanner-review.md.
+# Upstream catalog 1.50.0, mth-o-realtrax. See docs/source-catalog-review.md.
 
 [parts."40-1019"]
 name = "Straight"
@@ -99,7 +99,7 @@ radius = 0.6858
 sweep = 15
 family = "O54"
 
-# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+# Nominal rail-center measurements: docs/turnout-leads-os.md
 
 [parts."40-1044"]
 name = "Left O42 remote turnout"

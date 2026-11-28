@@ -1,6 +1,6 @@
 # Kato HO, Fleischmann N, Bachmann and Life-Like turnout measurements
 
-Six of the 22 reviewed articles have sufficient evidence for nominal planning geometry. For the Kato and Fleischmann articles, the manufacturer illustrates the complete siding, identifies each connecting piece and gives the distance between the parallel track centers. The other sixteen articles have identifiable photographs but lack a longitudinal scale or a visible mating rail face. All distances below are millimeters. Forward runs from the throat along the through track. Positive lateral points left when facing the exits. Physical samples were unavailable. [Article ledger](evidence/pikeplanner-catalog.csv)
+Six of the 22 reviewed articles have sufficient evidence for nominal planning geometry. For the Kato and Fleischmann articles, the manufacturer illustrates the complete siding, identifies each connecting piece and gives the distance between the parallel track centers. The other sixteen articles have identifiable photographs but lack a longitudinal scale or a visible mating rail face. All distances below are millimeters. Forward runs from the throat along the through track. Positive lateral points left when facing the exits. Physical samples were unavailable. [Article ledger](evidence/catalog-article-ledger.csv)
 
 ## Bare turnouts derived from siding dimensions
 
