@@ -1,6 +1,6 @@
 # QTrack roadmap
 
-QTrack is an offline Qt layout planner for Ubuntu GNOME. The first milestone would let a planner measure a siding and, if a misaligned joint blocks a save or export, select the error to see both track ends on the plan. [QTrack feature inventory and estimates](docs/future-goals.md)
+QTrack is an offline Qt layout planner for Ubuntu GNOME. The first milestone lets a planner measure a siding and, if a misaligned joint blocks a save or export, select the error to see both track ends on the plan. [QTrack feature inventory and estimates](docs/future-goals.md)
 
 ## Starting point
 
@@ -30,7 +30,9 @@ Start with milestone 1. Prepare the milestone 5 XTrackCAD fixture and begin Phas
 
 #### Milestone 1 implementation plan
 
-The proposed **View → Measure track…** dialog shows both distances for the endpoints of one chosen route. When a save or export fails on a recorded joint, a keyboard-accessible **Locate joint** action frames and marks both connectors. The planner can then use the existing editor controls to reconnect them and retry.
+The development checkout implements both features. [Focused acceptance tests](tests/test_track_inspection.py) · [Desktop controls](README.md#edit-a-layout)
+
+The **View → Measure track…** dialog shows both distances for the endpoints of one chosen route. When a save or export fails on a recorded joint, a keyboard-accessible **Locate joint** action frames and marks both connectors. The planner can then use the existing editor controls to reconnect them and retry.
 
 ##### Test fixtures
 

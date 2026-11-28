@@ -50,22 +50,18 @@ def button(layout, label, callback):
     return b
 
 
-class ProfileDialog(QDialog):
-    """Build a directed chain exclusively from saved joints; apply the complete draft on acceptance."""
+class RouteDialog(QDialog):
+    """Choose directed sections from one layout snapshot using recorded joint continuations."""
 
-    def __init__(self, panel, profile):
-        """Populate a draft from the selected profile or start with an empty route."""
-        super().__init__(panel)
-        self.setWindowTitle("Railhead profile")
+    def __init__(self, window, legs=()):
+        super().__init__(window)
+        self.plan = window.canvas.plan
+        self.paths = el.directed_paths(self.plan)
+        self.selected = window.canvas.selected
+        self.names = {p.id: window.browser.definitions[p.definition_id].name for p in self.plan.parts}
+        self.legs = list(legs)
         self.resize(510, 360)
-        self.panel, self.original = panel, profile
-        self.legs = list(profile.legs) if profile else []
         layout = QVBoxLayout(self)
-        form = QFormLayout()
-        layout.addLayout(form)
-        self.name = QLineEdit(profile.name if profile else "")
-        self.name.setPlaceholderText("e.g. West approach")
-        form.addRow("Profile name", self.name)
         self.routes = QListWidget()
         layout.addWidget(self.routes)
         row = QHBoxLayout()
@@ -74,6 +70,79 @@ class ProfileDialog(QDialog):
         row.addWidget(self.next, 1)
         self.add = button(row, "Add section", self.append)
         self.back = button(row, "Remove last", self.pop)
+        self.routes.setAccessibleName("Chosen route")
+        self.next.setAccessibleName("Directed section")
+
+    def leg_label(self, leg):
+        """Identify the part and its entry and exit, including turnout branches."""
+        key, entry, end = leg
+        return f"{key} · {self.names[key]} · {entry} → {end}"
+
+    def refresh(self):
+        """Update the draft route and offer only connected continuations from its current end."""
+        self.routes.clear()
+        self.routes.addItems([self.leg_label(leg) for leg in self.legs])
+        self.next.clear()
+        for leg in el.continuations(self.plan, self.legs, self.paths):
+            self.next.addItem(self.leg_label(leg), leg)
+        if not self.legs:
+            for i in range(self.next.count()):
+                if self.next.itemData(i)[0] == self.selected:
+                    self.next.setCurrentIndex(i)
+                    break
+        self.add.setEnabled(bool(self.next.count()))
+        self.back.setEnabled(bool(self.legs))
+        self.preview()
+
+    def append(self):
+        """Append the selected directed path before recalculating valid continuations."""
+        self.legs.append(tuple(self.next.currentData()))
+        self.refresh()
+
+    def pop(self):
+        """Remove the last draft leg without modifying the layout."""
+        self.legs.pop()
+        self.refresh()
+
+
+class MeasureDialog(RouteDialog):
+    """Display two distances for the temporary route in the active display unit."""
+
+    def __init__(self, window):
+        super().__init__(window)
+        self.setWindowTitle("Measure track")
+        self.unit = window.units.currentData()
+        self.summary = QLabel()
+        self.layout().addWidget(self.summary)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.rejected.connect(self.reject)
+        self.layout().addWidget(buttons)
+        self.refresh()
+
+    def preview(self):
+        """Refresh both readings after adding or removing a section."""
+        if not self.legs:
+            self.summary.setText("Choose a direction and add the first section.")
+            return
+        run, direct = el.route_distances(self.plan, self.legs, self.paths)
+        self.summary.setText(f"Along track   {measure(run, self.unit)}\n"
+                             f"Straight-line   {measure(direct, self.unit)}")
+
+
+class ProfileDialog(RouteDialog):
+    """Build a directed chain exclusively from saved joints; apply the complete draft on acceptance."""
+
+    def __init__(self, panel, profile):
+        """Populate a draft from the selected profile or start with an empty route."""
+        super().__init__(panel.window, profile.legs if profile else ())
+        self.setWindowTitle("Railhead profile")
+        self.panel, self.original = panel, profile
+        layout = self.layout()
+        form = QFormLayout()
+        layout.insertLayout(0, form)
+        self.name = QLineEdit(profile.name if profile else "")
+        self.name.setPlaceholderText("e.g. West approach")
+        form.addRow("Profile name", self.name)
         self.z = []
         for label, value in (
             ("Start railhead", profile.start_z if profile else 0),
@@ -98,33 +167,6 @@ class ProfileDialog(QDialog):
         layout.addWidget(buttons)
         self.refresh()
 
-    def refresh(self):
-        """Update the draft route and offer only connected continuations from its current end."""
-        self.routes.clear()
-        self.routes.addItems([self.panel.leg_label(leg) for leg in self.legs])
-        self.next.clear()
-        for leg in el.continuations(self.panel.plan, self.legs, self.panel.paths):
-            self.next.addItem(self.panel.leg_label(leg), leg)
-        if not self.legs:
-            selected = self.panel.window.canvas.selected
-            for i in range(self.next.count()):
-                if self.next.itemData(i)[0] == selected:
-                    self.next.setCurrentIndex(i)
-                    break
-        self.add.setEnabled(bool(self.next.count()))
-        self.back.setEnabled(bool(self.legs))
-        self.preview()
-
-    def append(self):
-        """Append the selected directed path before recalculating valid continuations."""
-        self.legs.append(tuple(self.next.currentData()))
-        self.refresh()
-
-    def pop(self):
-        """Remove the last draft leg without modifying the layout."""
-        self.legs.pop()
-        self.refresh()
-
     def draft(self):
         """Return a proposed profile retaining its existing structures for validation."""
         return el.Profile(
@@ -136,7 +178,7 @@ class ProfileDialog(QDialog):
 
     def preview(self):
         """Display the grade for the current draft before committing either endpoint."""
-        run = sum(self.panel.paths[leg][-1][0] for leg in self.legs)
+        run = sum(self.paths[leg][-1][0] for leg in self.legs)
         self.summary.setText(
             grade_text(self.draft(), run, self.panel.unit)
             if run
@@ -173,8 +215,6 @@ class StructureDialog(QDialog):
         asset = profile.structures[index] if index is not None else el.Structure("Riser", 0)
         self.setWindowTitle("Structure dimensions")
         layout = QVBoxLayout(self)
-        self.form = QFormLayout()
-        layout.addLayout(self.form)
         self.kind = QComboBox()
         self.kind.addItems(el.KINDS)
         self.kind.setCurrentText(asset.kind)
@@ -419,11 +459,6 @@ class ElevationPanel(QDockWidget):
         index = self.profiles.currentIndex()
         if self.plan and 0 <= index < len(self.plan.profiles):
             return self.plan.profiles[index]
-
-    def leg_label(self, leg):
-        """Identify the part and explicit entry/exit including branches at turnouts."""
-        part = self.by_id[leg[0]]
-        return f"{part.id} · {self.window.browser.definitions[part.definition_id].name} · {leg[1]} → {leg[2]}"
 
     def refresh(self, *unused, select=None):
         """Rebuild lookup tables on plan or unit changes, preserving the selected named profile."""

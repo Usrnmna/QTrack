@@ -2,6 +2,7 @@
 
 from collections import Counter
 from dataclasses import replace
+from decimal import Decimal
 import json
 import math
 import os
@@ -16,6 +17,37 @@ from .model import Endpoint, Joint, Layout, Part
 
 class EditFailure(ValueError):
     """An edit or export could not be applied. The current snapshot remains usable."""
+
+
+GAP_LIMIT_M = 1e-7
+HEADING_LIMIT_DEG = 1e-6
+
+
+class JointAlignmentError(EditFailure):
+    """First recorded joint outside an alignment limit, with both unrounded measurements."""
+
+    def __init__(self, joint: Joint, gap_m: float, heading_deg: float):
+        self.joint = joint
+        self.gap_m = gap_m
+        self.heading_deg = heading_deg
+        problems = []
+        if gap_m > GAP_LIMIT_M:
+            gap = self._above_limit(gap_m, GAP_LIMIT_M, scale=1000)
+            problems.append(f"gap {gap} mm")
+        if heading_deg > HEADING_LIMIT_DEG:
+            angle = self._above_limit(heading_deg, HEADING_LIMIT_DEG)
+            problems.append(f"heading error {angle}°")
+        a, b = joint.a, joint.b
+        super().__init__(f"Joint A {a.part_id}[{a.index}] ↔ B {b.part_id}[{b.index}]"
+                         f" — {', '.join(problems)}. Disconnect and reconnect these ends.")
+
+    @staticmethod
+    def _above_limit(value, limit, scale=1):
+        """Use compact readings unless rounding would conceal the failed comparison."""
+        compact = f"{value * scale:.10g}"
+        if Decimal(compact) > Decimal(str(limit)) * scale:
+            return compact
+        return str(Decimal(str(value)) * scale)
 
 
 def empty_layout(library="n-atlas-c80"):
@@ -35,19 +67,22 @@ def _alignment_delta(parts, a, b):
     )
 
 
+def _validate_joints(plan):
+    """Inspect recorded joints in file order, immediately before encoding a snapshot."""
+    parts = {p.id: p for p in plan.parts}
+    for joint in plan.joints:
+        a, b = joint.a, joint.b
+        gap = math.dist(a.point, b.point)
+        heading = abs(_alignment_delta(parts, a, b))
+        if gap > GAP_LIMIT_M or heading > HEADING_LIMIT_DEG:
+            raise JointAlignmentError(joint, gap, heading)
+        if a.part_id == b.part_id:
+            raise EditFailure(f"Disconnect the joint between connectors on the same part {a.part_id}.")
+
+
 def serialize(plan, *, flat=False):
     """Encode each stable part and joint once. Reject gaps before saving an editable plan."""
-    parts = {p.id: p for p in plan.parts}
-    for j in plan.joints:
-        if (
-            math.dist(j.a.point, j.b.point) > 1e-7
-            or abs(_alignment_delta(parts, j.a, j.b)) > 1e-6
-            or j.a.part_id == j.b.part_id
-        ):
-            raise EditFailure(
-                f"Disconnect and reconnect the misaligned joint on part {j.a.part_id}, "
-                f"connector {j.a.index} before saving."
-            )
+    _validate_joints(plan)
     record = dict(
         version=3,
         boundary=plan.boundary,
@@ -273,8 +308,8 @@ class Editor:
                 b = Endpoint(part.id, index, point)
                 if (part.id, index) in used:
                     continue
-                if part.id in group and (math.dist(a.point, point) > 1e-7 or
-                                         abs(_alignment_delta(parts, a, b)) > 1e-6):
+                if part.id in group and (math.dist(a.point, point) > GAP_LIMIT_M or
+                                         abs(_alignment_delta(parts, a, b)) > HEADING_LIMIT_DEG):
                     continue
                 yield part, index
 
@@ -293,7 +328,7 @@ class Editor:
         dx, dy = _rotate(track.connectors[index], angle)
         plan, part = self._with_part(definition, (target.point[0]-dx, target.point[1]-dy), angle)
         end = Endpoint(part.id, index, part.connectors[index])
-        if math.dist(end.point, target.point) > 1e-7:
+        if math.dist(end.point, target.point) > GAP_LIMIT_M:
             raise EditFailure("Cannot align these endpoints at this coordinate precision.")
         self._commit(replace(plan, joints=(*plan.joints, Joint(end, target))))
         return part.id
@@ -314,13 +349,13 @@ class Editor:
         group = self._component(a.part_id)
         plan = self.plan
         if b.part_id in group:
-            if math.dist(a.point, b.point) > 1e-7 or abs(delta) > 1e-6:
+            if math.dist(a.point, b.point) > GAP_LIMIT_M or abs(delta) > HEADING_LIMIT_DEG:
                 raise EditFailure("Free endpoints in this group do not already align.")
         else:
             plan = self._rigid(group, a.point, b.point, delta)
             placed = next(p for p in plan.parts if p.id == a.part_id)
             a = replace(a, point=placed.connectors[a.index])
-        if math.dist(a.point, b.point) > 1e-7:
+        if math.dist(a.point, b.point) > GAP_LIMIT_M:
             raise EditFailure("Cannot align these endpoints at this coordinate precision.")
         self._commit(replace(plan, joints=(*plan.joints, Joint(a, b))))
 

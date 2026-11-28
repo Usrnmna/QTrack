@@ -53,6 +53,10 @@ Choose **Open…** (Ctrl+O) for read-only inspection or **Import to library…**
 3. Select the moving connector and the fixed part and connector, then click **Snap and join**. **Disconnect** releases the selected connector. **Edit boundary…** accepts one ordered meter pair per line. **View → Parts list** shows counts by definition and the total.
 4. Use **Edit → Undo** or **Redo** for a complete gesture. A title asterisk marks unsaved changes. **File → Save to library** commits them. **File → Export .trackapp as…** writes a separate file. **File → Recover original to file…** retrieves the exact original import, or the first save of a newly created layout.
 
+In the development checkout, **View → Measure track…** measures a route in an open or editable layout. Choose the first part and its direction, then **Add section**. At a turnout, choose the exit for the route. **Along track** follows the rail centerline. **Straight-line** measures between the same two endpoints. **Remove last** backs up one section. Closing the dialog discards the measurement draft.
+
+If a recorded joint blocks a library save or export, **Locate joint** frames the two ends. The **A** ring and **B** square identify the connectors named in the message, even when they overlap. Select the moving part and connector in the layout editor, choose **Disconnect**, select the fixed part and connector, and choose **Snap and join**. Retry the original Save or Export.
+
 Drag empty canvas to pan, scroll to zoom about the pointer, or press **F** to fit. Orange dots mark saved joints.
 
 To run the editor with the verified Linux address-family restriction, use the following command from the repository root in the logged-in desktop session.

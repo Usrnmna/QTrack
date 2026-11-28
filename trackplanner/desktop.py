@@ -15,10 +15,10 @@ from PySide6.QtWidgets import (
 from .canvas import LayoutCanvas
 from .catalog import active_catalog
 from .catalog_browser import CatalogBrowser, ROLE
-from .editing import Editor, EditFailure, empty_layout, quantities, serialize, write_atomic
+from .editing import Editor, EditFailure, JointAlignmentError, empty_layout, quantities, serialize, write_atomic
 from .gui_icons import action_icon
 from .editor_panel import EditorPanel
-from .profile_panel import ElevationPanel
+from .profile_panel import ElevationPanel, MeasureDialog
 from .importer import ImportFailure, parse_plan, read_export
 from .library import LibraryFailure, PlanLibrary
 from .units import UNIT_NAMES
@@ -98,6 +98,7 @@ class MainWindow(QMainWindow):
         self.grid.hide()
         self.pages.currentChanged.connect(lambda _: self.grid.setVisible(self.pages.currentWidget() == self.canvas))
         self._build_editor()
+        self._build_joint_diagnostic()
         self.units.currentIndexChanged.connect(self._change_units)
         self.browser.filters_changed.connect(self.panel.sync_catalog)
         self.browser.clear_context.connect(self.clear_track_selection)
@@ -299,6 +300,7 @@ class MainWindow(QMainWindow):
 
     def _display(self, plan, name, key):
         """Install a verified layout, fit it, then update the visible name and counts."""
+        self._clear_joint_error()
         self.editor = self.source = None
         self.panel.place.setChecked(False)
         self.canvas.editing = False
@@ -343,6 +345,7 @@ class MainWindow(QMainWindow):
         for item, symbol in ((self.new_action,"add"), (self.save_action,"save"), (self.native_action,"save"),
                              (self.edit_action,"edit"), (self.undo_action,"undo"), (self.redo_action,"redo")):
             item.setIcon(action_icon(symbol))
+        self.measure_action = action(view, "Measure track…", self.measure_track)
         self.elevation = ElevationPanel(self)
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.elevation)
         self.elevation.hide()
@@ -373,6 +376,12 @@ class MainWindow(QMainWindow):
         cancel.triggered.connect(lambda: self.panel.place.setChecked(False))
         self.addAction(cancel)
         self._actions()
+
+    def measure_track(self):
+        """Open a modal, disposable route draft for either inspection or editing."""
+        dialog = MeasureDialog(self)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.open()
 
     def clear_track_selection(self):
         """Return the catalog to unrestricted scale browsing without moving any parts."""
@@ -410,6 +419,7 @@ class MainWindow(QMainWindow):
     def _actions(self):
         """Reflect library ownership, edit history and dirty state in the available commands."""
         ed = self.editor
+        self.measure_action.setEnabled(self.canvas.plan is not None)
         self.elevation_action.setEnabled(self.canvas.plan is not None and self.pages.currentWidget() == self.canvas)
         self.elevation.refresh()
         self.panel.toggleViewAction().setEnabled(ed is not None)
@@ -493,6 +503,8 @@ class MainWindow(QMainWindow):
 
     def refresh_edit(self, selected=None):
         """Refresh the workspace framing, selection, quantities and history after an edit."""
+        if self.canvas.plan is not self.editor.plan:
+            self._clear_joint_error()
         self.canvas.update_layout(self.editor.plan)
         self.panel.refresh(self.canvas.selected if selected is None else selected)
         self._counts(self.editor.plan)
@@ -500,10 +512,55 @@ class MainWindow(QMainWindow):
         self._actions()
         self.canvas.update()
 
+    def _build_joint_diagnostic(self):
+        """Create the shared keyboard-accessible Save and Export diagnostic below the canvas."""
+        self.joint_error = None
+        self.joint_dock = QDockWidget("Joint alignment", self)
+        self.joint_dock.setFeatures(QDockWidget.DockWidgetFeature.NoDockWidgetFeatures)
+        body = QWidget()
+        row = QHBoxLayout(body)
+        self.joint_message = QLabel()
+        self.joint_message.setWordWrap(True)
+        row.addWidget(self.joint_message, 1)
+        self.locate_button = QPushButton("Locate joint")
+        self.locate_button.clicked.connect(self._locate_joint)
+        row.addWidget(self.locate_button)
+        self.joint_dock.setWidget(body)
+        self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.joint_dock)
+        self.joint_dock.hide()
+
+    def _show_joint_error(self, operation, error):
+        """Keep the typed failure available for inspection until retry or a snapshot change."""
+        self.joint_error = error
+        text = f"Cannot {operation} — {error}"
+        self.joint_message.setText(text)
+        self.locate_button.setAccessibleDescription(text)
+        self.joint_dock.show()
+        self.locate_button.setFocus(Qt.FocusReason.OtherFocusReason)
+        self.statusBar().clearMessage()
+
+    def _locate_joint(self):
+        """Bring the layout forward before framing and labeling the failing connectors."""
+        self.catalog_action.setChecked(False)
+        self.canvas.locate_joint(self.joint_error.joint)
+
+    def _clear_joint_error(self):
+        """Discard the previous failure and its canvas overlay together."""
+        if self.joint_error is None:
+            return
+        self.joint_error = None
+        self.joint_dock.hide()
+        self.canvas.located_joint = None
+        self.canvas.update()
+
     def save(self):
         """Advance the clean snapshot and library UI only after the save transaction commits."""
+        self._clear_joint_error()
         try:
             entry = self.library.save(self.displayed_id, self.plan_name, self.editor.plan, self.editor.saved)
+        except JointAlignmentError as exc:
+            self._show_joint_error("save", exc)
+            return False
         except (LibraryFailure, ImportFailure, EditFailure) as exc:
             self.statusBar().showMessage(f"Cannot save — {exc}")
             return False
@@ -535,6 +592,7 @@ class MainWindow(QMainWindow):
     def choose_export(self):
         """Request explicit 2D exchange when a native layout contains elevations or structures."""
         if self.editor.plan.profiles:
+            self._clear_joint_error()
             answer = QMessageBox.question(self,"Export 2D track plan",
                 "Version 3 exports include the boundary, track and joints. Elevations and structures "
                 "are kept by Save to library. Export a 2D copy?",
@@ -550,6 +608,8 @@ class MainWindow(QMainWindow):
 
     def _save_dialog(self, backup, native=False):
         """Use a local Qt Widgets Save As dialog including overwrite confirmation."""
+        if not backup:
+            self._clear_joint_error()
         picker = QFileDialog(self)
         picker.setOption(QFileDialog.Option.DontUseNativeDialog)
         picker.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
@@ -571,6 +631,8 @@ class MainWindow(QMainWindow):
 
     def export_file(self, filename, backup=False, *, native=False):
         """Write working or backup bytes to a separate file without changing the save point."""
+        if not backup:
+            self._clear_joint_error()
         path = Path(filename)
         try:
             if path.resolve() in self.seen_sources:
@@ -578,6 +640,9 @@ class MainWindow(QMainWindow):
             self.library.protect_destination(path)
             raw = self.library.original(self.displayed_id) if backup else serialize(self.editor.plan, flat=not native)
             write_atomic(path, raw)
+        except JointAlignmentError as exc:
+            self._show_joint_error("export", exc)
+            return
         except (OSError, ImportFailure, LibraryFailure, EditFailure) as exc:
             self.statusBar().showMessage(f"Cannot export — {exc}")
             return

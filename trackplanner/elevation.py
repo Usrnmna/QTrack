@@ -85,6 +85,17 @@ def continuations(plan, legs, paths):
     ]
 
 
+def route_distances(plan, legs, paths):
+    """Measure a nonempty connected draft in meters, using its indexed world connectors."""
+    if not legs:
+        raise ValueError("Choose a first section to measure.")
+    parts = {part.id: part for part in plan.parts}
+    first, entry, _ = legs[0]
+    last, _, exit_index = legs[-1]
+    along = sum(paths[leg][-1][0] for leg in legs)
+    return along, dist(parts[first].connectors[entry], parts[last].connectors[exit_index])
+
+
 def stations(legs, paths):
     """Concatenate directed samples into a side-profile distance axis."""
     points = []

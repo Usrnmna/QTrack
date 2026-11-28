@@ -12,7 +12,7 @@ QTrack already offers catalog search, exact pose input, group movement, pan, zoo
 | --- | --- | --- |
 | Drag from catalog, snap on approach, repeat placement and flip handed parts | Medium | Preview compatible open endpoints under the pointer, resolve ties, and commit the existing attach command on drop. Pair mirrored catalog IDs and connector indices so flipping selects a real article. |
 | Select a strand up to the next turnout, lock, delete, duplicate and copy between plans | Medium | Track selected IDs and lock state. Define where a strand stops at a branch. On paste, remap internal joints and profiles and report references that cross the selection. Apply each edit as one undo step. |
-| Place labels, pin measurements and measure along a track | Medium | Use world points for straight-line distance and directed rail paths for route length. Store label anchors and the chosen turnout branch so dimensions follow edits and survive reopening. |
+| Place labels and pin measurements | Medium | The development checkout measures straight-line and along-track distances in a temporary route dialog. Store label anchors and the chosen turnout branch so dimensions follow edits and survive reopening. |
 | Bring in a tracing image or reference document | Medium | Store the local asset with the native project, support alignment and scale calibration, and recover it after moving the project to another machine. |
 | Search, filter, sort and duplicate projects, with recoverable deletion | Medium | Extend library queries and UI, copy a working revision under a fresh identity and add trash/restore operations that retain the original import. |
 | Autosave locally, reopen undo history and restore earlier states | High | Separate a recovery draft from explicit Save and preserved source bytes. Persist bounded revision history transactionally, expose restore points and exercise restart after an interrupted save. Cloud sync is a separate service goal below. |
@@ -49,7 +49,6 @@ QTrack validates saved joints and profile continuity and calculates selected bri
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| Select a joint error after a blocked save or export | Medium | Include both part IDs and connector indices in the alignment error returned by the serializer. Connect the error in both workflows to the same canvas action. [Milestone 1 joint inspection](#milestone-1-joint-inspection) |
 | Findings from broader plan checks | Medium | Associate each finding with the affected parts, a measured value, a limit and a canvas marker. Group duplicates and retain ignored findings only while their cause applies. |
 | Basic and precision geometry checks | Medium for sectional geometry, High with flex and scenery | Compare footprint to board edge, detect duplicate sections, unjoined coincident ends and missing system transitions. Use signed curvature for S-curves and flex radius, and add accessory-specific checks for backdrop and turntable placement. |
 | Train-specific radius, usable length and operational checks | High | Store train length and minimum radius. Walk valid routes through stations and sidings, identifying runarounds, short reversing tails, missing staging or uncouplers, turnout orientation and reversing loops. Keep scale defaults available for plans without a roster. |
@@ -58,14 +57,14 @@ QTrack validates saved joints and profile continuity and calculates selected bri
 
 ### Milestone 1 joint inspection
 
-When **Save to library** or an export of the current layout fails an existing alignment check, the error would identify the recorded joint that blocked the operation. An imported plan can retain a misaligned connection. An intentionally open siding end has no recorded partner and is outside this check. [Joint import](../trackplanner/importer.py) · [Alignment checks](../trackplanner/editing.py) · [Library save](../trackplanner/library.py) · [Desktop export](../trackplanner/desktop.py)
+In the development checkout, when **Save to library** or an export of the current layout fails an alignment check, the error identifies the recorded joint that blocked the operation. An imported plan can retain a misaligned connection. An intentionally open siding end has no recorded partner and is outside this check. [Joint import](../trackplanner/importer.py) · [Alignment checks](../trackplanner/editing.py) · [Library save](../trackplanner/library.py) · [Desktop export](../trackplanner/desktop.py)
 
 | Check | When to flag the recorded joint |
 | --- | --- |
 | Position | The straight-line distance between the two connector positions in plan view exceeds 0.0001 mm (0.0000001 m). This includes a sideways offset. |
 | Direction | The two outward track directions at the joint differ from the expected 180° opposition by more than 0.000001°. The ends can occupy the same point and still fail this check. |
 
-Selecting the error would bring both track ends into view and highlight them, even when they occupy the same point. The error would identify each part and connector and show which limit was exceeded, with the measured gap in millimetres or angular error in degrees. If both checks fail, the same error would show both measurements. Normal editing would skip routine joint scans. Retrying the save or export after a repair would validate the current layout.
+**Locate joint** brings both track ends into view and marks them with a labeled ring and square. The error identifies each part and connector and reports each discrepancy above its limit. The serializer scans recorded joints when saving or exporting the current layout. Ordinary edits skip this scan. Retrying after a repair validates the current snapshot.
 
 For acceptance, import one layout with a 2 mm joint gap and another with coincident ends and a 1° heading error. Edit an unrelated part and verify that neither layout triggers a joint scan. Attempt a library save on the first layout and an export on the second. Each operation should fail with a selectable error that highlights the correct connector pair and reports the measured discrepancy. Disconnect and correctly reconnect each pair, then verify that retrying the original operation succeeds.
 

@@ -3,7 +3,7 @@ from math import ceil, floor, log10
 
 from . import elevation
 from .units import FACTORS, length_text
-from PySide6.QtCore import QPointF, Qt, Signal
+from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPainterPath, QPen, QPolygonF, QTransform
 from PySide6.QtWidgets import QWidget
 
@@ -36,6 +36,7 @@ class LayoutCanvas(QWidget):
         self.drag = None
         self.fitted = True
         self.highlight = None
+        self.located_joint = None
         self.show_grid = False
         self.unit = "mm"
         self.setMinimumSize(240, 180)
@@ -108,6 +109,37 @@ class LayoutCanvas(QWidget):
                               self.height()/2 + self.scale * (y0 + y1)/2)
         self.fitted = True
         self.update()
+
+    def locate_joint(self, joint):
+        """Center the two saved endpoints, reserving logical-pixel space for both callouts."""
+        (ax, ay), (bx, by) = joint.a.point, joint.b.point
+        # Keep some neighboring track visible even if the connectors coincide.
+        self.scale = min((self.width() - 96) / max(abs(ax - bx), .03),
+                         (self.height() - 96) / max(abs(ay - by), .03),
+                         self.fit_scale * 256)
+        self.offset = QPointF(self.width()/2 - self.scale * (ax + bx)/2,
+                              self.height()/2 + self.scale * (ay + by)/2)
+        self.fitted = False
+        self.located_joint = joint
+        self.update()
+
+    def _draw_located_joint(self, painter, transform):
+        """Draw a ring and a smaller square with opposite labels, including at exact overlap."""
+        joint = self.located_joint
+        for end, label, color in ((joint.a, "A", "#86205a"), (joint.b, "B", "#124b89")):
+            at = transform.map(QPointF(*end.point))
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            painter.setPen(QPen(QColor(color), 3))
+            if label == "A":
+                painter.drawEllipse(at, 11, 11)
+                label_center = at + QPointF(0, -24)
+            else:
+                painter.drawRect(QRectF(at.x()-6, at.y()-6, 12, 12))
+                label_center = at + QPointF(0, 22)
+            bounds = painter.fontMetrics().boundingRect(label).adjusted(-4, -2, 4, 2)
+            bounds.moveCenter(label_center.toPoint())
+            painter.fillRect(bounds, QColor("white"))
+            painter.drawText(bounds, Qt.AlignmentFlag.AlignCenter, label)
 
     def world_to_view(self):
         """Map Cartesian meters to Qt logical pixels. Qt applies the device scale."""
@@ -301,3 +333,5 @@ class LayoutCanvas(QWidget):
         if self.show_grid:
             painter.setPen(QColor("#49645a"))
             painter.drawText(QPointF(8, self.height()-7), f"Grid {length_text(step, self.unit)} {self.unit}")
+        if self.located_joint is not None:
+            self._draw_located_joint(painter, transform)
