@@ -187,6 +187,7 @@
     "ho-kato-unitrack.2-290",
     "ho-kato-unitrack.2-321",
     "ho-kato-unitrack.2-331",
+    "ho-kato-unitrack.2-401",
     "ho-kato-unitrack.2-601",
     "ho-kato-unitrack.2-840",
     "ho-kato-unitrack.2-841",
@@ -422,9 +423,12 @@
     "n-kato-unitrack.20-530",
     "n-kato-unitrack.20-531",
     "n-kato-unitrack.20-540",
+    "n-kato-unitrack.20-605-1",
     "n-kato-unitrack.20-875",
     "n-kato-unitrack.S-62",
     "n-kato-unitrack.S-64",
+    "n-kato-unitrack.S60L",
+    "n-kato-unitrack.S60R",
     "n-life-like-power-loc.7802",
     "n-minitrix-code60.14500",
     "n-minitrix-code60.14502",
@@ -632,6 +636,7 @@
     "o-lionel-fastrack.6-12042",
     "o-lionel-fastrack.6-12050",
     "o-lionel-fastrack.6-12051",
+    "o-lionel-fastrack.6-12052",
     "o-lionel-fastrack.6-12054",
     "o-lionel-fastrack.6-12073",
     "o-lionel-fastrack.6-12074",
@@ -697,6 +702,8 @@
     "oo-peco-setrack.ST-231",
     "oo-peco-setrack.ST-235",
     "oo-peco-setrack.ST-238",
+    "oo-peco-setrack.ST-240",
+    "oo-peco-setrack.ST-241",
     "s-american-flyer-fastrack.6-49852",
     "s-american-flyer-fastrack.6-49853",
     "s-american-flyer-fastrack.6-49854",
@@ -716,6 +723,6 @@
     "s-mth-strax.35-1022",
     "s-mth-strax.35-1023"
   ],
-  "source_sha256": "1c21e44c2fe685f42bb7aee3eaeadf402e1f520d76965a53203e05f445adcca4",
-  "database_sha256": "e9bbef531914a2818913fa80bb42e48784d221e4d1fc6a90e437a32ff2c7446f"
+  "source_sha256": "9e541815c624dde4ecf032c8467332fe1ef88eb015f88ea36144630787c7d187",
+  "database_sha256": "b7b4c6f8f3c393450a1030b75c86355c2ccf072cd6f37ac93148d5c200ab7f0a"
 }

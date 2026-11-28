@@ -1,4 +1,5 @@
 """Exercise authoring records with the build-host Python, including PyYAML."""
+import csv
 import json
 from pathlib import Path
 import shutil
@@ -40,3 +41,22 @@ class CatalogRecordTests(unittest.TestCase):
         """Require the authoring records to decode to the catalog actually distributed."""
         data = read_records(ROOT / "catalog")
         self.assertEqual(data, json.loads((ROOT / "trackplanner/catalog.json").read_bytes()))
+
+    def test_pikeplanner_evidence_index(self):
+        """Every qualified source record must resolve offline and every deferred row must retain its evidence pointer."""
+        catalog = read_records(ROOT / "catalog")["libraries"]
+        parts = {f"{lib}.{key}" for lib, system in catalog.items() for key in system["parts"]}
+        with (ROOT / "docs/evidence/pikeplanner-catalog.csv").open(newline="", encoding="utf-8") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len({r["source_piece_id"] for r in rows}), len(rows))
+        for row in rows:
+            with self.subTest(source=row["source_piece_id"]):
+                status = row["disposition"]
+                if status in {"added", "existing article", "manufacturer qualified"}:
+                    self.assertIn(row["qtrack_definition"], parts)
+                else:
+                    self.assertTrue(status.startswith("held: "))
+                    self.assertFalse(row["qtrack_definition"])
+                if status == "manufacturer qualified" or status.startswith("held: "):
+                    self.assertTrue(row["manufacturer_reference"].startswith("https://"))
+                    self.assertTrue(row["review_note"].strip())

@@ -104,3 +104,25 @@ class SectionalTests(unittest.TestCase):
             self.assertAlmostEqual(definition.size_m, length)
         with self.assertRaisesRegex(EditFailure, "compatible"):
             ed.attach("n-minitrix.14903", 0, (first, 1))
+
+    def test_manufacturer_drawings(self):
+        """Check rail ends against the TOMIX diagrams and two corrected manufacturer dimensions."""
+        parts = load_catalog()["n-tomix-finetrack"]
+        for article, sign in (("1322", -1), ("1323", 1)):
+            crossing = parts[f"n-tomix-finetrack.{article}"]
+            self.assertEqual(crossing.headings, (180, 0, 180 + sign * 15, sign * 15))
+            self.assertEqual([(path.start, path.end) for path in crossing.paths], [(0, 1), (2, 3)])
+            for endpoints, meters in ((crossing.connectors[:2], .140), (crossing.connectors[2:], .145)):
+                self.assertAlmostEqual(math.dist(*endpoints), meters)
+        for article, sign in (("1231", -1), ("1232", 1)):
+            switch = parts[f"n-tomix-finetrack.{article}"]
+            self.assertEqual([(path.start, path.end) for path in switch.paths], [(0, 1), (0, 2)])
+            throat, through, branch = switch.connectors
+            self.assertAlmostEqual(through[0] - throat[0], .070)
+            self.assertAlmostEqual(branch[0] - throat[0], .070)
+            self.assertAlmostEqual(branch[1] - throat[1], sign * .140 * (1 - math.cos(math.pi / 6)))
+        short = load_catalog()["n-bachmann-ez"]["n-bachmann-ez.44899B"]
+        self.assertEqual(short.number, "44899")
+        self.assertAlmostEqual(math.dist(*short.connectors), 1.125 * .0254)
+        curve = load_catalog()["ho-hornby"]["ho-hornby.R628"]
+        self.assertAlmostEqual(math.dist(*curve.connectors), 2 * .852 * math.sin(math.radians(11.25 / 2)))

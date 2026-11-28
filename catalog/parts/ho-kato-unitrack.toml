@@ -237,3 +237,11 @@ category = "Curves"
 shape = "curve"
 radius = 0.37
 sweep = 22.5
+
+[parts."2-401"]
+name = "Diamond crossing"
+number = "2-401"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.06
+angle = 90

@@ -125,3 +125,23 @@ category = "Curves"
 shape = "curve"
 radius = 0.8596
 sweep = 11.25
+
+[parts."ST-240"]
+name = "Right turnout"
+number = "ST-240"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.168
+radius = 0.438
+sweep = 22.5
+hand = "right"
+
+[parts."ST-241"]
+name = "Left turnout"
+number = "ST-241"
+category = "Turnouts"
+shape = "sectional_turnout"
+length = 0.168
+radius = 0.438
+sweep = 22.5
+hand = "left"

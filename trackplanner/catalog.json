@@ -1225,6 +1225,27 @@
           "radius": 0.718,
           "sweep": 15,
           "hand": "right"
+        },
+        "S60L": {
+          "name": "Cut-side straight (left notch)",
+          "number": "20-220",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.06
+        },
+        "S60R": {
+          "name": "Cut-side straight (right notch)",
+          "number": "20-220",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.06
+        },
+        "20-605-1": {
+          "name": "US three-color signal track",
+          "number": "20-605-1",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.124
         }
       }
     },
@@ -1489,6 +1510,13 @@
         "6-12036": {
           "name": "Grade crossing",
           "number": "6-12036",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "6-12052": {
+          "name": "Grade crossing with flashers",
+          "number": "6-12052",
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.254
@@ -4120,6 +4148,14 @@
           "shape": "curve",
           "radius": 0.37,
           "sweep": 22.5
+        },
+        "2-401": {
+          "name": "Diamond crossing",
+          "number": "2-401",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.06,
+          "angle": 90
         }
       }
     },
@@ -4783,6 +4819,26 @@
           "shape": "curve",
           "radius": 0.8596,
           "sweep": 11.25
+        },
+        "ST-240": {
+          "name": "Right turnout",
+          "number": "ST-240",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.168,
+          "radius": 0.438,
+          "sweep": 22.5,
+          "hand": "right"
+        },
+        "ST-241": {
+          "name": "Left turnout",
+          "number": "ST-241",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.168,
+          "radius": 0.438,
+          "sweep": 22.5,
+          "hand": "left"
         }
       }
     },
@@ -5415,7 +5471,7 @@
           "shape": "curve",
           "radius": 0.9144,
           "sweep": 22.5,
-          "family": "O72"
+          "family": "Code 148"
         },
         "7063": {
           "name": "11.25° curve",
@@ -5424,7 +5480,7 @@
           "shape": "curve",
           "radius": 0.9144,
           "sweep": 11.25,
-          "family": "O72"
+          "family": "Code 148"
         },
         "7011": {
           "name": "22.5° curve",
@@ -5433,7 +5489,7 @@
           "shape": "curve",
           "radius": 1.0287,
           "sweep": 22.5,
-          "family": "O81"
+          "family": "Code 148"
         },
         "7012": {
           "name": "7.5° curve",
@@ -5442,7 +5498,7 @@
           "shape": "curve",
           "radius": 1.0287,
           "sweep": 7.5,
-          "family": "O81"
+          "family": "Code 148"
         },
         "7013": {
           "name": "22.5° curve",
@@ -5451,7 +5507,7 @@
           "shape": "curve",
           "radius": 1.143,
           "sweep": 22.5,
-          "family": "O90"
+          "family": "Code 148"
         },
         "7014": {
           "name": "22.5° curve",
@@ -5460,7 +5516,7 @@
           "shape": "curve",
           "radius": 1.2573,
           "sweep": 22.5,
-          "family": "O99"
+          "family": "Code 148"
         },
         "7016": {
           "name": "22.5° curve",
@@ -5469,7 +5525,7 @@
           "shape": "curve",
           "radius": 1.3716,
           "sweep": 22.5,
-          "family": "O108"
+          "family": "Code 148"
         },
         "7920": {
           "name": "Bridge track",

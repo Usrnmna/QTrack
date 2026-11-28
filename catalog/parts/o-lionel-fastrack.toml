@@ -260,3 +260,10 @@ number = "6-12036"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.254
+
+[parts."6-12052"]
+name = "Grade crossing with flashers"
+number = "6-12052"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254

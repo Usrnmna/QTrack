@@ -476,3 +476,24 @@ length = 0.186
 radius = 0.718
 sweep = 15
 hand = "right"
+
+[parts."S60L"]
+name = "Cut-side straight (left notch)"
+number = "20-220"
+category = "Straights"
+shape = "straight"
+length = 0.06
+
+[parts."S60R"]
+name = "Cut-side straight (right notch)"
+number = "20-220"
+category = "Straights"
+shape = "straight"
+length = 0.06
+
+[parts."20-605-1"]
+name = "US three-color signal track"
+number = "20-605-1"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.124

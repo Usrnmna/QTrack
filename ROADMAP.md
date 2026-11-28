@@ -6,7 +6,7 @@ QTrack is an offline Qt layout planner for Ubuntu GNOME. The first milestone wou
 
 The QTrack 0.8.1 release browses 88 sectional definitions across ten system records (including separate AC and DC records for Lionel FasTrack), filters compatible connectors, places and joins track, moves connected groups, counts parts and edits a polygonal board. It saves plans locally, preserves imported originals and supports undo and redo during editing. Its elevation workshop calculates constant-grade routes, sizes supports and checks vertical clearance at transverse bridge crossings. Existing fixtures verify 2D v3 exchange for specific sectional layouts. [Desktop guide](README.md) · [Exchange coverage](docs/files-and-data.md) · [Elevation scope and measurements](docs/elevation-workshop.md)
 
-The working catalog now has 367 definitions in 26 system records, including new HO and S series. The [PikePlanner review](docs/pikeplanner-review.md) accounts for all 1,353 source records, including geometry held for further evidence.
+The working catalog contains 720 definitions in 41 system records. The manufacturer review qualified 350 previously deferred PikePlanner records and documented the evidence still needed for 682. [System inventory](docs/pikeplanner-review.md#system-index) · [Manufacturer review](docs/pikeplanner-manufacturer-review.md)
 
 ## Proposed order
 
@@ -31,7 +31,9 @@ Build on the inventory, construction and operating features in milestones 2–4.
 | Room, scenery and benchwork components | Record door swings, access envelopes, scaled footprints and stock sizes. Reopen a room, flag an obstructed aisle and reproduce its cut list. |
 | Equipment profiles and planning rules | Record rolling-stock dimensions, measured operating limits, units and sources. Compare two trains on the same route and identify which limit produced a warning. |
 | Wiring components | Model rail gaps, feeders, blocks or districts and reversing sections. Reopen a small wired layout and verify its circuit boundaries independently of geometric joins. |
-| Remaining track records | Qualify the held articles by family, starting with dimensioned routes and adapter interfaces. Compare ordered endpoints, both turnout hands and saved joints across the two catalog backends before enabling placement. [Article review](docs/evidence/pikeplanner-catalog.csv) |
+| Fixed sections and legacy articles | Start with the 59 crossings, 58 curves and 50 article or length questions. Resolve both through lengths and the intersection position on Hornby R614/R615 and LGB 13100. Obtain center-rail drawings for the Atlas three-rail curves. Record each qualified article and production version. |
+| Turnouts and compound routes | Review 312 turnout drawings and 79 parallel or compound records. Compare the throat, leads, exit tangents and route membership with existing shapes. Verify both hands and reopen a plan from each backend before enabling placement. |
+| Track that needs a different end or operating model | Review 44 Märklin center-stud records, 33 terminating routes, 14 cant/transition records, 13 interface or circuit cases, 10 variable geometries, six pack or host-track cases and four turntable interfaces. Specify the required end states, pack contents or moving geometry for each group before implementation. [Qualification criteria](docs/pikeplanner-manufacturer-review.md#remaining-work) · [Article ledger](docs/evidence/pikeplanner-catalog.csv) |
 
 ## Native desktop releases
 
