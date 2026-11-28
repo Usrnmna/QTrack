@@ -14,15 +14,56 @@ Before building each release candidate, compare all changes included in the cand
 
 ## Proposed order
 
-Each milestone has a user-visible result and a check for completion. Difficulty rates the additional QTrack work. The linked inventory gives the estimate and implementation needs for each feature within a milestone. The order is a planning recommendation, with no release dates or implementation commitments.
+The milestones describe user-visible outcomes and their completion checks. Difficulty rates the additional QTrack work. The proposed sequence has no release dates or implementation commitments. [Feature inventory and estimates](docs/future-goals.md)
 
-| Milestone | Outcome and difficulty | Work required | Completion check |
-| --- | --- | --- | --- |
-| 1. Measure track and locate a joint that blocks saving or exporting | Measure a siding. If a misaligned joint blocks a save or export, select the error to bring both track ends into view and highlight them. **Medium**. | Use rail paths for route length and endpoint coordinates for straight-line distance. Pass both connector identities from the existing validation error to the canvas. Joint inspection runs only on save or export. [Editing goals](docs/future-goals.md#editing-and-projects) · [Joint error behavior](docs/future-goals.md#milestone-1-joint-inspection) | Verify route length and straight-line distance on a known layout. Exercise a blocked save and a blocked export. In each case, select the error, verify both ends are highlighted, reconnect them and retry successfully. |
-| 2. Lay and reuse sectional track faster | Drag to join compatible ends, reuse a selection, expand one catalog and subtract owned parts from the shopping list. **Medium** for existing geometry types. | Reuse connector filters and undo, remap IDs on paste, validate manufacturer dimensions for one system and key stock counts by qualified part ID. [Editing goals](docs/future-goals.md#editing-and-projects) · [Track geometry](docs/future-goals.md#track-systems-and-geometry) · [Parts inventory](docs/future-goals.md#parts-inventory) | Attach near two plausible ends, undo the chosen join, paste a turnout with its internal joints intact and verify the shortage for a part shared by two plans against one inventory. |
-| 3. Design a buildable board and route | Shape the board around track, draw flex, close gaps and design ramps and helixes. **High**, driven by geometry and persistence. | Add the shape and route representations before assistants that consume them. Extend the existing elevation workshop and use measured envelopes for clearance. [Track geometry](docs/future-goals.md#track-systems-and-geometry) · [Boards and elevations](docs/future-goals.md#boards-and-elevations) | Reopen a plan with a board opening, flex curve and stacked route. Verify end tangents, rise per turn and overhead clearance. An impossible connection must leave the original layout usable. |
-| 4. Check a layout against the trains that will use it | Check rolling stock against sidings, curves and structures, preview repairs, and try a shunting move in 2D. **High**. | Introduce train profiles and turnout state, then add route-aware checks and reversible repairs. [Plan checks](docs/future-goals.md#plan-checks) · [Operations](docs/future-goals.md#operations-and-visualization) | A long train flags a siding that fits a short train. Preview and undo a repair, then verify that the train follows the selected turnout branch. |
-| 5. Import layouts from other programs | Open layouts from one additional format at a time. **Medium** for sectional XTrackCAD layouts, **High** for broader coverage. | Start with an XTrackCAD turnout and adjoining tracks. Map source articles and coordinates to QTrack geometry, then qualify each additional format separately. [Import goals](docs/future-goals.md#opening-plans-from-other-programs) | Compare the imported turnout and adjoining endpoints with the source layout and account for each unsupported record in the import preview. |
+Start with milestone 1. Prepare the milestone 5 XTrackCAD fixture and begin Phase 6 catalog evidence work while early checks run. Coordinate Preferences with milestone 2 placement and start the milestone 3 stacked-route feasibility check before building its design tools. The first milestone 4 sectional checks and the first milestone 5 sectional import can use existing track geometry. [Preferences sequence](#preferences-and-interface-appearance) · [Phase 6 prerequisites](#phase-6-offline-reference-collections)
+
+### Verification cadence
+
+- Run the affected tests during development. Before integrating a feature, run the full SQLite and JSON offscreen suites concurrently in separate processes against the same stable checkout. Run catalog validation for catalog changes. The existing CI jobs cover the catalog and both backends. [Catalog and test commands](docs/qt-and-catalog-review.md#edit-a-catalog-record) · [CI workflow](.github/workflows/ci.yml)
+- Start dependent work once its prerequisite check passes. While a longer check runs, prepare fixtures, resolve catalog evidence or work from a separate checkout so the tested inputs stay stable. For example, prepare the sectional XTrackCAD sample during milestone 1 and the TOMIX 1099 fixture during stock development.
+- Use the installed GNOME session to qualify the frozen release candidate. Prepare the verification driver and artifacts for the actual candidate and last distributed version before the session. Verify the upgrade, reopen plans with both backends, and run the installed GUI and socket-trace checks. [Installed verification driver](tools/gnome/verify_installed.sh) · [Version check](#release-candidate-version-check)
+
+### Milestone 1. Measure track and locate a joint that blocks saving or exporting
+
+**Medium.** Measure a siding and select a save or export error to highlight both ends of a misaligned joint. The measurement and joint inspection can be verified independently. [Editing goals](docs/future-goals.md#editing-and-projects) · [Joint error behavior](docs/future-goals.md#milestone-1-joint-inspection)
+
+1. Use directed rail paths for route length and endpoint coordinates for straight-line distance. Compare both measurements on a known siding.
+2. Return both connector identities and the measured discrepancy from the shared save and export validation. Use the same canvas action in both workflows. Exercise a blocked save with a positional gap and a blocked export with coincident ends and a heading error. Select each error, verify the highlighted ends, reconnect them and retry successfully. Confirm that ordinary editing skips the joint scan.
+
+### Milestone 2. Lay and reuse sectional track faster
+
+**Medium** for existing geometry types. Qualify placement, copy and paste, owned stock, and one catalog expansion independently. [Editing goals](docs/future-goals.md#editing-and-projects) · [Track geometry](docs/future-goals.md#track-systems-and-geometry) · [Parts inventory](docs/future-goals.md#parts-inventory)
+
+- **Placement.** Coordinate drag-to-join with the catalog grid and Preferences filtering. Reuse connector compatibility and undo. Check target selection near two plausible ends, cancellation, and undo of one drop before qualifying repeated placement. [Catalog placement](#type-grid-browsing-and-repeated-placement) · [Preferences sequence](#preferences-and-interface-appearance)
+- **Copy and paste.** Remap instance IDs and preserve joints internal to the selection. Paste a turnout with connected track and verify the copied joints and undo.
+- **Owned stock.** Let the user record, update and view owned track and quantities in a personal inventory saved locally and shared across plans. Key counts by qualified part ID. Restart QTrack, open the inventory and verify the saved quantities. Verify the shopping-list shortage for a part used by two plans against that inventory. Prepare the mixed-pack fixture for Phase 6 in parallel. [Retail packs](#reference-collections-and-their-prerequisites)
+- **Catalog expansion.** Use manufacturer dimensions to qualify one family in a track system. Check the article IDs, connector positions and headings, and reopen a representative joined layout with both catalog backends.
+
+### Milestone 3. Design a buildable board and route
+
+**High.** Shape the board around track, draw flex, close gaps and design ramps and helixes. Prove the geometry and persistence in small layouts before adding the tools that use them. [Track geometry](docs/future-goals.md#track-systems-and-geometry) · [Boards and elevations](docs/future-goals.md#boards-and-elevations)
+
+- **Stacked routes.** Start the feasibility check early. The current profile model rejects a route that returns to the same fixed endpoint at a different height. Save and reopen a small stacked route with known heights and measured clearance before extending the elevation workshop for helixes. [Current profile constraint](docs/elevation-workshop.md#set-the-railhead-profile)
+- **Board openings.** Save and reopen a plan with a board opening. Use the verified board representation for tools that shape the board around track.
+- **Flex and gap closure.** Save and reopen one flex segment with known length and end tangents. A sectional gap preview can use existing geometry. Flex-assisted closure follows the flex check.
+- **Integration.** Combine a board opening, flex curve and stacked route in one plan after the individual checks pass. Verify end tangents, rise per turn and overhead clearance after reopening. Confirm that an impossible connection leaves the original layout usable.
+
+### Milestone 4. Check a layout against the trains that will use it
+
+**High.** Check rolling stock against sidings, curves and structures, preview repairs, and try a shunting move in 2D. [Plan checks](docs/future-goals.md#plan-checks) · [Operations](docs/future-goals.md#operations-and-visualization)
+
+1. Introduce train profiles and turnout state on existing sectional track. Verify that a long train flags a siding that fits a short train and that a train follows the selected turnout branch.
+2. Use a verified finding to preview, apply and undo a repair. Add shunting controls after the route traversal check passes.
+3. Add checks that need flex geometry or stacked clearance as the corresponding milestone 3 checks pass.
+
+### Milestone 5. Import layouts from other programs
+
+**Medium** for sectional XTrackCAD layouts and **high** for broader coverage. Qualify one additional format at a time. [Import goals](docs/future-goals.md#opening-plans-from-other-programs)
+
+1. Acquire an XTrackCAD sample early with a turnout, adjoining sectional track and a known unsupported record. Record the expected article mapping, coordinates and headings independently of the reader.
+2. Qualify the sectional import using the current model. Compare the turnout and adjoining endpoints with the source, account for unsupported records in the preview, and verify that the original bytes remain recoverable.
+3. Add flex, elevation and layers as their representations become available. Verify each with its own fixture. Qualify later formats separately.
 
 ## Track catalog browsing and placement
 
@@ -69,22 +110,40 @@ Save the default scale and included systems in Preferences. Apply both choices w
 
 Preserve existing saved choices for measurement units, grid visibility, and catalog view. Keep Preferences synchronized with the toolbar units selector, grid checkbox, and catalog tabs. Apply the theme across the entire interface, including Preferences, dialogs, the layout canvas, and the elevation workshop. Keep text, track geometry, grid lines, selection highlights, and warnings legible in both themes.
 
-**Completion check.** Verify that a fresh profile opens with **Any scale** and all brands and systems included. In Preferences, choose a startup scale, omit a whole brand, and omit one system from another brand. Restart and verify that all three choices apply. Change the scale while browsing and confirm that the configured startup scale returns on the next launch. Reopen a saved layout containing an omitted part and verify that it still displays correctly. Confirm that units, grid visibility, and catalog view stay synchronized and survive restart, and that **System**, **Light**, and **Dark** apply throughout the interface.
+### Preferences sequence and checks
+
+1. **Existing settings.** Start with the Preferences page and the existing settings and update paths for units, grid visibility, and catalog view. Verify that a profile saved by the previous version retains its choices, that changes in either control stay synchronized, and that the choices survive restart. Milestone 1 measurement can use the existing units path. [Current settings](trackplanner/desktop.py)
+2. **Catalog settings.** Add startup scale and brand and system exclusions before the final milestone 2 placement integration. Apply consistent eligibility to the list, grid and quick placement, and retain connector compatibility. Coordinate brand metadata with catalog additions so SQLite and JSON use the same inputs. Verify a fresh profile with **Any scale** and all systems included, then choose a startup scale and omit a whole brand and an individual system from another brand. Check that all three choices survive restart, that a browsing scale change applies only to the session, and that a saved layout containing an omitted part still opens. [Milestone 2 placement](#milestone-2-lay-and-reuse-sectional-track-faster)
+3. **Appearance and installed acceptance.** Probe the theme controls on GNOME Wayland early while settings work proceeds. Change the system appearance with QTrack open and verify that both manual overrides apply immediately. During the installed candidate upgrade, verify that existing settings and plans carry forward, the selected theme survives restart, and returning to **System** resumes following the desktop. Check legibility in Preferences, menus, dialogs, the catalog, the layout canvas, and the elevation workshop. [Verification cadence](#verification-cadence)
 
 ## Phase 6. Offline reference collections
 
-Build on the inventory, construction and operating features in milestones 2–4. This proposed phase covers reference data that the existing sectional catalog and saved-layout library cannot represent. The first deliverable is a local pack and inventory reference. Later collections can be qualified independently. [Source locations, available fields and examples](docs/pikeplanner-review.md#data-for-future-phases)
+Begin catalog research and fixture preparation while milestones 1–5 are in progress. The first integrated reference collection adds local retail pack data and phase costs to the saved personal track inventory from milestone 2. Each later collection can be qualified as its own prerequisites become available. [Source locations, available fields and examples](docs/pikeplanner-review.md#data-for-future-phases)
 
-| Collection | Deliverable and completion check |
+### Catalog qualification using existing geometry
+
+Qualify manufacturer evidence in batches. Enter each article, production version where relevant, rail-end positions, headings, and routes in the ledger. Record unresolved measurements there as well. For a qualified batch, check the geometry and reopen representative joined layouts with both SQLite and JSON. [Catalog authoring and checks](docs/qt-and-catalog-review.md#edit-a-catalog-record) · [Article ledger](docs/evidence/pikeplanner-catalog.csv)
+
+| Work | Next evidence to obtain |
 | --- | --- |
-| Retail packs, owned stock and phase costs | Enter supplier, date, currency, pack contents and stock by part. Reconcile requirements for two phases, including both lengths supplied in TOMIX 1099 and spares carried forward. |
-| Starting layouts and T-TRAK modules | Index footprint, access requirements, bill of materials and mating tracks. Generate a Kato module from local records, reopen it and verify both track ends against the module dimensions. |
-| Room, scenery and benchwork components | Record door swings, access envelopes, scaled footprints and stock sizes. Reopen a room, flag an obstructed aisle and reproduce its cut list. |
-| Equipment profiles and planning rules | Record rolling-stock dimensions, measured operating limits, units and sources. Compare two trains on the same route and identify which limit produced a warning. |
-| Wiring components | Model rail gaps, feeders, blocks or districts and reversing sections. Reopen a small wired layout and verify its circuit boundaries independently of geometric joins. |
-| Fixed sections and legacy articles | Start with the 59 crossings, 58 curves and 50 article or length questions. Resolve both through lengths and the intersection position on Hornby R614/R615 and LGB 13100. Obtain center-rail drawings for the Atlas three-rail curves. Record each qualified article and production version. |
-| Turnouts and compound routes | **128 of 312 turnout records remain open.** Measure bare leads and exits for 36, calibrate templates for 65, trace compound routes for 25, and identify the tooling on two Lionel 1122 records. The latest six lead holds are Life-Like Power-Loc N 7810/7811 and HO 21305/21306, and American Flyer R20 command 6-47940/6-47941. Record each verified route in the ledger and reopen joined layouts across SQLite and JSON. The 79 earlier parallel or compound records have their own ledger disposition. [Turnout work by blocker and article](docs/pikeplanner-turnouts.md#remaining-work) · [Open questions on placeable parts](docs/pikeplanner-turnouts.md#evidence-gaps-on-placeable-parts) · [24-article measurements](docs/pikeplanner-article-leads.md) |
-| Track that needs a different end or operating model | Review 44 Märklin center-stud records, 33 terminating routes, 14 cant/transition records, 13 interface or circuit cases, 10 variable geometries, six pack or host-track cases and four turntable interfaces. Specify the required end states, pack contents or moving geometry for each group before implementation. [Qualification criteria](docs/pikeplanner-manufacturer-review.md#remaining-work) · [Article ledger](docs/evidence/pikeplanner-catalog.csv) |
+| Fixed sections and legacy articles | Start with the 59 crossings, 58 curves and 50 article or length questions. Resolve both through lengths and the intersection position on Hornby R614/R615 and LGB 13100. Obtain center-rail drawings for the Atlas three-rail curves. |
+| Turnouts and compound routes | **128 of 312 turnout records remain open.** Measure bare leads and exits for 36, calibrate templates for 65, trace compound routes for 25, and identify the tooling on two Lionel 1122 records. The latest six lead holds are Life-Like Power-Loc N 7810/7811 and HO 21305/21306, and American Flyer R20 command 6-47940/6-47941. Assess the 79 earlier parallel or compound records separately against the current route model and retain their ledger dispositions. [Turnout work by blocker and article](docs/pikeplanner-turnouts.md#remaining-work) · [Open questions on placeable parts](docs/pikeplanner-turnouts.md#evidence-gaps-on-placeable-parts) · [24-article measurements](docs/pikeplanner-article-leads.md) |
+
+### Reference collections and their prerequisites
+
+| Collection | Prerequisite and completion check |
+| --- | --- |
+| Retail packs, owned stock and phase costs | Depends on the milestone 2 personal inventory, where the user can save owned track quantities locally and view them after restart. Prepare the mixed TOMIX 1099 fixture while that work proceeds. Record supplier, date, currency and pack contents. Starting from the saved inventory, reconcile two build phases using whole packs, both lengths from TOMIX 1099, and spares carried forward. [Owned stock](#milestone-2-lay-and-reuse-sectional-track-faster) |
+| Starting layouts and T-TRAK modules | Prepare one Kato module early. Once local records can hold the footprint, access requirements, bill of materials and mating tracks, generate and reopen the module. Verify both 310 mm runs, the edge offset, and the mating ends against its dimensions. |
+| Room, scenery and benchwork components | Collect dimensions early. Integrate with the relevant milestone 3 board and clearance work. Record door swings, access envelopes, scaled footprints and stock sizes. Reopen a room, flag an obstructed aisle and reproduce its cut list. |
+| Equipment profiles and planning rules | Collect sources early and integrate with milestone 4 train profiles. Record rolling-stock dimensions, units and sources. Distinguish measured operating limits from estimates. Compare two trains on the same route and identify which limit produced a warning. |
+
+### Wiring and track needing new models
+
+Collect requirements and fixtures early. Schedule implementation for each group once its required representation is defined. [Qualification criteria](docs/pikeplanner-manufacturer-review.md#remaining-work) · [Article ledger](docs/evidence/pikeplanner-catalog.csv)
+
+- **Wiring components.** Define electrical terminals and insulated rail boundaries. Model gaps, feeders, blocks or districts, and reversing sections. Reopen a small wired layout and verify its circuit boundaries independently of geometric joins.
+- **Track needing a different end or operating model.** Review 44 Märklin center-stud records, 33 terminating routes, 14 cant/transition records, 13 interface or circuit cases, 10 variable geometries, six pack or host-track cases and four turntable interfaces. Specify the required end states, pack contents or moving geometry for each group before implementation.
 
 ## Native desktop releases
 
