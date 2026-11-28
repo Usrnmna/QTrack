@@ -6,7 +6,7 @@ QTrack is an offline Qt layout planner for Ubuntu GNOME. The first milestone let
 
 The QTrack 0.8.1 release browses 88 sectional definitions across ten system records (including separate AC and DC records for Lionel FasTrack), filters compatible connectors, places and joins track, moves connected groups, counts parts and edits a polygonal board. It saves plans locally, preserves imported originals and supports undo and redo during editing. Its elevation workshop calculates constant-grade routes, sizes supports and checks vertical clearance at transverse bridge crossings. Existing fixtures verify 2D v3 exchange for specific sectional layouts. [Desktop guide](README.md) · [Exchange coverage](docs/files-and-data.md) · [Elevation scope and measurements](docs/elevation-workshop.md)
 
-The working catalog contains 904 definitions in 42 system records. The first manufacturer review qualified 350 deferred source records. The turnout reviews qualified another 184, including 88 from the original lead review and 18 from the 24 records identified by the article review. Of the 498 records still held, 128 are turnouts. [Turnout drawings and outstanding measurements](docs/turnout-drawing-review.md) · [System inventory](docs/source-catalog-review.md#system-index) · [Manufacturer review](docs/manufacturer-track-review.md)
+The working catalog contains 906 definitions in 42 system records. The first manufacturer review qualified 350 deferred source records. The turnout reviews qualified another 184, including 88 from the original lead review and 18 from the 24 records identified by the article review. Of the 498 records still held, 128 are turnouts. [Turnout drawings and outstanding measurements](docs/turnout-drawing-review.md) · [System inventory](docs/source-catalog-review.md#system-index) · [Manufacturer review](docs/manufacturer-track-review.md)
 
 ## Release candidate version check
 
@@ -77,6 +77,8 @@ TRACKPLANNER_CATALOG=file QT_QPA_PLATFORM=offscreen .venv/bin/python -m unittest
 On GNOME Wayland, measure the siding, repair and retry Save, and repair and retry Export. Verify keyboard access and both coincident markers at fractional display scaling. When a release candidate includes the milestone, use the frozen candidate for the installed upgrade, both-backend reopen, and socket-trace checks. [Installed acceptance procedure](docs/phase-4-review.md#installed-acceptance)
 
 ### Milestone 2. Lay and reuse sectional track faster
+
+The development checkout implements placement, group copy and paste, personal stock, and the TOMIX slab-straight family. [Desktop guide](README.md#browse-track-and-choose-units) · [Workshop checks](tests/test_sectional_workshop.py) · [Combined desktop restart walkthrough](tools/gnome/exercise_reuse.py)
 
 **Medium** for existing geometry types. Qualify placement, copy and paste, owned stock, and one catalog expansion independently. [Editing goals](docs/future-goals.md#editing-and-projects) · [Track geometry](docs/future-goals.md#track-systems-and-geometry) · [Parts inventory](docs/future-goals.md#parts-inventory)
 

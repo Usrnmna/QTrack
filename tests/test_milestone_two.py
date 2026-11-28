@@ -35,10 +35,9 @@ def turnout():
 class SectionalTests(unittest.TestCase):
     def test_copy_group(self):
         source = turnout()
-        self.assertTrue(hasattr(source, "copy_group"), "group copy command")
         group = source.copy_group({1, 2, 3})
         self.assertEqual(group.omitted_profiles, ("Beyond",))
-        self.assertEqual(group.external_joints, 1)
+        self.assertEqual(group.external_joints, (source.plan.joints[-1],))
         for ed in (source, turnout()):
             before = ed.plan
             ed.paste_group(group, (.25, .2))
@@ -62,11 +61,10 @@ class SectionalTests(unittest.TestCase):
         ed.place(STRAIGHT, (0, .001))
         ed.place(STRAIGHT, (0, -.001))
         ed.place("g-piko.35200", (.0635-.32154/2,0))
-        self.assertTrue(hasattr(ed, "drop_target"), "eligible nearby open connectors")
-        self.assertEqual(ed.drop_target(STRAIGHT, (.0635,0), .005), (1,0))
+        self.assertEqual(ed.drop_targets(STRAIGHT, (.0635,0), .005), [(1,0),(2,0)])
         ed.attach(STRAIGHT, 1, (1,0))
-        self.assertEqual(ed.drop_target(STRAIGHT, (.0635,0), .005), (2,0))
-        self.assertIsNone(ed.drop_target(STRAIGHT, (.4,0), .005))
+        self.assertEqual(ed.drop_targets(STRAIGHT, (.0635,0), .005), [(2,0)])
+        self.assertEqual(ed.drop_targets(STRAIGHT, (.4,0), .005), [])
 
     def test_stock_two_saved_plans(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -77,7 +75,6 @@ class SectionalTests(unittest.TestCase):
                 for i in range(count):
                     ed.place(STRAIGHT, (i*.2,0))
                 plans.append(lib.save(None, str(count), ed.plan, None).id)
-            self.assertTrue(hasattr(lib, "set_stock"), "personal inventory")
             lib.set_stock(STRAIGHT,3)
             reopened = PlanLibrary(Path(tmp))
             self.assertEqual(reopened.stock(), {STRAIGHT:3})
@@ -97,7 +94,7 @@ class SectionalTests(unittest.TestCase):
                     self.assertEqual(active_catalog().backend,source)
                     ed = Editor(empty_layout("n-tomix-finetrack"))
                     for article, half in (("1047",.07),("1048",.14)):
-                        self.assertIn(SLAB+article, ed.definitions)
+                        self.assertIn(SLAB+article, ed.definitions.keys())
                         definition = ed.definitions[SLAB+article]
                         self.assertEqual(definition.number,article)
                         self.assertEqual(definition.system.brand_id,"tomix")

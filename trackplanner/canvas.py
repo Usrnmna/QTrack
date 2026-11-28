@@ -34,6 +34,7 @@ class LayoutCanvas(QWidget):
         self.selected = self.track_drag = self.pointer = None
         self.selected_connector = None
         self.drag = None
+        self.drop_preview = None
         self.fitted = True
         self.highlight = None
         self.located_joint = None
@@ -311,6 +312,18 @@ class LayoutCanvas(QWidget):
 
         # Use exactly the track transform for marker centers. Marker radius stays
         # in logical pixels and the window handles fractional display scaling.
+        if self.drop_preview:
+            part, targets = self.drop_preview
+            painter.setPen(_pen("#007780", 2))
+            painter.setBrush(QColor(0, 150, 158, 45))
+            for bed in part.beds:
+                painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in bed]))
+            painter.resetTransform()
+            for target in targets[1:]:
+                painter.drawEllipse(transform.map(QPointF(*target)), 5, 5)
+            if targets:
+                at = transform.map(QPointF(*targets[0]))
+                painter.drawRect(QRectF(at.x()-8, at.y()-8, 16, 16))
         painter.resetTransform()
         if self.selected is not None:
             painter.setPen(_pen("#236a95", 1))

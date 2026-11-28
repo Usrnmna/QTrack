@@ -26,14 +26,17 @@ class BrowserTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.w = MainWindow(Path(temp.name))
-        self.addCleanup(self.w.close)
+        self.addCleanup(self.w.deleteLater)
+        self.addCleanup(self.w.hide)
         self.w.show()
         self.app.processEvents()
 
     def test_discovery(self):
         b = self.w.browser
         self.assertTrue(b.isVisible())
-        self.assertEqual([b.scale.itemText(i) for i in range(b.scale.count())], ["G", "HO", "N", "O", "OO", "S", "Z"])
+        self.assertEqual([b.scale.itemText(i) for i in range(b.scale.count())], ["Any scale", "G", "HO", "N", "O", "OO", "S", "Z"])
+        self.assertEqual(set(dict(b.candidates())), set(b.definitions))
+        b.scale.setCurrentText("N")
         self.assertEqual(set(dict(b.candidates())),
                          {k for k, d in b.definitions.items() if d.system.scale == "N"})
         b.series.setCurrentText("Kato Unitrack")
@@ -167,6 +170,8 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(w.browser.tree.topLevelItemCount(), 0)
         w.browser.clear.click()
         self.assertTrue(w.browser.scale.isEnabled())
+        self.assertEqual(w.browser.search.text(),"O36 22.5")
+        w.browser.search.clear()
         w.browser.scale.setCurrentText("N")
         self.assertEqual({w.panel.catalog.itemData(i) for i in range(w.panel.catalog.count())},
                          {k for k, d in w.editor.definitions.items() if d.system.scale == "N"})
@@ -193,6 +198,7 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(b.gallery.isVisible())
         self.assertFalse(b.tree.isVisible())
         b.type_buttons["Curved turnouts"].click()
+        b.gallery.itemActivated.emit(b.gallery.item(0))  # R3 / R5 family
         expected = {"g-piko.35224","g-piko.35225"}
         self.assertEqual({b.gallery.item(i).data(Qt.ItemDataRole.UserRole) for i in range(b.gallery.count())}, expected)
         self.assertEqual(w.panel.catalog.count(),2)
@@ -203,12 +209,14 @@ class BrowserTests(unittest.TestCase):
         b.tabs.setCurrentIndex(0)
         self.assertEqual(b.selected_key(),chosen)
         self.assertEqual(set(dict(b.candidates())),
-                         {key for key in b.definitions if key.startswith(("g-piko.", "g-lgb."))})
+                         expected)
         self.assertIs(w.canvas.plan,before)
         b.tabs.setCurrentIndex(1)
         b.type_buttons["Curves"].click()
         b.search.setText("16000")
         self.assertEqual(b.gallery.count(),1)
+        if b.gallery.item(0).data(Qt.ItemDataRole.UserRole) is None:
+            b.gallery.itemActivated.emit(b.gallery.item(0))
         self.assertEqual(b.selected_key(),"g-lgb.C-1195-23")
         b.attach.click()
         self.assertEqual(len(w.canvas.plan.joints),1)

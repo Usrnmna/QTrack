@@ -23,19 +23,30 @@ GAP_LIMIT_M = 1e-7
 HEADING_LIMIT_DEG = 1e-6
 
 
+@dataclass(frozen=True)
+class JointLimits:
+    """Maximum discrepancies accepted at serialization. Editor snap precision is independent."""
+    gap_m: float = GAP_LIMIT_M
+    heading_deg: float = HEADING_LIMIT_DEG
+
+    def __post_init__(self):
+        if not math.isfinite(self.gap_m) or self.gap_m < 0 or not 0 <= self.heading_deg <= 180:
+            raise ValueError("Choose a finite nonnegative gap and a heading between 0 and 180 degrees.")
+
+
 class JointAlignmentError(EditFailure):
     """First recorded joint outside an alignment limit, with both unrounded measurements."""
 
-    def __init__(self, joint: Joint, gap_m: float, heading_deg: float):
+    def __init__(self, joint: Joint, gap_m: float, heading_deg: float, limits=JointLimits()):
         self.joint = joint
         self.gap_m = gap_m
         self.heading_deg = heading_deg
         problems = []
-        if gap_m > GAP_LIMIT_M:
-            gap = self._above_limit(gap_m, GAP_LIMIT_M, scale=1000)
+        if gap_m > limits.gap_m:
+            gap = self._above_limit(gap_m, limits.gap_m, scale=1000)
             problems.append(f"gap {gap} mm")
-        if heading_deg > HEADING_LIMIT_DEG:
-            angle = self._above_limit(heading_deg, HEADING_LIMIT_DEG)
+        if heading_deg > limits.heading_deg:
+            angle = self._above_limit(heading_deg, limits.heading_deg)
             problems.append(f"heading error {angle}°")
         a, b = joint.a, joint.b
         super().__init__(f"Joint A {a.part_id}[{a.index}] ↔ B {b.part_id}[{b.index}]"
@@ -67,22 +78,22 @@ def _alignment_delta(parts, a, b):
     )
 
 
-def _validate_joints(plan):
+def _validate_joints(plan, limits):
     """Inspect recorded joints in file order, immediately before encoding a snapshot."""
     parts = {p.id: p for p in plan.parts}
     for joint in plan.joints:
         a, b = joint.a, joint.b
         gap = math.dist(a.point, b.point)
         heading = abs(_alignment_delta(parts, a, b))
-        if gap > GAP_LIMIT_M or heading > HEADING_LIMIT_DEG:
-            raise JointAlignmentError(joint, gap, heading)
+        if gap > limits.gap_m or heading > limits.heading_deg:
+            raise JointAlignmentError(joint, gap, heading, limits)
         if a.part_id == b.part_id:
             raise EditFailure(f"Disconnect the joint between connectors on the same part {a.part_id}.")
 
 
-def serialize(plan, *, flat=False):
+def serialize(plan, *, flat=False, limits=JointLimits()):
     """Encode each stable part and joint once. Reject gaps before saving an editable plan."""
-    _validate_joints(plan)
+    _validate_joints(plan, limits)
     record = dict(
         version=3,
         boundary=plan.boundary,
@@ -146,7 +157,7 @@ class TrackGroup:
     parts: tuple[Part, ...]
     joints: tuple[Joint, ...]
     profiles: tuple[elevation.Profile, ...]
-    external_joints: int
+    external_joints: tuple[Joint, ...]
     omitted_profiles: tuple[str, ...]
 
 
@@ -232,13 +243,13 @@ class Editor:
         if not parts or len(parts) != len(keys):
             raise EditFailure("Select one or more existing track sections.")
         joints = []
-        external = 0
+        external = []
         for joint in self.plan.joints:
             inside = (joint.a.part_id in keys, joint.b.part_id in keys)
             if all(inside):
                 joints.append(joint)
             elif any(inside):
-                external += 1
+                external.append(joint)
         profiles, omitted = [], []
         for profile in self.plan.profiles:
             route = {leg[0] for leg in profile.legs}
@@ -246,7 +257,7 @@ class Editor:
                 profiles.append(profile)
             elif route & keys:
                 omitted.append(profile.name)
-        return TrackGroup(parts, tuple(joints), tuple(profiles), external, tuple(omitted))
+        return TrackGroup(parts, tuple(joints), tuple(profiles), tuple(external), tuple(omitted))
 
     def paste_group(self, group, offset):
         """Translate a detached group, remap indexed references and commit one snapshot."""
@@ -279,8 +290,8 @@ class Editor:
                              joints=(*self.plan.joints, *joints), libraries=libs, profiles=tuple(profiles)))
         return next(iter(copies.values())).id
 
-    def drop_target(self, definition, point, radius):
-        """Find the nearest compatible open connector within the pointer's hit radius.
+    def drop_targets(self, definition, point, radius):
+        """Rank compatible open connectors within the pointer's hit radius.
 
         Resolve equal distances by stable part ID and indexed connector, independent of draw order.
         """
@@ -289,8 +300,7 @@ class Editor:
         matches = ((math.dist(point, pos), p.id, i) for p in self.plan.parts
                    if source.compatible(self.definitions[p.definition_id].system)
                    for i, pos in enumerate(p.connectors) if (p.id, i) not in used)
-        nearest = min((item for item in matches if item[0] <= radius), default=None)
-        return nearest[1:] if nearest else None
+        return [(key,i) for distance,key,i in sorted(item for item in matches if item[0] <= radius)]
 
     def set_boundary(self, vertices):
         """Replace the board with an ordered simple polygon as a single undoable action."""

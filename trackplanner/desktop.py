@@ -9,13 +9,17 @@ from PySide6.QtCore import QSize, Qt, QStandardPaths, QSettings
 from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDockWidget, QFileDialog, QHBoxLayout, QHeaderView, QInputDialog, QLabel,
-    QMainWindow, QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem, QStackedWidget, QVBoxLayout, QWidget,
+    QDialog, QDialogButtonBox, QListWidget, QListWidgetItem, QSplitter, QMainWindow, QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from .canvas import LayoutCanvas
 from .catalog import active_catalog
 from .catalog_browser import CatalogBrowser, ROLE
 from .editing import Editor, EditFailure, JointAlignmentError, empty_layout, quantities, serialize, write_atomic
+from .model import Part
+from .preferences import Preferences
+from .stock_panel import StockDialog
+from .editing import JointLimits
 from .gui_icons import action_icon
 from .editor_panel import EditorPanel
 from .profile_panel import ElevationPanel, MeasureDialog
@@ -43,7 +47,11 @@ class MainWindow(QMainWindow):
         self.pages = QStackedWidget()
         self.pages.addWidget(self.browser)
         self.pages.addWidget(self.canvas)
-        self.setCentralWidget(self.pages)
+        self.workspace = QSplitter()
+        self.workspace.setChildrenCollapsible(False)
+        self.workspace.addWidget(self.pages)
+        self.setCentralWidget(self.workspace)
+        self.track_group = self.pasting = None
         toolbar = self.addToolBar("Plan")
         toolbar.setMovable(False)
         toolbar.setIconSize(QSize(18,18))
@@ -83,6 +91,10 @@ class MainWindow(QMainWindow):
         self.settings = (QSettings(str(Path(data_dir) / "display.ini"), QSettings.Format.IniFormat)
                          if data_dir else QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope,
                                                     "TrackPlanner", "display"))
+        self.browser.excluded_brands = set(self.settings.value("excludedBrands", [], type=list))
+        self.browser.excluded_systems = set(self.settings.value("excludedSystems", [], type=list))
+        self.browser.scale.setCurrentText(self.settings.value("startupScale", "Any scale"))
+        self.browser._circuits()
         self.browser.tabs.setCurrentIndex(1 if self.settings.value("typeGrid",False,type=bool) else 0)
         self.browser.tabs.currentChanged.connect(lambda index: self.settings.setValue("typeGrid",index==1))
         self.units.setCurrentIndex(max(0, self.units.findData(self.settings.value("lengthUnit", "mm"))))
@@ -99,6 +111,9 @@ class MainWindow(QMainWindow):
         self.pages.currentChanged.connect(lambda _: self.grid.setVisible(self.pages.currentWidget() == self.canvas))
         self._build_editor()
         self._build_joint_diagnostic()
+        self.browser.tabs.currentChanged.connect(self._arrange_catalog)
+        self.browser.gallery.drag_cancelled.connect(self.cancel_placement)
+        self.browser.gallery.drag_position.connect(self._tile_drag)
         self.units.currentIndexChanged.connect(self._change_units)
         self.browser.filters_changed.connect(self.panel.sync_catalog)
         self.browser.clear_context.connect(self.clear_track_selection)
@@ -139,7 +154,7 @@ class MainWindow(QMainWindow):
         if not show and self.canvas.plan is None:
             self.catalog_action.setChecked(True)
             return
-        self.pages.setCurrentWidget(self.browser if show else self.canvas)
+        self._arrange_catalog()
         if show:
             self._restore_elevation = self.elevation.isVisible()
             self.elevation.hide()
@@ -157,11 +172,70 @@ class MainWindow(QMainWindow):
         if show:
             self.panel.place.setChecked(False)
 
+    def _arrange_catalog(self):
+        """Move the single live browser beside the canvas while editing in the grid."""
+        show = self.catalog_action.isChecked()
+        side = bool(show and self.editor and self.browser.tabs.currentIndex() == 1)
+        if side:
+            if self.pages.indexOf(self.browser) >= 0:
+                self.pages.removeWidget(self.browser)
+                self.workspace.insertWidget(0,self.browser)
+                self.workspace.setSizes([max(330,self.width()//3),self.width()*2//3])
+            self.pages.setCurrentWidget(self.canvas)
+            self.browser.show()
+        else:
+            if self.pages.indexOf(self.browser) < 0:
+                self.pages.insertWidget(0,self.browser)
+            self.pages.setCurrentWidget(self.browser if show else self.canvas)
+        self.grid.setVisible(self.pages.currentWidget() == self.canvas)
+        self.elevation_action.setEnabled(self.canvas.plan is not None and not show)
+
+    def cancel_placement(self):
+        """Discard any temporary tile or paste gesture without adding an undo step."""
+        self.pasting = None
+        self.panel.place.setChecked(False)
+        self.canvas.placing = False
+        self.browser.gallery.cancel_drag()
+        self.canvas.drop_preview = None
+        self.canvas.update()
+
+    def _tile_drag(self, key, global_point, finished):
+        """Preview or commit the same free placement or indexed attach at the pointer."""
+        canvas = self.canvas
+        canvas.drop_preview = None
+        canvas.update()
+        point = canvas.mapFromGlobal(global_point)
+        if not (self.editor and canvas.isVisible() and canvas.rect().contains(point)
+                and self.browser.selected_key() == key):
+            return
+        world = canvas.world_to_view().inverted()[0].map(point.toPointF())
+        center, angle = (world.x(),world.y()), 0
+        targets = self.editor.drop_targets(key, center, 14/canvas.scale)
+        fixed = targets[0] if targets else None
+        index = self.browser.end.currentIndex()
+        if finished:
+            try:
+                if fixed:
+                    self.editor.attach(key,index,fixed)
+                else:
+                    self.editor.place(key,center)
+            except EditFailure as exc:
+                self.statusBar().showMessage(str(exc))
+                return
+            self.refresh_edit()
+            return
+        if fixed:
+            center, angle = self.editor.attachment_pose(key,index,fixed)
+        points = [self.editor.part(part_id).connectors[i] for part_id, i in targets]
+        canvas.drop_preview = Part.place(0,key,center,angle,self.editor.definitions[key]), points
+        canvas.update()
+
     def choose_placement(self, key):
         """Arm free placement from a leaf in the catalog using its stable exchange ID."""
         index = self.panel.catalog.findData(key)
         if self.editor and index >= 0:
-            self.catalog_action.setChecked(False)
+            if self.browser.tabs.currentIndex() == 0:
+                self.catalog_action.setChecked(False)
             self.panel.catalog.setCurrentIndex(index)
             self.panel.place.setChecked(True)
 
@@ -301,6 +375,7 @@ class MainWindow(QMainWindow):
     def _display(self, plan, name, key):
         """Install a verified layout, fit it, then update the visible name and counts."""
         self._clear_joint_error()
+        self.cancel_placement()
         self.editor = self.source = None
         self.panel.place.setChecked(False)
         self.canvas.editing = False
@@ -338,6 +413,10 @@ class MainWindow(QMainWindow):
                                     QKeySequence.StandardKey.SaveAs)
         self.native_action = action(file, "Save native copy as…", lambda: self._save_dialog(False,native=True))
         self.backup_action = action(file, "Recover original to file…", self.choose_backup)
+        self.preferences_action = action(edit, "Preferences…", self.preferences)
+        self.group_copy_action = action(edit, "Copy track sections…", self.copy_sections, QKeySequence.StandardKey.Copy)
+        self.paste_action = action(edit, "Paste track sections…", self.paste_sections, QKeySequence.StandardKey.Paste)
+        self.inventory_action = action(view, "Personal track inventory…", self.inventory)
         self.undo_action = action(edit, "Undo", lambda: self.command(self.editor.undo),
                                   QKeySequence.StandardKey.Undo)
         self.redo_action = action(edit, "Redo", lambda: self.command(self.editor.redo),
@@ -360,7 +439,7 @@ class MainWindow(QMainWindow):
         self.parts_dock = QDockWidget("Parts list", self)
         self.bill = QTreeWidget()
         self.bill.setRootIsDecorated(False)
-        self.bill.setHeaderLabels(["Track", "Quantity"])
+        self.bill.setHeaderLabels(["Track", "Required", "Owned", "Missing"])
         self.bill.header().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
         self.parts_dock.setWidget(self.bill)
         self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.parts_dock)
@@ -373,9 +452,78 @@ class MainWindow(QMainWindow):
             self.editor.transform, key, pt, self.editor.part(key).degrees))
         cancel = QAction(self)
         cancel.setShortcut("Escape")
-        cancel.triggered.connect(lambda: self.panel.place.setChecked(False))
+        cancel.triggered.connect(self.cancel_placement)
         self.addAction(cancel)
         self._actions()
+
+    def preferences(self):
+        dialog = Preferences(self)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.open()
+
+    def joint_limits(self):
+        """Load canonical thresholds. An invalid preferences file uses the original defaults."""
+        defaults = JointLimits()
+        try:
+            return JointLimits(float(self.settings.value("jointGapMeters", defaults.gap_m)),
+                               float(self.settings.value("jointHeadingDegrees", defaults.heading_deg)))
+        except (ValueError, TypeError, OverflowError):
+            return defaults
+
+    def inventory(self):
+        try:
+            dialog = StockDialog(self)
+        except LibraryFailure as exc:
+            self.statusBar().showMessage(str(exc))
+            return
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.open()
+
+    def copy_sections(self):
+        """Copy checked instances to a window-local clipboard that survives switching plans."""
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Copy track sections")
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(QLabel("Check the sections to copy together."))
+        items = QListWidget()
+        layout.addWidget(items)
+        for part in self.canvas.plan.parts:
+            item = QListWidgetItem(f"{part.id} · {part.definition_id}",items)
+            item.setData(ROLE,str(part.id))
+            item.setCheckState(Qt.CheckState.Checked if part.id == self.canvas.selected else Qt.CheckState.Unchecked)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        layout.addWidget(buttons)
+        buttons.rejected.connect(dialog.reject)
+
+        def copy():
+            keys = [int(items.item(i).data(ROLE)) for i in range(items.count())
+                    if items.item(i).checkState() == Qt.CheckState.Checked]
+            if not keys:
+                return
+            source = self.editor or Editor(self.canvas.plan)
+            group = source.copy_group(keys)
+            self.track_group = group
+            self._actions()
+            message = f"Copied {len(keys)} sections."
+            if group.external_joints:
+                refs = [f"{j.a.part_id}[{j.a.index}] ↔ {j.b.part_id}[{j.b.index}]" for j in group.external_joints]
+                message += " Omitted external joints: " + ", ".join(refs) + "."
+            if group.omitted_profiles:
+                message += " Omitted partial profiles: " + ", ".join(group.omitted_profiles)
+            self.statusBar().showMessage(message)
+            dialog.accept()
+
+        buttons.accepted.connect(copy)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.open()
+
+    def paste_sections(self):
+        """Arm one group paste anchored at the first copied part's center."""
+        self.cancel_placement()
+        self.catalog_action.setChecked(False)
+        self.pasting = self.track_group
+        self.canvas.placing = True
+        self.statusBar().showMessage("Click the new center of the first copied track. Escape cancels.")
 
     def measure_track(self):
         """Open a modal, disposable route draft for either inspection or editing."""
@@ -419,6 +567,8 @@ class MainWindow(QMainWindow):
     def _actions(self):
         """Reflect library ownership, edit history and dirty state in the available commands."""
         ed = self.editor
+        self.group_copy_action.setEnabled(bool(self.canvas.plan and self.canvas.plan.parts))
+        self.paste_action.setEnabled(bool(ed and self.track_group))
         self.measure_action.setEnabled(self.canvas.plan is not None)
         self.elevation_action.setEnabled(self.canvas.plan is not None and self.pages.currentWidget() == self.canvas)
         self.elevation.refresh()
@@ -436,10 +586,15 @@ class MainWindow(QMainWindow):
     def _counts(self, plan):
         """Use the same current layout for the parts table, total and status summary."""
         self.bill.clear()
-        for key, number in sorted(quantities(plan).items()):
+        try:
+            rows = self.library.requirements(plan)
+        except LibraryFailure as exc:
+            self.statusBar().showMessage(str(exc))
+            rows = {key: (n,"—","—") for key,n in quantities(plan).items()}
+        for key, (number, owned, missing) in sorted(rows.items()):
             track = self.browser.definitions[key]
             label = f"{track.label(self.browser.unit)} · {track.system.series} · {track.system.electrical_group}"
-            row = QTreeWidgetItem(self.bill, [label, str(number)])
+            row = QTreeWidgetItem(self.bill, [label, str(number), str(owned), str(missing)])
             row.setData(0, ROLE, key)
             row.setToolTip(0, f"{track.system.series} · {track.number}")
             row.setIcon(0, self.browser.icons[key])
@@ -489,6 +644,12 @@ class MainWindow(QMainWindow):
 
     def place_at(self, point):
         """Consume one canvas placement in world meters and submit it to the active editor."""
+        if self.pasting:
+            group = self.pasting
+            x, y = group.parts[0].center
+            self.cancel_placement()
+            self.command(self.editor.paste_group, group, (point[0]-x,point[1]-y))
+            return
         self.panel.place.setChecked(False)
         self.command(self.editor.place, self.panel.catalog.currentData(), point)
 
@@ -557,7 +718,8 @@ class MainWindow(QMainWindow):
         """Advance the clean snapshot and library UI only after the save transaction commits."""
         self._clear_joint_error()
         try:
-            entry = self.library.save(self.displayed_id, self.plan_name, self.editor.plan, self.editor.saved)
+            entry = self.library.save(self.displayed_id, self.plan_name, self.editor.plan, self.editor.saved,
+                                      limits=self.joint_limits())
         except JointAlignmentError as exc:
             self._show_joint_error("save", exc)
             return False
@@ -638,7 +800,8 @@ class MainWindow(QMainWindow):
             if path.resolve() in self.seen_sources:
                 raise EditFailure("Choose another destination to preserve the original source.")
             self.library.protect_destination(path)
-            raw = self.library.original(self.displayed_id) if backup else serialize(self.editor.plan, flat=not native)
+            raw = self.library.original(self.displayed_id) if backup else serialize(
+                self.editor.plan, flat=not native, limits=self.joint_limits())
             write_atomic(path, raw)
         except JointAlignmentError as exc:
             self._show_joint_error("export", exc)

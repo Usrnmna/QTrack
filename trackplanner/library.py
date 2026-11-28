@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import sqlite3
 
-from .editing import quantities, serialize
+from .editing import JointLimits, quantities, serialize
 from .importer import MAX_BYTES, parse_plan, read_export
 
 
@@ -150,9 +150,9 @@ class PlanLibrary:
                                   (read_export(dest),)).fetchone():
                         raise LibraryFailure("Choose another destination to preserve the original bytes.")
 
-    def save(self, key, name, plan, expected):
+    def save(self, key, name, plan, expected, *, limits=JointLimits()):
         """Commit validated working bytes and count together, rejecting concurrent layout changes."""
-        raw = serialize(plan)
+        raw = serialize(plan, limits=limits)
         parse_plan(raw)
         with self._transaction() as db:
             db.execute("BEGIN IMMEDIATE")

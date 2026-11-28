@@ -140,6 +140,8 @@ Expected transforms and joint identities come from the export. Ordered connector
 | Native v3 → hosted planner → v3 | One five-vertex design with one Atlas X-90 and two Kato S-62 tracks. Stable IDs, positions, angles, indexed joint and shopping quantities matched. The hosted output reversed the order of the undirected joint. The native parser reopened the returned bytes. |
 | Earlier format versions and other definitions | Unverified. Hosted export coverage for the other four packaged definitions remains unverified. |
 
+The personal inventory also lives in `plans.sqlite3`. One stock row stores the owned piece count for a qualified definition ID. All plans in that library read the same stock. Plan exports contain only the plan. The joint-warning thresholds, catalog exclusions and startup scale are per-user display settings. The saved gap limit is in meters and the heading limit is in degrees.
+
 The library keeps the original input in `plans.source`. Working revisions and count changes commit together. Source paths recorded on new imports protect the original from an export overwrite. For earlier library rows the writer recognizes the original bytes. New native layouts retain their first save for recovery. The exchange file contains v3 plan data. Editor history, the library label and backup bytes stay local. [Phase 3 walkthrough, fixture hashes and tolerances](phase-3-review.md) · [Serializer](../trackplanner/editing.py) · [Library transactions](../trackplanner/library.py)
 
 

@@ -120,6 +120,7 @@ class EditorPanel(QDockWidget):
         """Arm or cancel a single canvas placement and display the active gesture."""
         self.window.canvas.placing = checked
         if checked:
+            self.window.pasting = None
             self.window.statusBar().showMessage(
                 "Click the track center on the canvas. Escape cancels placement."
             )

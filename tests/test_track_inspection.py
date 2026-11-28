@@ -93,6 +93,16 @@ class InspectionTests(unittest.TestCase):
                 self.assertEqual(" mm" in str(error), gap > 1e-7)
                 self.assertEqual("°" in str(error), abs(heading) > 1e-6)
 
+    def test_configurable_warning_limits(self):
+        plan = open_plan(write_fixture(self.root, "both", .002, 1))
+        for gap, heading, expected in ((.003, .5, "heading error"), (.001, 2, "gap")):
+            with self.assertRaises(editing.JointAlignmentError) as caught:
+                editing.serialize(plan, limits=editing.JointLimits(gap, heading))
+            message = str(caught.exception)
+            self.assertEqual("heading error" in message, expected == "heading error")
+            self.assertEqual("gap " in message, expected == "gap")
+        self.assertEqual(parse_plan(editing.serialize(plan, limits=editing.JointLimits(.002,1))),plan)
+
     def test_gap_just_above_limit_remains_visible_in_mm(self):
         gap = math.nextafter(1e-7, math.inf)
         plan = open_plan(write_fixture(self.root, "barely-outside", gap, 0))
@@ -173,6 +183,36 @@ class InspectionDesktopTests(unittest.TestCase):
         self.assertEqual(w.editor.part(3).center, (.02, .20))
         self.assertEqual(w.editor.plan.joints, w.editor.saved.joints)
         self.assertTrue(w.save_action.isEnabled())
+
+    def test_tolerance_preferences_apply_to_save_and_both_exports(self):
+        w = self.w
+        self.import_and_move(write_fixture(self.root, "custom limits", .002, 1))
+        self.assertFalse(w.save())
+        w.preferences_action.trigger()
+        dialog = self.app.activeModalWidget()
+        self.assertEqual(dialog.gap.value(), 1e-7)
+        self.assertEqual(dialog.heading.value(), 1e-6)
+        dialog.gap_unit.setCurrentText("in")
+        self.assertAlmostEqual(float(dialog.gap.text()), .0001 / 25.4)
+        dialog.gap.lineEdit().setText("0.125 in")
+        dialog.gap.interpretText()
+        dialog.heading.setValue(1.5)
+        dialog.accept()
+        self.assertTrue(w.save())
+        for native, suffix in ((True,"trackplan"),(False,"trackapp")):
+            path = self.root / ("relaxed." + suffix)
+            w.export_file(path, native=native)
+            self.assertEqual(open_plan(path),w.editor.plan)
+        other = MainWindow(self.root)
+        self.addCleanup(other.close)
+        self.assertAlmostEqual(other.joint_limits().gap_m, .003175)
+        self.assertEqual(other.joint_limits().heading_deg,1.5)
+        other.preferences_action.trigger()
+        pref = self.app.activeModalWidget()
+        reset, = [button for button in pref.findChildren(QPushButton) if "default joint" in button.text()]
+        reset.click()
+        self.assertEqual(other.joint_limits(),editing.JointLimits())
+        pref.accept()
 
     def test_measure_from_view_in_both_modes(self):
         w = self.w

@@ -25,6 +25,7 @@ NAV = ROLE + 1
 class TrackTiles(QListWidget):
     """Keep the implicit Qt mouse grab until a local canvas drag ends or is cancelled."""
     drag_position = Signal(str, object, bool)
+    drag_cancelled = Signal()
 
     def __init__(self):
         super().__init__()
@@ -52,6 +53,14 @@ class TrackTiles(QListWidget):
         super().mouseReleaseEvent(event)
         if key and dragging and event.button() == Qt.MouseButton.LeftButton:
             self.drag_position.emit(key, event.globalPosition().toPoint(), True)
+
+    def keyPressEvent(self, event):
+        if self.drag_key and event.key() == Qt.Key.Key_Escape:
+            self.cancel_drag()
+            self.drag_cancelled.emit()
+            event.accept()
+        else:
+            super().keyPressEvent(event)
 
     def cancel_drag(self):
         self.press = self.drag_key = None
@@ -141,6 +150,7 @@ class CatalogBrowser(QWidget):
             label.setBuddy(box)
             box.setAccessibleName(text)
             box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            box.setMinimumContentsLength((8, 10, 12)[col])
             filters.addWidget(label, 0, col)
             filters.addWidget(box, 1, col)
         filters.setColumnStretch(2, 2)
@@ -311,7 +321,7 @@ class CatalogBrowser(QWidget):
     def set_unit(self, unit):
         """Redisplay search results and preview dimensions in the chosen unit."""
         self.unit = unit
-        self._populate()
+        self._filter_changed()
 
     def _scale_changed(self, scale):
         """Repick a valid circuit when the scale selector changes."""
@@ -375,10 +385,13 @@ class CatalogBrowser(QWidget):
                         and (self.system is None or self.system.compatible(d.system))):
                     yield key, d
 
-    def candidates(self, *, by_type=True):
+    def candidates(self, *, by_type=True, by_path=True):
         """Apply the same system, search and category eligibility to all placement surfaces."""
         words = self.search.text().casefold().split()
+        path = dict(self.path) if by_type and by_path else {}
         for key, d in self._eligible():
+            if path.get("system", key.partition(".")[0]) != key.partition(".")[0] or path.get("family", d.family) != d.family:
+                continue
             if self.series.currentData() and key.partition(".")[0] != self.series.currentData():
                 continue
             if by_type and self.active_type and browse_type(d) != self.active_type:
@@ -464,8 +477,19 @@ class CatalogBrowser(QWidget):
             tile.setEnabled(kind is None or kind in representatives)
             if kind in representatives:
                 tile.setIcon(self.icons[representatives[kind]])
-        rows = sorted(self.candidates(), key=lambda row: (CATEGORIES.index(row[1].category),
+        grid_rows = sorted(self.candidates(by_path=False), key=lambda row: (CATEGORIES.index(row[1].category),
                       row[1].system.series, row[1].family, row[1].name, row[1].size_m, row[0]))
+        if grid_rows and len(self.path) > 1:
+            for level, (kind, value) in enumerate(self.path[1:], 1):
+                matches = ((key.partition(".")[0] if kind == "system" else d.family)
+                           for key, d in grid_rows if kind != "family" or
+                           dict(self.path).get("system", key.partition(".")[0]) == key.partition(".")[0])
+                if value not in matches:
+                    del self.path[level:]
+                    break
+        path = dict(self.path)
+        rows = [(key, d) for key, d in grid_rows if path.get("system",key.partition(".")[0]) == key.partition(".")[0]
+                and path.get("family",d.family) == d.family]
         groups, families = {}, {}
         for key,d in rows:
             if d.category not in groups:
@@ -478,7 +502,7 @@ class CatalogBrowser(QWidget):
             item.setIcon(0, self.icons[key])
             self.items_by_key[key] = (item, None)
         selected = None
-        for step, label, key in self._grid_rows(rows):
+        for step, label, key in self._grid_rows(grid_rows):
             tile = QListWidgetItem(self.icons[key], label, self.gallery)
             tile.setSizeHint(QSize(132,132))
             tile.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -496,6 +520,8 @@ class CatalogBrowser(QWidget):
         if rows:
             self.tree.setCurrentItem(self.items_by_key.get(old,self.items_by_key[rows[0][0]])[0])
         self.gallery.setCurrentItem(selected or self.gallery.item(0))
+        if self.tabs.currentIndex() and self.selected_key():
+            self.tree.setCurrentItem(self.items_by_key[self.selected_key()][0])
         self.gallery.verticalScrollBar().setValue(old_scroll)
         self.back.setEnabled(bool(self.path))
         self.home.setEnabled(bool(self.path))

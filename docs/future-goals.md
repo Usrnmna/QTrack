@@ -59,7 +59,9 @@ QTrack validates saved joints and profile continuity and calculates selected bri
 
 In the development checkout, when **Save to library** or an export of the current layout fails an alignment check, the error identifies the recorded joint that blocked the operation. An imported plan can retain a misaligned connection. An intentionally open siding end has no recorded partner and is outside this check. [Joint import](../trackplanner/importer.py) · [Alignment checks](../trackplanner/editing.py) · [Library save](../trackplanner/library.py) · [Desktop export](../trackplanner/desktop.py)
 
-| Check | When to flag the recorded joint |
+The following limits are the defaults. **Edit → Preferences… → Layout** can change either for subsequent library saves and current-layout exports.
+
+| Check | When to flag the recorded joint at default settings |
 | --- | --- |
 | Position | The straight-line distance between the two connector positions in plan view exceeds 0.0001 mm (0.0000001 m). This includes a sideways offset. |
 | Direction | The two outward track directions at the joint differ from the expected 180° opposition by more than 0.000001°. The ends can occupy the same point and still fail this check. |
@@ -70,7 +72,7 @@ For acceptance, import one layout with a 2 mm joint gap and another with coincid
 
 ## Parts inventory
 
-QTrack already groups placed track by definition and quantity. Its catalogs contain article numbers, and its native layouts retain the dimensions of user-entered structures. These can feed a local build plan before any retail integration. [Counting placed track](../trackplanner/editing.py) · [Structure inputs](elevation-workshop.md#place-the-structures)
+QTrack stores owned piece counts by qualified definition ID and shows the required, owned and missing pieces for each plan. Its catalogs contain article numbers, and its native layouts retain the dimensions of user-entered structures. These can feed a local build plan before any retail integration. [Counting placed track](../trackplanner/editing.py) · [Structure inputs](elevation-workshop.md#place-the-structures)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |

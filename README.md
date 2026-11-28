@@ -10,13 +10,18 @@ QTrack lets model railroad planners browse sectional track, see how each part is
 | Scale | Available track |
 | --- | --- |
 | G | 27 PIKO parts including the R3/R5 curved turnouts, plus 22 LGB brass sections. [PIKO dimensions](docs/piko-g-track.md) · [LGB inventory](docs/sectional-track-crosscheck.md#lgb-and-piko-g) |
-| N | Atlas Code 80 straights, curves, left turnout and crossing. Kato Unitrack straights. |
+| N | Atlas, Bachmann, Fleischmann, Kato, Life-Like, Minitrix, PECO and TOMIX, including the 140 mm and 280 mm slab straights. |
+| HO | Atlas, Bachmann, Fleischmann, Kato, Life-Like, PECO, PIKO, Roco and Tillig sectional track. |
 | O | Lionel FasTrack, Lionel tubular, M.T.H. RealTrax and ScaleTrax. Curves display the O designation and center-rail radius. [Included O curves and circuits](docs/sectional-track-crosscheck.md#o-gauge) |
-| OO | Hornby straight, left-hand curved point and right-hand curved point. |
+| OO | Hornby and PECO Setrack. |
+| S | American Flyer FasTrack and MTH S-Trax. |
+| Z | Atlas Code 55. |
 
 ![Native track catalog with rail diagrams, dimensions and manufacturer numbers grouped by track type and product series](docs/images/track-catalog.png)
 
 ## Browse track and choose units
+
+The controls below describe the development checkout. The [frozen 0.9.0-rc.1 notes](docs/releases/0.9.0-rc.1.md) identify the earlier candidate and its tested capabilities.
 
 **Track catalog** opens at startup. Choose **Scale** and **Circuit**, then browse the expandable groups or filter by track system. Search by track type, dimension, family such as O36, or product number. Select a row for a larger track symbol, gauge and connector count. The same rail geometry is used in the browser and on the layout. [Supported parts and dimensional sources](docs/files-and-data.md#native-compatibility)
 
@@ -26,9 +31,13 @@ In the editor, click a connector or choose it from **Moving connector**, then op
 
 The white workspace frames the entire trackbed, including track extending past the drawn board. Press **F** to fit the whole layout after zooming or panning. Select **Show grid** below the canvas for faint square guides anchored at the layout origin. The lower-left label gives the distance between lines in the selected units. The preference survives restart.
 
-**Catalog list** and **Type grid** show the same project catalog. On **Type grid**, choose a straight, curve, switch/junction, curved switch, crossing or accessory icon, then select a part thumbnail. Click the chosen type again to show every available type. The list and grid share search, units, series, connector selection, preview and placement actions. Switching tabs keeps the selected part whenever it matches. The preferred tab survives restart.
+Choose a category beside the **Catalog list** table. **Switches** and **Curved switches** have separate tabs. **All tracks** clears the category and retains the browsing filters. In **Type grid**, open a category, a track system when several match, and a named family when available. **Back** returns keyboard focus to the tile that opened the page. **Home** returns to categories.
 
-![Type grid with a selected curved-switch category and mirrored turnout choices from the same catalog](docs/images/catalog-type-grid.png)
+While editing, open **Track catalog → Type grid** to keep the tiles beside the canvas. Drag an article onto the layout. A free drop places its center at the pointer. Near an eligible open connector, the outline rotates into its final position and a square marks the target. The nearest open end within 14 logical pixels wins, with equal distances resolved by part ID and connector index. Release to place one section and its joint together. Escape cancels the drag. The same tile stays selected for another drop. For click placement, select the article, choose **Place on canvas…**, then click its center.
+
+![Two PIKO 35213 curves on the canvas and a 35214 outline during a drag from the R3 grid](docs/images/catalog-type-grid.png)
+
+**Edit → Preferences… → Catalog** sets the startup scale and preferred view. A fresh profile opens at **Any scale** and includes every system. Uncheck a brand to omit all its systems or expand it to omit individual systems. Quick placement, the list and the grid use the same exclusions. Opening a saved plan still resolves its track from the full catalog. Changing the scale in the browser affects the current session.
 
 ## Run on Ubuntu GNOME
 
@@ -50,12 +59,26 @@ Choose **Open…** (Ctrl+O) for read-only inspection or **Import to library…**
 
 1. Choose **File → New layout…** to start a board. For an inspected file, choose **File → Create editable local copy**. For a reopened library entry, choose **Edit → Edit library plan**.
 2. Choose a catalog definition, click **Place on canvas…**, then click its center. Click a track to see its connector indices. Drag it or enter X, Y and rotation and click **Apply pose**. Its connected group moves with it.
-3. Select the moving connector and the fixed part and connector, then click **Snap and join**. **Disconnect** releases the selected connector. **Edit boundary…** accepts one ordered meter pair per line. **View → Parts list** shows counts by definition and the total.
+3. Select the moving connector and the fixed part and connector, then click **Snap and join**. **Disconnect** releases the selected connector. **Edit boundary…** accepts one ordered meter pair per line. **View → Parts list** shows required, owned and missing counts by definition and the total number placed.
 4. Use **Edit → Undo** or **Redo** for a complete gesture. A title asterisk marks unsaved changes. **File → Save to library** commits them. **File → Export .trackapp as…** writes a separate file. **File → Recover original to file…** retrieves the exact original import, or the first save of a newly created layout.
 
 In the development checkout, **View → Measure track…** measures a route in an open or editable layout. Choose the first part and its direction, then **Add section**. At a turnout, choose the exit for the route. **Along track** follows the rail centerline. **Straight-line** measures between the same two endpoints. **Remove last** backs up one section. Closing the dialog discards the measurement draft.
 
 If a recorded joint blocks a library save or export, **Locate joint** frames the two ends. The **A** ring and **B** square identify the connectors named in the message, even when they overlap. Select the moving part and connector in the layout editor, choose **Disconnect**, select the fixed part and connector, and choose **Snap and join**. Retry the original Save or Export.
+
+**Edit → Preferences… → Layout** sets the maximum joint gap in millimeters or inches and the maximum heading error in degrees. The defaults are **0.0001 mm** (about **0.000003937 in**) and **0.000001°**. A recorded joint blocks Save or Export only when a measured discrepancy exceeds its limit. Matching the limit passes that check. Changing the display unit preserves the physical gap setting. **Restore default joint limits** restores both thresholds.
+
+![Layout Preferences showing independent joint gap and heading limits and the gap unit selector](docs/images/joint-limits.png)
+
+### Copy connected track
+
+Choose **Edit → Copy track sections…** (Ctrl+C) and check the instance IDs to copy. Copying retains the relative positions, rotations, internal indexed joints, and complete elevation profiles with their structures. The status bar identifies omitted external joints and partial profiles. Open an editable destination in the same window, choose **Edit → Paste track sections…** (Ctrl+V), and click the new center of the first copied section. One Undo removes the whole group. Redo restores its assigned IDs and joints.
+
+### Count stock and shortages
+
+Open **View → Personal track inventory…**. Search by qualified part ID or article number, select a row, enter the number of individual pieces on hand and choose **Update stock**. Stock is local to the library and shared across its plans. Each plan compares its own requirements with the full stock count. For an article with three pieces on hand, a plan requiring two shows zero missing and a plan requiring five shows two missing. Articles in a mixed pack retain separate counts for each geometry.
+
+![Personal inventory with five Atlas straights required, three owned and two missing](docs/images/owned-stock.png)
 
 Drag empty canvas to pan, scroll to zoom about the pointer, or press **F** to fit. Orange dots mark saved joints.
 
@@ -78,7 +101,7 @@ Open the [Garden overpass example](docs/examples/garden-overpass.trackplan) and 
 
 The 0.8.0 → QTrack 0.8.1 upgrade passed on GNOME 50.1 with Qt 6.12.0 on Wayland. Each catalog backend reopened the same nine-part plan with all three joints after the source copy was moved. Both launches displayed **Atlas and Kato junction — QTrack** and recorded zero IP socket attempts or listeners. To repeat the [installed upgrade check](tools/gnome/verify_installed.sh), place both bundles in `dist/` and run `bash tools/gnome/verify_installed.sh qtrack`. Build the current bundle with `.venv/bin/python tools/package/build.py 0.8.1` in the [pinned Ubuntu build environment](docs/phase-4-review.md#build-and-reproduce).
 
-The working catalog has 904 planning definitions across 42 system records. The [turnout drawing review](docs/turnout-drawing-review.md) identifies 184 placeable additions and records what the remaining 128 need. The [manufacturer review](docs/manufacturer-track-review.md) lists verified additions and open geometry questions. The [Source catalog review](docs/source-catalog-review.md) covers the source systems and features reserved for later phases. Edit [track systems in YAML](catalog/systems.yaml) and [section dimensions in TOML](catalog/parts). See the [manufacturer cross-check, circuit rules and installed verification](docs/sectional-track-crosscheck.md) and the [Qt and editable catalog maintenance guide](docs/qt-and-catalog-review.md).
+The working catalog has 906 planning definitions across 42 system records. The [turnout drawing review](docs/turnout-drawing-review.md) identifies 184 placeable additions and records what the remaining 128 need. The [manufacturer review](docs/manufacturer-track-review.md) lists verified additions and open geometry questions. The [Source catalog review](docs/source-catalog-review.md) covers the source systems and features reserved for later phases. Edit [track systems in YAML](catalog/systems.yaml) and [section dimensions in TOML](catalog/parts). See the [manufacturer cross-check, circuit rules and installed verification](docs/sectional-track-crosscheck.md) and the [Qt and editable catalog maintenance guide](docs/qt-and-catalog-review.md).
 
 The 0.6.0 PIKO catalog passed the portable and Qt suites with SQLite and JSON (33 tests each). A restricted GNOME installation saved a PIKO turnout-to-curve joint and reopened it through JSON with zero endpoint gap. Both launches recorded zero IP socket attempts. [PIKO geometry, research gaps and installed verification](docs/piko-g-track.md)
 
