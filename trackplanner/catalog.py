@@ -107,6 +107,7 @@ def _definition(item, system):
     """Generate routes in the hosted placement frame. Endpoint order is file-format data."""
     width, gauge = item.get("deck_width", system.width_m), system.gauge_m
     secondary = None
+    sections = None
     shape = item["shape"]
     if shape == "straight":
         size, pattern = item["length"], "{size} {unit}"
@@ -132,23 +133,67 @@ def _definition(item, system):
         side = {"left": 1, "right": -1}[item["hand"]]
         sweep = side * item["sweep"]
         throat = (-size/2, 0)
-        arc = _arc(throat[0], side*secondary, secondary, -side*90, sweep)
-        ends = (throat, (size/2, 0), arc[-1][0])
+        arc_start = (throat[0] + item.get("entry_lead", 0), 0)
+        arc = _arc(arc_start[0], side*secondary, secondary, -side*90, sweep)
+        branch = [arc]
+        end = arc[-1][0]
+        if "exit_lead" in item:
+            x, y = end
+            lead = item["exit_lead"]
+            end = (x + lead*cos(radians(sweep)), y + lead*sin(radians(sweep)))
+            branch.append(_line(arc[-1][0], end))
+        ends = (throat, (size/2, 0), end)
         headings = (180, 0, sweep)
-        routes = [_line(*ends[:2]), arc]
+        routes = [_line(*ends[:2]), *branch]
+        # Render the shared entry rail once. Both traversals include its length.
+        entry = [_line(throat, arc_start)] if "entry_lead" in item else []
+        sections = [(0, 1, routes[:1]), (0, 2, entry + branch)]
         pattern = "{size} {unit} · R {secondary} {unit} · " + f'{abs(sweep):g}°'
     elif shape == "two_radius_turnout":
         # Both routes share one throat and tangent. Index 1 always follows the
-        # broader outside arc, index 2 the tighter inside arc, for either hand.
+        # outside road, index 2 the inside road, for either hand.
         size, secondary = item["outer_radius"], item["inner_radius"]
         outer, inner = item["outer_sweep"], item["inner_sweep"]
         side = {"left": 1, "right": -1}[item["hand"]]
-        routes = [_arc(0, side*r, r, -side*90, side*a)
-                  for r, a in ((size, outer), (secondary, inner))]
-        ends = ((0, 0), routes[0][-1][0], routes[1][-1][0])
+        lead = item.get("outer_lead", 0)
+        outer_path = [_arc(lead, side*size, size, -side*90, side*outer)]
+        if lead:
+            outer_path.insert(0, _line((0, 0), (lead, 0)))
+        inner_arc = _arc(0, side*secondary, secondary, -side*90, side*inner)
+        routes = [*outer_path, inner_arc]
+        ends = ((0, 0), outer_path[-1][-1][0], inner_arc[-1][0])
+        sections = [(0, 1, outer_path), (0, 2, [inner_arc])]
         headings = (180, side*outer, side*inner)
         pattern = ("Outer R {size} {unit} " + f"{outer:g}°" +
                    " · Inner R {secondary} {unit} " + f"{inner:g}°")
+    elif shape in ("wye_turnout", "three_way_turnout"):
+        size, sweep = item["radius"], item["sweep"]
+        routes = [_arc(0, side*size, size, -side*90, side*sweep) for side in (1, -1)]
+        exit_angles = [sweep, -sweep]
+        pattern = "R {size} {unit} · " + f"±{sweep:g}°"
+        if shape == "three_way_turnout":
+            secondary = item["length"]
+            routes.insert(0, _line((0, 0), (secondary, 0)))
+            exit_angles.insert(0, 0)
+            pattern += " · through {secondary} {unit}"
+        ends = ((0, 0), *(route[-1][0] for route in routes))
+        headings = (180, *exit_angles)
+        sections = [(0, i, [route]) for i, route in enumerate(routes, 1)]
+    elif shape == "double_slip":
+        # Equal intersecting straights with two circular slip roads. The drawn
+        # through length and crossing angle fix the radius at the four rail ends.
+        size, angle = item["length"], item["angle"]
+        half_angle = radians(angle/2)
+        x, y = size/2*cos(half_angle), size/2*sin(half_angle)
+        secondary = x / sin(half_angle)
+        ends = ((-x, -y), (x, y), (-x, y), (x, -y))
+        headings = (180+angle/2, angle/2, 180-angle/2, -angle/2)
+        routes = [_line(*ends[:2]), _line(*ends[2:]),
+                  _arc(0, -y-secondary*cos(half_angle), secondary, 90+angle/2, -angle),
+                  _arc(0, y+secondary*cos(half_angle), secondary, -90-angle/2, angle)]
+        sections = [(a, b, [route]) for (a, b), route in zip(
+            ((0, 1), (2, 3), (0, 3), (2, 1)), routes, strict=True)]
+        pattern = "{size} {unit} · " + f"{angle:g}° double slip"
     elif shape == "angled_crossing":
         # Two independent through tracks bisected at the intersection.
         size = item["length"]
@@ -196,10 +241,11 @@ def _definition(item, system):
         sections = [(0, 1, routes[:1]), (0, 2, [_line(ends[0], (start, 0)), *routes[1:]])]
     elif shape == "curved_turnout":
         sections = [(0, 1, routes[:2]), (2, 3, routes[2:])]
-    elif len(routes) == 2:
-        sections = [(0, 1, routes[:1]), (2, 3, routes[1:]) if len(ends) == 4 else (0, 2, routes[1:])]
-    else:
-        sections = [(0, 1, routes)]
+    elif sections is None:
+        if len(routes) == 2:
+            sections = [(0, 1, routes[:1]), (2, 3, routes[1:]) if len(ends) == 4 else (0, 2, routes[1:])]
+        else:
+            sections = [(0, 1, routes)]
 
     def offset(route, distance):
         return tuple((x + nx*distance, y + ny*distance) for (x, y), (nx, ny) in route)

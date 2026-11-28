@@ -51,7 +51,7 @@ def read_records(directory):
             if not re.fullmatch(r"[A-Za-z0-9_-]+", part_id):
                 raise ValueError(f"{path}: invalid part ID {part_id!r}")
             for field in ("length", "radius", "outer_radius", "inner_radius", "sweep", "deck_width",
-                          "other_length", "inner_sweep", "outer_sweep"):
+                          "other_length", "inner_sweep", "outer_sweep", "entry_lead", "exit_lead", "outer_lead"):
                 if field in part and not (math.isfinite(part[field]) and part[field] > 0):
                     raise ValueError(f"{key}.{part_id}: expected a positive {field}")
         system["parts"] = parts
