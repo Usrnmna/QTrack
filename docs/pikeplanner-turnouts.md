@@ -1,6 +1,6 @@
 # PikePlanner turnout drawing review
 
-Of the 312 turnouts deferred in `sectional-7`, 166 now have placeable definitions in 28 QTrack libraries. The other 146 have an article-level finding, source and outstanding measurement in the ledger. The review covered 39 PikePlanner systems. The 370 earlier holds for crossings, other compound track and other article types were outside this pass. [Article ledger](evidence/pikeplanner-catalog.csv) · [System inventory](pikeplanner-review.md#system-index) · [Phase 6](../ROADMAP.md#phase-6-offline-reference-collections)
+Of the 312 turnouts deferred in `sectional-7`, 184 now have placeable definitions in 28 QTrack libraries. The other 128 have an article-level finding, source and outstanding measurement in the ledger. The review covered 39 PikePlanner systems. The 370 earlier holds for crossings, other compound track and other article types were outside this pass. [Article ledger](evidence/pikeplanner-catalog.csv) · [System inventory](pikeplanner-review.md#system-index) · [Phase 6](../ROADMAP.md#phase-6-offline-reference-collections)
 
 ## How to read the dimensions
 
@@ -30,14 +30,42 @@ The article and configuration review qualified eight more turnouts and identifie
 
 ## Remaining work
 
-The ledger assigns each held turnout one primary blocker. It retains the upstream segments as comparison values. Follow the exact article’s reference before using another production version or a turnout with the same frog number.
+At `sectional-12`, **128 of the original 312 turnout records remain open**. Each has one primary blocker in the ledger. To resume a group, filter the CSV by the exact `disposition` below and use `source_piece_id` to distinguish articles across systems. The row’s `manufacturer_reference` and `review_note` identify the source already examined and the missing measurement. [Article ledger](evidence/pikeplanner-catalog.csv)
 
-| Ledger hold | Rows | Next measurement or decision |
+| Ledger disposition | Open rows | Work to complete |
 | --- | ---: | --- |
-| Turnout leads and exits | 54 | The original 118 articles were reviewed against manufacturer evidence. The 24 lead questions from the separate article review are outside that batch. Follow the outstanding measurements by article. [Lead and exit review](pikeplanner-turnout-leads.md) · [Article review](pikeplanner-turnout-articles.md) |
-| Turnout template measurement | 65 | For 45 PECO and 20 TILLIG records, calibrate the numbered sheet, trace the center between running rails and record the entry, curve-to-tangent transitions and rail ends. TILLIG EW1 distinguishes the 11.18° frog from the 15° exit and allows the flexible base to move laterally. Use its neutral geometry. [Worked PECO No. 5 calibration](pikeplanner-turnout-measurements.md#peco-sl-8351-and-sl-8352) · [TILLIG EW1 drawing](https://www.tillig.com/dateien/Produkte/HOModellbahnen/EliteGleissystem/WeichenKreuzungen/85343_44_368062-EW1_2022_04_04.pdf) |
-| Turnout article or configuration | 2 | Identify the early No. 1122 or later No. 1122(E) version of the Lionel O27 pair before measuring its rail ends and tangents. [Article evidence](pikeplanner-turnout-articles.md#articles-still-deferred) |
-| Turnout compound geometry | 25 | Trace the two curved roads or staggered branches separately. The TOMIX 1278/1279 quarter-turn construction constrains both exit tangents, which PikePlanner labels 44° and 46°. [TOMIX curved-turnout drawings, p. 2](https://www.tomytec.co.jp/tomix/nyumon/tomixrail/img/tomixrail_standard.pdf#page=2) |
+| `held: turnout leads and exits` | 36 | Establish bare rail-end positions and headings. The table below covers the six articles held in the latest pass and the 30 from the original lead review. |
+| `held: turnout template measurement` | 65 | Calibrate numbered templates for 45 PECO and 20 TILLIG articles. The PECO SL-E395F/396F sheet gives a 137 mm through length, and the SL-E192 sheet gives 185.42 mm. Both still need branch traces. For TILLIG EW1, trace the base in its neutral position and distinguish the 11.18° frog angle from the 15° exit heading. [Located sheets](pikeplanner-turnout-articles.md#articles-still-deferred) · [Worked PECO calibration](pikeplanner-turnout-measurements.md#peco-sl-8351-and-sl-8352) · [TILLIG EW1 drawing](https://www.tillig.com/dateien/Produkte/HOModellbahnen/EliteGleissystem/WeichenKreuzungen/85343_44_368062-EW1_2022_04_04.pdf) |
+| `held: turnout compound geometry` | 25 | Trace each permitted path for Atlas (8), TOMIX (4), Fleischmann (3), Minitrix (7), Roco (1), Lionel (1) and LGB (1). For TOMIX 1248/49 and 1278/79, establish both curved exits for each tooling version. For the Lionel 6-81954 wye, locate both bare exits and tangent joins with the extensions removed. For staggered three-ways, record which branch starts first and its distance from the throat. [Article and wye references](pikeplanner-turnout-articles.md#articles-still-deferred) · [Worked staggered-route example](pikeplanner-turnout-measurements.md#tomix-1261-and-1262) |
+| `held: turnout article or configuration` | 2 | Match Lionel O27 1122-L and 1122-R to the early 1122 or later 1122(E) using a marked sample or numbered drawing. Then measure the center rail and exit tangents for that version. [Lionel identification evidence](pikeplanner-turnout-articles.md#articles-still-deferred) |
+
+### Lead and exit measurements still needed
+
+| Articles | Open rows | Missing evidence |
+| --- | ---: | --- |
+| Life-Like Power-Loc N 7810/7811 and HO 21305/21306 | 4 | The photos put the branch ends at 0.98–1.01 of the through length. Obtain an independent through length for each body, then measure the lead, branch offset and sweep at the rail ends. The projecting side-lock tabs extend beyond the joint. [Four sets of rail-end readings](pikeplanner-article-leads.md#life-like-power-loc-remote-turnouts) |
+| American Flyer S R20 command 6-47940/6-47941 | 2 | The command images suggest a roughly 23° exit. The earlier remote pair has a published 30° sector. Obtain a dimensioned command drawing or measure a marked specimen to settle the through length, curve start and terminal tangent. [R20 image measurements](pikeplanner-article-leads.md#american-flyer-s-fastrack) |
+| Atlas N Code 80 and HO Code 83/100 | 11 | Establish the throat-to-exit span and both tangents on the wyes, calibrate the two routes on the curved turnouts, and obtain an independent body length for Super-Switch 0505/0506. [Article numbers and measured profiles](pikeplanner-leads-atlas.md#eleven-articles-with-incomplete-calibration) |
+| Bachmann E-Z Track, seven N and seven HO | 14 | Obtain article-specific bare-body plans or calibrated samples. Packaging hides some joints and loose fitters, and HO No. 4 and No. 5 share product artwork. Measure both exits on the wyes. [Article numbers and photographic limits](pikeplanner-leads-n-ho.md#bachmann-photographs) |
+| Life-Like HO Code 100 3002/3003 | 2 | Measure the bare through length and branch lead, and determine the sweep of the separate curved fitter. [Code 100 body and fitter](pikeplanner-leads-n-ho.md#life-like-ho-code-100) |
+| Lionel O-height tubular O42 6-12080/6-12081 | 2 | Locate the joint beyond the switch base, establish whether the exposed straight includes an extension, and measure the bare rail span. [O-height and low-profile tooling](pikeplanner-leads-os.md#lionel-fastrack-and-tubular-switches) |
+| Hornby OO R8076 wye | 1 | Resolve the drawing labeled R632 against the R8076 layout using R628 returns. Verify the bare length, both leads and both exit headings on an R8076-specific reference. [Hornby drawing comparison](pikeplanner-turnout-leads.md#hornby-oo) |
+
+### Evidence gaps on placeable parts
+
+The latest 18 additions have verified planning routes. Three details remain open for a future measurement or pack review.
+
+- **Atlas HO 0544–0547.** The bare 22.5° exit is located. A numbered packing list or intact package would establish whether Atlas supplied the loose R22 one-third curve with each bare turnout. [Body and fitter measurements](pikeplanner-article-leads.md#atlas-ho-22-inch-radius-snap-switches)
+- **Lionel O60 6-81950/6-81951.** The measured chords support an entry of about 30 mm. A direct measurement from the throat to the curve start on either current article would resolve the published 1⅛-inch and 1¼-inch values. [O60 chord measurements](pikeplanner-article-leads.md#lionel-o-fastrack-o31-o60-and-o72)
+- **MTH O31 40-1004/40-1005.** The 365 mm effective radius fits both article photos. A dimensioned production drawing or center-rail trace from a specimen would independently check the profile. Physical fit and electrical operation of the latest additions remain untested. [O31 calibration](pikeplanner-article-leads.md#mth-o-realtrax-o31)
+
+### Completing a turnout record
+
+1. Record the exact article, hand, production version and source page. State the calibration dimension and uncertainty. Measure from the common throat to each bare rail-end center and identify any loose fitter separately.
+2. Record the heading at each joint and the connectors each route joins. For a compound turnout, also record the branch order and internal curve or tangent transitions. If evidence is insufficient, retain the hold and name the specific missing dimension in the ledger.
+3. For a qualified article, add the part to its system table, regenerate the SQLite and JSON catalogs, and enter the native ID and evidence in the same ledger row. Check connector positions, headings and route endpoints, join compatible track at each end, and reopen the joined plan across both backends. Recount the four ledger dispositions before updating this handoff and Phase 6. [Catalog authoring and test commands](qt-and-catalog-review.md) · [Geometry regressions](../tests/test_sectional.py)
+
+The other **370 held records** include 79 classified as parallel or compound routes. Their individual qualification steps are in the manufacturer review. Future collections for packs, layouts and T-TRAK modules, rooms and benchwork, rolling stock, planning rules and wiring have separate Phase 6 deliverables. [Other held records](pikeplanner-manufacturer-review.md#remaining-work) · [Source fields and examples for future collections](pikeplanner-review.md#data-for-future-phases) · [Phase 6 deliverables](../ROADMAP.md#phase-6-offline-reference-collections)
 
 ## Verification
 
@@ -48,3 +76,5 @@ For the four `sectional-9` articles, each of the 14 connectors accepted a compat
 For the eight `sectional-10` articles, compatible straights joined to all 24 connectors. The plans reopened in both save directions across JSON and SQLite. The comparison with `sectional-9` found the original 790 definitions intact and exactly 41 updated ledger rows. [Article and configuration review](pikeplanner-turnout-articles.md)
 
 In `sectional-11`, all 88 new turnouts accepted a compatible part on each of their 264 connectors and all 176 routes terminated at their declared rail ends. Joined plans reopened across SQLite and JSON in both directions. The preceding 798 definitions retained their catalog data. [Lead and exit measurements](pikeplanner-turnout-leads.md)
+
+In `sectional-12`, compatible track joined to each of the 54 connectors on the 18 additions. All 36 routes reached their declared endpoints and the joined layouts reopened across JSON and SQLite in both directions. All 886 preceding definitions retained their catalog data. The ledger comparison found changes only to the 24 reviewed articles. [Rail-end measurements](pikeplanner-article-leads.md)

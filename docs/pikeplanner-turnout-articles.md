@@ -1,6 +1,6 @@
 # PikePlanner turnout article and configuration review
 
-This pass reviewed all 41 turnouts held at `sectional-8` for article, hand, drive version or included track. Eight were added in `sectional-10`. Of the 33 still deferred, 31 now have a specific measurement or route to verify. Two Lionel No. 1122 records still need the tooling version confirmed. [Article ledger](evidence/pikeplanner-catalog.csv) · [Remaining turnout work](pikeplanner-turnouts.md#remaining-work)
+This pass reviewed all 41 turnouts held at `sectional-8` for article, hand, drive version or included track. Eight were added in `sectional-10`. Of the 33 deferred at that stage, 31 had a specific measurement or route to verify. Two Lionel No. 1122 records still need the tooling version confirmed. [Article ledger](evidence/pikeplanner-catalog.csv) · [Remaining turnout work](pikeplanner-turnouts.md#remaining-work)
 
 ## Catalog additions
 
@@ -16,6 +16,8 @@ Dimensions describe nominal rail-center geometry in millimeters. Each added arti
 The Kato exit tangent follows from the assembled lateral offset. Subtract the lateral contribution of both R867 arcs from 60 mm, divide the remainder by sin 10°, then subtract the loose 94 mm straight. With those pieces attached, the final rail center projects 491.98 mm forward. The Roco calculation uses the same lateral balance for both turnouts and divides the lateral contribution of the diagonal straights equally after removing D5. Its small discrepancies in forward travel are consistent with the rounded catalog dimensions.
 
 ## Articles still deferred
+
+The following table records the handoff from the article review. The subsequent 24-article measurement pass added all eight Atlas articles, all six handed Lionel O FasTrack switches, the American Flyer R27 manual pair and both MTH switches. Four Power-Loc and two American Flyer R20 command articles remain in the lead-and-exit queue. The Lionel 6-81954 wye still needs both routes traced. Shean identifies the corresponding 6-12047 body and gives measurements for the next comparison. [Measurements and remaining evidence](pikeplanner-article-leads.md) · [Wye specimen drawing](https://maine3railers.org/wp-content/uploads/Lionel-FasTrack-Track-Design-Application-June-2021-by-Art-Shean.pdf#page=19)
 
 | Articles | Rows | Finding and remaining work |
 | --- | ---: | --- |

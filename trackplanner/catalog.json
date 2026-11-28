@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-11",
+  "revision": "sectional-12",
   "libraries": {
     "g-lgb": {
       "scale": "G",
@@ -2508,6 +2508,74 @@
           "length": 0.381,
           "radius": 0.6096,
           "sweep": 30
+        },
+        "6-81951": {
+          "name": "Left O60 remote/command turnout",
+          "number": "6-81951",
+          "category": "Turnouts",
+          "family": "O60",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.333375,
+          "radius": 0.762,
+          "sweep": 22.5,
+          "entry_lead": 0.03
+        },
+        "6-81950": {
+          "name": "Right O60 remote/command turnout",
+          "number": "6-81950",
+          "category": "Turnouts",
+          "family": "O60",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.333375,
+          "radius": 0.762,
+          "sweep": 22.5,
+          "entry_lead": 0.03
+        },
+        "6-81953": {
+          "name": "Left O72 remote/command turnout",
+          "number": "6-81953",
+          "category": "Turnouts",
+          "family": "O72",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.36195,
+          "radius": 0.9144,
+          "sweep": 22.5
+        },
+        "6-81952": {
+          "name": "Right O72 remote/command turnout",
+          "number": "6-81952",
+          "category": "Turnouts",
+          "family": "O72",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.36195,
+          "radius": 0.9144,
+          "sweep": 22.5
+        },
+        "6-81251": {
+          "name": "Right O31 manual turnout",
+          "number": "6-81251",
+          "category": "Turnouts",
+          "family": "O31",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.288925,
+          "radius": 0.3937,
+          "sweep": 33.75
+        },
+        "6-81253": {
+          "name": "Right O31 remote/command turnout",
+          "number": "6-81253",
+          "category": "Turnouts",
+          "family": "O31",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.288925,
+          "radius": 0.3937,
+          "sweep": 33.75
         }
       }
     },
@@ -2946,6 +3014,28 @@
           "length": 0.381,
           "radius": 0.9144,
           "sweep": 22.5
+        },
+        "40-1004": {
+          "name": "Right O31 remote turnout",
+          "number": "40-1004",
+          "category": "Turnouts",
+          "family": "O31",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.254,
+          "radius": 0.365,
+          "sweep": 45
+        },
+        "40-1005": {
+          "name": "Left O31 remote turnout",
+          "number": "40-1005",
+          "category": "Turnouts",
+          "family": "O31",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.254,
+          "radius": 0.365,
+          "sweep": 45
         }
       }
     },
@@ -5087,6 +5177,50 @@
               0.0254
             ]
           ]
+        },
+        "0544": {
+          "name": "22-inch-radius manual left-hand Snap-Switch",
+          "number": "0544",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.2667,
+          "entry_lead": 0.0521,
+          "radius": 0.5588,
+          "sweep": 22.5
+        },
+        "0545": {
+          "name": "22-inch-radius manual right-hand Snap-Switch",
+          "number": "0545",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.2667,
+          "entry_lead": 0.0521,
+          "radius": 0.5588,
+          "sweep": 22.5
+        },
+        "0546": {
+          "name": "22-inch-radius remote left-hand Snap-Switch",
+          "number": "0546",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.2667,
+          "entry_lead": 0.0521,
+          "radius": 0.5588,
+          "sweep": 22.5
+        },
+        "0547": {
+          "name": "22-inch-radius remote right-hand Snap-Switch",
+          "number": "0547",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.2667,
+          "entry_lead": 0.0521,
+          "radius": 0.5588,
+          "sweep": 22.5
         }
       }
     },
@@ -7112,6 +7246,28 @@
           "radius": 0.6858,
           "sweep": 30,
           "family": "R27"
+        },
+        "6-49883": {
+          "name": "Left R27 manual switch",
+          "number": "6-49883",
+          "category": "Turnouts",
+          "family": "R27",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.381,
+          "radius": 0.6858,
+          "sweep": 30
+        },
+        "6-49884": {
+          "name": "Right R27 manual switch",
+          "number": "6-49884",
+          "category": "Turnouts",
+          "family": "R27",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.381,
+          "radius": 0.6858,
+          "sweep": 30
         }
       }
     },
@@ -7943,6 +8099,50 @@
           "sweep": 30,
           "hand": "right",
           "entry_lead": 0.0381
+        },
+        "0482": {
+          "name": "22-inch-radius manual left-hand Snap-Switch",
+          "number": "0482",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.2667,
+          "entry_lead": 0.0521,
+          "radius": 0.5588,
+          "sweep": 30
+        },
+        "0483": {
+          "name": "22-inch-radius manual right-hand Snap-Switch",
+          "number": "0483",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.2667,
+          "entry_lead": 0.0521,
+          "radius": 0.5588,
+          "sweep": 30
+        },
+        "0484": {
+          "name": "22-inch-radius remote left-hand Snap-Switch",
+          "number": "0484",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.2667,
+          "entry_lead": 0.0521,
+          "radius": 0.5588,
+          "sweep": 30
+        },
+        "0485": {
+          "name": "22-inch-radius remote right-hand Snap-Switch",
+          "number": "0485",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.2667,
+          "entry_lead": 0.0521,
+          "radius": 0.5588,
+          "sweep": 30
         }
       }
     },

@@ -1,10 +1,10 @@
 # Lead and exit measurements for 118 PikePlanner turnouts
 
-This review follows the 118 article IDs classified as **turnout leads and exits** in `sectional-9`. The separate article-identification review subsequently moved 24 more records into that category. Those records remain a separate batch. All dimensions below describe nominal planning centerlines with the common throat at the origin and positive forward distance along its tangent. Drawing residuals describe agreement with the source artwork. Physical fit and production tolerances were not tested. [Article ledger](evidence/pikeplanner-catalog.csv) · [Phase 6](../ROADMAP.md#phase-6-offline-reference-collections)
+This review follows the 118 article IDs classified as **turnout leads and exits** in `sectional-9`. The separate article-identification review subsequently moved 24 more records into that category. Their measurements are recorded in the [24-article follow-up](pikeplanner-article-leads.md). All dimensions below describe nominal planning centerlines with the common throat at the origin and positive forward distance along its tangent. Drawing residuals describe agreement with the source artwork. Physical fit and production tolerances were not tested. [Article ledger](evidence/pikeplanner-catalog.csv) · [Phase 6](../ROADMAP.md#phase-6-offline-reference-collections)
 
 ## Results by manufacturer
 
-The review added **88 definitions** to `sectional-11` and left **30 articles** deferred. The catalog now holds 886 definitions across 42 system records. The Atlas Z No. 6 pair starts the Z-scale catalog. Its 10 mm drawing width is schematic. [Atlas Z parts](../catalog/parts/z-atlas-code55.toml) · [Atlas running gauge](https://shop.atlasrr.com/t-allscaletrack.aspx)
+The review added **88 definitions** to `sectional-11` and left **30 articles** deferred. That revision held 886 definitions across 42 system records. The Atlas Z No. 6 pair starts the Z-scale catalog. Its 10 mm drawing width is schematic. [Atlas Z parts](../catalog/parts/z-atlas-code55.toml) · [Atlas running gauge](https://shop.atlasrr.com/t-allscaletrack.aspx)
 
 | Review group | Reviewed | Added | Deferred | Measurement record |
 | --- | ---: | ---: | ---: | --- |
@@ -14,7 +14,7 @@ The review added **88 definitions** to `sectional-11` and left **30 articles** d
 | LGB G | 6 | 6 | 0 | [R3 and R5 planning profiles](#lgb-r3-and-r5) |
 | Hornby OO | 3 | 2 | 1 | [Express and wye drawing measurements](#hornby-oo) |
 
-The 30 holds consist of 11 Atlas wyes, curved turnouts and Super-Switch articles, 14 Bachmann E-Z Track turnouts, two Life-Like Code 100 turnouts, two Lionel O-height tubular switches and the Hornby wye. Combined with the 24 articles reclassified in the separate identification review, **54 turnouts** still need lead and exit measurements. The ledger names the specific source, disagreement or missing dimension for each article. [Article-identification review](pikeplanner-turnout-articles.md) · [Current turnout backlog](pikeplanner-turnouts.md#remaining-work)
+The 30 holds consist of 11 Atlas wyes, curved turnouts and Super-Switch articles, 14 Bachmann E-Z Track turnouts, two Life-Like Code 100 turnouts, two Lionel O-height tubular switches and the Hornby wye. Six of the 24 reclassified articles also remain held, bringing the lead-and-exit queue to **36 turnouts**. The ledger names the specific source, disagreement or missing dimension for each article. [24-article follow-up](pikeplanner-article-leads.md) · [Current turnout backlog](pikeplanner-turnouts.md#remaining-work)
 
 ## LGB R3 and R5
 
