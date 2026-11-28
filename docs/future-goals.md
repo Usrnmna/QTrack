@@ -1,6 +1,6 @@
 # QTrack future goals
 
-These proposed QTrack features cover laying track, checking train fit, producing construction drawings and exchanging plans. The local baseline is QTrack 0.8.1 at `2b19e78`, including its recorded desktop checks. [Roadmap and native platform targets](../ROADMAP.md)
+These proposed QTrack features cover laying track, checking train fit, managing parts and exchanging plans. The local baseline is QTrack 0.8.1 at `2b19e78`, including its recorded desktop checks. [Roadmap and native platform targets](../ROADMAP.md)
 
 **How to read the estimates.** Each rating covers the work beyond the QTrack baseline. **Low** means an existing data model and rendering or editing path can serve the feature. **Medium** adds a bounded tool, data set or file output. **High** requires a new representation, geometric algorithm, external format or target-specific delivery work. **Very high** combines several such dependencies or introduces an ongoing service. Estimates assume the scope named in each row. A single track family and a whole manufacturer's range have different costs.
 
@@ -16,7 +16,7 @@ QTrack already offers catalog search, exact pose input, group movement, pan, zoo
 | Bring in a tracing image or reference document | Medium | Store the local asset with the native project, support alignment and scale calibration, and recover it after moving the project to another machine. |
 | Search, filter, sort and duplicate projects, with recoverable deletion | Medium | Extend library queries and UI, copy a working revision under a fresh identity and add trash/restore operations that retain the original import. |
 | Autosave locally, reopen undo history and restore earlier states | High | Separate a recovery draft from explicit Save and preserved source bytes. Persist bounded revision history transactionally, expose restore points and exercise restart after an interrupted save. Cloud sync is a separate service goal below. |
-| Guided practice and localized editor help | Medium | Package examples such as an oval, station and printable board. Tie instructions to actual commands, extract translatable UI strings and check units and translated labels in the installed desktop. |
+| Guided practice and localized editor help | Medium | Package examples such as an oval, a station and a board with a siding. Tie instructions to actual commands, extract translatable UI strings and check units and translated labels in the installed desktop. |
 
 ## Track systems and geometry
 
@@ -55,17 +55,26 @@ QTrack validates saved joints and profile continuity and calculates selected bri
 | Height, structure and swept-clearance checks | High | Sample actual route heights and curve overhang, intersect envelopes with neighboring tracks, bridges, portals and motor footprints above and below the board. Use rolling-stock and structure dimensions for grade transitions, pier fit and clearances. Report unknown inputs. |
 | Preview, apply and undo a suggested repair | High | Generate a candidate layout, recheck nearby joints and grades and commit one undoable replacement. Candidate repairs include inserting a straight in an S-curve, easing a downgrade, increasing radius and leveling a turnout between ramps. |
 
-## Parts and build output
+### Milestone 1 joint inspection
+
+A **suspect joint** is a pair of track connectors that the plan explicitly records as joined and that fails either of QTrack’s existing 2D alignment checks for saving. An imported plan can retain such a connection. An open end, such as the end of a siding, has no recorded partner and is outside this check. [Joint import](../trackplanner/importer.py) · [Save checks](../trackplanner/editing.py)
+
+| Check | When to flag the recorded joint |
+| --- | --- |
+| Position | The straight-line distance between the two connector positions in plan view exceeds 0.0001 mm (0.0000001 m). This includes a sideways offset. |
+| Direction | The two outward track directions at the joint differ from the expected 180° opposition by more than 0.000001°. The ends can occupy the same point and still fail this check. |
+
+These limits describe numerical alignment in the digital plan. **Locating** a finding means selecting it to bring both connectors into view and highlight them on the layout. The finding identifies each part and connector, shows the measured gap in millimetres and angular error in degrees, and identifies which limit each failed measurement exceeds. A joint that fails both checks produces one finding.
+
+For acceptance, use a recorded joint with a 2 mm gap and correct headings, and another with coincident ends and a 1° heading error. Each selection should reveal its own connector pair and measured error. An aligned joint and an intentionally open siding end should produce no finding. After disconnecting and correctly reconnecting a flagged pair, its finding should clear.
+
+## Parts inventory
 
 QTrack already groups placed track by definition and quantity. Its catalogs contain article numbers, and its native layouts retain the dimensions of user-entered structures. These can feed a local build plan before any retail integration. [Counting placed track](../trackplanner/editing.py) · [Structure inputs](elevation-workshop.md#place-the-structures)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
 | Owned inventory, build list and shopping quantities | Medium | Track stock by qualified article, subtract owned pieces, account for pack sizes and show required, owned and missing quantities. Break out benchwork, track and scenery. Distinguish custom cuts from unopened stock. |
-| PNG plan export | Low | Render existing geometry offscreen at a chosen size with margins and a consistent background. Check that track extending past the board stays visible. |
-| Full-size tiled PDF template | Medium | Map world units to physical page coordinates, paginate the board on A4, add registration and calibration marks and include openings. Check scale in the PDF and on a measured print at 100%. |
-| DXF cutting contours and construction sheets for ribs, risers and roadbed | High | Export closed board outlines and holes with explicit units. Derive section drawings from board, route and support dimensions. Verify contours and known distances in a second viewer before physical cutting. |
-| Schematic control panel as printable PDF or Rocrail workspace | High | Convert connected routes into a grid diagram, preserve switch branches and map levels and usable block lengths. Export a panel with adjustable cell size and check the workspace in Rocview. Leave device address assignment to Rocrail. |
 
 ## Operations and visualization
 
@@ -115,3 +124,14 @@ QTrack’s installed desktop currently runs with IP networking restricted. Ident
 | Add TOMIX and BTTB curved turnouts | Medium per supported geometry | Verify handedness, gauge, connector order and branch dimensions against manufacturer drawings. Check mirrored endpoints in both local catalogs. |
 | Produce electrical plans | High, pending scope | Define the drawing first. A candidate scope is rail polarity, insulated gaps, feeders and electrical blocks tied to physical joints. Circuit compatibility metadata alone cannot determine a wiring diagram. |
 | List construction items unavailable to order | Low once orderability data exists | Keep unmatched articles and quantities visible in a separate shopping-list group and include them in the exported build plan. |
+
+## Deferred printing and drawing exports
+
+These options are reserved for later consideration. The estimates and verification steps below apply if development resumes.
+
+| Optional feature | Difficulty | What QTrack would need |
+| --- | --- | --- |
+| PNG plan export | Low | Render existing geometry offscreen at a chosen size with margins and a consistent background. Check that track extending past the board stays visible. |
+| Full-size tiled PDF template | Medium | Map world units to physical page coordinates, paginate the board on A4, add registration and calibration marks and include openings. Verify a 100 mm reference in the PDF and across a page join on a print at 100%. |
+| DXF cutting contours and construction sheets for ribs, risers and roadbed | High | Export closed board outlines and holes with explicit units. Derive section drawings from board, route and support dimensions. Verify contours and known distances in a second viewer before physical cutting. |
+| Schematic control panel as printable PDF or Rocrail workspace | High | Convert connected routes into a grid diagram, preserve switch branches and map levels and usable block lengths. Export a panel with adjustable cell size and check the workspace in Rocview. Leave device address assignment to Rocrail. |
