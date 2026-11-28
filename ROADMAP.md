@@ -8,6 +8,10 @@ The QTrack 0.8.1 release browses 88 sectional definitions across ten system reco
 
 The working catalog contains 886 definitions in 42 system records. The first manufacturer review qualified 350 deferred PikePlanner records. The turnout reviews qualified another 166, including 88 from the lead and exit review. Of the 516 records still held, 146 are turnouts. [Turnout drawings and outstanding measurements](docs/pikeplanner-turnouts.md) · [System inventory](docs/pikeplanner-review.md#system-index) · [Manufacturer review](docs/pikeplanner-manufacturer-review.md)
 
+## Release candidate version check
+
+Before building each release candidate, compare all changes included in the candidate with the last distributed QTrack release. Apply the patch, minor, and major criteria to decide whether the planned release version still fits or needs a different bump. For a changed candidate targeting the same release, increment the candidate suffix if the previous candidate was distributed. Record the baseline, selected version, and reason in the candidate release notes. [QTrack versioning policy](VERSIONING.md)
+
 ## Proposed order
 
 Each milestone has a user-visible result and a check for completion. Difficulty rates the additional QTrack work. The linked inventory gives the estimate and implementation needs for each feature within a milestone. The order is a planning recommendation, with no release dates or implementation commitments.
