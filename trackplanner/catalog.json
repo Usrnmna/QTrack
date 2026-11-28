@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-10",
+  "revision": "sectional-11",
   "libraries": {
     "g-lgb": {
       "scale": "G",
@@ -222,6 +222,72 @@
           "radius": 0.6,
           "sweep": 30,
           "hand": "right"
+        },
+        "16040": {
+          "name": "R3 manual switch, right",
+          "number": "16040",
+          "family": "R3",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.44,
+          "radius": 1.195,
+          "sweep": 22.5,
+          "hand": "right"
+        },
+        "16140": {
+          "name": "R3 manual switch, left",
+          "number": "16140",
+          "family": "R3",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.44,
+          "radius": 1.195,
+          "sweep": 22.5,
+          "hand": "left"
+        },
+        "16050": {
+          "name": "R3 electric switch, right",
+          "number": "16050",
+          "family": "R3",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.44,
+          "radius": 1.195,
+          "sweep": 22.5,
+          "hand": "right"
+        },
+        "16150": {
+          "name": "R3 electric switch, left",
+          "number": "16150",
+          "family": "R3",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.44,
+          "radius": 1.195,
+          "sweep": 22.5,
+          "hand": "left"
+        },
+        "18050": {
+          "name": "R5 manual switch, right",
+          "number": "18050",
+          "family": "R5",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.6,
+          "radius": 2.32,
+          "sweep": 15,
+          "hand": "right"
+        },
+        "18150": {
+          "name": "R5 manual switch, left",
+          "number": "18150",
+          "family": "R5",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "length": 0.6,
+          "radius": 2.32,
+          "sweep": 15,
+          "hand": "left"
         }
       }
     },
@@ -671,6 +737,130 @@
           "radius": 0.438,
           "sweep": 22.5,
           "hand": "right"
+        },
+        "R8077": {
+          "name": "Left hand express point",
+          "number": "R8077",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.245,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0535,
+              0
+            ],
+            [
+              0.056,
+              0.00028
+            ],
+            [
+              0.06,
+              0.00061
+            ],
+            [
+              0.065,
+              0.00113
+            ],
+            [
+              0.07,
+              0.00173
+            ],
+            [
+              0.08,
+              0.00302
+            ],
+            [
+              0.09,
+              0.0044
+            ],
+            [
+              0.105,
+              0.00659
+            ],
+            [
+              0.12,
+              0.00889
+            ],
+            [
+              0.135,
+              0.01131
+            ],
+            [
+              0.1492,
+              0.01381
+            ],
+            [
+              0.2448,
+              0.03279
+            ]
+          ]
+        },
+        "R8078": {
+          "name": "Right hand express point",
+          "number": "R8078",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.245,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0535,
+              0
+            ],
+            [
+              0.056,
+              0.00028
+            ],
+            [
+              0.06,
+              0.00061
+            ],
+            [
+              0.065,
+              0.00113
+            ],
+            [
+              0.07,
+              0.00173
+            ],
+            [
+              0.08,
+              0.00302
+            ],
+            [
+              0.09,
+              0.0044
+            ],
+            [
+              0.105,
+              0.00659
+            ],
+            [
+              0.12,
+              0.00889
+            ],
+            [
+              0.135,
+              0.01131
+            ],
+            [
+              0.1492,
+              0.01381
+            ],
+            [
+              0.2448,
+              0.03279
+            ]
+          ]
         }
       }
     },
@@ -803,6 +993,654 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.127
+        },
+        "2701": {
+          "name": "Standard remote right-hand turnout",
+          "number": "2701",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.127,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.0368,
+              0.00118
+            ],
+            [
+              0.0546,
+              0.00316
+            ],
+            [
+              0.0724,
+              0.0054
+            ],
+            [
+              0.0902,
+              0.00854
+            ],
+            [
+              0.108,
+              0.01167461
+            ],
+            [
+              0.127,
+              0.0165
+            ]
+          ]
+        },
+        "2704": {
+          "name": "No. 6 remote left-hand turnout",
+          "number": "2704",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.15875,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.023,
+              0
+            ],
+            [
+              0.0394,
+              0.00061
+            ],
+            [
+              0.0558,
+              0.00176
+            ],
+            [
+              0.0722,
+              0.00316
+            ],
+            [
+              0.0886,
+              0.00519
+            ],
+            [
+              0.105,
+              0.00747319
+            ],
+            [
+              0.15875,
+              0.0165
+            ]
+          ]
+        },
+        "2705": {
+          "name": "No. 6 remote right-hand turnout",
+          "number": "2705",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.15875,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.023,
+              0
+            ],
+            [
+              0.0394,
+              0.00061
+            ],
+            [
+              0.0558,
+              0.00176
+            ],
+            [
+              0.0722,
+              0.00316
+            ],
+            [
+              0.0886,
+              0.00519
+            ],
+            [
+              0.105,
+              0.00747319
+            ],
+            [
+              0.15875,
+              0.0165
+            ]
+          ]
+        },
+        "2750": {
+          "name": "Standard Customline left-hand turnout",
+          "number": "2750",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.127,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.0368,
+              0.00118
+            ],
+            [
+              0.0546,
+              0.00316
+            ],
+            [
+              0.0724,
+              0.0054
+            ],
+            [
+              0.0902,
+              0.00854
+            ],
+            [
+              0.108,
+              0.01167461
+            ],
+            [
+              0.127,
+              0.0165
+            ]
+          ]
+        },
+        "2751": {
+          "name": "Standard Customline right-hand turnout",
+          "number": "2751",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.127,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.0368,
+              0.00118
+            ],
+            [
+              0.0546,
+              0.00316
+            ],
+            [
+              0.0724,
+              0.0054
+            ],
+            [
+              0.0902,
+              0.00854
+            ],
+            [
+              0.108,
+              0.01167461
+            ],
+            [
+              0.127,
+              0.0165
+            ]
+          ]
+        },
+        "2752": {
+          "name": "No. 6 Customline left-hand turnout",
+          "number": "2752",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.15875,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.023,
+              0
+            ],
+            [
+              0.0394,
+              0.00061
+            ],
+            [
+              0.0558,
+              0.00176
+            ],
+            [
+              0.0722,
+              0.00316
+            ],
+            [
+              0.0886,
+              0.00519
+            ],
+            [
+              0.105,
+              0.00747319
+            ],
+            [
+              0.15875,
+              0.0165
+            ]
+          ]
+        },
+        "2753": {
+          "name": "No. 6 Customline right-hand turnout",
+          "number": "2753",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.15875,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.023,
+              0
+            ],
+            [
+              0.0394,
+              0.00061
+            ],
+            [
+              0.0558,
+              0.00176
+            ],
+            [
+              0.0722,
+              0.00316
+            ],
+            [
+              0.0886,
+              0.00519
+            ],
+            [
+              0.105,
+              0.00747319
+            ],
+            [
+              0.15875,
+              0.0165
+            ]
+          ]
+        },
+        "2755": {
+          "name": "No. 8 Customline left-hand turnout",
+          "number": "2755",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.1905,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0442,
+              0
+            ],
+            [
+              0.0624,
+              0.00077
+            ],
+            [
+              0.0806,
+              0.00288
+            ],
+            [
+              0.0988,
+              0.005
+            ],
+            [
+              0.117,
+              0.00727995
+            ],
+            [
+              0.1905,
+              0.0165
+            ]
+          ]
+        },
+        "2756": {
+          "name": "No. 8 Customline right-hand turnout",
+          "number": "2756",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.1905,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0442,
+              0
+            ],
+            [
+              0.0624,
+              0.00077
+            ],
+            [
+              0.0806,
+              0.00288
+            ],
+            [
+              0.0988,
+              0.005
+            ],
+            [
+              0.117,
+              0.00727995
+            ],
+            [
+              0.1905,
+              0.0165
+            ]
+          ]
+        },
+        "2703": {
+          "name": "Standard manual right-hand turnout",
+          "number": "2703",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.127,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.0368,
+              0.00118
+            ],
+            [
+              0.0546,
+              0.00316
+            ],
+            [
+              0.0724,
+              0.0054
+            ],
+            [
+              0.0902,
+              0.00854
+            ],
+            [
+              0.108,
+              0.01167461
+            ],
+            [
+              0.127,
+              0.0165
+            ]
+          ]
+        },
+        "2706": {
+          "name": "No. 6 manual left-hand turnout",
+          "number": "2706",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.15875,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.023,
+              0
+            ],
+            [
+              0.0394,
+              0.00061
+            ],
+            [
+              0.0558,
+              0.00176
+            ],
+            [
+              0.0722,
+              0.00316
+            ],
+            [
+              0.0886,
+              0.00519
+            ],
+            [
+              0.105,
+              0.00747319
+            ],
+            [
+              0.15875,
+              0.0165
+            ]
+          ]
+        },
+        "2707": {
+          "name": "No. 6 manual right-hand turnout",
+          "number": "2707",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.15875,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.023,
+              0
+            ],
+            [
+              0.0394,
+              0.00061
+            ],
+            [
+              0.0558,
+              0.00176
+            ],
+            [
+              0.0722,
+              0.00316
+            ],
+            [
+              0.0886,
+              0.00519
+            ],
+            [
+              0.105,
+              0.00747319
+            ],
+            [
+              0.15875,
+              0.0165
+            ]
+          ]
+        },
+        "2717": {
+          "name": "No. 8 manual left-hand turnout",
+          "number": "2717",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.1905,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0442,
+              0
+            ],
+            [
+              0.0624,
+              0.00077
+            ],
+            [
+              0.0806,
+              0.00288
+            ],
+            [
+              0.0988,
+              0.005
+            ],
+            [
+              0.117,
+              0.00727995
+            ],
+            [
+              0.1905,
+              0.0165
+            ]
+          ]
+        },
+        "2718": {
+          "name": "No. 8 manual right-hand turnout",
+          "number": "2718",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.1905,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0442,
+              0
+            ],
+            [
+              0.0624,
+              0.00077
+            ],
+            [
+              0.0806,
+              0.00288
+            ],
+            [
+              0.0988,
+              0.005
+            ],
+            [
+              0.117,
+              0.00727995
+            ],
+            [
+              0.1905,
+              0.0165
+            ]
+          ]
+        },
+        "2719": {
+          "name": "No. 8 remote left-hand turnout",
+          "number": "2719",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.1905,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0442,
+              0
+            ],
+            [
+              0.0624,
+              0.00077
+            ],
+            [
+              0.0806,
+              0.00288
+            ],
+            [
+              0.0988,
+              0.005
+            ],
+            [
+              0.117,
+              0.00727995
+            ],
+            [
+              0.1905,
+              0.0165
+            ]
+          ]
+        },
+        "2720": {
+          "name": "No. 8 remote right-hand turnout",
+          "number": "2720",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.1905,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0442,
+              0
+            ],
+            [
+              0.0624,
+              0.00077
+            ],
+            [
+              0.0806,
+              0.00288
+            ],
+            [
+              0.0988,
+              0.005
+            ],
+            [
+              0.117,
+              0.00727995
+            ],
+            [
+              0.1905,
+              0.0165
+            ]
+          ]
         }
       }
     },
@@ -1648,6 +2486,28 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.254
+        },
+        "6-81949": {
+          "name": "Left O48 remote/command turnout",
+          "number": "6-81949",
+          "category": "Turnouts",
+          "family": "O48",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.381,
+          "radius": 0.6096,
+          "sweep": 30
+        },
+        "6-81948": {
+          "name": "Right O48 remote/command turnout",
+          "number": "6-81948",
+          "category": "Turnouts",
+          "family": "O48",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.381,
+          "radius": 0.6096,
+          "sweep": 30
         }
       }
     },
@@ -1869,6 +2729,50 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.254
+        },
+        "6-14062": {
+          "name": "Left O31 remote turnout",
+          "number": "6-14062",
+          "category": "Turnouts",
+          "family": "O31",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.254,
+          "radius": 0.359210244843,
+          "sweep": 45
+        },
+        "6-14063": {
+          "name": "Right O31 remote turnout",
+          "number": "6-14063",
+          "category": "Turnouts",
+          "family": "O31",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.254,
+          "radius": 0.359210244843,
+          "sweep": 45
+        },
+        "6-65166": {
+          "name": "Left O72 remote turnout",
+          "number": "6-65166",
+          "category": "Turnouts",
+          "family": "O72",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.3683,
+          "radius": 0.9144,
+          "sweep": 22.5
+        },
+        "6-65165": {
+          "name": "Right O72 remote turnout",
+          "number": "6-65165",
+          "category": "Turnouts",
+          "family": "O72",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.3683,
+          "radius": 0.9144,
+          "sweep": 22.5
         }
       }
     },
@@ -1976,6 +2880,72 @@
           "radius": 0.6858,
           "sweep": 15,
           "family": "O54"
+        },
+        "40-1044": {
+          "name": "Left O42 remote turnout",
+          "number": "40-1044",
+          "category": "Turnouts",
+          "family": "O42",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.2794,
+          "radius": 0.513,
+          "sweep": 30
+        },
+        "40-1043": {
+          "name": "Right O42 remote turnout",
+          "number": "40-1043",
+          "category": "Turnouts",
+          "family": "O42",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.2794,
+          "radius": 0.513,
+          "sweep": 30
+        },
+        "40-1056": {
+          "name": "Left O54 remote turnout",
+          "number": "40-1056",
+          "category": "Turnouts",
+          "family": "O54",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.3429,
+          "radius": 0.6858,
+          "sweep": 30
+        },
+        "40-1055": {
+          "name": "Right O54 remote turnout",
+          "number": "40-1055",
+          "category": "Turnouts",
+          "family": "O54",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.3429,
+          "radius": 0.6858,
+          "sweep": 30
+        },
+        "40-1021": {
+          "name": "Left O72 remote turnout",
+          "number": "40-1021",
+          "category": "Turnouts",
+          "family": "O72",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.381,
+          "radius": 0.9144,
+          "sweep": 22.5
+        },
+        "40-1020": {
+          "name": "Right O72 remote turnout",
+          "number": "40-1020",
+          "category": "Turnouts",
+          "family": "O72",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.381,
+          "radius": 0.9144,
+          "sweep": 22.5
         }
       }
     },
@@ -3136,6 +4106,50 @@
           "radius": 0.1946,
           "sweep": 24,
           "hand": "right"
+        },
+        "22261": {
+          "name": "Electric 15° left turnout",
+          "number": "22261",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.1126,
+          "radius": 0.3626,
+          "sweep": 15,
+          "exit_lead": 0.01714604
+        },
+        "22263": {
+          "name": "Electric 15° right turnout",
+          "number": "22263",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.1126,
+          "radius": 0.3626,
+          "sweep": 15,
+          "exit_lead": 0.01714604
+        },
+        "22265": {
+          "name": "Manual 15° left turnout",
+          "number": "22265",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.1126,
+          "radius": 0.3626,
+          "sweep": 15,
+          "exit_lead": 0.01714604
+        },
+        "22267": {
+          "name": "Manual 15° right turnout",
+          "number": "22267",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.1126,
+          "radius": 0.3626,
+          "sweep": 15,
+          "exit_lead": 0.01714604
         }
       }
     },
@@ -3821,6 +4835,258 @@
           "sweep": 20,
           "hand": "right",
           "entry_lead": 0.0381
+        },
+        "0561": {
+          "name": "Customline No. 4 left-hand turnout",
+          "number": "0561",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.2286,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.024,
+              0
+            ],
+            [
+              0.0478,
+              0.00052
+            ],
+            [
+              0.0716,
+              0.0013
+            ],
+            [
+              0.0954,
+              0.00325
+            ],
+            [
+              0.1192,
+              0.00686
+            ],
+            [
+              0.143,
+              0.01168606
+            ],
+            [
+              0.2032,
+              0.0254
+            ]
+          ]
+        },
+        "0562": {
+          "name": "Customline No. 4 right-hand turnout",
+          "number": "0562",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.2286,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.024,
+              0
+            ],
+            [
+              0.0478,
+              0.00052
+            ],
+            [
+              0.0716,
+              0.0013
+            ],
+            [
+              0.0954,
+              0.00325
+            ],
+            [
+              0.1192,
+              0.00686
+            ],
+            [
+              0.143,
+              0.01168606
+            ],
+            [
+              0.2032,
+              0.0254
+            ]
+          ]
+        },
+        "0563": {
+          "name": "Customline No. 6 left-hand turnout",
+          "number": "0563",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.3048,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.0544,
+              0.00094
+            ],
+            [
+              0.0898,
+              0.00297
+            ],
+            [
+              0.1252,
+              0.00721
+            ],
+            [
+              0.1606,
+              0.01145
+            ],
+            [
+              0.196,
+              0.01569413
+            ],
+            [
+              0.254,
+              0.0254
+            ]
+          ]
+        },
+        "0564": {
+          "name": "Customline No. 6 right-hand turnout",
+          "number": "0564",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.3048,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.0544,
+              0.00094
+            ],
+            [
+              0.0898,
+              0.00297
+            ],
+            [
+              0.1252,
+              0.00721
+            ],
+            [
+              0.1606,
+              0.01145
+            ],
+            [
+              0.196,
+              0.01569413
+            ],
+            [
+              0.254,
+              0.0254
+            ]
+          ]
+        },
+        "0565": {
+          "name": "Customline No. 8 left-hand turnout",
+          "number": "0565",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.3429,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.056,
+              0.00123
+            ],
+            [
+              0.093,
+              0.00277
+            ],
+            [
+              0.13,
+              0.00485
+            ],
+            [
+              0.167,
+              0.00759
+            ],
+            [
+              0.204,
+              0.0122285
+            ],
+            [
+              0.309,
+              0.0254
+            ]
+          ]
+        },
+        "0566": {
+          "name": "Customline No. 8 right-hand turnout",
+          "number": "0566",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.3429,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.056,
+              0.00123
+            ],
+            [
+              0.093,
+              0.00277
+            ],
+            [
+              0.13,
+              0.00485
+            ],
+            [
+              0.167,
+              0.00759
+            ],
+            [
+              0.204,
+              0.0122285
+            ],
+            [
+              0.309,
+              0.0254
+            ]
+          ]
         }
       }
     },
@@ -4039,6 +5305,258 @@
           "sweep": 20,
           "hand": "right",
           "entry_lead": 0.0381
+        },
+        "0391": {
+          "name": "Customline No. 4 left-hand turnout",
+          "number": "0391",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.2286,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.024,
+              0
+            ],
+            [
+              0.0478,
+              0.00052
+            ],
+            [
+              0.0716,
+              0.0013
+            ],
+            [
+              0.0954,
+              0.00325
+            ],
+            [
+              0.1192,
+              0.00686
+            ],
+            [
+              0.143,
+              0.01168606
+            ],
+            [
+              0.2032,
+              0.0254
+            ]
+          ]
+        },
+        "0392": {
+          "name": "Customline No. 4 right-hand turnout",
+          "number": "0392",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.2286,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.024,
+              0
+            ],
+            [
+              0.0478,
+              0.00052
+            ],
+            [
+              0.0716,
+              0.0013
+            ],
+            [
+              0.0954,
+              0.00325
+            ],
+            [
+              0.1192,
+              0.00686
+            ],
+            [
+              0.143,
+              0.01168606
+            ],
+            [
+              0.2032,
+              0.0254
+            ]
+          ]
+        },
+        "0393": {
+          "name": "Customline No. 6 left-hand turnout",
+          "number": "0393",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.3048,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.0544,
+              0.00094
+            ],
+            [
+              0.0898,
+              0.00297
+            ],
+            [
+              0.1252,
+              0.00721
+            ],
+            [
+              0.1606,
+              0.01145
+            ],
+            [
+              0.196,
+              0.01569413
+            ],
+            [
+              0.254,
+              0.0254
+            ]
+          ]
+        },
+        "0394": {
+          "name": "Customline No. 6 right-hand turnout",
+          "number": "0394",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.3048,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.0544,
+              0.00094
+            ],
+            [
+              0.0898,
+              0.00297
+            ],
+            [
+              0.1252,
+              0.00721
+            ],
+            [
+              0.1606,
+              0.01145
+            ],
+            [
+              0.196,
+              0.01569413
+            ],
+            [
+              0.254,
+              0.0254
+            ]
+          ]
+        },
+        "0285": {
+          "name": "Customline No. 8 left-hand turnout",
+          "number": "0285",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.3429,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.056,
+              0.00123
+            ],
+            [
+              0.093,
+              0.00277
+            ],
+            [
+              0.13,
+              0.00485
+            ],
+            [
+              0.167,
+              0.00759
+            ],
+            [
+              0.204,
+              0.0122285
+            ],
+            [
+              0.309,
+              0.0254
+            ]
+          ]
+        },
+        "0286": {
+          "name": "Customline No. 8 right-hand turnout",
+          "number": "0286",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.3429,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.019,
+              0
+            ],
+            [
+              0.056,
+              0.00123
+            ],
+            [
+              0.093,
+              0.00277
+            ],
+            [
+              0.13,
+              0.00485
+            ],
+            [
+              0.167,
+              0.00759
+            ],
+            [
+              0.204,
+              0.0122285
+            ],
+            [
+              0.309,
+              0.0254
+            ]
+          ]
         }
       }
     },
@@ -4552,6 +6070,28 @@
           "radius": 0.867,
           "sweep": 10,
           "exit_lead": 0.099820886
+        },
+        "2-862": {
+          "name": "Manual No. 6 left turnout",
+          "number": "2-862",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.343,
+          "radius": 0.867,
+          "sweep": 10,
+          "exit_lead": 0.193820886
+        },
+        "2-863": {
+          "name": "Manual No. 6 right turnout",
+          "number": "2-863",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.343,
+          "radius": 0.867,
+          "sweep": 10,
+          "exit_lead": 0.193820886
         }
       }
     },
@@ -5799,6 +7339,258 @@
           "shape": "curve",
           "radius": 0.53975,
           "sweep": 11.25
+        },
+        "2050": {
+          "name": "No. 5 left-hand turnout",
+          "number": "2050",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.1524,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.038,
+              0
+            ],
+            [
+              0.0524,
+              0.00044
+            ],
+            [
+              0.0668,
+              0.00104
+            ],
+            [
+              0.0812,
+              0.00231
+            ],
+            [
+              0.0956,
+              0.0044
+            ],
+            [
+              0.11,
+              0.00731782
+            ],
+            [
+              0.1524,
+              0.01588
+            ]
+          ]
+        },
+        "2051": {
+          "name": "No. 5 right-hand turnout",
+          "number": "2051",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.1524,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.038,
+              0
+            ],
+            [
+              0.0524,
+              0.00044
+            ],
+            [
+              0.0668,
+              0.00104
+            ],
+            [
+              0.0812,
+              0.00231
+            ],
+            [
+              0.0956,
+              0.0044
+            ],
+            [
+              0.11,
+              0.00731782
+            ],
+            [
+              0.1524,
+              0.01588
+            ]
+          ]
+        },
+        "2052": {
+          "name": "No. 7 left-hand turnout",
+          "number": "2052",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.1524,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.013,
+              0
+            ],
+            [
+              0.0266,
+              0.0002
+            ],
+            [
+              0.0402,
+              0.00115
+            ],
+            [
+              0.0538,
+              0.00246
+            ],
+            [
+              0.0674,
+              0.00383
+            ],
+            [
+              0.081,
+              0.0056335
+            ],
+            [
+              0.1524,
+              0.01588
+            ]
+          ]
+        },
+        "2053": {
+          "name": "No. 7 right-hand turnout",
+          "number": "2053",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.1524,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.013,
+              0
+            ],
+            [
+              0.0266,
+              0.0002
+            ],
+            [
+              0.0402,
+              0.00115
+            ],
+            [
+              0.0538,
+              0.00246
+            ],
+            [
+              0.0674,
+              0.00383
+            ],
+            [
+              0.081,
+              0.0056335
+            ],
+            [
+              0.1524,
+              0.01588
+            ]
+          ]
+        },
+        "2054": {
+          "name": "No. 10 left-hand turnout",
+          "number": "2054",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.2032,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.014,
+              0
+            ],
+            [
+              0.0426,
+              0.00103
+            ],
+            [
+              0.0712,
+              0.00359
+            ],
+            [
+              0.0998,
+              0.00614
+            ],
+            [
+              0.1284,
+              0.0087
+            ],
+            [
+              0.157,
+              0.01125505
+            ],
+            [
+              0.2032,
+              0.01588
+            ]
+          ]
+        },
+        "2055": {
+          "name": "No. 10 right-hand turnout",
+          "number": "2055",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.2032,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.014,
+              0
+            ],
+            [
+              0.0426,
+              0.00103
+            ],
+            [
+              0.0712,
+              0.00359
+            ],
+            [
+              0.0998,
+              0.00614
+            ],
+            [
+              0.1284,
+              0.0087
+            ],
+            [
+              0.157,
+              0.01125505
+            ],
+            [
+              0.2032,
+              0.01588
+            ]
+          ]
         }
       }
     },
@@ -5908,6 +7700,112 @@
           "shape": "curve",
           "radius": 0.4318,
           "sweep": 22.5
+        },
+        "G2430": {
+          "name": "12½-inch-radius left-hand turnout",
+          "number": "G2430",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.1524,
+          "entry_lead": 0.0258,
+          "radius": 0.3175,
+          "sweep": 22.5
+        },
+        "G2431": {
+          "name": "12½-inch-radius right-hand turnout",
+          "number": "G2431",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.1524,
+          "entry_lead": 0.0258,
+          "radius": 0.3175,
+          "sweep": 22.5
+        },
+        "G2493": {
+          "name": "No. 5 left-hand turnout",
+          "number": "G2493",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.1778,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.022,
+              0
+            ],
+            [
+              0.0456,
+              0.00034
+            ],
+            [
+              0.0692,
+              0.00148
+            ],
+            [
+              0.0928,
+              0.00369
+            ],
+            [
+              0.1164,
+              0.00685
+            ],
+            [
+              0.14,
+              0.01153111
+            ],
+            [
+              0.1778,
+              0.01905
+            ]
+          ]
+        },
+        "G2494": {
+          "name": "No. 5 right-hand turnout",
+          "number": "G2494",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.1778,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.022,
+              0
+            ],
+            [
+              0.0456,
+              0.00034
+            ],
+            [
+              0.0692,
+              0.00148
+            ],
+            [
+              0.0928,
+              0.00369
+            ],
+            [
+              0.1164,
+              0.00685
+            ],
+            [
+              0.14,
+              0.01153111
+            ],
+            [
+              0.1778,
+              0.01905
+            ]
+          ]
         }
       }
     },
@@ -6133,6 +8031,294 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.4572
+        },
+        "6024": {
+          "name": "No. 5 left-hand turnout",
+          "number": "6024",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.508,
+          "branch_stations": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.06,
+              0.0
+            ],
+            [
+              0.12,
+              0.0007
+            ],
+            [
+              0.15,
+              0.0019
+            ],
+            [
+              0.2,
+              0.0052
+            ],
+            [
+              0.25,
+              0.0105
+            ],
+            [
+              0.3,
+              0.0175
+            ],
+            [
+              0.35,
+              0.026
+            ],
+            [
+              0.4,
+              0.03557
+            ],
+            [
+              0.508,
+              0.05715
+            ]
+          ]
+        },
+        "6025": {
+          "name": "No. 5 right-hand turnout",
+          "number": "6025",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.508,
+          "branch_stations": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.06,
+              0.0
+            ],
+            [
+              0.12,
+              0.0007
+            ],
+            [
+              0.15,
+              0.0019
+            ],
+            [
+              0.2,
+              0.0052
+            ],
+            [
+              0.25,
+              0.0105
+            ],
+            [
+              0.3,
+              0.0175
+            ],
+            [
+              0.35,
+              0.026
+            ],
+            [
+              0.4,
+              0.03557
+            ],
+            [
+              0.508,
+              0.05715
+            ]
+          ]
+        },
+        "6021": {
+          "name": "No. 7.5 left-hand turnout",
+          "number": "6021",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.6223,
+          "branch_stations": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.018,
+              0.0
+            ],
+            [
+              0.06,
+              0.0011
+            ],
+            [
+              0.12,
+              0.005
+            ],
+            [
+              0.2,
+              0.0102
+            ],
+            [
+              0.25,
+              0.0136
+            ],
+            [
+              0.3,
+              0.0179
+            ],
+            [
+              0.35,
+              0.023
+            ],
+            [
+              0.4,
+              0.02788
+            ],
+            [
+              0.6223,
+              0.05715
+            ]
+          ]
+        },
+        "6022": {
+          "name": "No. 7.5 right-hand turnout",
+          "number": "6022",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.6223,
+          "branch_stations": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.018,
+              0.0
+            ],
+            [
+              0.06,
+              0.0011
+            ],
+            [
+              0.12,
+              0.005
+            ],
+            [
+              0.2,
+              0.0102
+            ],
+            [
+              0.25,
+              0.0136
+            ],
+            [
+              0.3,
+              0.0179
+            ],
+            [
+              0.35,
+              0.023
+            ],
+            [
+              0.4,
+              0.02788
+            ],
+            [
+              0.6223,
+              0.05715
+            ]
+          ]
+        },
+        "6070": {
+          "name": "Left O54 remote turnout",
+          "number": "6070",
+          "category": "Turnouts",
+          "family": "O54",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.3683,
+          "radius": 0.6858,
+          "sweep": 22.5
+        },
+        "6071": {
+          "name": "Right O54 remote turnout",
+          "number": "6071",
+          "category": "Turnouts",
+          "family": "O54",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.3683,
+          "radius": 0.6858,
+          "sweep": 22.5
+        },
+        "6072": {
+          "name": "Left O72 remote turnout",
+          "number": "6072",
+          "category": "Turnouts",
+          "family": "O72",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.3683,
+          "radius": 0.9144,
+          "sweep": 22.5
+        },
+        "6073": {
+          "name": "Right O72 remote turnout",
+          "number": "6073",
+          "category": "Turnouts",
+          "family": "O72",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.3683,
+          "radius": 0.9144,
+          "sweep": 22.5
+        },
+        "6075": {
+          "name": "Left O36 remote turnout",
+          "number": "6075",
+          "category": "Turnouts",
+          "family": "O36",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.254,
+          "radius": 0.4572,
+          "sweep": 30
+        },
+        "6076": {
+          "name": "Right O36 remote turnout",
+          "number": "6076",
+          "category": "Turnouts",
+          "family": "O36",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.254,
+          "radius": 0.4572,
+          "sweep": 30
+        },
+        "6085": {
+          "name": "Left O45 remote turnout",
+          "number": "6085",
+          "category": "Turnouts",
+          "family": "O45",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.254,
+          "radius": 0.5715,
+          "sweep": 30
+        },
+        "6086": {
+          "name": "Right O45 remote turnout",
+          "number": "6086",
+          "category": "Turnouts",
+          "family": "O45",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.254,
+          "radius": 0.5715,
+          "sweep": 30
         }
       }
     },
@@ -6249,6 +8435,206 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.4572
+        },
+        "7024": {
+          "name": "No. 5 left-hand turnout",
+          "number": "7024",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.508,
+          "branch_stations": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.06,
+              0.0
+            ],
+            [
+              0.12,
+              0.0007
+            ],
+            [
+              0.15,
+              0.0019
+            ],
+            [
+              0.2,
+              0.0052
+            ],
+            [
+              0.25,
+              0.0105
+            ],
+            [
+              0.3,
+              0.0175
+            ],
+            [
+              0.35,
+              0.026
+            ],
+            [
+              0.4,
+              0.03557
+            ],
+            [
+              0.508,
+              0.05715
+            ]
+          ]
+        },
+        "7025": {
+          "name": "No. 5 right-hand turnout",
+          "number": "7025",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.508,
+          "branch_stations": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.06,
+              0.0
+            ],
+            [
+              0.12,
+              0.0007
+            ],
+            [
+              0.15,
+              0.0019
+            ],
+            [
+              0.2,
+              0.0052
+            ],
+            [
+              0.25,
+              0.0105
+            ],
+            [
+              0.3,
+              0.0175
+            ],
+            [
+              0.35,
+              0.026
+            ],
+            [
+              0.4,
+              0.03557
+            ],
+            [
+              0.508,
+              0.05715
+            ]
+          ]
+        },
+        "7021": {
+          "name": "No. 7.5 left-hand turnout",
+          "number": "7021",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.6223,
+          "branch_stations": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.018,
+              0.0
+            ],
+            [
+              0.06,
+              0.0011
+            ],
+            [
+              0.12,
+              0.005
+            ],
+            [
+              0.2,
+              0.0102
+            ],
+            [
+              0.25,
+              0.0136
+            ],
+            [
+              0.3,
+              0.0179
+            ],
+            [
+              0.35,
+              0.023
+            ],
+            [
+              0.4,
+              0.02788
+            ],
+            [
+              0.6223,
+              0.05715
+            ]
+          ]
+        },
+        "7022": {
+          "name": "No. 7.5 right-hand turnout",
+          "number": "7022",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.6223,
+          "branch_stations": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.018,
+              0.0
+            ],
+            [
+              0.06,
+              0.0011
+            ],
+            [
+              0.12,
+              0.005
+            ],
+            [
+              0.2,
+              0.0102
+            ],
+            [
+              0.25,
+              0.0136
+            ],
+            [
+              0.3,
+              0.0179
+            ],
+            [
+              0.35,
+              0.023
+            ],
+            [
+              0.4,
+              0.02788
+            ],
+            [
+              0.6223,
+              0.05715
+            ]
+          ]
         }
       }
     },
@@ -6318,6 +8704,50 @@
           "shape": "angled_crossing",
           "length": 0.26035,
           "angle": 45
+        },
+        "6-65021": {
+          "name": "Left O27 manual turnout",
+          "number": "6-65021",
+          "category": "Turnouts",
+          "family": "O27",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.22225,
+          "radius": 0.314308964237,
+          "sweep": 45
+        },
+        "6-65022": {
+          "name": "Right O27 manual turnout",
+          "number": "6-65022",
+          "category": "Turnouts",
+          "family": "O27",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.22225,
+          "radius": 0.314308964237,
+          "sweep": 45
+        },
+        "6-65167": {
+          "name": "Left O42 remote turnout",
+          "number": "6-65167",
+          "category": "Turnouts",
+          "family": "O42",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.346075,
+          "radius": 0.508,
+          "sweep": 30
+        },
+        "6-65168": {
+          "name": "Right O42 remote turnout",
+          "number": "6-65168",
+          "category": "Turnouts",
+          "family": "O42",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.346075,
+          "radius": 0.508,
+          "sweep": 30
         }
       }
     },
@@ -6404,6 +8834,26 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.127
+        },
+        "35-1019": {
+          "name": "Left No. 3 remote turnout",
+          "number": "35-1019",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.254,
+          "radius": 0.4826,
+          "sweep": 30
+        },
+        "35-1018": {
+          "name": "Right No. 3 remote turnout",
+          "number": "35-1018",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.254,
+          "radius": 0.4826,
+          "sweep": 30
         }
       }
     },
@@ -7010,6 +9460,101 @@
           "category": "Straights",
           "shape": "straight",
           "length": 0.2286
+        }
+      }
+    },
+    "z-atlas-code55": {
+      "scale": "Z",
+      "series": "Atlas Z Code 55",
+      "gauge_m": 0.0065,
+      "rail_count": 2,
+      "width_m": 0.01,
+      "power_system": "DC",
+      "connector_profile": "Atlas Z Code 55",
+      "parts": {
+        "2811": {
+          "name": "No. 6 left-hand turnout",
+          "number": "2811",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.11,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.009,
+              0
+            ],
+            [
+              0.024,
+              0.00025
+            ],
+            [
+              0.039,
+              0.00177
+            ],
+            [
+              0.054,
+              0.00372
+            ],
+            [
+              0.069,
+              0.00594
+            ],
+            [
+              0.084,
+              0.00816563
+            ],
+            [
+              0.11,
+              0.0124
+            ]
+          ]
+        },
+        "2812": {
+          "name": "No. 6 right-hand turnout",
+          "number": "2812",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.11,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.009,
+              0
+            ],
+            [
+              0.024,
+              0.00025
+            ],
+            [
+              0.039,
+              0.00177
+            ],
+            [
+              0.054,
+              0.00372
+            ],
+            [
+              0.069,
+              0.00594
+            ],
+            [
+              0.084,
+              0.00816563
+            ],
+            [
+              0.11,
+              0.0124
+            ]
+          ]
         }
       }
     }

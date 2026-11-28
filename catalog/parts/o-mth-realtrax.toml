@@ -98,3 +98,71 @@ shape = "curve"
 radius = 0.6858
 sweep = 15
 family = "O54"
+
+# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+
+[parts."40-1044"]
+name = "Left O42 remote turnout"
+number = "40-1044"
+category = "Turnouts"
+family = "O42"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.2794
+radius = 0.513
+sweep = 30
+
+[parts."40-1043"]
+name = "Right O42 remote turnout"
+number = "40-1043"
+category = "Turnouts"
+family = "O42"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.2794
+radius = 0.513
+sweep = 30
+
+[parts."40-1056"]
+name = "Left O54 remote turnout"
+number = "40-1056"
+category = "Turnouts"
+family = "O54"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.3429
+radius = 0.6858
+sweep = 30
+
+[parts."40-1055"]
+name = "Right O54 remote turnout"
+number = "40-1055"
+category = "Turnouts"
+family = "O54"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.3429
+radius = 0.6858
+sweep = 30
+
+[parts."40-1021"]
+name = "Left O72 remote turnout"
+number = "40-1021"
+category = "Turnouts"
+family = "O72"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.381
+radius = 0.9144
+sweep = 22.5
+
+[parts."40-1020"]
+name = "Right O72 remote turnout"
+number = "40-1020"
+category = "Turnouts"
+family = "O72"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.381
+radius = 0.9144
+sweep = 22.5

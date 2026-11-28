@@ -99,3 +99,51 @@ category = "Curves"
 shape = "curve"
 radius = 0.4318
 sweep = 22.5
+
+# Turnout profiles and calibration: docs/pikeplanner-leads-atlas.md.
+
+[parts."G2430"]
+name = "12½-inch-radius left-hand turnout"
+number = "G2430"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.1524
+entry_lead = 0.0258
+radius = 0.3175
+sweep = 22.5
+
+[parts."G2431"]
+name = "12½-inch-radius right-hand turnout"
+number = "G2431"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.1524
+entry_lead = 0.0258
+radius = 0.3175
+sweep = 22.5
+
+[parts."G2493"]
+name = "No. 5 left-hand turnout"
+number = "G2493"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.1778
+branch_stations = [
+    [0, 0], [0.022, 0], [0.0456, 0.00034], [0.0692, 0.00148],
+    [0.0928, 0.00369], [0.1164, 0.00685], [0.14, 0.01153111], [0.1778, 0.01905],
+]
+
+[parts."G2494"]
+name = "No. 5 right-hand turnout"
+number = "G2494"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.1778
+branch_stations = [
+    [0, 0], [0.022, 0], [0.0456, 0.00034], [0.0692, 0.00148],
+    [0.0928, 0.00369], [0.1164, 0.00685], [0.14, 0.01153111], [0.1778, 0.01905],
+]

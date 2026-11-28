@@ -20,7 +20,7 @@ QTrack already offers catalog search, exact pose input, group movement, pan, zoo
 
 ## Track systems and geometry
 
-Candidate catalog additions include TT, additional Z track, Gauge 1, and wooden and plastic toy railways. The working catalog has 798 part definitions across 41 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](pikeplanner-turnouts.md) · [Manufacturer review and remaining track records](pikeplanner-manufacturer-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
+Candidate catalog additions include TT, additional Z track, Gauge 1, and wooden and plastic toy railways. The working catalog has 886 part definitions across 42 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](pikeplanner-turnouts.md) · [Manufacturer review and remaining track records](pikeplanner-manufacturer-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |

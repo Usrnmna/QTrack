@@ -76,3 +76,25 @@ number = "35-1023"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.127
+
+# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+
+[parts."35-1019"]
+name = "Left No. 3 remote turnout"
+number = "35-1019"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.254
+radius = 0.4826
+sweep = 30
+
+[parts."35-1018"]
+name = "Right No. 3 remote turnout"
+number = "35-1018"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.254
+radius = 0.4826
+sweep = 30

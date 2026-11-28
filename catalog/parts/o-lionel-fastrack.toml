@@ -267,3 +267,27 @@ number = "6-12052"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.254
+
+# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+
+[parts."6-81949"]
+name = "Left O48 remote/command turnout"
+number = "6-81949"
+category = "Turnouts"
+family = "O48"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.381
+radius = 0.6096
+sweep = 30
+
+[parts."6-81948"]
+name = "Right O48 remote/command turnout"
+number = "6-81948"
+category = "Turnouts"
+family = "O48"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.381
+radius = 0.6096
+sweep = 30

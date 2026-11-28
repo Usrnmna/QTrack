@@ -212,3 +212,77 @@ radius = 0.4572
 sweep = 20
 hand = "right"
 entry_lead = 0.0381
+
+# Turnout profiles and calibration: docs/pikeplanner-leads-atlas.md.
+
+[parts."0391"]
+name = "Customline No. 4 left-hand turnout"
+number = "0391"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.2286
+branch_stations = [
+    [0, 0], [0.024, 0], [0.0478, 0.00052], [0.0716, 0.0013],
+    [0.0954, 0.00325], [0.1192, 0.00686], [0.143, 0.01168606], [0.2032, 0.0254],
+]
+
+[parts."0392"]
+name = "Customline No. 4 right-hand turnout"
+number = "0392"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.2286
+branch_stations = [
+    [0, 0], [0.024, 0], [0.0478, 0.00052], [0.0716, 0.0013],
+    [0.0954, 0.00325], [0.1192, 0.00686], [0.143, 0.01168606], [0.2032, 0.0254],
+]
+
+[parts."0393"]
+name = "Customline No. 6 left-hand turnout"
+number = "0393"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.3048
+branch_stations = [
+    [0, 0], [0.019, 0], [0.0544, 0.00094], [0.0898, 0.00297],
+    [0.1252, 0.00721], [0.1606, 0.01145], [0.196, 0.01569413], [0.254, 0.0254],
+]
+
+[parts."0394"]
+name = "Customline No. 6 right-hand turnout"
+number = "0394"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.3048
+branch_stations = [
+    [0, 0], [0.019, 0], [0.0544, 0.00094], [0.0898, 0.00297],
+    [0.1252, 0.00721], [0.1606, 0.01145], [0.196, 0.01569413], [0.254, 0.0254],
+]
+
+[parts."0285"]
+name = "Customline No. 8 left-hand turnout"
+number = "0285"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.3429
+branch_stations = [
+    [0, 0], [0.019, 0], [0.056, 0.00123], [0.093, 0.00277],
+    [0.13, 0.00485], [0.167, 0.00759], [0.204, 0.0122285], [0.309, 0.0254],
+]
+
+[parts."0286"]
+name = "Customline No. 8 right-hand turnout"
+number = "0286"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.3429
+branch_stations = [
+    [0, 0], [0.019, 0], [0.056, 0.00123], [0.093, 0.00277],
+    [0.13, 0.00485], [0.167, 0.00759], [0.204, 0.0122285], [0.309, 0.0254],
+]

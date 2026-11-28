@@ -59,3 +59,49 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.26035
 angle = 45
+
+# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+
+[parts."6-65021"]
+name = "Left O27 manual turnout"
+number = "6-65021"
+category = "Turnouts"
+family = "O27"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.22225
+radius = 0.314308964237
+sweep = 45
+
+[parts."6-65022"]
+name = "Right O27 manual turnout"
+number = "6-65022"
+category = "Turnouts"
+family = "O27"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.22225
+radius = 0.314308964237
+sweep = 45
+
+[parts."6-65167"]
+name = "Left O42 remote turnout"
+number = "6-65167"
+category = "Turnouts"
+family = "O42"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.346075
+radius = 0.508
+sweep = 30
+
+[parts."6-65168"]
+name = "Right O42 remote turnout"
+number = "6-65168"
+category = "Turnouts"
+family = "O42"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.346075
+radius = 0.508
+sweep = 30

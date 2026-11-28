@@ -120,3 +120,197 @@ number = "2548"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.127
+
+# Turnout profiles and calibration: docs/pikeplanner-leads-atlas.md.
+
+[parts."2701"]
+name = "Standard remote right-hand turnout"
+number = "2701"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.127
+branch_stations = [
+    [0, 0], [0.019, 0], [0.0368, 0.00118], [0.0546, 0.00316],
+    [0.0724, 0.0054], [0.0902, 0.00854], [0.108, 0.01167461], [0.127, 0.0165],
+]
+
+[parts."2704"]
+name = "No. 6 remote left-hand turnout"
+number = "2704"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.15875
+branch_stations = [
+    [0, 0], [0.023, 0], [0.0394, 0.00061], [0.0558, 0.00176],
+    [0.0722, 0.00316], [0.0886, 0.00519], [0.105, 0.00747319], [0.15875, 0.0165],
+]
+
+[parts."2705"]
+name = "No. 6 remote right-hand turnout"
+number = "2705"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.15875
+branch_stations = [
+    [0, 0], [0.023, 0], [0.0394, 0.00061], [0.0558, 0.00176],
+    [0.0722, 0.00316], [0.0886, 0.00519], [0.105, 0.00747319], [0.15875, 0.0165],
+]
+
+[parts."2750"]
+name = "Standard Customline left-hand turnout"
+number = "2750"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.127
+branch_stations = [
+    [0, 0], [0.019, 0], [0.0368, 0.00118], [0.0546, 0.00316],
+    [0.0724, 0.0054], [0.0902, 0.00854], [0.108, 0.01167461], [0.127, 0.0165],
+]
+
+[parts."2751"]
+name = "Standard Customline right-hand turnout"
+number = "2751"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.127
+branch_stations = [
+    [0, 0], [0.019, 0], [0.0368, 0.00118], [0.0546, 0.00316],
+    [0.0724, 0.0054], [0.0902, 0.00854], [0.108, 0.01167461], [0.127, 0.0165],
+]
+
+[parts."2752"]
+name = "No. 6 Customline left-hand turnout"
+number = "2752"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.15875
+branch_stations = [
+    [0, 0], [0.023, 0], [0.0394, 0.00061], [0.0558, 0.00176],
+    [0.0722, 0.00316], [0.0886, 0.00519], [0.105, 0.00747319], [0.15875, 0.0165],
+]
+
+[parts."2753"]
+name = "No. 6 Customline right-hand turnout"
+number = "2753"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.15875
+branch_stations = [
+    [0, 0], [0.023, 0], [0.0394, 0.00061], [0.0558, 0.00176],
+    [0.0722, 0.00316], [0.0886, 0.00519], [0.105, 0.00747319], [0.15875, 0.0165],
+]
+
+[parts."2755"]
+name = "No. 8 Customline left-hand turnout"
+number = "2755"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.1905
+branch_stations = [
+    [0, 0], [0.0442, 0], [0.0624, 0.00077], [0.0806, 0.00288],
+    [0.0988, 0.005], [0.117, 0.00727995], [0.1905, 0.0165],
+]
+
+[parts."2756"]
+name = "No. 8 Customline right-hand turnout"
+number = "2756"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.1905
+branch_stations = [
+    [0, 0], [0.0442, 0], [0.0624, 0.00077], [0.0806, 0.00288],
+    [0.0988, 0.005], [0.117, 0.00727995], [0.1905, 0.0165],
+]
+
+[parts."2703"]
+name = "Standard manual right-hand turnout"
+number = "2703"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.127
+branch_stations = [
+    [0, 0], [0.019, 0], [0.0368, 0.00118], [0.0546, 0.00316],
+    [0.0724, 0.0054], [0.0902, 0.00854], [0.108, 0.01167461], [0.127, 0.0165],
+]
+
+[parts."2706"]
+name = "No. 6 manual left-hand turnout"
+number = "2706"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.15875
+branch_stations = [
+    [0, 0], [0.023, 0], [0.0394, 0.00061], [0.0558, 0.00176],
+    [0.0722, 0.00316], [0.0886, 0.00519], [0.105, 0.00747319], [0.15875, 0.0165],
+]
+
+[parts."2707"]
+name = "No. 6 manual right-hand turnout"
+number = "2707"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.15875
+branch_stations = [
+    [0, 0], [0.023, 0], [0.0394, 0.00061], [0.0558, 0.00176],
+    [0.0722, 0.00316], [0.0886, 0.00519], [0.105, 0.00747319], [0.15875, 0.0165],
+]
+
+[parts."2717"]
+name = "No. 8 manual left-hand turnout"
+number = "2717"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.1905
+branch_stations = [
+    [0, 0], [0.0442, 0], [0.0624, 0.00077], [0.0806, 0.00288],
+    [0.0988, 0.005], [0.117, 0.00727995], [0.1905, 0.0165],
+]
+
+[parts."2718"]
+name = "No. 8 manual right-hand turnout"
+number = "2718"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.1905
+branch_stations = [
+    [0, 0], [0.0442, 0], [0.0624, 0.00077], [0.0806, 0.00288],
+    [0.0988, 0.005], [0.117, 0.00727995], [0.1905, 0.0165],
+]
+
+[parts."2719"]
+name = "No. 8 remote left-hand turnout"
+number = "2719"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.1905
+branch_stations = [
+    [0, 0], [0.0442, 0], [0.0624, 0.00077], [0.0806, 0.00288],
+    [0.0988, 0.005], [0.117, 0.00727995], [0.1905, 0.0165],
+]
+
+[parts."2720"]
+name = "No. 8 remote right-hand turnout"
+number = "2720"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.1905
+branch_stations = [
+    [0, 0], [0.0442, 0], [0.0624, 0.00077], [0.0806, 0.00288],
+    [0.0988, 0.005], [0.117, 0.00727995], [0.1905, 0.0165],
+]

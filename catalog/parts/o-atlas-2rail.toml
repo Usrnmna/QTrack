@@ -106,3 +106,57 @@ number = "7918"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.4572
+
+# Nominal rail-center measurements: docs/pikeplanner-leads-os.md
+
+[parts."7024"]
+name = "No. 5 left-hand turnout"
+number = "7024"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.508
+branch_stations = [
+    [0.0, 0.0], [0.06, 0.0], [0.12, 0.0007], [0.15, 0.0019],
+    [0.2, 0.0052], [0.25, 0.0105], [0.3, 0.0175], [0.35, 0.026],
+    [0.4, 0.03557], [0.508, 0.05715],
+]
+
+[parts."7025"]
+name = "No. 5 right-hand turnout"
+number = "7025"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.508
+branch_stations = [
+    [0.0, 0.0], [0.06, 0.0], [0.12, 0.0007], [0.15, 0.0019],
+    [0.2, 0.0052], [0.25, 0.0105], [0.3, 0.0175], [0.35, 0.026],
+    [0.4, 0.03557], [0.508, 0.05715],
+]
+
+[parts."7021"]
+name = "No. 7.5 left-hand turnout"
+number = "7021"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.6223
+branch_stations = [
+    [0.0, 0.0], [0.018, 0.0], [0.06, 0.0011], [0.12, 0.005],
+    [0.2, 0.0102], [0.25, 0.0136], [0.3, 0.0179], [0.35, 0.023],
+    [0.4, 0.02788], [0.6223, 0.05715],
+]
+
+[parts."7022"]
+name = "No. 7.5 right-hand turnout"
+number = "7022"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.6223
+branch_stations = [
+    [0.0, 0.0], [0.018, 0.0], [0.06, 0.0011], [0.12, 0.005],
+    [0.2, 0.0102], [0.25, 0.0136], [0.3, 0.0179], [0.35, 0.023],
+    [0.4, 0.02788], [0.6223, 0.05715],
+]
