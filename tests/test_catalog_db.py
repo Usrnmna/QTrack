@@ -27,8 +27,20 @@ class CatalogDatabaseTests(unittest.TestCase):
             source, image, manifest = [root / p.name for p in (db.SOURCE, db.DATABASE, db.MANIFEST)]
             shutil.copyfile(db.SOURCE, source)
             db.generate(source, image, manifest)
-            self.assertEqual(image.read_bytes(), db.DATABASE.read_bytes())
-            self.assertEqual(db.validate(source, image, manifest), db.validate())
+            generated = db.validate(source, image, manifest)
+            shipped = db.validate()
+            # Each SQLite writer records its version in the database header. Both images
+            # must match their own checksums and decode to the shipped catalog source.
+            self.assertEqual(generated | {"database_sha256": shipped["database_sha256"]}, shipped)
+            built_bytes = image.read_bytes()
+            shipped_bytes = db.DATABASE.read_bytes()
+            if built_bytes[96:100] == shipped_bytes[96:100]:
+                self.assertEqual(built_bytes, shipped_bytes)
+            db.generate(source, image, manifest)
+            self.assertEqual(image.read_bytes(), built_bytes)
+            self.assertEqual(db.validate(source, image, manifest), generated)
+            # The damage cases below restore the shipped image between attempts.
+            shutil.copyfile(db.MANIFEST, manifest)
             expected = resolve_catalog(root, True)
             for damage, reason in [(None, "unable to open"), ("corrupt", "database"),
                     ("PRAGMA user_version=92", "schema"), ("DELETE FROM definitions", "incomplete"),
