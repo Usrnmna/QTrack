@@ -1,0 +1,147 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, minitrix-n. See docs/pikeplanner-review.md.
+
+[parts."14903"]
+name = "Straight"
+number = "14903"
+category = "Straights"
+shape = "straight"
+length = 0.0175
+
+[parts."14908"]
+name = "Straight"
+number = "14908"
+category = "Straights"
+shape = "straight"
+length = 0.0279
+
+[parts."14909"]
+name = "Straight"
+number = "14909"
+category = "Straights"
+shape = "straight"
+length = 0.0336
+
+[parts."14907"]
+name = "Straight"
+number = "14907"
+category = "Straights"
+shape = "straight"
+length = 0.05
+
+[parts."14906"]
+name = "Straight"
+number = "14906"
+category = "Straights"
+shape = "straight"
+length = 0.0542
+
+[parts."14905"]
+name = "Straight"
+number = "14905"
+category = "Straights"
+shape = "straight"
+length = 0.0763
+
+[parts."14904"]
+name = "Straight"
+number = "14904"
+category = "Straights"
+shape = "straight"
+length = 0.1042
+
+[parts."14902"]
+name = "Straight"
+number = "14902"
+category = "Straights"
+shape = "straight"
+length = 0.3126
+
+[parts."14916"]
+name = "6° curve"
+number = "14916"
+category = "Curves"
+shape = "curve"
+radius = 0.1946
+sweep = 6
+
+[parts."14914"]
+name = "24° curve"
+number = "14914"
+category = "Curves"
+shape = "curve"
+radius = 0.1946
+sweep = 24
+
+[parts."14912"]
+name = "30° curve"
+number = "14912"
+category = "Curves"
+shape = "curve"
+radius = 0.1946
+sweep = 30
+
+[parts."14926"]
+name = "6° curve"
+number = "14926"
+category = "Curves"
+shape = "curve"
+radius = 0.2282
+sweep = 6
+
+[parts."14924"]
+name = "24° curve"
+number = "14924"
+category = "Curves"
+shape = "curve"
+radius = 0.2282
+sweep = 24
+
+[parts."14917"]
+name = "15° curve"
+number = "14917"
+category = "Curves"
+shape = "curve"
+radius = 0.329
+sweep = 15
+
+[parts."14927"]
+name = "15° curve"
+number = "14927"
+category = "Curves"
+shape = "curve"
+radius = 0.3626
+sweep = 15
+
+[parts."14918"]
+name = "15° curve"
+number = "14918"
+category = "Curves"
+shape = "curve"
+radius = 0.4926
+sweep = 15
+
+[parts."14928"]
+name = "15° curve"
+number = "14928"
+category = "Curves"
+shape = "curve"
+radius = 0.5262
+sweep = 15
+
+[parts."14958"]
+name = "30° crossing"
+number = "14958"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.1042
+angle = -30
+
+[parts."14973"]
+name = "15° crossing"
+number = "14973"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.1298
+angle = -15

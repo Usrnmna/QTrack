@@ -31,3 +31,98 @@ radius = 0.438
 lead = 0.067
 closed_sweep = 22.5
 thrown_sweep = 33.75
+
+# PikePlanner 1.50.0, hornby-oo. See docs/pikeplanner-review.md.
+
+[parts."R604"]
+name = "22.5° curve"
+number = "R604"
+category = "Curves"
+shape = "curve"
+radius = 0.371
+sweep = 22.5
+
+[parts."R605"]
+name = "45° curve"
+number = "R605"
+category = "Curves"
+shape = "curve"
+radius = 0.371
+sweep = 45
+
+[parts."R606"]
+name = "22.5° curve"
+number = "R606"
+category = "Curves"
+shape = "curve"
+radius = 0.438
+sweep = 22.5
+
+[parts."R607"]
+name = "45° curve"
+number = "R607"
+category = "Curves"
+shape = "curve"
+radius = 0.438
+sweep = 45
+
+[parts."R643"]
+name = "11.25° curve"
+number = "R643"
+category = "Curves"
+shape = "curve"
+radius = 0.438
+sweep = 11.25
+
+[parts."R608"]
+name = "22.5° curve"
+number = "R608"
+category = "Curves"
+shape = "curve"
+radius = 0.505
+sweep = 22.5
+
+[parts."R609"]
+name = "45° curve"
+number = "R609"
+category = "Curves"
+shape = "curve"
+radius = 0.505
+sweep = 45
+
+[parts."R8261"]
+name = "22.5° curve"
+number = "R8261"
+category = "Curves"
+shape = "curve"
+radius = 0.572
+sweep = 22.5
+
+[parts."R8262"]
+name = "45° curve"
+number = "R8262"
+category = "Curves"
+shape = "curve"
+radius = 0.572
+sweep = 45
+
+[parts."R601"]
+name = "Straight"
+number = "R601"
+category = "Straights"
+shape = "straight"
+length = 0.335
+
+[parts."R603"]
+name = "Straight"
+number = "R603"
+category = "Straights"
+shape = "straight"
+length = 0.67
+
+[parts."R610"]
+name = "Straight"
+number = "R610"
+category = "Straights"
+shape = "straight"
+length = 0.038

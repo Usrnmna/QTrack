@@ -36,3 +36,65 @@ family = "O54"
 shape = "curve"
 radius = 0.6858
 sweep = 30
+
+# PikePlanner 1.50.0, mth-o-realtrax. See docs/pikeplanner-review.md.
+
+[parts."40-1019"]
+name = "Straight"
+number = "40-1019"
+category = "Straights"
+shape = "straight"
+length = 0.762
+
+[parts."40-1001"]
+name = "Straight"
+number = "40-1001"
+category = "Straights"
+shape = "straight"
+length = 0.254
+
+[parts."40-1012"]
+name = "Straight"
+number = "40-1012"
+category = "Straights"
+shape = "straight"
+length = 0.1397
+
+[parts."40-1016"]
+name = "Straight"
+number = "40-1016"
+category = "Straights"
+shape = "straight"
+length = 0.127
+
+[parts."40-1017"]
+name = "Straight"
+number = "40-1017"
+category = "Straights"
+shape = "straight"
+length = 0.10795
+
+[parts."40-1018"]
+name = "Straight"
+number = "40-1018"
+category = "Straights"
+shape = "straight"
+length = 0.0889
+
+[parts."40-1045"]
+name = "15° curve"
+number = "40-1045"
+category = "Curves"
+shape = "curve"
+radius = 0.5334
+sweep = 15
+family = "O42"
+
+[parts."40-1057"]
+name = "15° curve"
+number = "40-1057"
+category = "Curves"
+shape = "curve"
+radius = 0.6858
+sweep = 15
+family = "O54"

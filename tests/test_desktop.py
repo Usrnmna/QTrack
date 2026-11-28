@@ -108,13 +108,12 @@ class DesktopTests(unittest.TestCase):
         c.offset += QPointF(17, -13)
         c.update()
         on = c.grab().toImage()
-        # Pick a vertical line in a white strip at the top, away from the board and track.
+        # Sample the first visible vertical grid line between two horizontal lines.
         spacing = c.grid_step()*c.scale
         line = round(c.offset.x() % spacing)
         ratio = c.devicePixelRatioF()
-        x, y = round(line*ratio), round(8*ratio)
-        self.assertTrue(any(on.pixelColor(i,y).lightness() < 255 for i in
-                            range(max(0,x-2), min(x+3,on.width()))))
+        x = round(line*ratio)
+        y = round(((c.offset.y() + spacing / 2) % spacing) * ratio)
         self.assertEqual(original, serialize(c.plan))
         self.assertFalse(w.editor.dirty)
         reopened = MainWindow(self.data_dir)
@@ -122,7 +121,10 @@ class DesktopTests(unittest.TestCase):
         self.assertTrue(reopened.grid.isChecked())
         w.grid.click()
         self.assertFalse(c.show_grid)
-        self.assertEqual(c.grab().toImage().pixelColor(x,y).name(), "#ffffff")
+        off = c.grab().toImage()
+        self.assertTrue(any(off.pixelColor(i, y).name() == "#ffffff" and
+                            on.pixelColor(i, y).lightness() < 255
+                            for i in range(max(0, x-2), min(x+3, on.width()))))
 
     def test_both_catalogs_unavailable(self):
         """Fail before replacing a visible layout or writing a second library entry."""

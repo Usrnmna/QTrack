@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-5",
+  "revision": "sectional-6",
   "libraries": {
     "g-lgb": {
       "scale": "G",
@@ -489,6 +489,99 @@
           "lead": 0.067,
           "closed_sweep": 22.5,
           "thrown_sweep": 33.75
+        },
+        "R604": {
+          "name": "22.5° curve",
+          "number": "R604",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.371,
+          "sweep": 22.5
+        },
+        "R605": {
+          "name": "45° curve",
+          "number": "R605",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.371,
+          "sweep": 45
+        },
+        "R606": {
+          "name": "22.5° curve",
+          "number": "R606",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.438,
+          "sweep": 22.5
+        },
+        "R607": {
+          "name": "45° curve",
+          "number": "R607",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.438,
+          "sweep": 45
+        },
+        "R643": {
+          "name": "11.25° curve",
+          "number": "R643",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.438,
+          "sweep": 11.25
+        },
+        "R608": {
+          "name": "22.5° curve",
+          "number": "R608",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.505,
+          "sweep": 22.5
+        },
+        "R609": {
+          "name": "45° curve",
+          "number": "R609",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.505,
+          "sweep": 45
+        },
+        "R8261": {
+          "name": "22.5° curve",
+          "number": "R8261",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.572,
+          "sweep": 22.5
+        },
+        "R8262": {
+          "name": "45° curve",
+          "number": "R8262",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.572,
+          "sweep": 45
+        },
+        "R601": {
+          "name": "Straight",
+          "number": "R601",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.335
+        },
+        "R603": {
+          "name": "Straight",
+          "number": "R603",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.67
+        },
+        "R610": {
+          "name": "Straight",
+          "number": "R610",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.038
         }
       }
     },
@@ -539,6 +632,46 @@
             0.06141,
             0.01644
           ]
+        },
+        "2511": {
+          "name": "15° curve",
+          "number": "2511",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.24765,
+          "sweep": 15
+        },
+        "2520": {
+          "name": "22.5° curve",
+          "number": "2520",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2794,
+          "sweep": 22.5
+        },
+        "2521": {
+          "name": "11.25° curve",
+          "number": "2521",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2794,
+          "sweep": 11.25
+        },
+        "2525": {
+          "name": "22.5° curve",
+          "number": "2525",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4318,
+          "sweep": 22.5
+        },
+        "2526": {
+          "name": "15° curve",
+          "number": "2526",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4826,
+          "sweep": 15
         }
       }
     },
@@ -563,6 +696,252 @@
           "category": "Straights",
           "shape": "straight",
           "length": 0.062
+        },
+        "20-000": {
+          "name": "Straight",
+          "number": "20-000",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.248
+        },
+        "20-010": {
+          "name": "Straight",
+          "number": "20-010",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.186
+        },
+        "20-020": {
+          "name": "Straight",
+          "number": "20-020",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.124
+        },
+        "20-170": {
+          "name": "45° curve",
+          "number": "20-170",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.216,
+          "sweep": 45
+        },
+        "20-171": {
+          "name": "15° curve",
+          "number": "20-171",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.216,
+          "sweep": 15
+        },
+        "20-100": {
+          "name": "45° curve",
+          "number": "20-100",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.249,
+          "sweep": 45
+        },
+        "20-101": {
+          "name": "15° curve",
+          "number": "20-101",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.249,
+          "sweep": 15
+        },
+        "20-110": {
+          "name": "45° curve",
+          "number": "20-110",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.282,
+          "sweep": 45
+        },
+        "20-111": {
+          "name": "15° curve",
+          "number": "20-111",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.282,
+          "sweep": 15
+        },
+        "20-120": {
+          "name": "45° curve",
+          "number": "20-120",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.315,
+          "sweep": 45
+        },
+        "20-121": {
+          "name": "15° curve",
+          "number": "20-121",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.315,
+          "sweep": 15
+        },
+        "20-132": {
+          "name": "45° curve",
+          "number": "20-132",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.348,
+          "sweep": 45
+        },
+        "20-130": {
+          "name": "30° curve",
+          "number": "20-130",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.348,
+          "sweep": 30
+        },
+        "20-140": {
+          "name": "30° curve",
+          "number": "20-140",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.381,
+          "sweep": 30
+        },
+        "20-160": {
+          "name": "15° curve",
+          "number": "20-160",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.481,
+          "sweep": 15
+        },
+        "20-150": {
+          "name": "15° curve",
+          "number": "20-150",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.718,
+          "sweep": 15
+        },
+        "20-320": {
+          "name": "90° crossing",
+          "number": "20-320",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.124,
+          "angle": 90
+        },
+        "20-300": {
+          "name": "15° crossing · left",
+          "number": "20-300",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.186,
+          "angle": 15
+        },
+        "20-301": {
+          "name": "15° crossing · right",
+          "number": "20-301",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.186,
+          "angle": -15
+        },
+        "20-091A": {
+          "name": "Assortment straight",
+          "number": "20-091",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0455
+        },
+        "20-091B": {
+          "name": "Assortment straight",
+          "number": "20-091",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.029
+        },
+        "20-021": {
+          "name": "Road crossing",
+          "number": "20-021",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.124
+        },
+        "20-041": {
+          "name": "Feeder straight",
+          "number": "20-041",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.062
+        },
+        "20-505": {
+          "name": "45° viaduct curve",
+          "number": "20-505",
+          "category": "Accessory tracks",
+          "shape": "curve",
+          "radius": 0.249,
+          "sweep": 45
+        },
+        "20-510": {
+          "name": "45° viaduct curve",
+          "number": "20-510",
+          "category": "Accessory tracks",
+          "shape": "curve",
+          "radius": 0.282,
+          "sweep": 45
+        },
+        "20-520": {
+          "name": "45° viaduct curve",
+          "number": "20-520",
+          "category": "Accessory tracks",
+          "shape": "curve",
+          "radius": 0.315,
+          "sweep": 45
+        },
+        "20-530": {
+          "name": "45° viaduct curve",
+          "number": "20-530",
+          "category": "Accessory tracks",
+          "shape": "curve",
+          "radius": 0.348,
+          "sweep": 45
+        },
+        "20-531": {
+          "name": "30° viaduct curve",
+          "number": "20-531",
+          "category": "Accessory tracks",
+          "shape": "curve",
+          "radius": 0.348,
+          "sweep": 30
+        },
+        "20-540": {
+          "name": "30° viaduct curve",
+          "number": "20-540",
+          "category": "Accessory tracks",
+          "shape": "curve",
+          "radius": 0.381,
+          "sweep": 30
+        },
+        "20-430": {
+          "name": "Truss bridge",
+          "number": "20-430",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.248
+        },
+        "20-450": {
+          "name": "Plate girder bridge",
+          "number": "20-450",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.186
+        },
+        "20-460": {
+          "name": "Deck girder bridge",
+          "number": "20-460",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.124
         }
       }
     },
@@ -674,6 +1053,80 @@
           "category": "Straights",
           "shape": "straight",
           "length": 0.127
+        },
+        "6-12042": {
+          "name": "Straight",
+          "number": "6-12042",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.762
+        },
+        "6-12025": {
+          "name": "Straight",
+          "number": "6-12025",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1143
+        },
+        "6-12026": {
+          "name": "Straight",
+          "number": "6-12026",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.04445
+        },
+        "6-12023": {
+          "name": "11.25° curve",
+          "number": "6-12023",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 11.25,
+          "family": "O36"
+        },
+        "6-12017": {
+          "name": "Left turnout",
+          "number": "6-12017",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.254,
+          "radius": 0.4572,
+          "sweep": 33.75,
+          "family": "O36"
+        },
+        "6-12018": {
+          "name": "Right turnout",
+          "number": "6-12018",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.254,
+          "radius": 0.4572,
+          "sweep": 33.75,
+          "family": "O36"
+        },
+        "6-81947": {
+          "name": "Left remote/command turnout",
+          "number": "6-81947",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.254,
+          "radius": 0.4572,
+          "sweep": 33.75,
+          "family": "O36"
+        },
+        "6-81946": {
+          "name": "Right remote/command turnout",
+          "number": "6-81946",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.254,
+          "radius": 0.4572,
+          "sweep": 33.75,
+          "family": "O36"
         }
       }
     },
@@ -771,6 +1224,36 @@
           "shape": "curve",
           "radius": 1.0668,
           "sweep": 11.25
+        },
+        "6-12042": {
+          "name": "Straight",
+          "number": "6-12042",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.762
+        },
+        "6-12025": {
+          "name": "Straight",
+          "number": "6-12025",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1143
+        },
+        "6-12026": {
+          "name": "Straight",
+          "number": "6-12026",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.04445
+        },
+        "6-12023": {
+          "name": "11.25° curve",
+          "number": "6-12023",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 11.25,
+          "family": "O36"
         }
       }
     },
@@ -791,6 +1274,57 @@
           "shape": "curve",
           "radius": 0.359210244843,
           "sweep": 45
+        },
+        "6-65523": {
+          "name": "Straight",
+          "number": "6-65523",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 1.016
+        },
+        "6-65500": {
+          "name": "Straight",
+          "number": "6-65500",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "6-65505": {
+          "name": "Straight",
+          "number": "6-65505",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1397
+        },
+        "6-65540": {
+          "name": "90° crossing",
+          "number": "6-65540",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.2111375,
+          "angle": 90
+        },
+        "6-65545": {
+          "name": "45° crossing",
+          "number": "6-65545",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.29845,
+          "angle": -45
+        },
+        "6-12840": {
+          "name": "Insulated straight",
+          "number": "6-12840",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "6-65530": {
+          "name": "Remote-control straight",
+          "number": "6-65530",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.254
         }
       }
     },
@@ -838,6 +1372,66 @@
           "shape": "curve",
           "radius": 0.6858,
           "sweep": 30
+        },
+        "40-1019": {
+          "name": "Straight",
+          "number": "40-1019",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.762
+        },
+        "40-1001": {
+          "name": "Straight",
+          "number": "40-1001",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "40-1012": {
+          "name": "Straight",
+          "number": "40-1012",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1397
+        },
+        "40-1016": {
+          "name": "Straight",
+          "number": "40-1016",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.127
+        },
+        "40-1017": {
+          "name": "Straight",
+          "number": "40-1017",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.10795
+        },
+        "40-1018": {
+          "name": "Straight",
+          "number": "40-1018",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0889
+        },
+        "40-1045": {
+          "name": "15° curve",
+          "number": "40-1045",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5334,
+          "sweep": 15,
+          "family": "O42"
+        },
+        "40-1057": {
+          "name": "15° curve",
+          "number": "40-1057",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.6858,
+          "sweep": 15,
+          "family": "O54"
         }
       }
     },
@@ -876,6 +1470,1738 @@
           "shape": "curve",
           "radius": 1.016,
           "sweep": 22.5
+        }
+      }
+    },
+    "n-bachmann-ez": {
+      "scale": "N",
+      "series": "Bachmann E-Z Track (nickel silver)",
+      "gauge_m": 0.009,
+      "rail_count": 2,
+      "width_m": 0.016,
+      "connector_profile": "Bachmann E-Z Track (nickel silver)",
+      "power_system": "DC",
+      "parts": {
+        "44815": {
+          "name": "Straight",
+          "number": "44815",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "44811": {
+          "name": "Straight",
+          "number": "44811",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.127
+        },
+        "44820": {
+          "name": "Terminal rerailer",
+          "number": "44820",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "44897": {
+          "name": "Under-track terminal",
+          "number": "44897",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "44829A": {
+          "name": "Assortment straight",
+          "number": "44829",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1143
+        },
+        "44829B": {
+          "name": "Assortment straight",
+          "number": "44829",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.05715
+        },
+        "44829C": {
+          "name": "Assortment straight",
+          "number": "44829",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.028575
+        },
+        "44801": {
+          "name": "30° curve",
+          "number": "44801",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.28575,
+          "sweep": 30
+        },
+        "44804": {
+          "name": "15° curve",
+          "number": "44804",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4826,
+          "sweep": 15
+        }
+      }
+    },
+    "n-tomix-finetrack": {
+      "scale": "N",
+      "series": "Tomix Fine Track",
+      "gauge_m": 0.009,
+      "rail_count": 2,
+      "width_m": 0.016,
+      "connector_profile": "Tomix Fine Track",
+      "power_system": "DC",
+      "parts": {
+        "1801": {
+          "name": "Straight",
+          "number": "1801",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.14
+        },
+        "1802": {
+          "name": "Straight",
+          "number": "1802",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.28
+        },
+        "1803": {
+          "name": "Straight",
+          "number": "1803",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0725
+        },
+        "1804": {
+          "name": "Straight",
+          "number": "1804",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.07
+        },
+        "1805": {
+          "name": "Straight",
+          "number": "1805",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.099
+        },
+        "1806": {
+          "name": "Straight",
+          "number": "1806",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1585
+        },
+        "1099A": {
+          "name": "Assortment straight",
+          "number": "1099",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0185
+        },
+        "1099B": {
+          "name": "Assortment straight",
+          "number": "1099",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.033
+        },
+        "1863": {
+          "name": "15° curve",
+          "number": "1863",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.243,
+          "sweep": 15
+        },
+        "1855": {
+          "name": "45° curve",
+          "number": "1855",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.243,
+          "sweep": 45
+        },
+        "1854": {
+          "name": "15° curve",
+          "number": "1854",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.28,
+          "sweep": 15
+        },
+        "1851": {
+          "name": "45° curve",
+          "number": "1851",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.28,
+          "sweep": 45
+        },
+        "1197": {
+          "name": "15° curve",
+          "number": "1197",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.317,
+          "sweep": 15
+        },
+        "1852": {
+          "name": "45° curve",
+          "number": "1852",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.317,
+          "sweep": 45
+        },
+        "1864": {
+          "name": "15° curve",
+          "number": "1864",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.354,
+          "sweep": 15
+        },
+        "1856": {
+          "name": "45° curve",
+          "number": "1856",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.354,
+          "sweep": 45
+        },
+        "1865": {
+          "name": "15° curve",
+          "number": "1865",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.391,
+          "sweep": 15
+        },
+        "1858": {
+          "name": "45° curve",
+          "number": "1858",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.391,
+          "sweep": 45
+        },
+        "1853": {
+          "name": "15° curve",
+          "number": "1853",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.541,
+          "sweep": 15
+        },
+        "1870": {
+          "name": "10° curve",
+          "number": "1870",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.605,
+          "sweep": 10
+        },
+        "1321": {
+          "name": "30° crossing",
+          "number": "1321",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.0725,
+          "angle": 30
+        },
+        "1324": {
+          "name": "90° crossing",
+          "number": "1324",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.037,
+          "angle": 90
+        },
+        "1671": {
+          "name": "Double-gap straight",
+          "number": "1671",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.07
+        },
+        "6415": {
+          "name": "Wheel cleaner",
+          "number": "6415",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.14
+        }
+      }
+    },
+    "n-fleischmann-unballasted": {
+      "scale": "N",
+      "series": "Fleischmann N without roadbed",
+      "gauge_m": 0.009,
+      "rail_count": 2,
+      "width_m": 0.016,
+      "connector_profile": "Fleischmann N without roadbed",
+      "power_system": "DC",
+      "parts": {
+        "22202": {
+          "name": "Straight",
+          "number": "22202",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.3126
+        },
+        "22203": {
+          "name": "Straight",
+          "number": "22203",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1042
+        },
+        "22221": {
+          "name": "30° curve",
+          "number": "22221",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.1946,
+          "sweep": 30
+        },
+        "22222": {
+          "name": "30° curve",
+          "number": "22222",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2282,
+          "sweep": 30
+        },
+        "22227": {
+          "name": "15° curve",
+          "number": "22227",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.48,
+          "sweep": 15
+        },
+        "22232": {
+          "name": "6° curve",
+          "number": "22232",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.1946,
+          "sweep": 6
+        }
+      }
+    },
+    "n-minitrix-code60": {
+      "scale": "N",
+      "series": "Minitrix Code 60, concrete ties",
+      "gauge_m": 0.009,
+      "rail_count": 2,
+      "width_m": 0.016,
+      "connector_profile": "Minitrix Code 60, concrete ties",
+      "power_system": "DC",
+      "parts": {
+        "14503": {
+          "name": "Straight",
+          "number": "14503",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0175
+        },
+        "14508": {
+          "name": "Straight",
+          "number": "14508",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0279
+        },
+        "14509": {
+          "name": "Straight",
+          "number": "14509",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0336
+        },
+        "14507": {
+          "name": "Straight",
+          "number": "14507",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.05
+        },
+        "14506": {
+          "name": "Straight",
+          "number": "14506",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0542
+        },
+        "14505": {
+          "name": "Straight",
+          "number": "14505",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0763
+        },
+        "14504": {
+          "name": "Straight",
+          "number": "14504",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1042
+        },
+        "14593": {
+          "name": "Straight",
+          "number": "14593",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1084
+        },
+        "14500": {
+          "name": "Straight",
+          "number": "14500",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1126
+        },
+        "14594": {
+          "name": "Straight",
+          "number": "14594",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1263
+        },
+        "14502": {
+          "name": "Straight",
+          "number": "14502",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.3126
+        },
+        "14526": {
+          "name": "7.5° curve",
+          "number": "14526",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2282,
+          "sweep": 7.5
+        },
+        "14524": {
+          "name": "15° curve",
+          "number": "14524",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2282,
+          "sweep": 15
+        },
+        "14522": {
+          "name": "30° curve",
+          "number": "14522",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2282,
+          "sweep": 30
+        },
+        "14519": {
+          "name": "7.5° curve",
+          "number": "14519",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2618,
+          "sweep": 7.5
+        },
+        "14511": {
+          "name": "15° curve",
+          "number": "14511",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2618,
+          "sweep": 15
+        },
+        "14510": {
+          "name": "30° curve",
+          "number": "14510",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2618,
+          "sweep": 30
+        },
+        "14529": {
+          "name": "7.5° curve",
+          "number": "14529",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2954,
+          "sweep": 7.5
+        },
+        "14521": {
+          "name": "15° curve",
+          "number": "14521",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2954,
+          "sweep": 15
+        },
+        "14513": {
+          "name": "7.5° curve",
+          "number": "14513",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.329,
+          "sweep": 7.5
+        },
+        "14517": {
+          "name": "15° curve",
+          "number": "14517",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.329,
+          "sweep": 15
+        },
+        "14514": {
+          "name": "7.5° curve",
+          "number": "14514",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.3626,
+          "sweep": 7.5
+        },
+        "14527": {
+          "name": "15° curve",
+          "number": "14527",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.3626,
+          "sweep": 15
+        },
+        "14515": {
+          "name": "7.5° curve",
+          "number": "14515",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4926,
+          "sweep": 7.5
+        },
+        "14518": {
+          "name": "15° curve",
+          "number": "14518",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4926,
+          "sweep": 15
+        },
+        "14516": {
+          "name": "7.5° curve",
+          "number": "14516",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5262,
+          "sweep": 7.5
+        },
+        "14528": {
+          "name": "15° curve",
+          "number": "14528",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5262,
+          "sweep": 15
+        },
+        "14573": {
+          "name": "15° crossing",
+          "number": "14573",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.1298,
+          "angle": -15
+        },
+        "14558": {
+          "name": "30° crossing",
+          "number": "14558",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.1042,
+          "angle": -30
+        }
+      }
+    },
+    "n-minitrix": {
+      "scale": "N",
+      "series": "Minitrix Code 80",
+      "gauge_m": 0.009,
+      "rail_count": 2,
+      "width_m": 0.016,
+      "connector_profile": "Minitrix Code 80",
+      "power_system": "DC",
+      "parts": {
+        "14903": {
+          "name": "Straight",
+          "number": "14903",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0175
+        },
+        "14908": {
+          "name": "Straight",
+          "number": "14908",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0279
+        },
+        "14909": {
+          "name": "Straight",
+          "number": "14909",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0336
+        },
+        "14907": {
+          "name": "Straight",
+          "number": "14907",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.05
+        },
+        "14906": {
+          "name": "Straight",
+          "number": "14906",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0542
+        },
+        "14905": {
+          "name": "Straight",
+          "number": "14905",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0763
+        },
+        "14904": {
+          "name": "Straight",
+          "number": "14904",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1042
+        },
+        "14902": {
+          "name": "Straight",
+          "number": "14902",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.3126
+        },
+        "14916": {
+          "name": "6° curve",
+          "number": "14916",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.1946,
+          "sweep": 6
+        },
+        "14914": {
+          "name": "24° curve",
+          "number": "14914",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.1946,
+          "sweep": 24
+        },
+        "14912": {
+          "name": "30° curve",
+          "number": "14912",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.1946,
+          "sweep": 30
+        },
+        "14926": {
+          "name": "6° curve",
+          "number": "14926",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2282,
+          "sweep": 6
+        },
+        "14924": {
+          "name": "24° curve",
+          "number": "14924",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.2282,
+          "sweep": 24
+        },
+        "14917": {
+          "name": "15° curve",
+          "number": "14917",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.329,
+          "sweep": 15
+        },
+        "14927": {
+          "name": "15° curve",
+          "number": "14927",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.3626,
+          "sweep": 15
+        },
+        "14918": {
+          "name": "15° curve",
+          "number": "14918",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4926,
+          "sweep": 15
+        },
+        "14928": {
+          "name": "15° curve",
+          "number": "14928",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5262,
+          "sweep": 15
+        },
+        "14958": {
+          "name": "30° crossing",
+          "number": "14958",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.1042,
+          "angle": -30
+        },
+        "14973": {
+          "name": "15° crossing",
+          "number": "14973",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.1298,
+          "angle": -15
+        }
+      }
+    },
+    "ho-atlas-code83": {
+      "scale": "HO",
+      "series": "Atlas Code 83 Snap-Track",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Atlas Code 83 Snap-Track",
+      "power_system": "DC",
+      "parts": {
+        "0520": {
+          "name": "Straight",
+          "number": "0520",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.2286
+        },
+        "M0521": {
+          "name": "Straight",
+          "number": "M0521",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1524
+        },
+        "M0522": {
+          "name": "Straight",
+          "number": "M0522",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0762
+        },
+        "0525": {
+          "name": "Straight",
+          "number": "0525",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0508
+        },
+        "M0523": {
+          "name": "Straight",
+          "number": "M0523",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0381
+        },
+        "0530": {
+          "name": "30° curve",
+          "number": "0530",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.381,
+          "sweep": 30
+        },
+        "0532": {
+          "name": "30° curve",
+          "number": "0532",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 30
+        },
+        "M0533": {
+          "name": "15° curve",
+          "number": "M0533",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 15
+        },
+        "0534": {
+          "name": "10° curve",
+          "number": "0534",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 10
+        },
+        "0535": {
+          "name": "22.5° curve",
+          "number": "0535",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5588,
+          "sweep": 22.5
+        },
+        "0536": {
+          "name": "22.5° curve",
+          "number": "0536",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.6096,
+          "sweep": 22.5
+        },
+        "M0531": {
+          "name": "15° curve",
+          "number": "M0531",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.381,
+          "sweep": 15
+        },
+        "0537": {
+          "name": "7.5° curve",
+          "number": "0537",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5588,
+          "sweep": 7.5
+        }
+      }
+    },
+    "ho-atlas-code100": {
+      "scale": "HO",
+      "series": "Atlas Code 100 Snap-Track",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Atlas Code 100 Snap-Track",
+      "power_system": "DC",
+      "parts": {
+        "0821": {
+          "name": "Straight",
+          "number": "0821",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.2286
+        },
+        "0822": {
+          "name": "Straight",
+          "number": "0822",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1524
+        },
+        "0823": {
+          "name": "Straight",
+          "number": "0823",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0762
+        },
+        "0825": {
+          "name": "Straight",
+          "number": "0825",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0381
+        },
+        "0831": {
+          "name": "30° curve",
+          "number": "0831",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.381,
+          "sweep": 30
+        },
+        "0832": {
+          "name": "15° curve",
+          "number": "0832",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.381,
+          "sweep": 15
+        },
+        "0833": {
+          "name": "30° curve",
+          "number": "0833",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 30
+        },
+        "0834": {
+          "name": "15° curve",
+          "number": "0834",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 15
+        },
+        "0835": {
+          "name": "10° curve",
+          "number": "0835",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 10
+        },
+        "0836": {
+          "name": "22.5° curve",
+          "number": "0836",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5588,
+          "sweep": 22.5
+        },
+        "0837": {
+          "name": "22.5° curve",
+          "number": "0837",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.6096,
+          "sweep": 22.5
+        },
+        "0839": {
+          "name": "30° crossing",
+          "number": "0839",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.1524,
+          "angle": -30
+        }
+      }
+    },
+    "ho-bachmann-ez": {
+      "scale": "HO",
+      "series": "Bachmann E-Z Track (nickel silver)",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Bachmann E-Z Track (nickel silver)",
+      "power_system": "DC",
+      "parts": {
+        "44511": {
+          "name": "Straight",
+          "number": "44511",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.2286
+        },
+        "44514": {
+          "name": "Straight",
+          "number": "44514",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1143
+        },
+        "44512": {
+          "name": "Straight",
+          "number": "44512",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0762
+        },
+        "44513": {
+          "name": "Straight",
+          "number": "44513",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.05715
+        },
+        "44505": {
+          "name": "30° curve",
+          "number": "44505",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.381,
+          "sweep": 30
+        },
+        "44501": {
+          "name": "30° curve",
+          "number": "44501",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 30
+        },
+        "44531": {
+          "name": "15° curve",
+          "number": "44531",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 15
+        },
+        "44530": {
+          "name": "10° curve",
+          "number": "44530",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 10
+        },
+        "44503": {
+          "name": "22.5° curve",
+          "number": "44503",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5588,
+          "sweep": 22.5
+        },
+        "44532": {
+          "name": "11.25° curve",
+          "number": "44532",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5588,
+          "sweep": 11.25
+        },
+        "44519": {
+          "name": "18° curve",
+          "number": "44519",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.6604,
+          "sweep": 18
+        },
+        "44506": {
+          "name": "18° curve",
+          "number": "44506",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.7112,
+          "sweep": 18
+        },
+        "44504": {
+          "name": "18° curve",
+          "number": "44504",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.84455,
+          "sweep": 18
+        },
+        "44509": {
+          "name": "12° curve",
+          "number": "44509",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.84455,
+          "sweep": 12
+        },
+        "44508": {
+          "name": "6° curve",
+          "number": "44508",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.84455,
+          "sweep": 6
+        },
+        "44507": {
+          "name": "18° curve",
+          "number": "44507",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.9017,
+          "sweep": 18
+        },
+        "44561": {
+          "name": "Left turnout",
+          "number": "44561",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 30
+        },
+        "44562": {
+          "name": "Right turnout",
+          "number": "44562",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.2286,
+          "radius": 0.4572,
+          "sweep": 30
+        }
+      }
+    },
+    "ho-kato-unitrack": {
+      "scale": "HO",
+      "series": "Kato Unitrack",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Kato Unitrack",
+      "power_system": "DC",
+      "parts": {
+        "2-180": {
+          "name": "Straight",
+          "number": "2-180",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.369
+        },
+        "2-150": {
+          "name": "Straight",
+          "number": "2-150",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.246
+        },
+        "2-160": {
+          "name": "Straight",
+          "number": "2-160",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.227
+        },
+        "2-130": {
+          "name": "Straight",
+          "number": "2-130",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.174
+        },
+        "2-193": {
+          "name": "Straight",
+          "number": "2-193",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.149
+        },
+        "2-140": {
+          "name": "Straight",
+          "number": "2-140",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.123
+        },
+        "2-120": {
+          "name": "Straight",
+          "number": "2-120",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.114
+        },
+        "2-111": {
+          "name": "Straight",
+          "number": "2-111",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.094
+        },
+        "2-105": {
+          "name": "Straight",
+          "number": "2-105",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.06
+        },
+        "2-260": {
+          "name": "22.5° curve",
+          "number": "2-260",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.43,
+          "sweep": 22.5
+        },
+        "2-270": {
+          "name": "22.5° curve",
+          "number": "2-270",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.49,
+          "sweep": 22.5
+        },
+        "2-210": {
+          "name": "22.5° curve",
+          "number": "2-210",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.55,
+          "sweep": 22.5
+        },
+        "2-220": {
+          "name": "22.5° curve",
+          "number": "2-220",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.61,
+          "sweep": 22.5
+        },
+        "2-230": {
+          "name": "22.5° curve",
+          "number": "2-230",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.67,
+          "sweep": 22.5
+        },
+        "2-240": {
+          "name": "22.5° curve",
+          "number": "2-240",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.73,
+          "sweep": 22.5
+        },
+        "2-250": {
+          "name": "22.5° curve",
+          "number": "2-250",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.79,
+          "sweep": 22.5
+        },
+        "2-290": {
+          "name": "10° curve",
+          "number": "2-290",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.867,
+          "sweep": 10
+        },
+        "2-840": {
+          "name": "Left turnout",
+          "number": "2-840",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.246,
+          "radius": 0.49,
+          "sweep": 22.5
+        },
+        "2-841": {
+          "name": "Right turnout",
+          "number": "2-841",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.246,
+          "radius": 0.49,
+          "sweep": 22.5
+        }
+      }
+    },
+    "ho-peco-code75": {
+      "scale": "HO",
+      "series": "Peco Streamline Code 75",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Peco Streamline Code 75",
+      "power_system": "DC",
+      "parts": {
+        "SL-193": {
+          "name": "24° crossing",
+          "number": "SL-193",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.127,
+          "angle": -24
+        },
+        "SL-194": {
+          "name": "12° crossing",
+          "number": "SL-194",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.249,
+          "angle": -12
+        }
+      }
+    },
+    "ho-roco-geoline": {
+      "scale": "HO",
+      "series": "Roco geoLINE",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Roco geoLINE",
+      "power_system": "DC",
+      "parts": {
+        "61110": {
+          "name": "Straight",
+          "number": "61110",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.2
+        },
+        "61111": {
+          "name": "Straight",
+          "number": "61111",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.185
+        },
+        "61112": {
+          "name": "Straight",
+          "number": "61112",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0765
+        },
+        "61113": {
+          "name": "Straight",
+          "number": "61113",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1
+        },
+        "61122": {
+          "name": "30° curve",
+          "number": "61122",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.358,
+          "sweep": 30
+        },
+        "61123": {
+          "name": "30° curve",
+          "number": "61123",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4345,
+          "sweep": 30
+        },
+        "61129": {
+          "name": "7.5° curve",
+          "number": "61129",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.358,
+          "sweep": 7.5
+        },
+        "61130": {
+          "name": "7.5° curve",
+          "number": "61130",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4345,
+          "sweep": 7.5
+        }
+      }
+    },
+    "ho-roco-rocoline": {
+      "scale": "HO",
+      "series": "Roco RocoLine",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Roco RocoLine",
+      "power_system": "DC",
+      "parts": {
+        "42410": {
+          "name": "Straight",
+          "number": "42410",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.23
+        },
+        "42412": {
+          "name": "Straight",
+          "number": "42412",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.115
+        },
+        "42413": {
+          "name": "Straight",
+          "number": "42413",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0575
+        },
+        "42411": {
+          "name": "Straight",
+          "number": "42411",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.119
+        },
+        "42422": {
+          "name": "30° curve",
+          "number": "42422",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.358,
+          "sweep": 30
+        },
+        "42423": {
+          "name": "30° curve",
+          "number": "42423",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4196,
+          "sweep": 30
+        },
+        "42424": {
+          "name": "30° curve",
+          "number": "42424",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4812,
+          "sweep": 30
+        },
+        "42425": {
+          "name": "30° curve",
+          "number": "42425",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5428,
+          "sweep": 30
+        },
+        "42426": {
+          "name": "30° curve",
+          "number": "42426",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.6044,
+          "sweep": 30
+        },
+        "42427": {
+          "name": "15° curve",
+          "number": "42427",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.8264,
+          "sweep": 15
+        },
+        "42428": {
+          "name": "15° curve",
+          "number": "42428",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.888,
+          "sweep": 15
+        },
+        "42430": {
+          "name": "5° curve",
+          "number": "42430",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 1.962,
+          "sweep": 5
+        },
+        "42497": {
+          "name": "15° crossing",
+          "number": "42497",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.23,
+          "angle": -15
+        },
+        "42498": {
+          "name": "30° crossing",
+          "number": "42498",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.119,
+          "angle": -30
+        }
+      }
+    },
+    "ho-tillig-elite": {
+      "scale": "HO",
+      "series": "Tillig Elite (Code 83)",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Tillig Elite (Code 83)",
+      "power_system": "DC",
+      "parts": {
+        "85124": {
+          "name": "Straight",
+          "number": "85124",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.114
+        },
+        "85130": {
+          "name": "Straight",
+          "number": "85130",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.064
+        },
+        "85131": {
+          "name": "Straight",
+          "number": "85131",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.057
+        },
+        "85128": {
+          "name": "Straight",
+          "number": "85128",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.053
+        },
+        "85129": {
+          "name": "Straight",
+          "number": "85129",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.05
+        },
+        "85140": {
+          "name": "30° curve",
+          "number": "85140",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.366,
+          "sweep": 30
+        },
+        "85141": {
+          "name": "30° curve",
+          "number": "85141",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.425,
+          "sweep": 30
+        },
+        "85143": {
+          "name": "30° curve",
+          "number": "85143",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.484,
+          "sweep": 30
+        },
+        "85145": {
+          "name": "30° curve",
+          "number": "85145",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.543,
+          "sweep": 30
+        },
+        "85170": {
+          "name": "30° crossing",
+          "number": "85170",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.114,
+          "angle": -30
+        }
+      }
+    },
+    "ho-piko-a": {
+      "scale": "HO",
+      "series": "Piko A-Track",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Piko A-Track",
+      "power_system": "DC",
+      "parts": {
+        "55200": {
+          "name": "Straight",
+          "number": "55200",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.23907
+        },
+        "55201": {
+          "name": "Straight",
+          "number": "55201",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.23093
+        },
+        "55202": {
+          "name": "Straight",
+          "number": "55202",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.11954
+        },
+        "55203": {
+          "name": "Straight",
+          "number": "55203",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.11546
+        },
+        "55204": {
+          "name": "Straight",
+          "number": "55204",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.10732
+        },
+        "55205": {
+          "name": "Straight",
+          "number": "55205",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.06188
+        },
+        "55211": {
+          "name": "30° curve",
+          "number": "55211",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.36,
+          "sweep": 30
+        },
+        "55251": {
+          "name": "7.5° curve",
+          "number": "55251",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.36,
+          "sweep": 7.5
+        },
+        "55212": {
+          "name": "30° curve",
+          "number": "55212",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.42188,
+          "sweep": 30
+        },
+        "55252": {
+          "name": "7.5° curve",
+          "number": "55252",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.42188,
+          "sweep": 7.5
+        },
+        "55213": {
+          "name": "30° curve",
+          "number": "55213",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.48375,
+          "sweep": 30
+        },
+        "55214": {
+          "name": "30° curve",
+          "number": "55214",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.54563,
+          "sweep": 30
+        },
+        "55219": {
+          "name": "15° curve",
+          "number": "55219",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.90797,
+          "sweep": 15
+        },
+        "55220": {
+          "name": "Left turnout",
+          "number": "55220",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "left",
+          "length": 0.23907,
+          "radius": 0.90798,
+          "sweep": 15
+        },
+        "55221": {
+          "name": "Right turnout",
+          "number": "55221",
+          "category": "Turnouts",
+          "shape": "sectional_turnout",
+          "hand": "right",
+          "length": 0.23907,
+          "radius": 0.90798,
+          "sweep": 15
+        },
+        "55240": {
+          "name": "15° crossing",
+          "number": "55240",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.23907,
+          "angle": 15
+        },
+        "55241": {
+          "name": "30° crossing",
+          "number": "55241",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.11954,
+          "angle": 30
+        }
+      }
+    },
+    "oo-peco-setrack": {
+      "scale": "OO",
+      "series": "Peco Setrack (Code 100)",
+      "gauge_m": 0.0165,
+      "rail_count": 2,
+      "width_m": 0.029,
+      "connector_profile": "Peco Setrack (Code 100)",
+      "power_system": "DC",
+      "parts": {
+        "ST-235": {
+          "name": "22.5° curve",
+          "number": "ST-235",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5715,
+          "sweep": 22.5
+        }
+      }
+    },
+    "s-american-flyer-fastrack": {
+      "scale": "S",
+      "series": "American Flyer FasTrack (S gauge, by Lionel)",
+      "gauge_m": 0.022225,
+      "rail_count": 2,
+      "width_m": 0.04,
+      "connector_profile": "American Flyer FasTrack (S gauge, by Lionel)",
+      "power_system": "AC",
+      "parts": {
+        "6-49852": {
+          "name": "Straight",
+          "number": "6-49852",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "6-49853": {
+          "name": "30° curve",
+          "number": "6-49853",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.508,
+          "sweep": 30
         }
       }
     }

@@ -34,3 +34,45 @@ radius = 0.34588
 sweep = 15
 exit_start = [0.04402, 0.01179]
 branch_exit = [0.06141, 0.01644]
+
+# PikePlanner 1.50.0, atlas-n-code80. See docs/pikeplanner-review.md.
+
+[parts."2511"]
+name = "15° curve"
+number = "2511"
+category = "Curves"
+shape = "curve"
+radius = 0.24765
+sweep = 15
+
+[parts."2520"]
+name = "22.5° curve"
+number = "2520"
+category = "Curves"
+shape = "curve"
+radius = 0.2794
+sweep = 22.5
+
+[parts."2521"]
+name = "11.25° curve"
+number = "2521"
+category = "Curves"
+shape = "curve"
+radius = 0.2794
+sweep = 11.25
+
+[parts."2525"]
+name = "22.5° curve"
+number = "2525"
+category = "Curves"
+shape = "curve"
+radius = 0.4318
+sweep = 22.5
+
+[parts."2526"]
+name = "15° curve"
+number = "2526"
+category = "Curves"
+shape = "curve"
+radius = 0.4826
+sweep = 15

@@ -100,3 +100,79 @@ number = "6-12024"
 category = "Straights"
 shape = "straight"
 length = 0.127
+
+# PikePlanner 1.50.0, lionel-o-fastrack. See docs/pikeplanner-review.md.
+
+[parts."6-12042"]
+name = "Straight"
+number = "6-12042"
+category = "Straights"
+shape = "straight"
+length = 0.762
+
+[parts."6-12025"]
+name = "Straight"
+number = "6-12025"
+category = "Straights"
+shape = "straight"
+length = 0.1143
+
+[parts."6-12026"]
+name = "Straight"
+number = "6-12026"
+category = "Straights"
+shape = "straight"
+length = 0.04445
+
+[parts."6-12023"]
+name = "11.25° curve"
+number = "6-12023"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 11.25
+family = "O36"
+
+[parts."6-12017"]
+name = "Left turnout"
+number = "6-12017"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.254
+radius = 0.4572
+sweep = 33.75
+family = "O36"
+
+[parts."6-12018"]
+name = "Right turnout"
+number = "6-12018"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.254
+radius = 0.4572
+sweep = 33.75
+family = "O36"
+
+[parts."6-81947"]
+name = "Left remote/command turnout"
+number = "6-81947"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.254
+radius = 0.4572
+sweep = 33.75
+family = "O36"
+
+[parts."6-81946"]
+name = "Right remote/command turnout"
+number = "6-81946"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.254
+radius = 0.4572
+sweep = 33.75
+family = "O36"

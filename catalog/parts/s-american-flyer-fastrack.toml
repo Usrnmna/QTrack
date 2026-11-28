@@ -1,0 +1,18 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, american-flyer-s-fastrack. See docs/pikeplanner-review.md.
+
+[parts."6-49852"]
+name = "Straight"
+number = "6-49852"
+category = "Straights"
+shape = "straight"
+length = 0.254
+
+[parts."6-49853"]
+name = "30° curve"
+number = "6-49853"
+category = "Curves"
+shape = "curve"
+radius = 0.508
+sweep = 30

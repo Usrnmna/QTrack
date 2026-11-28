@@ -38,9 +38,9 @@ class SectionalTests(unittest.TestCase):
     def test_o_curve_center_rail(self):
         """Verify model circle and sector from center-rail coordinates, then inspect the inch label."""
         cases = {
-            "o-lionel-fastrack": {"O36": (18,{22.5,45}), "O48": (24,{15,30}),
+            "o-lionel-fastrack": {"O36": (18,{11.25,22.5,45}), "O48": (24,{15,30}),
                                   "O60": (30,{22.5}), "O72": (36,{11.25,22.5}), "O84": (42,{11.25})},
-            "o-mth-realtrax": {"O42": (21,{30}), "O54": (27,{30}), "O72": (36,{11.25,22.5})},
+            "o-mth-realtrax": {"O42": (21,{15,30}), "O54": (27,{15,30}), "O72": (36,{11.25,22.5})},
             "o-mth-scaletrax": {"O54": (27,{22.5}), "O72": (36,{22.5}), "O80": (40,{22.5})},
             "o-lionel-tubular": {"O31": (math.sqrt(2)*10,{45})},
         }
@@ -83,3 +83,24 @@ class SectionalTests(unittest.TestCase):
                 self.assertEqual(d.headings, (180,0,180+angle,angle))
                 self.assertAlmostEqual(math.dist(*d.connectors[:2])*1000, a)
                 self.assertAlmostEqual(math.dist(*d.connectors[2:])*1000, b)
+
+    def test_pikeplanner_parts(self):
+        """Check mirrored crossings, assortment identity and series isolation after a native save."""
+        ed = Editor(empty_layout())
+        kato = ed.definitions
+        for sku, angle in (("20-300", 15), ("20-301", -15)):
+            crossing = kato[f"n-kato-unitrack.{sku}"]
+            self.assertEqual(crossing.headings, (180, 0, 180 + angle, angle))
+            self.assertEqual([(p.start, p.end) for p in crossing.paths], [(0, 1), (2, 3)])
+            for path in crossing.paths:
+                self.assertAlmostEqual(path.samples[-1][0], .186)
+
+        first = ed.place("n-tomix-finetrack.1099A", (0, 0))
+        ed.attach("n-tomix-finetrack.1099B", 1, (first, 0))
+        self.assertEqual(parse_plan(serialize(ed.plan)), ed.plan)
+        for part, length in zip(ed.plan.parts, (.0185, .033), strict=True):
+            definition = ed.definitions[part.definition_id]
+            self.assertEqual(definition.number, "1099")
+            self.assertAlmostEqual(definition.size_m, length)
+        with self.assertRaisesRegex(EditFailure, "compatible"):
+            ed.attach("n-minitrix.14903", 0, (first, 1))

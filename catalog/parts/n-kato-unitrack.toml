@@ -14,3 +14,251 @@ number = "20-040"
 category = "Straights"
 shape = "straight"
 length = 0.062
+
+# PikePlanner 1.50.0, kato-n-unitrack. See docs/pikeplanner-review.md.
+
+[parts."20-000"]
+name = "Straight"
+number = "20-000"
+category = "Straights"
+shape = "straight"
+length = 0.248
+
+[parts."20-010"]
+name = "Straight"
+number = "20-010"
+category = "Straights"
+shape = "straight"
+length = 0.186
+
+[parts."20-020"]
+name = "Straight"
+number = "20-020"
+category = "Straights"
+shape = "straight"
+length = 0.124
+
+[parts."20-170"]
+name = "45° curve"
+number = "20-170"
+category = "Curves"
+shape = "curve"
+radius = 0.216
+sweep = 45
+
+[parts."20-171"]
+name = "15° curve"
+number = "20-171"
+category = "Curves"
+shape = "curve"
+radius = 0.216
+sweep = 15
+
+[parts."20-100"]
+name = "45° curve"
+number = "20-100"
+category = "Curves"
+shape = "curve"
+radius = 0.249
+sweep = 45
+
+[parts."20-101"]
+name = "15° curve"
+number = "20-101"
+category = "Curves"
+shape = "curve"
+radius = 0.249
+sweep = 15
+
+[parts."20-110"]
+name = "45° curve"
+number = "20-110"
+category = "Curves"
+shape = "curve"
+radius = 0.282
+sweep = 45
+
+[parts."20-111"]
+name = "15° curve"
+number = "20-111"
+category = "Curves"
+shape = "curve"
+radius = 0.282
+sweep = 15
+
+[parts."20-120"]
+name = "45° curve"
+number = "20-120"
+category = "Curves"
+shape = "curve"
+radius = 0.315
+sweep = 45
+
+[parts."20-121"]
+name = "15° curve"
+number = "20-121"
+category = "Curves"
+shape = "curve"
+radius = 0.315
+sweep = 15
+
+[parts."20-132"]
+name = "45° curve"
+number = "20-132"
+category = "Curves"
+shape = "curve"
+radius = 0.348
+sweep = 45
+
+[parts."20-130"]
+name = "30° curve"
+number = "20-130"
+category = "Curves"
+shape = "curve"
+radius = 0.348
+sweep = 30
+
+[parts."20-140"]
+name = "30° curve"
+number = "20-140"
+category = "Curves"
+shape = "curve"
+radius = 0.381
+sweep = 30
+
+[parts."20-160"]
+name = "15° curve"
+number = "20-160"
+category = "Curves"
+shape = "curve"
+radius = 0.481
+sweep = 15
+
+[parts."20-150"]
+name = "15° curve"
+number = "20-150"
+category = "Curves"
+shape = "curve"
+radius = 0.718
+sweep = 15
+
+[parts."20-320"]
+name = "90° crossing"
+number = "20-320"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.124
+angle = 90
+
+[parts."20-300"]
+name = "15° crossing · left"
+number = "20-300"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.186
+angle = 15
+
+[parts."20-301"]
+name = "15° crossing · right"
+number = "20-301"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.186
+angle = -15
+
+[parts."20-091A"]
+name = "Assortment straight"
+number = "20-091"
+category = "Straights"
+shape = "straight"
+length = 0.0455
+
+[parts."20-091B"]
+name = "Assortment straight"
+number = "20-091"
+category = "Straights"
+shape = "straight"
+length = 0.029
+
+[parts."20-021"]
+name = "Road crossing"
+number = "20-021"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.124
+
+[parts."20-041"]
+name = "Feeder straight"
+number = "20-041"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.062
+
+[parts."20-505"]
+name = "45° viaduct curve"
+number = "20-505"
+category = "Accessory tracks"
+shape = "curve"
+radius = 0.249
+sweep = 45
+
+[parts."20-510"]
+name = "45° viaduct curve"
+number = "20-510"
+category = "Accessory tracks"
+shape = "curve"
+radius = 0.282
+sweep = 45
+
+[parts."20-520"]
+name = "45° viaduct curve"
+number = "20-520"
+category = "Accessory tracks"
+shape = "curve"
+radius = 0.315
+sweep = 45
+
+[parts."20-530"]
+name = "45° viaduct curve"
+number = "20-530"
+category = "Accessory tracks"
+shape = "curve"
+radius = 0.348
+sweep = 45
+
+[parts."20-531"]
+name = "30° viaduct curve"
+number = "20-531"
+category = "Accessory tracks"
+shape = "curve"
+radius = 0.348
+sweep = 30
+
+[parts."20-540"]
+name = "30° viaduct curve"
+number = "20-540"
+category = "Accessory tracks"
+shape = "curve"
+radius = 0.381
+sweep = 30
+
+[parts."20-430"]
+name = "Truss bridge"
+number = "20-430"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.248
+
+[parts."20-450"]
+name = "Plate girder bridge"
+number = "20-450"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.186
+
+[parts."20-460"]
+name = "Deck girder bridge"
+number = "20-460"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.124

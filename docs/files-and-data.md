@@ -95,7 +95,7 @@ The native import limit is 8 MiB and coordinate magnitudes are limited to 10⁹ 
 
 ## Native compatibility
 
-Version 3 is verified with two disposable hosted exports. The current catalog revision is `sectional-5`, source SHA-256 `b519bf0af3e8534b1f839a11dbd781f3079e4c6d18c570bcaa9f4e7210a0538b`. The table lists the original 17 hosted endpoint fixtures. The [PIKO G-Track table](piko-g-track.md#sectional-dimensions) covers the 27 native PIKO definitions. The LGB and O sets have a separate [coverage table](sectional-track-crosscheck.md). Connector indices start at zero. Geometry uses Cartesian meters about the exported placement origin, followed by counterclockwise rotation and translation. [Packaged dimensions](../trackplanner/catalog.json) · [Independent geometry construction](../trackplanner/catalog.py)
+Version 3 is verified with two disposable hosted exports. The working catalog revision is `sectional-6`. Its manifest records both resource hashes. The [PikePlanner review](pikeplanner-review.md) covers additional native geometry. The table lists the original 17 hosted endpoint fixtures. The [PIKO G-Track table](piko-g-track.md#sectional-dimensions) covers the 27 native PIKO definitions. The LGB and O sets have a separate [coverage table](sectional-track-crosscheck.md). Connector indices start at zero. Geometry uses Cartesian meters about the exported placement origin, followed by counterclockwise rotation and translation. [Packaged dimensions](../trackplanner/catalog.json) · [Independent geometry construction](../trackplanner/catalog.py)
 
 | Full definition ID | Verified routes and dimensions | Local connector order |
 | --- | --- | --- |
@@ -120,12 +120,12 @@ The ordered coordinates in the catalog regression fixture were measured by impor
 
 | Catalog storage | Revision and verified coverage |
 | --- | --- |
-| Embedded SQLite (default) | Schema 4, `sectional-5`. Database SHA-256 `5b84b77486e672dd51b70b592213496982e27143337d16c3f1d4ab7a32c27b64`. Both hosted N-scale fixtures and all 88 definition IDs resolve in-process. |
-| Packaged JSON | The same 88 definitions, system metadata, routes and ordered endpoints. Both backends reopen each other's saved revisions. A missing or invalid database selects JSON with a visible backend indicator. |
+| Embedded SQLite (default) | Schema 4, `sectional-6`. Both hosted N-scale fixtures and all 367 definition IDs resolve in-process. |
+| Packaged JSON | The same 367 definitions, system metadata, routes and ordered endpoints. Both backends reopen each other's saved revisions. A missing or invalid database selects JSON with a visible backend indicator. |
 
 Maintain system metadata in [YAML](../catalog/systems.yaml) and sectional dimensions in the [TOML parts tables](../catalog/parts). Regenerate both runtime formats with the [catalog authoring command](../tools/catalog_records.py). The install places both catalog resources in the version's `packages/trackplanner/` directory. The writable library remains under Qt AppDataLocation. [Catalog manifest](../trackplanner/catalog-manifest.json) · [Catalog validation and installed verification](phase-4-review.md)
 
-The two N-scale libraries use a 9 mm rail gauge. Native trackbed widths are 16 mm for Atlas and 25 mm for Kato. The rails and beds are original dimensional drawings. Catalog identifiers, numeric dimensions and ordered endpoints are interoperability facts from the hosted catalogs and test layout. Arc samples span at most one degree. Manufacturer artwork, turnout mechanisms and decorative details are outside this representation.
+The two original N-scale libraries use a 9 mm rail gauge. Native trackbed widths are 16 mm for Atlas and 25 mm for Kato. The rails and beds are original dimensional drawings. Catalog identifiers, numeric dimensions and ordered endpoints are interoperability facts from the hosted catalogs and test layout. Arc samples span at most one degree. Manufacturer artwork, turnout mechanisms and decorative details are outside this representation.
 
 The mixed fixture was produced on November 27, 2026 in a fresh hosted browser context. A disposable seed supplied the five-vertex board and positioned representative parts. The hosted editor loaded both N-scale libraries. Its Add Track controls attached Kato straights to the Atlas curve, turnout and crossing. Menu → Export to File produced the retained nine-part download. The fixture SHA-256 is `a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77`. Only the two disposable exports are allowlisted by filename in version control. [Mixed hosted export](../tests/fixtures/mixed-junction.trackapp) · [Earlier straight pair](../tests/fixtures/atlas-pair.trackapp)
 

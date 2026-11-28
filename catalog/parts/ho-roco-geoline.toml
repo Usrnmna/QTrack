@@ -1,0 +1,63 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, roco-ho-geoline. See docs/pikeplanner-review.md.
+
+[parts."61110"]
+name = "Straight"
+number = "61110"
+category = "Straights"
+shape = "straight"
+length = 0.2
+
+[parts."61111"]
+name = "Straight"
+number = "61111"
+category = "Straights"
+shape = "straight"
+length = 0.185
+
+[parts."61112"]
+name = "Straight"
+number = "61112"
+category = "Straights"
+shape = "straight"
+length = 0.0765
+
+[parts."61113"]
+name = "Straight"
+number = "61113"
+category = "Straights"
+shape = "straight"
+length = 0.1
+
+[parts."61122"]
+name = "30° curve"
+number = "61122"
+category = "Curves"
+shape = "curve"
+radius = 0.358
+sweep = 30
+
+[parts."61123"]
+name = "30° curve"
+number = "61123"
+category = "Curves"
+shape = "curve"
+radius = 0.4345
+sweep = 30
+
+[parts."61129"]
+name = "7.5° curve"
+number = "61129"
+category = "Curves"
+shape = "curve"
+radius = 0.358
+sweep = 7.5
+
+[parts."61130"]
+name = "7.5° curve"
+number = "61130"
+category = "Curves"
+shape = "curve"
+radius = 0.4345
+sweep = 7.5

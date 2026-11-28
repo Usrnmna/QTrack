@@ -33,8 +33,8 @@ class BrowserTests(unittest.TestCase):
     def test_discovery(self):
         b = self.w.browser
         self.assertTrue(b.isVisible())
-        self.assertEqual([b.scale.itemText(i) for i in range(b.scale.count())], ["G","N","O","OO"])
-        self.assertEqual(len(list(b.candidates())), 6)
+        self.assertEqual([b.scale.itemText(i) for i in range(b.scale.count())], ["G", "HO", "N", "O", "OO", "S"])
+        self.assertEqual(len(list(b.candidates())), 130)
         b.series.setCurrentText("Kato Unitrack")
         b.search.setText("20-030")
         self.assertEqual(b.selected_key(), "n-kato-unitrack.S-64")
@@ -134,7 +134,7 @@ class BrowserTests(unittest.TestCase):
         point = w.canvas.world_to_view().map(QPointF(*part.connectors[1])).toPoint()
         QTest.mouseClick(w.canvas, Qt.MouseButton.LeftButton, pos=point)
         self.assertEqual(w.panel.moving.currentData(), 1)
-        self.assertEqual(w.panel.catalog.count(), 12)
+        self.assertEqual(w.panel.catalog.count(), 20)
         w.catalog_action.setChecked(True)
         self.assertFalse(w.browser.scale.isEnabled())
         self.assertTrue(all(d.system.scale == "O" for _, d in w.browser.candidates()))
@@ -161,7 +161,7 @@ class BrowserTests(unittest.TestCase):
         w.browser.clear.click()
         self.assertTrue(w.browser.scale.isEnabled())
         w.browser.scale.setCurrentText("N")
-        self.assertEqual(w.panel.catalog.count(), 6)
+        self.assertEqual(w.panel.catalog.count(), 130)
         w.save()
         w.open_file(str(Path(__file__).parent / "fixtures/mixed-junction.trackapp"))
         w._pick_node(3, 2)

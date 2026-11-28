@@ -1,0 +1,49 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, fleischmann-n-bedded. See docs/pikeplanner-review.md.
+
+[parts."22202"]
+name = "Straight"
+number = "22202"
+category = "Straights"
+shape = "straight"
+length = 0.3126
+
+[parts."22203"]
+name = "Straight"
+number = "22203"
+category = "Straights"
+shape = "straight"
+length = 0.1042
+
+[parts."22221"]
+name = "30° curve"
+number = "22221"
+category = "Curves"
+shape = "curve"
+radius = 0.1946
+sweep = 30
+
+[parts."22222"]
+name = "30° curve"
+number = "22222"
+category = "Curves"
+shape = "curve"
+radius = 0.2282
+sweep = 30
+
+[parts."22227"]
+name = "15° curve"
+number = "22227"
+category = "Curves"
+shape = "curve"
+radius = 0.48
+sweep = 15
+
+[parts."22232"]
+name = "6° curve"
+number = "22232"
+category = "Curves"
+shape = "curve"
+radius = 0.1946
+sweep = 6

@@ -1,0 +1,78 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, tillig-ho-elite. See docs/pikeplanner-review.md.
+
+[parts."85124"]
+name = "Straight"
+number = "85124"
+category = "Straights"
+shape = "straight"
+length = 0.114
+
+[parts."85130"]
+name = "Straight"
+number = "85130"
+category = "Straights"
+shape = "straight"
+length = 0.064
+
+[parts."85131"]
+name = "Straight"
+number = "85131"
+category = "Straights"
+shape = "straight"
+length = 0.057
+
+[parts."85128"]
+name = "Straight"
+number = "85128"
+category = "Straights"
+shape = "straight"
+length = 0.053
+
+[parts."85129"]
+name = "Straight"
+number = "85129"
+category = "Straights"
+shape = "straight"
+length = 0.05
+
+[parts."85140"]
+name = "30° curve"
+number = "85140"
+category = "Curves"
+shape = "curve"
+radius = 0.366
+sweep = 30
+
+[parts."85141"]
+name = "30° curve"
+number = "85141"
+category = "Curves"
+shape = "curve"
+radius = 0.425
+sweep = 30
+
+[parts."85143"]
+name = "30° curve"
+number = "85143"
+category = "Curves"
+shape = "curve"
+radius = 0.484
+sweep = 30
+
+[parts."85145"]
+name = "30° curve"
+number = "85145"
+category = "Curves"
+shape = "curve"
+radius = 0.543
+sweep = 30
+
+[parts."85170"]
+name = "30° crossing"
+number = "85170"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.114
+angle = -30

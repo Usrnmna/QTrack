@@ -1,0 +1,137 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, piko-ho-a. See docs/pikeplanner-review.md.
+
+[parts."55200"]
+name = "Straight"
+number = "55200"
+category = "Straights"
+shape = "straight"
+length = 0.23907
+
+[parts."55201"]
+name = "Straight"
+number = "55201"
+category = "Straights"
+shape = "straight"
+length = 0.23093
+
+[parts."55202"]
+name = "Straight"
+number = "55202"
+category = "Straights"
+shape = "straight"
+length = 0.11954
+
+[parts."55203"]
+name = "Straight"
+number = "55203"
+category = "Straights"
+shape = "straight"
+length = 0.11546
+
+[parts."55204"]
+name = "Straight"
+number = "55204"
+category = "Straights"
+shape = "straight"
+length = 0.10732
+
+[parts."55205"]
+name = "Straight"
+number = "55205"
+category = "Straights"
+shape = "straight"
+length = 0.06188
+
+[parts."55211"]
+name = "30° curve"
+number = "55211"
+category = "Curves"
+shape = "curve"
+radius = 0.36
+sweep = 30
+
+[parts."55251"]
+name = "7.5° curve"
+number = "55251"
+category = "Curves"
+shape = "curve"
+radius = 0.36
+sweep = 7.5
+
+[parts."55212"]
+name = "30° curve"
+number = "55212"
+category = "Curves"
+shape = "curve"
+radius = 0.42188
+sweep = 30
+
+[parts."55252"]
+name = "7.5° curve"
+number = "55252"
+category = "Curves"
+shape = "curve"
+radius = 0.42188
+sweep = 7.5
+
+[parts."55213"]
+name = "30° curve"
+number = "55213"
+category = "Curves"
+shape = "curve"
+radius = 0.48375
+sweep = 30
+
+[parts."55214"]
+name = "30° curve"
+number = "55214"
+category = "Curves"
+shape = "curve"
+radius = 0.54563
+sweep = 30
+
+[parts."55219"]
+name = "15° curve"
+number = "55219"
+category = "Curves"
+shape = "curve"
+radius = 0.90797
+sweep = 15
+
+[parts."55220"]
+name = "Left turnout"
+number = "55220"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.23907
+radius = 0.90798
+sweep = 15
+
+[parts."55221"]
+name = "Right turnout"
+number = "55221"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.23907
+radius = 0.90798
+sweep = 15
+
+[parts."55240"]
+name = "15° crossing"
+number = "55240"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.23907
+angle = 15
+
+[parts."55241"]
+name = "30° crossing"
+number = "55241"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.11954
+angle = 30

@@ -1,0 +1,185 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, tomix-n-finetrack. See docs/pikeplanner-review.md.
+
+[parts."1801"]
+name = "Straight"
+number = "1801"
+category = "Straights"
+shape = "straight"
+length = 0.14
+
+[parts."1802"]
+name = "Straight"
+number = "1802"
+category = "Straights"
+shape = "straight"
+length = 0.28
+
+[parts."1803"]
+name = "Straight"
+number = "1803"
+category = "Straights"
+shape = "straight"
+length = 0.0725
+
+[parts."1804"]
+name = "Straight"
+number = "1804"
+category = "Straights"
+shape = "straight"
+length = 0.07
+
+[parts."1805"]
+name = "Straight"
+number = "1805"
+category = "Straights"
+shape = "straight"
+length = 0.099
+
+[parts."1806"]
+name = "Straight"
+number = "1806"
+category = "Straights"
+shape = "straight"
+length = 0.1585
+
+[parts."1099A"]
+name = "Assortment straight"
+number = "1099"
+category = "Straights"
+shape = "straight"
+length = 0.0185
+
+[parts."1099B"]
+name = "Assortment straight"
+number = "1099"
+category = "Straights"
+shape = "straight"
+length = 0.033
+
+[parts."1863"]
+name = "15° curve"
+number = "1863"
+category = "Curves"
+shape = "curve"
+radius = 0.243
+sweep = 15
+
+[parts."1855"]
+name = "45° curve"
+number = "1855"
+category = "Curves"
+shape = "curve"
+radius = 0.243
+sweep = 45
+
+[parts."1854"]
+name = "15° curve"
+number = "1854"
+category = "Curves"
+shape = "curve"
+radius = 0.28
+sweep = 15
+
+[parts."1851"]
+name = "45° curve"
+number = "1851"
+category = "Curves"
+shape = "curve"
+radius = 0.28
+sweep = 45
+
+[parts."1197"]
+name = "15° curve"
+number = "1197"
+category = "Curves"
+shape = "curve"
+radius = 0.317
+sweep = 15
+
+[parts."1852"]
+name = "45° curve"
+number = "1852"
+category = "Curves"
+shape = "curve"
+radius = 0.317
+sweep = 45
+
+[parts."1864"]
+name = "15° curve"
+number = "1864"
+category = "Curves"
+shape = "curve"
+radius = 0.354
+sweep = 15
+
+[parts."1856"]
+name = "45° curve"
+number = "1856"
+category = "Curves"
+shape = "curve"
+radius = 0.354
+sweep = 45
+
+[parts."1865"]
+name = "15° curve"
+number = "1865"
+category = "Curves"
+shape = "curve"
+radius = 0.391
+sweep = 15
+
+[parts."1858"]
+name = "45° curve"
+number = "1858"
+category = "Curves"
+shape = "curve"
+radius = 0.391
+sweep = 45
+
+[parts."1853"]
+name = "15° curve"
+number = "1853"
+category = "Curves"
+shape = "curve"
+radius = 0.541
+sweep = 15
+
+[parts."1870"]
+name = "10° curve"
+number = "1870"
+category = "Curves"
+shape = "curve"
+radius = 0.605
+sweep = 10
+
+[parts."1321"]
+name = "30° crossing"
+number = "1321"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.0725
+angle = 30
+
+[parts."1324"]
+name = "90° crossing"
+number = "1324"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.037
+angle = 90
+
+[parts."1671"]
+name = "Double-gap straight"
+number = "1671"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.07
+
+[parts."6415"]
+name = "Wheel cleaner"
+number = "6415"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.14

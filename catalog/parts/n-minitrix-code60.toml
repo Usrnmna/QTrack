@@ -1,0 +1,224 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, minitrix-n-code60. See docs/pikeplanner-review.md.
+
+[parts."14503"]
+name = "Straight"
+number = "14503"
+category = "Straights"
+shape = "straight"
+length = 0.0175
+
+[parts."14508"]
+name = "Straight"
+number = "14508"
+category = "Straights"
+shape = "straight"
+length = 0.0279
+
+[parts."14509"]
+name = "Straight"
+number = "14509"
+category = "Straights"
+shape = "straight"
+length = 0.0336
+
+[parts."14507"]
+name = "Straight"
+number = "14507"
+category = "Straights"
+shape = "straight"
+length = 0.05
+
+[parts."14506"]
+name = "Straight"
+number = "14506"
+category = "Straights"
+shape = "straight"
+length = 0.0542
+
+[parts."14505"]
+name = "Straight"
+number = "14505"
+category = "Straights"
+shape = "straight"
+length = 0.0763
+
+[parts."14504"]
+name = "Straight"
+number = "14504"
+category = "Straights"
+shape = "straight"
+length = 0.1042
+
+[parts."14593"]
+name = "Straight"
+number = "14593"
+category = "Straights"
+shape = "straight"
+length = 0.1084
+
+[parts."14500"]
+name = "Straight"
+number = "14500"
+category = "Straights"
+shape = "straight"
+length = 0.1126
+
+[parts."14594"]
+name = "Straight"
+number = "14594"
+category = "Straights"
+shape = "straight"
+length = 0.1263
+
+[parts."14502"]
+name = "Straight"
+number = "14502"
+category = "Straights"
+shape = "straight"
+length = 0.3126
+
+[parts."14526"]
+name = "7.5° curve"
+number = "14526"
+category = "Curves"
+shape = "curve"
+radius = 0.2282
+sweep = 7.5
+
+[parts."14524"]
+name = "15° curve"
+number = "14524"
+category = "Curves"
+shape = "curve"
+radius = 0.2282
+sweep = 15
+
+[parts."14522"]
+name = "30° curve"
+number = "14522"
+category = "Curves"
+shape = "curve"
+radius = 0.2282
+sweep = 30
+
+[parts."14519"]
+name = "7.5° curve"
+number = "14519"
+category = "Curves"
+shape = "curve"
+radius = 0.2618
+sweep = 7.5
+
+[parts."14511"]
+name = "15° curve"
+number = "14511"
+category = "Curves"
+shape = "curve"
+radius = 0.2618
+sweep = 15
+
+[parts."14510"]
+name = "30° curve"
+number = "14510"
+category = "Curves"
+shape = "curve"
+radius = 0.2618
+sweep = 30
+
+[parts."14529"]
+name = "7.5° curve"
+number = "14529"
+category = "Curves"
+shape = "curve"
+radius = 0.2954
+sweep = 7.5
+
+[parts."14521"]
+name = "15° curve"
+number = "14521"
+category = "Curves"
+shape = "curve"
+radius = 0.2954
+sweep = 15
+
+[parts."14513"]
+name = "7.5° curve"
+number = "14513"
+category = "Curves"
+shape = "curve"
+radius = 0.329
+sweep = 7.5
+
+[parts."14517"]
+name = "15° curve"
+number = "14517"
+category = "Curves"
+shape = "curve"
+radius = 0.329
+sweep = 15
+
+[parts."14514"]
+name = "7.5° curve"
+number = "14514"
+category = "Curves"
+shape = "curve"
+radius = 0.3626
+sweep = 7.5
+
+[parts."14527"]
+name = "15° curve"
+number = "14527"
+category = "Curves"
+shape = "curve"
+radius = 0.3626
+sweep = 15
+
+[parts."14515"]
+name = "7.5° curve"
+number = "14515"
+category = "Curves"
+shape = "curve"
+radius = 0.4926
+sweep = 7.5
+
+[parts."14518"]
+name = "15° curve"
+number = "14518"
+category = "Curves"
+shape = "curve"
+radius = 0.4926
+sweep = 15
+
+[parts."14516"]
+name = "7.5° curve"
+number = "14516"
+category = "Curves"
+shape = "curve"
+radius = 0.5262
+sweep = 7.5
+
+[parts."14528"]
+name = "15° curve"
+number = "14528"
+category = "Curves"
+shape = "curve"
+radius = 0.5262
+sweep = 15
+
+[parts."14573"]
+name = "15° crossing"
+number = "14573"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.1298
+angle = -15
+
+[parts."14558"]
+name = "30° crossing"
+number = "14558"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.1042
+angle = -30

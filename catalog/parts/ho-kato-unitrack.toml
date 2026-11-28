@@ -1,0 +1,150 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, kato-ho-unitrack. See docs/pikeplanner-review.md.
+
+[parts."2-180"]
+name = "Straight"
+number = "2-180"
+category = "Straights"
+shape = "straight"
+length = 0.369
+
+[parts."2-150"]
+name = "Straight"
+number = "2-150"
+category = "Straights"
+shape = "straight"
+length = 0.246
+
+[parts."2-160"]
+name = "Straight"
+number = "2-160"
+category = "Straights"
+shape = "straight"
+length = 0.227
+
+[parts."2-130"]
+name = "Straight"
+number = "2-130"
+category = "Straights"
+shape = "straight"
+length = 0.174
+
+[parts."2-193"]
+name = "Straight"
+number = "2-193"
+category = "Straights"
+shape = "straight"
+length = 0.149
+
+[parts."2-140"]
+name = "Straight"
+number = "2-140"
+category = "Straights"
+shape = "straight"
+length = 0.123
+
+[parts."2-120"]
+name = "Straight"
+number = "2-120"
+category = "Straights"
+shape = "straight"
+length = 0.114
+
+[parts."2-111"]
+name = "Straight"
+number = "2-111"
+category = "Straights"
+shape = "straight"
+length = 0.094
+
+[parts."2-105"]
+name = "Straight"
+number = "2-105"
+category = "Straights"
+shape = "straight"
+length = 0.06
+
+[parts."2-260"]
+name = "22.5° curve"
+number = "2-260"
+category = "Curves"
+shape = "curve"
+radius = 0.43
+sweep = 22.5
+
+[parts."2-270"]
+name = "22.5° curve"
+number = "2-270"
+category = "Curves"
+shape = "curve"
+radius = 0.49
+sweep = 22.5
+
+[parts."2-210"]
+name = "22.5° curve"
+number = "2-210"
+category = "Curves"
+shape = "curve"
+radius = 0.55
+sweep = 22.5
+
+[parts."2-220"]
+name = "22.5° curve"
+number = "2-220"
+category = "Curves"
+shape = "curve"
+radius = 0.61
+sweep = 22.5
+
+[parts."2-230"]
+name = "22.5° curve"
+number = "2-230"
+category = "Curves"
+shape = "curve"
+radius = 0.67
+sweep = 22.5
+
+[parts."2-240"]
+name = "22.5° curve"
+number = "2-240"
+category = "Curves"
+shape = "curve"
+radius = 0.73
+sweep = 22.5
+
+[parts."2-250"]
+name = "22.5° curve"
+number = "2-250"
+category = "Curves"
+shape = "curve"
+radius = 0.79
+sweep = 22.5
+
+[parts."2-290"]
+name = "10° curve"
+number = "2-290"
+category = "Curves"
+shape = "curve"
+radius = 0.867
+sweep = 10
+
+[parts."2-840"]
+name = "Left turnout"
+number = "2-840"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.246
+radius = 0.49
+sweep = 22.5
+
+[parts."2-841"]
+name = "Right turnout"
+number = "2-841"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.246
+radius = 0.49
+sweep = 22.5

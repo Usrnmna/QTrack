@@ -1,0 +1,1354 @@
+source_piece_id,source_article,source_kind,source_checked,disposition,qtrack_definition
+kato-n-unitrack/20-000,20-000,straight,true,added,n-kato-unitrack.20-000
+kato-n-unitrack/20-010,20-010,straight,true,added,n-kato-unitrack.20-010
+kato-n-unitrack/20-020,20-020,straight,true,added,n-kato-unitrack.20-020
+kato-n-unitrack/20-030,20-030,straight,true,existing article,n-kato-unitrack.S-64
+kato-n-unitrack/20-040,20-040,straight,true,existing article,n-kato-unitrack.S-62
+kato-n-unitrack/20-170,20-170,curve,true,added,n-kato-unitrack.20-170
+kato-n-unitrack/20-171,20-171,curve,true,added,n-kato-unitrack.20-171
+kato-n-unitrack/20-100,20-100,curve,true,added,n-kato-unitrack.20-100
+kato-n-unitrack/20-101,20-101,curve,true,added,n-kato-unitrack.20-101
+kato-n-unitrack/20-110,20-110,curve,true,added,n-kato-unitrack.20-110
+kato-n-unitrack/20-111,20-111,curve,true,added,n-kato-unitrack.20-111
+kato-n-unitrack/20-120,20-120,curve,true,added,n-kato-unitrack.20-120
+kato-n-unitrack/20-121,20-121,curve,true,added,n-kato-unitrack.20-121
+kato-n-unitrack/20-132,20-132,curve,true,added,n-kato-unitrack.20-132
+kato-n-unitrack/20-130,20-130,curve,true,added,n-kato-unitrack.20-130
+kato-n-unitrack/20-140,20-140,curve,true,added,n-kato-unitrack.20-140
+kato-n-unitrack/20-160,20-160,curve,false,added,n-kato-unitrack.20-160
+kato-n-unitrack/20-150,20-150,curve,true,added,n-kato-unitrack.20-150
+kato-n-unitrack/20-320,20-320,crossing,true,added,n-kato-unitrack.20-320
+kato-n-unitrack/20-300,20-300,crossing,true,added,n-kato-unitrack.20-300
+kato-n-unitrack/20-301,20-301,crossing,true,added,n-kato-unitrack.20-301
+kato-n-unitrack/20-220,20-220,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-221,20-221,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-202,20-202,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-203,20-203,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-033,20-033,bumper,false,needs dimensional evidence,
+kato-n-unitrack/20-034,20-034,bumper,false,needs dimensional evidence,
+kato-n-unitrack/20-035,20-035,bumper,false,needs dimensional evidence,
+kato-n-unitrack/20-063,20-063,bumper,false,needs dimensional evidence,
+kato-n-unitrack/20-064,20-064,bumper,false,needs dimensional evidence,
+kato-n-unitrack/20-066,20-066,bumper,false,needs dimensional evidence,
+kato-n-unitrack/20-067,20-067,bumper,false,needs dimensional evidence,
+kato-n-unitrack/20-091A,20-091A,straight,false,added,n-kato-unitrack.20-091A
+kato-n-unitrack/20-091B,20-091B,straight,false,added,n-kato-unitrack.20-091B
+kato-n-unitrack/20-092A,20-092A,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-092B,20-092B,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-021,20-021,straight,false,added,n-kato-unitrack.20-021
+kato-n-unitrack/20-032,20-032,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-041,20-041,straight,false,added,n-kato-unitrack.20-041
+kato-n-unitrack/20-045,20-045,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-050,20-050,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-605-1,20-605-1,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-015,20-015,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-016,20-016,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-176,20-176,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-174,20-174,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-172,20-172,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-240,20-240,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-241,20-241,turnout,false,needs dimensional evidence,
+kato-n-unitrack/S60L,S60L,straight,false,needs dimensional evidence,
+kato-n-unitrack/S60R,S60R,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-222,20-222,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-400,20-400,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-410,20-410,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-420,20-420,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-421,20-421,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-440,20-440,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-505,20-505,curve,false,added,n-kato-unitrack.20-505
+kato-n-unitrack/20-510,20-510,curve,false,added,n-kato-unitrack.20-510
+kato-n-unitrack/20-520,20-520,curve,false,added,n-kato-unitrack.20-520
+kato-n-unitrack/20-530,20-530,curve,false,added,n-kato-unitrack.20-530
+kato-n-unitrack/20-531,20-531,curve,false,added,n-kato-unitrack.20-531
+kato-n-unitrack/20-540,20-540,curve,false,added,n-kato-unitrack.20-540
+kato-n-unitrack/20-875,20-875,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-007,20-007,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-017,20-017,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-028,20-028,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-038,20-038,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-054,20-054,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-055,20-055,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-058,20-058,straight,false,needs dimensional evidence,
+kato-n-unitrack/20-114,20-114,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-124,20-124,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-135,20-135,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-152,20-152,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-214,20-214,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-215,20-215,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-430,20-430,straight,false,added,n-kato-unitrack.20-430
+kato-n-unitrack/20-450,20-450,straight,false,added,n-kato-unitrack.20-450
+kato-n-unitrack/20-460,20-460,straight,false,added,n-kato-unitrack.20-460
+kato-n-unitrack/20-465,20-465,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-470,20-470,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-823,20-823,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-824,20-824,curve,false,needs dimensional evidence,
+kato-n-unitrack/381-10,381-10,curve,false,needs dimensional evidence,
+kato-n-unitrack/20-004,20-004,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-012,20-012,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-023,20-023,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-042,20-042,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-043,20-043,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-051,20-051,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-052,20-052,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-181,20-181,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-182-L,20-182,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-182-R,20-182,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-183,20-183,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-184-L,20-184,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-184-R,20-184,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-185,20-185,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-186-L,20-186,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-186-R,20-186,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-006,20-006,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-014,20-014,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-025,20-025,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-044,20-044,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-049,20-049,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-187,20-187,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-188-L,20-188,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-188-R,20-188,crossing,false,needs dimensional evidence,
+kato-n-unitrack/20-210,20-210,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-230,20-230,turnout,false,needs dimensional evidence,
+kato-n-unitrack/20-231,20-231,turnout,false,needs dimensional evidence,
+atlas-n-code80/2501,2501,straight,false,existing article,n-atlas-c80.S-127
+atlas-n-code80/2510,2510,curve,true,existing article,n-atlas-c80.C-248-30
+atlas-n-code80/2511,2511,curve,true,added,n-atlas-c80.2511
+atlas-n-code80/2520,2520,curve,true,added,n-atlas-c80.2520
+atlas-n-code80/2521,2521,curve,true,added,n-atlas-c80.2521
+atlas-n-code80/2525,2525,curve,true,added,n-atlas-c80.2525
+atlas-n-code80/2526,2526,curve,true,added,n-atlas-c80.2526
+atlas-n-code80/2700,2700,turnout,false,existing article,n-atlas-c80.T-4L
+atlas-n-code80/2701,2701,turnout,false,needs dimensional evidence,
+atlas-n-code80/2704,2704,turnout,false,needs dimensional evidence,
+atlas-n-code80/2705,2705,turnout,false,needs dimensional evidence,
+atlas-n-code80/2509A,2509A,straight,false,needs dimensional evidence,
+atlas-n-code80/2509B,2509B,straight,false,needs dimensional evidence,
+atlas-n-code80/2509C,2509C,straight,false,needs dimensional evidence,
+atlas-n-code80/2532,2532,straight,false,needs dimensional evidence,
+atlas-n-code80/2546,2546,straight,false,needs dimensional evidence,
+atlas-n-code80/2547,2547,straight,false,needs dimensional evidence,
+atlas-n-code80/2548,2548,straight,false,needs dimensional evidence,
+atlas-n-code80/2570,2570,straight,false,needs dimensional evidence,
+atlas-n-code80/2564,2564,crossing,false,needs dimensional evidence,
+atlas-n-code80/2565,2565,crossing,false,needs dimensional evidence,
+atlas-n-code80/2566,2566,crossing,false,needs dimensional evidence,
+atlas-n-code80/2567,2567,crossing,false,needs dimensional evidence,
+atlas-n-code80/2568,2568,crossing,false,needs dimensional evidence,
+atlas-n-code80/2569,2569,crossing,false,existing article,n-atlas-c80.X-90
+atlas-n-code80/2750,2750,turnout,false,needs dimensional evidence,
+atlas-n-code80/2751,2751,turnout,false,needs dimensional evidence,
+atlas-n-code80/2752,2752,turnout,false,needs dimensional evidence,
+atlas-n-code80/2753,2753,turnout,false,needs dimensional evidence,
+atlas-n-code80/2755,2755,turnout,false,needs dimensional evidence,
+atlas-n-code80/2756,2756,turnout,false,needs dimensional evidence,
+atlas-n-code80/2754,2754,turnout,false,needs dimensional evidence,
+atlas-n-code80/2702,2702,turnout,false,existing article,n-atlas-c80.T-4L
+atlas-n-code80/2703,2703,turnout,false,needs dimensional evidence,
+atlas-n-code80/2706,2706,turnout,false,needs dimensional evidence,
+atlas-n-code80/2707,2707,turnout,false,needs dimensional evidence,
+atlas-n-code80/2717,2717,turnout,false,needs dimensional evidence,
+atlas-n-code80/2718,2718,turnout,false,needs dimensional evidence,
+atlas-n-code80/2719,2719,turnout,false,needs dimensional evidence,
+atlas-n-code80/2720,2720,turnout,false,needs dimensional evidence,
+atlas-n-code80/2708,2708,turnout,false,needs dimensional evidence,
+atlas-n-code80/2709,2709,turnout,false,needs dimensional evidence,
+atlas-n-code80/2536,2536,bumper,false,needs dimensional evidence,
+atlas-n-code55/2040,2040,crossing,false,needs dimensional evidence,
+atlas-n-code55/2041,2041,crossing,false,needs dimensional evidence,
+atlas-n-code55/2042,2042,crossing,false,needs dimensional evidence,
+atlas-n-code55/2043,2043,crossing,false,needs dimensional evidence,
+atlas-n-code55/2044,2044,crossing,false,needs dimensional evidence,
+atlas-n-code55/2045,2045,crossing,false,needs dimensional evidence,
+atlas-n-code55/2095,2095,crossing,false,needs dimensional evidence,
+atlas-n-code55/2050,2050,turnout,false,needs dimensional evidence,
+atlas-n-code55/2051,2051,turnout,false,needs dimensional evidence,
+atlas-n-code55/2052,2052,turnout,false,needs dimensional evidence,
+atlas-n-code55/2053,2053,turnout,false,needs dimensional evidence,
+atlas-n-code55/2056,2056,turnout,false,needs dimensional evidence,
+atlas-n-code55/2057,2057,turnout,false,needs dimensional evidence,
+atlas-n-code55/2054,2054,turnout,false,needs dimensional evidence,
+atlas-n-code55/2055,2055,turnout,false,needs dimensional evidence,
+atlas-n-code55/2058,2058,turnout,false,needs dimensional evidence,
+atlas-n-code55/2059,2059,turnout,false,needs dimensional evidence,
+atlas-n-code55/2001,2001,straight,false,needs dimensional evidence,
+atlas-n-code55/2008,2008,straight,false,needs dimensional evidence,
+atlas-n-code55/2007,2007,straight,false,needs dimensional evidence,
+atlas-n-code55/2006,2006,straight,false,needs dimensional evidence,
+atlas-n-code55/2005,2005,straight,false,needs dimensional evidence,
+atlas-n-code55/2004,2004,straight,false,needs dimensional evidence,
+atlas-n-code55/2003,2003,straight,false,needs dimensional evidence,
+atlas-n-code55/2002,2002,straight,false,needs dimensional evidence,
+atlas-n-code55/2010,2010,curve,false,needs dimensional evidence,
+atlas-n-code55/2011,2011,curve,false,needs dimensional evidence,
+atlas-n-code55/2012,2012,curve,false,needs dimensional evidence,
+atlas-n-code55/2013,2013,curve,false,needs dimensional evidence,
+atlas-n-code55/2014,2014,curve,false,needs dimensional evidence,
+atlas-n-code55/2015,2015,curve,false,needs dimensional evidence,
+atlas-n-code55/2016,2016,curve,false,needs dimensional evidence,
+atlas-n-code55/2017,2017,curve,false,needs dimensional evidence,
+atlas-n-code55/2018,2018,curve,false,needs dimensional evidence,
+atlas-n-code55/2019,2019,curve,false,needs dimensional evidence,
+atlas-n-code55/2020,2020,curve,false,needs dimensional evidence,
+atlas-n-code55/2021,2021,curve,false,needs dimensional evidence,
+atlas-n-code55/2022,2022,curve,false,needs dimensional evidence,
+atlas-n-code55/2023,2023,curve,false,needs dimensional evidence,
+atlas-n-code55/2024,2024,curve,false,needs dimensional evidence,
+atlas-n-code55/2025,2025,curve,false,needs dimensional evidence,
+atlas-n-code55/2026,2026,curve,false,needs dimensional evidence,
+atlas-n-code55/2027,2027,curve,false,needs dimensional evidence,
+atlas-n-code55/2028,2028,curve,false,needs dimensional evidence,
+atlas-n-code55/2029,2029,curve,false,needs dimensional evidence,
+atlas-n-code55/2030,2030,curve,false,needs dimensional evidence,
+atlas-n-code55/2031,2031,curve,false,needs dimensional evidence,
+atlas-n-code55/2070,2070,straight,false,needs dimensional evidence,
+atlas-n-code55/2080,2080,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2403,G2403,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2401,G2401,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2404,G2404,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2405,G2405,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2410,G2410,curve,false,needs dimensional evidence,
+atlas-n-truetrack/G2411,G2411,curve,false,needs dimensional evidence,
+atlas-n-truetrack/G2412,G2412,curve,false,needs dimensional evidence,
+atlas-n-truetrack/G2413,G2413,curve,false,needs dimensional evidence,
+atlas-n-truetrack/G2414,G2414,curve,false,needs dimensional evidence,
+atlas-n-truetrack/G2416,G2416,curve,false,needs dimensional evidence,
+atlas-n-truetrack/G2495,G2495,curve,false,needs dimensional evidence,
+atlas-n-truetrack/G2420,G2420,crossing,false,needs dimensional evidence,
+atlas-n-truetrack/G2402,G2402,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2406,G2406,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2590,G2590,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2593,G2593,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2430,G2430,turnout,false,needs dimensional evidence,
+atlas-n-truetrack/G2431,G2431,turnout,false,needs dimensional evidence,
+atlas-n-truetrack/G2493,G2493,turnout,false,needs dimensional evidence,
+atlas-n-truetrack/G2494,G2494,turnout,false,needs dimensional evidence,
+atlas-n-truetrack/G2432,G2432,curve,false,needs dimensional evidence,
+atlas-n-truetrack/G2433,G2433,curve,false,needs dimensional evidence,
+atlas-n-truetrack/G2498L,G2498L,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2498R,G2498R,straight,false,needs dimensional evidence,
+atlas-n-truetrack/G2425,G2425,bumper,false,needs dimensional evidence,
+peco-n-setrack/ST-11,ST-11,straight,false,needs dimensional evidence,
+peco-n-setrack/ST-1,ST-1,straight,false,needs dimensional evidence,
+peco-n-setrack/ST-2,ST-2,straight,false,needs dimensional evidence,
+peco-n-setrack/ST-3,ST-3,curve,false,needs dimensional evidence,
+peco-n-setrack/ST-12,ST-12,curve,false,needs dimensional evidence,
+peco-n-setrack/ST-14,ST-14,curve,false,needs dimensional evidence,
+peco-n-setrack/ST-15,ST-15,curve,false,needs dimensional evidence,
+peco-n-setrack/ST-16,ST-16,curve,false,needs dimensional evidence,
+peco-n-setrack/ST-17,ST-17,curve,false,needs dimensional evidence,
+peco-n-setrack/ST-18,ST-18,curve,false,needs dimensional evidence,
+peco-n-setrack/ST-19,ST-19,curve,false,needs dimensional evidence,
+peco-n-setrack/ST-7,ST-7,crossing,false,needs dimensional evidence,
+peco-n-setrack/ST-5,ST-5,turnout,false,needs dimensional evidence,
+peco-n-setrack/ST-6,ST-6,turnout,false,needs dimensional evidence,
+peco-n-setrack/ST43,ST43,straight,false,needs dimensional evidence,
+peco-n-setrack/ST4,ST4,curve,false,needs dimensional evidence,
+peco-n-setrack/ST47,ST47,curve,false,needs dimensional evidence,
+peco-n-setrack/ST44,ST44,turnout,false,needs dimensional evidence,
+peco-n-setrack/ST45,ST45,turnout,false,needs dimensional evidence,
+peco-n-setrack/ST50,ST50,crossing,false,needs dimensional evidence,
+peco-n-setrack/ST51,ST51,crossing,false,needs dimensional evidence,
+peco-n-code55/SL-E391F,SL-E391F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E392F,SL-E392F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E395F,SL-E395F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E396F,SL-E396F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E388F,SL-E388F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E389F,SL-E389F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E397F,SL-E397F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E399F,SL-E399F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E386F,SL-E386F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E387F,SL-E387F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E383F,SL-E383F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E380F,SL-E380F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E390F,SL-E390F,turnout,false,needs dimensional evidence,
+peco-n-code55/SL-E394F,SL-E394F,crossing,false,needs dimensional evidence,
+peco-n-code55/SL-E393F,SL-E393F,crossing,false,needs dimensional evidence,
+peco-n-code55/NB-56F,NB-56F,straight,false,needs dimensional evidence,
+peco-n-code55/NB-56FA,NB-56FA,straight,false,needs dimensional evidence,
+peco-n-code55/NB-56FB,NB-56FB,straight,false,needs dimensional evidence,
+bachmann-n-ez/44815,44815,straight,true,added,n-bachmann-ez.44815
+bachmann-n-ez/44811,44811,straight,true,added,n-bachmann-ez.44811
+bachmann-n-ez/44820,44820,straight,true,added,n-bachmann-ez.44820
+bachmann-n-ez/44897,44897,straight,true,added,n-bachmann-ez.44897
+bachmann-n-ez/44829A,44829A,straight,true,added,n-bachmann-ez.44829A
+bachmann-n-ez/44829B,44829B,straight,true,added,n-bachmann-ez.44829B
+bachmann-n-ez/44829C,44829C,straight,true,added,n-bachmann-ez.44829C
+bachmann-n-ez/44801,44801,curve,true,added,n-bachmann-ez.44801
+bachmann-n-ez/44804,44804,curve,true,added,n-bachmann-ez.44804
+bachmann-n-ez/44861,44861,turnout,true,needs route representation,
+bachmann-n-ez/44862,44862,turnout,true,needs route representation,
+bachmann-n-ez/44840,44840,crossing,false,needs dimensional evidence,
+bachmann-n-ez/44841,44841,crossing,true,conflicting crossing evidence,
+bachmann-n-ez/46799,46799,turntable,true,needs route representation,
+bachmann-n-ez/44891,44891,bumper,true,needs route representation,
+bachmann-n-ez/44899A,44899A,straight,false,needs dimensional evidence,
+bachmann-n-ez/44899B,44899B,straight,false,needs dimensional evidence,
+bachmann-n-ez/44899C,44899C,straight,false,needs dimensional evidence,
+bachmann-n-ez/44899D,44899D,straight,false,needs dimensional evidence,
+bachmann-n-ez/44821,44821,curve,false,needs dimensional evidence,
+bachmann-n-ez/44831,44831,curve,false,needs dimensional evidence,
+bachmann-n-ez/44852,44852,curve,false,needs dimensional evidence,
+bachmann-n-ez/44822,44822,curve,false,needs dimensional evidence,
+bachmann-n-ez/44832,44832,curve,false,needs dimensional evidence,
+bachmann-n-ez/44853,44853,curve,false,needs dimensional evidence,
+bachmann-n-ez/44823,44823,curve,false,needs dimensional evidence,
+bachmann-n-ez/44854,44854,curve,false,needs dimensional evidence,
+bachmann-n-ez/44824,44824,curve,false,needs dimensional evidence,
+bachmann-n-ez/44834,44834,curve,false,needs dimensional evidence,
+bachmann-n-ez/44855,44855,curve,false,needs dimensional evidence,
+bachmann-n-ez/44825,44825,curve,false,needs dimensional evidence,
+bachmann-n-ez/44835,44835,curve,false,needs dimensional evidence,
+bachmann-n-ez/44856,44856,curve,false,needs dimensional evidence,
+bachmann-n-ez/44836,44836,curve,false,needs dimensional evidence,
+bachmann-n-ez/44802,44802,curve,false,needs dimensional evidence,
+bachmann-n-ez/44849,44849,curve,false,needs dimensional evidence,
+bachmann-n-ez/44863,44863,turnout,false,needs dimensional evidence,
+bachmann-n-ez/44864,44864,turnout,false,needs dimensional evidence,
+bachmann-n-ez/44859,44859,turnout,false,needs dimensional evidence,
+bachmann-n-ez/44860,44860,turnout,false,needs dimensional evidence,
+bachmann-n-ez/44869,44869,turnout,false,needs dimensional evidence,
+bachmann-n-ez/44869D,44869D,curve,false,needs dimensional evidence,
+bachmann-n-ez/44875,44875,turnout,false,needs dimensional evidence,
+bachmann-n-ez/44876,44876,turnout,false,needs dimensional evidence,
+bachmann-n-ez/44842,44842,crossing,false,needs dimensional evidence,
+bachmann-n-ez/44843,44843,crossing,false,needs dimensional evidence,
+life-like-n-power-loc/7802,7802,straight,false,needs dimensional evidence,
+life-like-n-power-loc/7803,7803,curve,false,needs dimensional evidence,
+life-like-n-power-loc/7811,7811,turnout,false,needs dimensional evidence,
+life-like-n-power-loc/7810,7810,turnout,false,needs dimensional evidence,
+life-like-n-power-loc/7806,7806,curve,false,needs dimensional evidence,
+life-like-n-power-loc/7807,7807,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1801,1801,straight,true,added,n-tomix-finetrack.1801
+tomix-n-finetrack/1802,1802,straight,true,added,n-tomix-finetrack.1802
+tomix-n-finetrack/1803,1803,straight,true,added,n-tomix-finetrack.1803
+tomix-n-finetrack/1804,1804,straight,true,added,n-tomix-finetrack.1804
+tomix-n-finetrack/1805,1805,straight,true,added,n-tomix-finetrack.1805
+tomix-n-finetrack/1806,1806,straight,true,added,n-tomix-finetrack.1806
+tomix-n-finetrack/1099A,1099A,straight,true,added,n-tomix-finetrack.1099A
+tomix-n-finetrack/1099B,1099B,straight,true,added,n-tomix-finetrack.1099B
+tomix-n-finetrack/1421,1421,bumper,false,needs dimensional evidence,
+tomix-n-finetrack/1422,1422,bumper,false,needs dimensional evidence,
+tomix-n-finetrack/1423,1423,bumper,false,needs dimensional evidence,
+tomix-n-finetrack/1863,1863,curve,true,added,n-tomix-finetrack.1863
+tomix-n-finetrack/1855,1855,curve,true,added,n-tomix-finetrack.1855
+tomix-n-finetrack/1854,1854,curve,true,added,n-tomix-finetrack.1854
+tomix-n-finetrack/1851,1851,curve,true,added,n-tomix-finetrack.1851
+tomix-n-finetrack/1197,1197,curve,true,added,n-tomix-finetrack.1197
+tomix-n-finetrack/1852,1852,curve,true,added,n-tomix-finetrack.1852
+tomix-n-finetrack/1864,1864,curve,true,added,n-tomix-finetrack.1864
+tomix-n-finetrack/1856,1856,curve,true,added,n-tomix-finetrack.1856
+tomix-n-finetrack/1865,1865,curve,true,added,n-tomix-finetrack.1865
+tomix-n-finetrack/1858,1858,curve,true,added,n-tomix-finetrack.1858
+tomix-n-finetrack/1853,1853,curve,true,added,n-tomix-finetrack.1853
+tomix-n-finetrack/1870,1870,curve,true,added,n-tomix-finetrack.1870
+tomix-n-finetrack/1225,1225,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1226,1226,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1271,1271,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1272,1272,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1273,1273,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1274,1274,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1231,1231,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1232,1232,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1248,1248,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1249,1249,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1278,1278,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1279,1279,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1247,1247,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1322,1322,crossing,false,needs dimensional evidence,
+tomix-n-finetrack/1323,1323,crossing,false,needs dimensional evidence,
+tomix-n-finetrack/1321,1321,crossing,true,added,n-tomix-finetrack.1321
+tomix-n-finetrack/1324,1324,crossing,true,added,n-tomix-finetrack.1324
+tomix-n-finetrack/1633,1633,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/5560,5560,straight,false,needs dimensional evidence,
+tomix-n-finetrack/5561,5561,straight,false,needs dimensional evidence,
+tomix-n-finetrack/5562,5562,straight,false,needs dimensional evidence,
+tomix-n-finetrack/5564,5564,straight,false,needs dimensional evidence,
+tomix-n-finetrack/5565,5565,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1671,1671,straight,true,added,n-tomix-finetrack.1671
+tomix-n-finetrack/1522,1522,straight,false,needs dimensional evidence,
+tomix-n-finetrack/6415,6415,straight,true,added,n-tomix-finetrack.6415
+tomix-n-finetrack/1046,1046,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1111A,1111A,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1111B,1111B,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1112A,1112A,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1112B,1112B,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1113A,1113A,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1113B,1113B,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1731,1731,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1739,1739,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1730,1730,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1733,1733,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1734,1734,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1735,1735,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1736,1736,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1738A,1738A,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1738B,1738B,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1751,1751,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1741,1741,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1752,1752,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1742,1742,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1753,1753,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1743,1743,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1754,1754,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1744,1744,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1740,1740,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1750,1750,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1075,1075,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1071,1071,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1076,1076,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1072,1072,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1173,1173,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1171,1171,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1127′,1127′,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1174,1174,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1825,1825,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1821,1821,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1826,1826,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1822,1822,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1873,1873,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1871,1871,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1872,1872,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1874,1874,curve,false,needs dimensional evidence,
+tomix-n-finetrack/1061,1061,crossing,false,needs dimensional evidence,
+tomix-n-finetrack/1062,1062,crossing,false,needs dimensional evidence,
+tomix-n-finetrack/1069,1069,crossing,false,needs dimensional evidence,
+tomix-n-finetrack/1161,1161,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1162,1162,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1163,1163,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1066,1066,crossing,false,needs dimensional evidence,
+tomix-n-finetrack/1067,1067,crossing,false,needs dimensional evidence,
+tomix-n-finetrack/1070,1070,crossing,false,needs dimensional evidence,
+tomix-n-finetrack/1168,1168,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1169,1169,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1261,1261,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1262,1262,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1240,1240,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1245,1245,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/1246,1246,turnout,false,needs dimensional evidence,
+tomix-n-finetrack/3030,3030,straight,false,needs dimensional evidence,
+tomix-n-finetrack/3051,3051,crossing,false,needs dimensional evidence,
+tomix-n-finetrack/3029,3029,straight,false,needs dimensional evidence,
+tomix-n-finetrack/3266(Red),3266(Red),straight,false,needs dimensional evidence,
+tomix-n-finetrack/3255(Red),3255(Red),straight,false,needs dimensional evidence,
+tomix-n-finetrack/3273(Red),3273(Red),straight,false,needs dimensional evidence,
+tomix-n-finetrack/3264(Red),3264(Red),straight,false,needs dimensional evidence,
+tomix-n-finetrack/1523,1523,straight,false,needs dimensional evidence,
+tomix-n-finetrack/1521,1521,straight,false,needs dimensional evidence,
+tomix-n-finetrack/S18.5-WT,S18.5-WT,straight,false,needs dimensional evidence,
+tomix-n-finetrack/S37-WT,S37-WT,straight,false,needs dimensional evidence,
+tomix-n-finetrack/S37-WT-SE,S37-WT-SE,straight,false,needs dimensional evidence,
+tomix-n-finetrack/S47.5-WT,S47.5-WT,straight,false,needs dimensional evidence,
+tomix-n-finetrack/S70-WT,S70-WT,straight,false,needs dimensional evidence,
+tomix-n-finetrack/S140-WT,S140-WT,straight,false,needs dimensional evidence,
+tomix-n-finetrack/C103-30-WT,C103-30-WT,curve,false,needs dimensional evidence,
+tomix-n-finetrack/C103-60-WT,C103-60-WT,curve,false,needs dimensional evidence,
+tomix-n-finetrack/C140-30-WT,C140-30-WT,curve,false,needs dimensional evidence,
+tomix-n-finetrack/C140-60-WT,C140-60-WT,curve,false,needs dimensional evidence,
+tomix-n-finetrack/C177-30-WT,C177-30-WT,curve,false,needs dimensional evidence,
+tomix-n-finetrack/C177-60-WT,C177-60-WT,curve,false,needs dimensional evidence,
+tomix-n-finetrack/X37-90-WT,X37-90-WT,crossing,false,needs dimensional evidence,
+fleischmann-n-bedded/22202,22202,straight,true,added,n-fleischmann-unballasted.22202
+fleischmann-n-bedded/22203,22203,straight,true,added,n-fleischmann-unballasted.22203
+fleischmann-n-bedded/22204,22204,straight,false,needs dimensional evidence,
+fleischmann-n-bedded/22205,22205,straight,false,needs dimensional evidence,
+fleischmann-n-bedded/22206,22206,straight,false,needs dimensional evidence,
+fleischmann-n-bedded/22207,22207,straight,false,needs dimensional evidence,
+fleischmann-n-bedded/22221,22221,curve,true,added,n-fleischmann-unballasted.22221
+fleischmann-n-bedded/22222,22222,curve,true,added,n-fleischmann-unballasted.22222
+fleischmann-n-bedded/22223,22223,curve,false,needs dimensional evidence,
+fleischmann-n-bedded/22224,22224,curve,false,needs dimensional evidence,
+fleischmann-n-bedded/22225,22225,curve,false,needs dimensional evidence,
+fleischmann-n-bedded/22226,22226,curve,false,needs dimensional evidence,
+fleischmann-n-bedded/22227,22227,curve,true,added,n-fleischmann-unballasted.22227
+fleischmann-n-bedded/22228,22228,curve,false,needs dimensional evidence,
+fleischmann-n-bedded/22231,22231,curve,false,needs dimensional evidence,
+fleischmann-n-bedded/22232,22232,curve,true,added,n-fleischmann-unballasted.22232
+fleischmann-n-bedded/22233,22233,curve,false,needs dimensional evidence,
+fleischmann-n-bedded/22234,22234,curve,false,needs dimensional evidence,
+fleischmann-n-bedded/22244,22244,crossing,false,needs dimensional evidence,
+fleischmann-n-bedded/22245,22245,crossing,false,needs dimensional evidence,
+fleischmann-n-bedded/22249,22249,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22251,22251,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22253,22253,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22255,22255,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22261,22261,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22263,22263,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22265,22265,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22267,22267,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22210,22210,straight,false,needs dimensional evidence,
+fleischmann-n-bedded/22212,22212,straight,false,needs dimensional evidence,
+fleischmann-n-bedded/22238,22238,curve,false,needs dimensional evidence,
+fleischmann-n-bedded/22246,22246,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22247,22247,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22273,22273,turnout,false,needs dimensional evidence,
+fleischmann-n-bedded/22275,22275,turnout,false,needs dimensional evidence,
+minitrix-n-code60/14503,14503,straight,true,added,n-minitrix-code60.14503
+minitrix-n-code60/14508,14508,straight,true,added,n-minitrix-code60.14508
+minitrix-n-code60/14509,14509,straight,true,added,n-minitrix-code60.14509
+minitrix-n-code60/14507,14507,straight,true,added,n-minitrix-code60.14507
+minitrix-n-code60/14506,14506,straight,true,added,n-minitrix-code60.14506
+minitrix-n-code60/14505,14505,straight,true,added,n-minitrix-code60.14505
+minitrix-n-code60/14504,14504,straight,true,added,n-minitrix-code60.14504
+minitrix-n-code60/14593,14593,straight,true,added,n-minitrix-code60.14593
+minitrix-n-code60/14500,14500,straight,true,added,n-minitrix-code60.14500
+minitrix-n-code60/14594,14594,straight,true,added,n-minitrix-code60.14594
+minitrix-n-code60/14502,14502,straight,true,added,n-minitrix-code60.14502
+minitrix-n-code60/14526,14526,curve,true,added,n-minitrix-code60.14526
+minitrix-n-code60/14524,14524,curve,true,added,n-minitrix-code60.14524
+minitrix-n-code60/14522,14522,curve,true,added,n-minitrix-code60.14522
+minitrix-n-code60/14519,14519,curve,true,added,n-minitrix-code60.14519
+minitrix-n-code60/14511,14511,curve,true,added,n-minitrix-code60.14511
+minitrix-n-code60/14510,14510,curve,true,added,n-minitrix-code60.14510
+minitrix-n-code60/14529,14529,curve,true,added,n-minitrix-code60.14529
+minitrix-n-code60/14521,14521,curve,true,added,n-minitrix-code60.14521
+minitrix-n-code60/14520,14520,curve,false,needs dimensional evidence,
+minitrix-n-code60/14513,14513,curve,true,added,n-minitrix-code60.14513
+minitrix-n-code60/14517,14517,curve,true,added,n-minitrix-code60.14517
+minitrix-n-code60/14514,14514,curve,true,added,n-minitrix-code60.14514
+minitrix-n-code60/14527,14527,curve,true,added,n-minitrix-code60.14527
+minitrix-n-code60/14515,14515,curve,true,added,n-minitrix-code60.14515
+minitrix-n-code60/14518,14518,curve,true,added,n-minitrix-code60.14518
+minitrix-n-code60/14516,14516,curve,true,added,n-minitrix-code60.14516
+minitrix-n-code60/14528,14528,curve,true,added,n-minitrix-code60.14528
+minitrix-n-code60/14538,14538,turnout,false,needs dimensional evidence,
+minitrix-n-code60/14539,14539,turnout,false,needs dimensional evidence,
+minitrix-n-code60/14591,14591,bumper,false,needs dimensional evidence,
+minitrix-n-code60/14590,14590,straight,false,needs dimensional evidence,
+minitrix-n-code60/14574,14574,straight,false,needs dimensional evidence,
+minitrix-n-code60/14547,14547,turnout,false,needs dimensional evidence,
+minitrix-n-code60/14548,14548,turnout,false,needs dimensional evidence,
+minitrix-n-code60/14573,14573,crossing,true,added,n-minitrix-code60.14573
+minitrix-n-code60/14558,14558,crossing,true,added,n-minitrix-code60.14558
+minitrix-n-code60/14560,14560,turnout,true,needs route representation,
+minitrix-n-code60/14569,14569,straight,false,needs dimensional evidence,
+minitrix-n/14903,14903,straight,true,added,n-minitrix.14903
+minitrix-n/14908,14908,straight,true,added,n-minitrix.14908
+minitrix-n/14909,14909,straight,true,added,n-minitrix.14909
+minitrix-n/14907,14907,straight,true,added,n-minitrix.14907
+minitrix-n/14906,14906,straight,true,added,n-minitrix.14906
+minitrix-n/14905,14905,straight,true,added,n-minitrix.14905
+minitrix-n/14904,14904,straight,true,added,n-minitrix.14904
+minitrix-n/14902,14902,straight,true,added,n-minitrix.14902
+minitrix-n/14916,14916,curve,true,added,n-minitrix.14916
+minitrix-n/14914,14914,curve,true,added,n-minitrix.14914
+minitrix-n/14912,14912,curve,true,added,n-minitrix.14912
+minitrix-n/14926,14926,curve,true,added,n-minitrix.14926
+minitrix-n/14924,14924,curve,true,added,n-minitrix.14924
+minitrix-n/14922,14922,curve,false,needs dimensional evidence,
+minitrix-n/14917,14917,curve,true,added,n-minitrix.14917
+minitrix-n/14927,14927,curve,true,added,n-minitrix.14927
+minitrix-n/14918,14918,curve,true,added,n-minitrix.14918
+minitrix-n/14928,14928,curve,true,added,n-minitrix.14928
+minitrix-n/14951,14951,turnout,true,needs route representation,
+minitrix-n/14952,14952,turnout,false,needs dimensional evidence,
+minitrix-n/14938,14938,turnout,false,needs dimensional evidence,
+minitrix-n/14939,14939,turnout,false,needs dimensional evidence,
+minitrix-n/14956,14956,turnout,false,needs dimensional evidence,
+minitrix-n/14957,14957,turnout,false,needs dimensional evidence,
+minitrix-n/14947,14947,turnout,false,needs dimensional evidence,
+minitrix-n/14948,14948,turnout,false,needs dimensional evidence,
+minitrix-n/14940,14940,turnout,false,needs dimensional evidence,
+minitrix-n/14958,14958,crossing,true,added,n-minitrix.14958
+minitrix-n/14973,14973,crossing,true,added,n-minitrix.14973
+minitrix-n/14968,14968,turnout,false,needs dimensional evidence,
+minitrix-n/14960,14960,turnout,false,needs dimensional evidence,
+minitrix-n/14972,14972,curve,false,needs dimensional evidence,
+minitrix-n/14979,14979,straight,false,needs dimensional evidence,
+minitrix-n/14980,14980,straight,false,needs dimensional evidence,
+minitrix-n/14991,14991,bumper,false,needs dimensional evidence,
+minitrix-n/14976,14976,bumper,false,needs dimensional evidence,
+minitrix-n/14969,14969,straight,false,needs dimensional evidence,
+minitrix-n/14974,14974,straight,false,needs dimensional evidence,
+minitrix-n/14975,14975,straight,false,needs dimensional evidence,
+atlas-ho-code83/0520,0520,straight,true,added,ho-atlas-code83.0520
+atlas-ho-code83/M0521,M0521,straight,true,added,ho-atlas-code83.M0521
+atlas-ho-code83/M0522,M0522,straight,true,added,ho-atlas-code83.M0522
+atlas-ho-code83/0525,0525,straight,true,added,ho-atlas-code83.0525
+atlas-ho-code83/M0523,M0523,straight,true,added,ho-atlas-code83.M0523
+atlas-ho-code83/0530,0530,curve,true,added,ho-atlas-code83.0530
+atlas-ho-code83/0532,0532,curve,true,added,ho-atlas-code83.0532
+atlas-ho-code83/M0533,M0533,curve,true,added,ho-atlas-code83.M0533
+atlas-ho-code83/0534,0534,curve,true,added,ho-atlas-code83.0534
+atlas-ho-code83/0535,0535,curve,true,added,ho-atlas-code83.0535
+atlas-ho-code83/0536,0536,curve,true,added,ho-atlas-code83.0536
+atlas-ho-code83/0540,0540,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0541,0541,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0542,0542,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0543,0543,turnout,false,needs dimensional evidence,
+atlas-ho-code83/M0531,M0531,curve,true,added,ho-atlas-code83.M0531
+atlas-ho-code83/0537,0537,curve,true,added,ho-atlas-code83.0537
+atlas-ho-code83/M0571,M0571,crossing,false,needs dimensional evidence,
+atlas-ho-code83/M0572,M0572,crossing,false,needs dimensional evidence,
+atlas-ho-code83/M0573,M0573,crossing,false,needs dimensional evidence,
+atlas-ho-code83/0574,0574,crossing,false,needs dimensional evidence,
+atlas-ho-code83/0575,0575,crossing,false,needs dimensional evidence,
+atlas-ho-code83/M0576,M0576,crossing,false,needs dimensional evidence,
+atlas-ho-code83/0577,0577,crossing,false,needs dimensional evidence,
+atlas-ho-code83/0560,0560,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0561,0561,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0562,0562,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0563,0563,turnout,true,needs route representation,
+atlas-ho-code83/0564,0564,turnout,true,needs route representation,
+atlas-ho-code83/0565,0565,turnout,true,needs route representation,
+atlas-ho-code83/0566,0566,turnout,true,needs route representation,
+atlas-ho-code83/0595,0595,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0596,0596,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0505,0505,turnout,true,needs route representation,
+atlas-ho-code83/0506,0506,turnout,true,needs route representation,
+atlas-ho-code83/0554,0554,straight,false,needs dimensional evidence,
+atlas-ho-code83/0519,0519,straight,false,needs dimensional evidence,
+atlas-ho-code83/0590,0590,straight,false,needs dimensional evidence,
+atlas-ho-code83/0591,0591,straight,false,needs dimensional evidence,
+atlas-ho-code83/0592,0592,straight,false,needs dimensional evidence,
+atlas-ho-code83/0593,0593,straight,false,needs dimensional evidence,
+atlas-ho-code83/70 000 027,70 000 027,straight,false,needs dimensional evidence,
+atlas-ho-code83/70 000 029,70 000 029,straight,false,needs dimensional evidence,
+atlas-ho-code83/0546,0546,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0547,0547,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0544,0544,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0545,0545,turnout,false,needs dimensional evidence,
+atlas-ho-code83/0518,0518,bumper,false,needs dimensional evidence,
+atlas-ho-code100/0821,0821,straight,true,added,ho-atlas-code100.0821
+atlas-ho-code100/0822,0822,straight,true,added,ho-atlas-code100.0822
+atlas-ho-code100/0823,0823,straight,true,added,ho-atlas-code100.0823
+atlas-ho-code100/0825,0825,straight,true,added,ho-atlas-code100.0825
+atlas-ho-code100/0831,0831,curve,true,added,ho-atlas-code100.0831
+atlas-ho-code100/0832,0832,curve,true,added,ho-atlas-code100.0832
+atlas-ho-code100/0833,0833,curve,true,added,ho-atlas-code100.0833
+atlas-ho-code100/0834,0834,curve,true,added,ho-atlas-code100.0834
+atlas-ho-code100/0835,0835,curve,true,added,ho-atlas-code100.0835
+atlas-ho-code100/0836,0836,curve,true,added,ho-atlas-code100.0836
+atlas-ho-code100/0837,0837,curve,true,added,ho-atlas-code100.0837
+atlas-ho-code100/0850,0850,turnout,false,needs dimensional evidence,
+atlas-ho-code100/0851,0851,turnout,false,needs dimensional evidence,
+atlas-ho-code100/0860,0860,turnout,false,needs dimensional evidence,
+atlas-ho-code100/0861,0861,turnout,false,needs dimensional evidence,
+atlas-ho-code100/173,173,crossing,false,needs dimensional evidence,
+atlas-ho-code100/0171,0171,crossing,false,needs dimensional evidence,
+atlas-ho-code100/0172,0172,crossing,false,needs dimensional evidence,
+atlas-ho-code100/0174,0174,crossing,false,needs dimensional evidence,
+atlas-ho-code100/0175,0175,crossing,false,needs dimensional evidence,
+atlas-ho-code100/0176,0176,crossing,false,needs dimensional evidence,
+atlas-ho-code100/0177,0177,crossing,false,needs dimensional evidence,
+atlas-ho-code100/0839,0839,crossing,true,added,ho-atlas-code100.0839
+atlas-ho-code100/0390,0390,turnout,false,needs dimensional evidence,
+atlas-ho-code100/0391,0391,turnout,false,needs dimensional evidence,
+atlas-ho-code100/0392,0392,turnout,false,needs dimensional evidence,
+atlas-ho-code100/0393,0393,turnout,true,needs route representation,
+atlas-ho-code100/0394,0394,turnout,true,needs route representation,
+atlas-ho-code100/0285,0285,turnout,true,needs route representation,
+atlas-ho-code100/0286,0286,turnout,true,needs route representation,
+atlas-ho-code100/0287,0287,turnout,false,needs dimensional evidence,
+atlas-ho-code100/0288,0288,turnout,false,needs dimensional evidence,
+atlas-ho-code100/0847a,0847a,straight,false,needs dimensional evidence,
+atlas-ho-code100/0847b,0847b,straight,false,needs dimensional evidence,
+atlas-ho-code100/0847c,0847c,straight,false,needs dimensional evidence,
+atlas-ho-code100/0847e,0847e,straight,false,needs dimensional evidence,
+atlas-ho-code100/0847f,0847f,straight,false,needs dimensional evidence,
+atlas-ho-code100/M0840,M0840,straight,false,needs dimensional evidence,
+atlas-ho-code100/M0844,M0844,straight,false,needs dimensional evidence,
+atlas-ho-code100/M0845,M0845,curve,false,needs dimensional evidence,
+atlas-ho-code100/0880,0880,straight,false,needs dimensional evidence,
+atlas-ho-code100/0882,0882,straight,false,needs dimensional evidence,
+atlas-ho-code100/0883,0883,straight,false,needs dimensional evidence,
+atlas-ho-code100/0884,0884,straight,false,needs dimensional evidence,
+atlas-ho-code100/0885,0885,straight,false,needs dimensional evidence,
+atlas-ho-code100/0888,0888,straight,false,needs dimensional evidence,
+atlas-ho-code100/M0890,M0890,straight,false,needs dimensional evidence,
+atlas-ho-code100/M0843,M0843,bumper,false,needs dimensional evidence,
+atlas-ho-truetrack/0450,0450,straight,false,needs dimensional evidence,
+atlas-ho-truetrack/0451,0451,straight,false,needs dimensional evidence,
+atlas-ho-truetrack/0452,0452,straight,false,needs dimensional evidence,
+atlas-ho-truetrack/0454,0454,straight,false,needs dimensional evidence,
+atlas-ho-truetrack/0453,0453,straight,false,needs dimensional evidence,
+atlas-ho-truetrack/0460,0460,curve,false,needs dimensional evidence,
+atlas-ho-truetrack/0461,0461,curve,false,needs dimensional evidence,
+atlas-ho-truetrack/0463,0463,curve,false,needs dimensional evidence,
+atlas-ho-truetrack/0464,0464,curve,false,needs dimensional evidence,
+atlas-ho-truetrack/0468,0468,curve,false,needs dimensional evidence,
+atlas-ho-truetrack/0480,0480,turnout,false,needs dimensional evidence,
+atlas-ho-truetrack/0481,0481,turnout,false,needs dimensional evidence,
+atlas-ho-truetrack/0478,0478,turnout,false,needs dimensional evidence,
+atlas-ho-truetrack/0479,0479,turnout,false,needs dimensional evidence,
+atlas-ho-truetrack/0484,0484,turnout,false,needs dimensional evidence,
+atlas-ho-truetrack/0485,0485,turnout,false,needs dimensional evidence,
+atlas-ho-truetrack/0482,0482,turnout,false,needs dimensional evidence,
+atlas-ho-truetrack/0483,0483,turnout,false,needs dimensional evidence,
+atlas-ho-truetrack/0476,0476,crossing,false,needs dimensional evidence,
+atlas-ho-truetrack/0466,0466,straight,false,needs dimensional evidence,
+atlas-ho-truetrack/0471,0471,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44511,44511,straight,true,added,ho-bachmann-ez.44511
+bachmann-ho-ez/44514,44514,straight,true,added,ho-bachmann-ez.44514
+bachmann-ho-ez/44512,44512,straight,true,added,ho-bachmann-ez.44512
+bachmann-ho-ez/44513,44513,straight,true,added,ho-bachmann-ez.44513
+bachmann-ho-ez/44505,44505,curve,true,added,ho-bachmann-ez.44505
+bachmann-ho-ez/44501,44501,curve,true,added,ho-bachmann-ez.44501
+bachmann-ho-ez/44531,44531,curve,true,added,ho-bachmann-ez.44531
+bachmann-ho-ez/44530,44530,curve,true,added,ho-bachmann-ez.44530
+bachmann-ho-ez/44503,44503,curve,true,added,ho-bachmann-ez.44503
+bachmann-ho-ez/44532,44532,curve,true,added,ho-bachmann-ez.44532
+bachmann-ho-ez/44519,44519,curve,true,added,ho-bachmann-ez.44519
+bachmann-ho-ez/44506,44506,curve,true,added,ho-bachmann-ez.44506
+bachmann-ho-ez/44504,44504,curve,true,added,ho-bachmann-ez.44504
+bachmann-ho-ez/44509,44509,curve,true,added,ho-bachmann-ez.44509
+bachmann-ho-ez/44508,44508,curve,true,added,ho-bachmann-ez.44508
+bachmann-ho-ez/44507,44507,curve,true,added,ho-bachmann-ez.44507
+bachmann-ho-ez/44561,44561,turnout,true,added,ho-bachmann-ez.44561
+bachmann-ho-ez/44562,44562,turnout,true,added,ho-bachmann-ez.44562
+bachmann-ho-ez/44540,44540,crossing,false,needs dimensional evidence,
+bachmann-ho-ez/44541,44541,crossing,false,needs dimensional evidence,
+bachmann-ho-ez/44591,44591,bumper,false,needs dimensional evidence,
+bachmann-ho-ez/44584,44584,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44592A,44592A,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44592B,44592B,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44592C,44592C,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44592D,44592D,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44592E,44592E,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44139,44139,turnout,false,needs dimensional evidence,
+bachmann-ho-ez/44140,44140,turnout,false,needs dimensional evidence,
+bachmann-ho-ez/44132,44132,turnout,false,needs dimensional evidence,
+bachmann-ho-ez/44133,44133,turnout,false,needs dimensional evidence,
+bachmann-ho-ez/44134,44134,turnout,false,needs dimensional evidence,
+bachmann-ho-ez/44135,44135,turnout,false,needs dimensional evidence,
+bachmann-ho-ez/44136,44136,turnout,false,needs dimensional evidence,
+bachmann-ho-ez/44138,44138,turnout,false,needs dimensional evidence,
+bachmann-ho-ez/44137,44137,turnout,false,needs dimensional evidence,
+bachmann-ho-ez/476,476,crossing,false,needs dimensional evidence,
+bachmann-ho-ez/44597,44597,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44528,44528,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44510,44510,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44548,44548,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44820,44820,straight,false,needs dimensional evidence,
+bachmann-ho-ez/44549,44549,curve,false,needs dimensional evidence,
+bachmann-ho-ez/44529,44529,curve,false,needs dimensional evidence,
+bachmann-ho-ez/44502,44502,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-180,2-180,straight,true,added,ho-kato-unitrack.2-180
+kato-ho-unitrack/2-150,2-150,straight,true,added,ho-kato-unitrack.2-150
+kato-ho-unitrack/2-160,2-160,straight,true,added,ho-kato-unitrack.2-160
+kato-ho-unitrack/2-130,2-130,straight,true,added,ho-kato-unitrack.2-130
+kato-ho-unitrack/2-193,2-193,straight,true,added,ho-kato-unitrack.2-193
+kato-ho-unitrack/2-140,2-140,straight,true,added,ho-kato-unitrack.2-140
+kato-ho-unitrack/2-120,2-120,straight,true,added,ho-kato-unitrack.2-120
+kato-ho-unitrack/2-111,2-111,straight,true,added,ho-kato-unitrack.2-111
+kato-ho-unitrack/2-105,2-105,straight,true,added,ho-kato-unitrack.2-105
+kato-ho-unitrack/2-280,2-280,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-260,2-260,curve,true,added,ho-kato-unitrack.2-260
+kato-ho-unitrack/2-270,2-270,curve,true,added,ho-kato-unitrack.2-270
+kato-ho-unitrack/2-210,2-210,curve,true,added,ho-kato-unitrack.2-210
+kato-ho-unitrack/2-220,2-220,curve,true,added,ho-kato-unitrack.2-220
+kato-ho-unitrack/2-230,2-230,curve,true,added,ho-kato-unitrack.2-230
+kato-ho-unitrack/2-240,2-240,curve,true,added,ho-kato-unitrack.2-240
+kato-ho-unitrack/2-250,2-250,curve,true,added,ho-kato-unitrack.2-250
+kato-ho-unitrack/2-290,2-290,curve,true,added,ho-kato-unitrack.2-290
+kato-ho-unitrack/2-840,2-840,turnout,true,added,ho-kato-unitrack.2-840
+kato-ho-unitrack/2-841,2-841,turnout,true,added,ho-kato-unitrack.2-841
+kato-ho-unitrack/2-862,2-862,turnout,false,needs dimensional evidence,
+kato-ho-unitrack/2-863,2-863,turnout,false,needs dimensional evidence,
+kato-ho-unitrack/2-401,2-401,crossing,false,needs dimensional evidence,
+kato-ho-unitrack/2-170,2-170,bumper,false,needs dimensional evidence,
+kato-ho-unitrack/2-192,2-192,straight,false,needs dimensional evidence,
+kato-ho-unitrack/2-852,2-852,turnout,false,needs dimensional evidence,
+kato-ho-unitrack/2-853,2-853,turnout,false,needs dimensional evidence,
+kato-ho-unitrack/3-113,3-113,turnout,false,needs dimensional evidence,
+kato-ho-unitrack/2-860,2-860,turnout,false,needs dimensional evidence,
+kato-ho-unitrack/2-861,2-861,turnout,false,needs dimensional evidence,
+kato-ho-unitrack/3-114,3-114,turnout,false,needs dimensional evidence,
+kato-ho-unitrack/2-151,2-151,straight,false,needs dimensional evidence,
+kato-ho-unitrack/2-142,2-142,straight,false,needs dimensional evidence,
+kato-ho-unitrack/2-143,2-143,straight,false,needs dimensional evidence,
+kato-ho-unitrack/2-194,2-194,straight,false,needs dimensional evidence,
+kato-ho-unitrack/2-601,2-601,straight,false,needs dimensional evidence,
+kato-ho-unitrack/2-141,2-141,straight,false,needs dimensional evidence,
+kato-ho-unitrack/2-152,2-152,straight,false,needs dimensional evidence,
+kato-ho-unitrack/2-181,2-181,straight,false,needs dimensional evidence,
+kato-ho-unitrack/2-321,2-321,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-331,2-331,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-241,2-241,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-242-Left,2-242-Left,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-242-Right,2-242-Right,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-251,2-251,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-252-Left,2-252-Left,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-252-Right,2-252-Right,curve,false,needs dimensional evidence,
+kato-ho-unitrack/2-153,2-153,straight,false,needs dimensional evidence,
+life-like-ho-code100/3001,3001,straight,false,needs dimensional evidence,
+life-like-ho-code100/3000,3000,curve,false,needs dimensional evidence,
+life-like-ho-code100/3003,3003,turnout,false,needs dimensional evidence,
+life-like-ho-code100/3002,3002,turnout,false,needs dimensional evidence,
+life-like-ho-code100/3007,3007,curve,false,needs dimensional evidence,
+life-like-ho-power-loc/21302,21302,straight,false,needs dimensional evidence,
+life-like-ho-power-loc/21317,21317,straight,false,needs dimensional evidence,
+life-like-ho-power-loc/21303,21303,curve,false,needs dimensional evidence,
+life-like-ho-power-loc/21318,21318,curve,false,needs dimensional evidence,
+life-like-ho-power-loc/21306,21306,turnout,false,needs dimensional evidence,
+life-like-ho-power-loc/21305,21305,turnout,false,needs dimensional evidence,
+life-like-ho-power-loc/21715,21715,crossing,false,needs dimensional evidence,
+life-like-ho-power-loc/21304,21304,curve,false,needs dimensional evidence,
+life-like-ho-power-loc/21314,21314,straight,false,needs dimensional evidence,
+marklin-h0-c/24188,24188,straight,true,stud-contact system,
+marklin-h0-c/24172,24172,straight,true,stud-contact system,
+marklin-h0-c/24094,24094,straight,false,needs dimensional evidence,
+marklin-h0-c/24130,24130,curve,false,needs dimensional evidence,
+marklin-h0-c/24230,24230,curve,true,stud-contact system,
+marklin-h0-c/24224,24224,curve,true,stud-contact system,
+marklin-h0-c/24330,24330,curve,false,needs dimensional evidence,
+marklin-h0-c/24430,24430,curve,false,needs dimensional evidence,
+marklin-h0-c/24611,24611,turnout,true,stud-contact system,
+marklin-h0-c/24612,24612,turnout,true,stud-contact system,
+marklin-h0-c/24640,24640,crossing,false,needs dimensional evidence,
+marklin-h0-c/24649,24649,crossing,false,needs dimensional evidence,
+marklin-h0-c/24740,24740,crossing,false,needs dimensional evidence,
+marklin-h0-c/24977,24977,bumper,false,needs dimensional evidence,
+marklin-h0-c/24978,24978,bumper,false,needs dimensional evidence,
+marklin-h0-c/24001,24001,bumper,false,needs dimensional evidence,
+marklin-h0-c/24064,24064,straight,false,needs dimensional evidence,
+marklin-h0-c/24071,24071,straight,false,needs dimensional evidence,
+marklin-h0-c/24077,24077,straight,false,needs dimensional evidence,
+marklin-h0-c/24229,24229,straight,false,needs dimensional evidence,
+marklin-h0-c/24236,24236,straight,false,needs dimensional evidence,
+marklin-h0-c/24360,24360,straight,false,needs dimensional evidence,
+marklin-h0-c/24115,24115,curve,false,needs dimensional evidence,
+marklin-h0-c/24107,24107,curve,false,needs dimensional evidence,
+marklin-h0-c/24215,24215,curve,false,needs dimensional evidence,
+marklin-h0-c/24207,24207,curve,false,needs dimensional evidence,
+marklin-h0-c/24206,24206,curve,false,needs dimensional evidence,
+marklin-h0-c/24530,24530,curve,false,needs dimensional evidence,
+marklin-h0-c/24912,24912,curve,false,needs dimensional evidence,
+marklin-h0-c/24671,24671,turnout,false,needs dimensional evidence,
+marklin-h0-c/24672,24672,turnout,false,needs dimensional evidence,
+marklin-h0-c/24630,24630,turnout,false,needs dimensional evidence,
+marklin-h0-c/24711,24711,turnout,false,needs dimensional evidence,
+marklin-h0-c/24712,24712,turnout,false,needs dimensional evidence,
+marklin-h0-c/24997,24997,straight,false,needs dimensional evidence,
+marklin-h0-c/24995,24995,straight,false,needs dimensional evidence,
+marklin-h0-c/24994,24994,straight,false,needs dimensional evidence,
+marklin-h0-c/24194,24194,curve,false,needs dimensional evidence,
+marklin-h0-c/24294,24294,curve,false,needs dimensional evidence,
+marklin-h0-c/24922,24922,straight,false,needs dimensional evidence,
+marklin-h0-c/24951,24951,straight,false,needs dimensional evidence,
+marklin-h0-c/74862,74862,turntable,true,stud-contact system,
+marklin-h0-c/74861,74861,turntable,true,stud-contact system,
+marklin-h0-c/24088,24088,straight,false,needs dimensional evidence,
+peco-ho-code83/SL-8352,SL-8352,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-8351,SL-8351,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-8362,SL-8362,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-8361,SL-8361,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-8382,SL-8382,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-8381,SL-8381,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-8348,SL-8348,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-8364,SL-8364,crossing,false,needs dimensional evidence,
+peco-ho-code83/SL-8390,SL-8390,crossing,false,needs dimensional evidence,
+peco-ho-code83/SL-8377,SL-8377,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-8376,SL-8376,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-U8363,SL-U8363,turnout,false,needs dimensional evidence,
+peco-ho-code83/SL-8356,SL-8356,straight,false,needs dimensional evidence,
+peco-ho-code83/SL-8356A,SL-8356A,straight,false,needs dimensional evidence,
+peco-ho-code83/SL-8356B,SL-8356B,straight,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-92,SL-92,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-91,SL-91,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-96,SL-96,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-95,SL-95,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-89,SL-89,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-88,SL-88,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-87,SL-87,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-86,SL-86,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-U76,SL-U76,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-U77,SL-U77,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-97,SL-97,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-U97,SL-U97,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-98,SL-98,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-99,SL-99,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-80,SL-80,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-90,SL-90,turnout,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-84,SL-84,straight,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-85,SL-85,straight,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-93,SL-93,crossing,false,needs dimensional evidence,
+peco-ho-streamline-100/SL-94,SL-94,crossing,false,needs dimensional evidence,
+peco-ho-streamline-100/LK-56,LK-56,straight,false,needs dimensional evidence,
+peco-ho-streamline-100/LK-56A,LK-56A,straight,false,needs dimensional evidence,
+peco-ho-streamline-100/LK-56B,LK-56B,straight,false,needs dimensional evidence,
+peco-ho-code75/SL-E192,SL-E192,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E191,SL-E191,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E196,SL-E196,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E195,SL-E195,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E189,SL-E189,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E188,SL-E188,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E187,SL-E187,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E186,SL-E186,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E197,SL-E197,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E198,SL-E198,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E199,SL-E199,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-180,SL-180,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-E190,SL-E190,turnout,false,needs dimensional evidence,
+peco-ho-code75/SL-184,SL-184,straight,false,needs dimensional evidence,
+peco-ho-code75/SL-185,SL-185,straight,false,needs dimensional evidence,
+peco-ho-code75/SL-193,SL-193,crossing,true,added,ho-peco-code75.SL-193
+peco-ho-code75/SL-194,SL-194,crossing,true,added,ho-peco-code75.SL-194
+atlas-z-code55/2811,2811,turnout,false,needs dimensional evidence,
+atlas-z-code55/2812,2812,turnout,false,needs dimensional evidence,
+atlas-z-code55/2813,2813,crossing,false,needs dimensional evidence,
+roco-ho-geoline/61106,61106,straight,false,needs dimensional evidence,
+roco-ho-geoline/61110,61110,straight,true,added,ho-roco-geoline.61110
+roco-ho-geoline/61111,61111,straight,true,added,ho-roco-geoline.61111
+roco-ho-geoline/61112,61112,straight,true,added,ho-roco-geoline.61112
+roco-ho-geoline/61113,61113,straight,true,added,ho-roco-geoline.61113
+roco-ho-geoline/61122,61122,curve,true,added,ho-roco-geoline.61122
+roco-ho-geoline/61123,61123,curve,true,added,ho-roco-geoline.61123
+roco-ho-geoline/61124,61124,curve,false,needs dimensional evidence,
+roco-ho-geoline/61129,61129,curve,true,added,ho-roco-geoline.61129
+roco-ho-geoline/61130,61130,curve,true,added,ho-roco-geoline.61130
+roco-ho-geoline/61140,61140,turnout,true,needs route representation,
+roco-ho-geoline/61141,61141,turnout,true,needs route representation,
+roco-ho-geoline/61128,61128,curve,false,needs dimensional evidence,
+roco-ho-geoline/61160,61160,turnout,false,needs dimensional evidence,
+roco-ho-geoline/61164,61164,turnout,false,needs dimensional evidence,
+roco-ho-geoline/61154,61154,turnout,false,needs dimensional evidence,
+roco-ho-geoline/61155,61155,turnout,false,needs dimensional evidence,
+roco-ho-geoline/61118,61118,straight,false,needs dimensional evidence,
+roco-ho-geoline/61119,61119,straight,false,needs dimensional evidence,
+roco-ho-geoline/61120,61120,straight,false,needs dimensional evidence,
+roco-ho-rocoline/42410,42410,straight,true,added,ho-roco-rocoline.42410
+roco-ho-rocoline/42412,42412,straight,true,added,ho-roco-rocoline.42412
+roco-ho-rocoline/42413,42413,straight,true,added,ho-roco-rocoline.42413
+roco-ho-rocoline/42406,42406,straight,false,needs dimensional evidence,
+roco-ho-rocoline/42411,42411,straight,true,added,ho-roco-rocoline.42411
+roco-ho-rocoline/42419,42419,straight,false,needs dimensional evidence,
+roco-ho-rocoline/42421,42421,straight,false,needs dimensional evidence,
+roco-ho-rocoline/42422,42422,curve,true,added,ho-roco-rocoline.42422
+roco-ho-rocoline/42408,42408,curve,false,needs dimensional evidence,
+roco-ho-rocoline/42423,42423,curve,true,added,ho-roco-rocoline.42423
+roco-ho-rocoline/42409,42409,curve,false,needs dimensional evidence,
+roco-ho-rocoline/42424,42424,curve,true,added,ho-roco-rocoline.42424
+roco-ho-rocoline/42425,42425,curve,true,added,ho-roco-rocoline.42425
+roco-ho-rocoline/42426,42426,curve,true,added,ho-roco-rocoline.42426
+roco-ho-rocoline/42427,42427,curve,true,added,ho-roco-rocoline.42427
+roco-ho-rocoline/42428,42428,curve,true,added,ho-roco-rocoline.42428
+roco-ho-rocoline/42430,42430,curve,true,added,ho-roco-rocoline.42430
+roco-ho-rocoline/42440,42440,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42441,42441,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42488,42488,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42489,42489,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42464,42464,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42465,42465,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42470,42470,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42471,42471,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42476,42476,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42477,42477,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42448,42448,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42493,42493,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42451,42451,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42496,42496,turnout,true,needs route representation,
+roco-ho-rocoline/42454,42454,turnout,false,needs dimensional evidence,
+roco-ho-rocoline/42497,42497,crossing,true,added,ho-roco-rocoline.42497
+roco-ho-rocoline/42498,42498,crossing,true,added,ho-roco-rocoline.42498
+tillig-ho-elite/85118,85118,straight,false,needs dimensional evidence,
+tillig-ho-elite/85124,85124,straight,true,added,ho-tillig-elite.85124
+tillig-ho-elite/85130,85130,straight,true,added,ho-tillig-elite.85130
+tillig-ho-elite/85131,85131,straight,true,added,ho-tillig-elite.85131
+tillig-ho-elite/85128,85128,straight,true,added,ho-tillig-elite.85128
+tillig-ho-elite/85129,85129,straight,true,added,ho-tillig-elite.85129
+tillig-ho-elite/85140,85140,curve,true,added,ho-tillig-elite.85140
+tillig-ho-elite/85141,85141,curve,true,added,ho-tillig-elite.85141
+tillig-ho-elite/85143,85143,curve,true,added,ho-tillig-elite.85143
+tillig-ho-elite/85145,85145,curve,true,added,ho-tillig-elite.85145
+tillig-ho-elite/85324,85324,turnout,true,needs route representation,
+tillig-ho-elite/85323,85323,turnout,false,needs dimensional evidence,
+tillig-ho-elite/85344,85344,turnout,true,needs route representation,
+tillig-ho-elite/85343,85343,turnout,true,needs route representation,
+tillig-ho-elite/85354,85354,turnout,true,needs route representation,
+tillig-ho-elite/85353,85353,turnout,true,needs route representation,
+tillig-ho-elite/85327,85327,turnout,false,needs dimensional evidence,
+tillig-ho-elite/85326,85326,turnout,false,needs dimensional evidence,
+tillig-ho-elite/85347,85347,turnout,false,needs dimensional evidence,
+tillig-ho-elite/85346,85346,turnout,true,needs route representation,
+tillig-ho-elite/85374,85374,turnout,false,needs dimensional evidence,
+tillig-ho-elite/85373,85373,turnout,false,needs dimensional evidence,
+tillig-ho-elite/85364,85364,turnout,false,needs dimensional evidence,
+tillig-ho-elite/85363,85363,turnout,false,needs dimensional evidence,
+tillig-ho-elite/85314,85314,turnout,true,needs route representation,
+tillig-ho-elite/85313,85313,turnout,true,needs route representation,
+tillig-ho-elite/85334,85334,turnout,true,needs route representation,
+tillig-ho-elite/85333,85333,turnout,true,needs route representation,
+tillig-ho-elite/85381,85381,turnout,true,needs route representation,
+tillig-ho-elite/85383,85383,turnout,true,needs route representation,
+tillig-ho-elite/85395,85395,turnout,false,needs dimensional evidence,
+tillig-ho-elite/85390,85390,turnout,true,needs route representation,
+tillig-ho-elite/85391,85391,turnout,true,needs route representation,
+tillig-ho-elite/85160,85160,crossing,false,needs dimensional evidence,
+tillig-ho-elite/85170,85170,crossing,true,added,ho-tillig-elite.85170
+piko-ho-a/55200,55200,straight,true,added,ho-piko-a.55200
+piko-ho-a/55201,55201,straight,true,added,ho-piko-a.55201
+piko-ho-a/55202,55202,straight,true,added,ho-piko-a.55202
+piko-ho-a/55203,55203,straight,true,added,ho-piko-a.55203
+piko-ho-a/55204,55204,straight,true,added,ho-piko-a.55204
+piko-ho-a/55205,55205,straight,true,added,ho-piko-a.55205
+piko-ho-a/55211,55211,curve,true,added,ho-piko-a.55211
+piko-ho-a/55251,55251,curve,true,added,ho-piko-a.55251
+piko-ho-a/55212,55212,curve,true,added,ho-piko-a.55212
+piko-ho-a/55252,55252,curve,true,added,ho-piko-a.55252
+piko-ho-a/55213,55213,curve,true,added,ho-piko-a.55213
+piko-ho-a/55214,55214,curve,true,added,ho-piko-a.55214
+piko-ho-a/55219,55219,curve,true,added,ho-piko-a.55219
+piko-ho-a/55220,55220,turnout,true,added,ho-piko-a.55220
+piko-ho-a/55221,55221,turnout,true,added,ho-piko-a.55221
+piko-ho-a/55240,55240,crossing,true,added,ho-piko-a.55240
+piko-ho-a/55241,55241,crossing,true,added,ho-piko-a.55241
+piko-ho-a/55207,55207,straight,false,needs dimensional evidence,
+piko-ho-a/55208,55208,straight,false,needs dimensional evidence,
+piko-ho-a/55222,55222,turnout,false,needs dimensional evidence,
+piko-ho-a/55223,55223,turnout,false,needs dimensional evidence,
+piko-ho-a/55224,55224,turnout,false,needs dimensional evidence,
+piko-ho-a/55225,55225,turnout,false,needs dimensional evidence,
+piko-ho-a/55226,55226,turnout,false,needs dimensional evidence,
+piko-ho-a/55227,55227,turnout,false,needs dimensional evidence,
+piko-ho-a/55228,55228,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6101,6101,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6102,6102,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6103,6103,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6107,6107,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6110,6110,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6116,6116,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6120,6120,curve,false,needs dimensional evidence,
+fleischmann-ho-profi/6122,6122,curve,false,needs dimensional evidence,
+fleischmann-ho-profi/6125,6125,curve,false,needs dimensional evidence,
+fleischmann-ho-profi/6127,6127,curve,false,needs dimensional evidence,
+fleischmann-ho-profi/6131,6131,curve,false,needs dimensional evidence,
+fleischmann-ho-profi/6133,6133,curve,false,needs dimensional evidence,
+fleischmann-ho-profi/6138,6138,curve,false,needs dimensional evidence,
+fleischmann-ho-profi/6139,6139,curve,false,needs dimensional evidence,
+fleischmann-ho-profi/6160,6160,crossing,false,needs dimensional evidence,
+fleischmann-ho-profi/6162,6162,crossing,false,needs dimensional evidence,
+fleischmann-ho-profi/6163,6163,crossing,false,needs dimensional evidence,
+fleischmann-ho-profi/6170,6170,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6171,6171,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6172,6172,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6173,6173,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6112,6112,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6113,6113,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6114,6114,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6154,6154,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6155,6155,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/9153,9153,straight,false,needs dimensional evidence,
+fleischmann-ho-profi/6157,6157,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6158,6158,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6164,6164,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6165,6165,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6166,6166,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6167,6167,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6174,6174,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6175,6175,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6176,6176,turnout,false,needs dimensional evidence,
+fleischmann-ho-profi/6177,6177,turnout,false,needs dimensional evidence,
+peco-oo-setrack/ST-204,ST-204,straight,false,needs dimensional evidence,
+peco-oo-setrack/ST-201,ST-201,straight,false,needs dimensional evidence,
+peco-oo-setrack/ST-200,ST-200,straight,false,needs dimensional evidence,
+peco-oo-setrack/ST-202,ST-202,straight,false,needs dimensional evidence,
+peco-oo-setrack/ST-203,ST-203,straight,false,needs dimensional evidence,
+peco-oo-setrack/ST-220,ST-220,curve,false,needs dimensional evidence,
+peco-oo-setrack/ST-221,ST-221,curve,false,needs dimensional evidence,
+peco-oo-setrack/ST-225,ST-225,curve,false,needs dimensional evidence,
+peco-oo-setrack/ST-226,ST-226,curve,false,needs dimensional evidence,
+peco-oo-setrack/ST-230,ST-230,curve,false,needs dimensional evidence,
+peco-oo-setrack/ST-231,ST-231,curve,false,needs dimensional evidence,
+peco-oo-setrack/ST-235,ST-235,curve,true,added,oo-peco-setrack.ST-235
+peco-oo-setrack/ST-250,ST-250,crossing,false,needs dimensional evidence,
+peco-oo-setrack/ST-240,ST-240,turnout,false,needs dimensional evidence,
+peco-oo-setrack/ST-241,ST-241,turnout,false,needs dimensional evidence,
+peco-oo-setrack/ST-205,ST-205,straight,false,needs dimensional evidence,
+peco-oo-setrack/ST-222,ST-222,curve,false,needs dimensional evidence,
+peco-oo-setrack/ST-227,ST-227,curve,false,needs dimensional evidence,
+peco-oo-setrack/ST-238,ST-238,curve,false,needs dimensional evidence,
+peco-oo-setrack/ST-247,ST-247,turnout,false,needs dimensional evidence,
+hornby-oo/R614,R614,crossing,false,needs dimensional evidence,
+hornby-oo/R615,R615,crossing,false,needs dimensional evidence,
+hornby-oo/R604,R604,curve,true,added,ho-hornby.R604
+hornby-oo/R605,R605,curve,true,added,ho-hornby.R605
+hornby-oo/R606,R606,curve,true,added,ho-hornby.R606
+hornby-oo/R607,R607,curve,true,added,ho-hornby.R607
+hornby-oo/R643,R643,curve,true,added,ho-hornby.R643
+hornby-oo/R608,R608,curve,true,added,ho-hornby.R608
+hornby-oo/R609,R609,curve,true,added,ho-hornby.R609
+hornby-oo/R8261,R8261,curve,true,added,ho-hornby.R8261
+hornby-oo/R8262,R8262,curve,true,added,ho-hornby.R8262
+hornby-oo/R8072,R8072,turnout,true,needs route representation,
+hornby-oo/R8073,R8073,turnout,true,needs route representation,
+hornby-oo/R8077,R8077,turnout,false,needs dimensional evidence,
+hornby-oo/R8078,R8078,turnout,false,needs dimensional evidence,
+hornby-oo/R600,R600,straight,true,existing article,ho-hornby.S-168
+hornby-oo/R601,R601,straight,true,added,ho-hornby.R601
+hornby-oo/R603,R603,straight,true,added,ho-hornby.R603
+hornby-oo/R610,R610,straight,true,added,ho-hornby.R610
+hornby-oo/R628,R628,curve,false,needs dimensional evidence,
+hornby-oo/R8076,R8076,turnout,false,needs dimensional evidence,
+hornby-oo/R8074,R8074,turnout,false,existing article,ho-hornby.T-C2-L
+hornby-oo/R8075,R8075,turnout,false,existing article,ho-hornby.T-C2-R
+hornby-oo/R8090,R8090,straight,false,needs dimensional evidence,
+hornby-oo/R621,R621,straight,false,needs dimensional evidence,
+hornby-oo/R618,R618,straight,false,needs dimensional evidence,
+hornby-oo/R620,R620,straight,false,needs dimensional evidence,
+hornby-oo/R645,R645,straight,false,needs dimensional evidence,
+hornby-oo/R636,R636,crossing,false,needs dimensional evidence,
+hornby-oo/R8206,R8206,straight,false,needs dimensional evidence,
+hornby-oo/R8241,R8241,straight,false,needs dimensional evidence,
+hornby-oo/X918,X918,straight,false,needs dimensional evidence,
+hornby-oo/R070,R070,turnout,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49862,6-49862,straight,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49852,6-49852,straight,true,added,s-american-flyer-fastrack.6-49852
+american-flyer-s-fastrack/6-49867,6-49867,straight,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-47986,6-47986,straight,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-47987,6-47987,straight,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-47988,6-47988,straight,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49853,6-49853,curve,true,added,s-american-flyer-fastrack.6-49853
+american-flyer-s-fastrack/6-49878,6-49878,curve,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49859,6-49859,curve,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49892,6-49892,curve,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49868,6-49868,turnout,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49869,6-49869,turnout,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-47941,6-47941,turnout,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-47940,6-47940,turnout,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49883,6-49883,turnout,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49884,6-49884,turnout,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-47885,6-47885,turnout,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-47886,6-47886,turnout,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49864,6-49864,crossing,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49863,6-49863,crossing,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49866,6-49866,bumper,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49893,6-49893,bumper,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49858,6-49858,straight,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49895,6-49895,straight,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49854,6-49854,straight,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49085,6-49085,straight,false,needs dimensional evidence,
+american-flyer-s-fastrack/6-49896,6-49896,straight,false,needs dimensional evidence,
+mth-s-trax/35-1001,35-1001,straight,false,needs dimensional evidence,
+mth-s-trax/35-1002,35-1002,straight,false,needs dimensional evidence,
+mth-s-trax/35-1003,35-1003,straight,false,needs dimensional evidence,
+mth-s-trax/35-1006,35-1006,curve,false,needs dimensional evidence,
+mth-s-trax/35-1007,35-1007,curve,false,needs dimensional evidence,
+mth-s-trax/35-1008,35-1008,curve,false,needs dimensional evidence,
+mth-s-trax/35-1009,35-1009,curve,false,needs dimensional evidence,
+mth-s-trax/35-1010,35-1010,curve,false,needs dimensional evidence,
+mth-s-trax/35-1011,35-1011,curve,false,needs dimensional evidence,
+mth-s-trax/35-1019,35-1019,turnout,false,needs dimensional evidence,
+mth-s-trax/35-1018,35-1018,turnout,false,needs dimensional evidence,
+mth-s-trax/00467,00467,crossing,false,needs dimensional evidence,
+mth-s-trax/35-1021,35-1021,bumper,false,needs dimensional evidence,
+mth-s-trax/35-1022,35-1022,straight,false,needs dimensional evidence,
+mth-s-trax/35-1023,35-1023,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12042,6-12042,straight,true,added,o-lionel-fastrack.6-12042
+lionel-o-fastrack/6-12014,6-12014,straight,true,existing article,o-lionel-fastrack.S-254
+lionel-o-fastrack/6-12024,6-12024,straight,true,existing article,o-lionel-fastrack.S-127
+lionel-o-fastrack/6-12025,6-12025,straight,true,added,o-lionel-fastrack.6-12025
+lionel-o-fastrack/6-12026,6-12026,straight,true,added,o-lionel-fastrack.6-12026
+lionel-o-fastrack/6-12015,6-12015,curve,true,existing article,o-lionel-fastrack.C-457-45
+lionel-o-fastrack/6-12043,6-12043,curve,true,existing article,o-lionel-fastrack.C-610-30
+lionel-o-fastrack/6-12056,6-12056,curve,true,existing article,o-lionel-fastrack.C-762-23
+lionel-o-fastrack/6-12041,6-12041,curve,true,existing article,o-lionel-fastrack.C-914-23
+lionel-o-fastrack/6-12061,6-12061,curve,true,existing article,o-lionel-fastrack.C-1067-11
+lionel-o-fastrack/6-12022,6-12022,curve,false,existing article,o-lionel-fastrack.C-457-23
+lionel-o-fastrack/6-12023,6-12023,curve,true,added,o-lionel-fastrack.6-12023
+lionel-o-fastrack/6-16834,6-16834,curve,false,existing article,o-lionel-fastrack.C-610-15
+lionel-o-fastrack/6-16835,6-16835,curve,false,needs dimensional evidence,
+lionel-o-fastrack/6-12055,6-12055,curve,false,existing article,o-lionel-fastrack.C-914-11
+lionel-o-fastrack/6-81250,6-81250,curve,false,needs dimensional evidence,
+lionel-o-fastrack/6-12017,6-12017,turnout,true,added,o-lionel-fastrack.6-12017
+lionel-o-fastrack/6-12018,6-12018,turnout,true,added,o-lionel-fastrack.6-12018
+lionel-o-fastrack/6-81947,6-81947,turnout,true,added,o-lionel-fastrack.6-81947
+lionel-o-fastrack/6-81946,6-81946,turnout,true,added,o-lionel-fastrack.6-81946
+lionel-o-fastrack/6-81949,6-81949,turnout,false,needs dimensional evidence,
+lionel-o-fastrack/6-81948,6-81948,turnout,false,needs dimensional evidence,
+lionel-o-fastrack/6-81951,6-81951,turnout,false,needs dimensional evidence,
+lionel-o-fastrack/6-81950,6-81950,turnout,false,needs dimensional evidence,
+lionel-o-fastrack/6-81953,6-81953,turnout,false,needs dimensional evidence,
+lionel-o-fastrack/6-81952,6-81952,turnout,false,needs dimensional evidence,
+lionel-o-fastrack/6-12019,6-12019,crossing,false,needs dimensional evidence,
+lionel-o-fastrack/6-12051,6-12051,crossing,false,needs dimensional evidence,
+lionel-o-fastrack/6-12050,6-12050,crossing,false,needs dimensional evidence,
+lionel-o-fastrack/6-12059,6-12059,bumper,false,needs dimensional evidence,
+lionel-o-fastrack/6-12035,6-12035,bumper,false,needs dimensional evidence,
+lionel-o-fastrack/6-12073,6-12073,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12074,6-12074,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-37103,6-37103,curve,false,needs dimensional evidence,
+lionel-o-fastrack/6-81662,6-81662,curve,false,needs dimensional evidence,
+lionel-o-fastrack/6-81251,6-81251,turnout,false,needs dimensional evidence,
+lionel-o-fastrack/6-81253,6-81253,turnout,false,needs dimensional evidence,
+lionel-o-fastrack/6-81954,6-81954,turnout,false,needs dimensional evidence,
+lionel-o-fastrack/6-37110,6-37110,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12054,6-12054,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12060,6-12060,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12027,6-12027,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12029A,6-12029A,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12029B,6-12029B,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-81294,6-81294,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12020,6-12020,straight,false,existing article,o-lionel-fastrack.S-127-U
+lionel-o-fastrack/6-12036,6-12036,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12062,6-12062,straight,false,needs dimensional evidence,
+lionel-o-fastrack/6-12052,6-12052,straight,false,needs dimensional evidence,
+mth-o-realtrax/40-1019,40-1019,straight,false,added,o-mth-realtrax.40-1019
+mth-o-realtrax/40-1001,40-1001,straight,false,added,o-mth-realtrax.40-1001
+mth-o-realtrax/40-1012,40-1012,straight,false,added,o-mth-realtrax.40-1012
+mth-o-realtrax/40-1016,40-1016,straight,false,added,o-mth-realtrax.40-1016
+mth-o-realtrax/40-1017,40-1017,straight,false,added,o-mth-realtrax.40-1017
+mth-o-realtrax/40-1018,40-1018,straight,false,added,o-mth-realtrax.40-1018
+mth-o-realtrax/40-1002,40-1002,curve,false,needs dimensional evidence,
+mth-o-realtrax/40-1022,40-1022,curve,false,needs dimensional evidence,
+mth-o-realtrax/40-1042,40-1042,curve,false,existing article,o-mth-realtrax.40-1042
+mth-o-realtrax/40-1045,40-1045,curve,false,added,o-mth-realtrax.40-1045
+mth-o-realtrax/40-1054,40-1054,curve,false,existing article,o-mth-realtrax.40-1054
+mth-o-realtrax/40-1057,40-1057,curve,false,added,o-mth-realtrax.40-1057
+mth-o-realtrax/40-1010,40-1010,curve,false,existing article,o-mth-realtrax.40-1010
+mth-o-realtrax/40-1049,40-1049,curve,false,existing article,o-mth-realtrax.40-1049
+mth-o-realtrax/40-1004,40-1004,turnout,false,needs dimensional evidence,
+mth-o-realtrax/40-1005,40-1005,turnout,false,needs dimensional evidence,
+mth-o-realtrax/40-1044,40-1044,turnout,false,needs dimensional evidence,
+mth-o-realtrax/40-1043,40-1043,turnout,false,needs dimensional evidence,
+mth-o-realtrax/40-1056,40-1056,turnout,false,needs dimensional evidence,
+mth-o-realtrax/40-1055,40-1055,turnout,false,needs dimensional evidence,
+mth-o-realtrax/40-1021,40-1021,turnout,false,needs dimensional evidence,
+mth-o-realtrax/40-1020,40-1020,turnout,false,needs dimensional evidence,
+mth-o-realtrax/40-1006,40-1006,crossing,false,needs dimensional evidence,
+mth-o-realtrax/40-1007,40-1007,crossing,false,needs dimensional evidence,
+mth-o-realtrax/40-1024,40-1024,straight,false,needs dimensional evidence,
+atlas-o-3rail/6043,6043,curve,false,needs dimensional evidence,
+atlas-o-3rail/6044,6044,curve,false,needs dimensional evidence,
+atlas-o-3rail/6066,6066,curve,false,needs dimensional evidence,
+atlas-o-3rail/6068,6068,curve,false,needs dimensional evidence,
+atlas-o-3rail/6045,6045,curve,false,needs dimensional evidence,
+atlas-o-3rail/6046,6046,curve,false,needs dimensional evidence,
+atlas-o-3rail/6060,6060,curve,false,needs dimensional evidence,
+atlas-o-3rail/6061,6061,curve,false,needs dimensional evidence,
+atlas-o-3rail/6060′,6060′,curve,false,needs dimensional evidence,
+atlas-o-3rail/6062,6062,curve,false,needs dimensional evidence,
+atlas-o-3rail/6063,6063,curve,false,needs dimensional evidence,
+atlas-o-3rail/6011,6011,curve,false,needs dimensional evidence,
+atlas-o-3rail/6012,6012,curve,false,needs dimensional evidence,
+atlas-o-3rail/6013,6013,curve,false,needs dimensional evidence,
+atlas-o-3rail/6014,6014,curve,false,needs dimensional evidence,
+atlas-o-3rail/6016,6016,curve,false,needs dimensional evidence,
+atlas-o-3rail/6024,6024,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6025,6025,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6027,6027,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6021,6021,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6022,6022,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6070,6070,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6071,6071,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6072,6072,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6073,6073,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6074,6074,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6075,6075,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6076,6076,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6077,6077,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6078,6078,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6085,6085,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6086,6086,turnout,false,needs dimensional evidence,
+atlas-o-3rail/6058,6058,straight,false,needs dimensional evidence,
+atlas-o-3rail/6050,6050,straight,false,needs dimensional evidence,
+atlas-o-3rail/6051,6051,straight,false,needs dimensional evidence,
+atlas-o-3rail/6052,6052,straight,false,needs dimensional evidence,
+atlas-o-3rail/6053,6053,straight,false,needs dimensional evidence,
+atlas-o-3rail/6015,6015,straight,false,needs dimensional evidence,
+atlas-o-3rail/6080,6080,crossing,false,needs dimensional evidence,
+atlas-o-3rail/6081,6081,crossing,false,needs dimensional evidence,
+atlas-o-3rail/6082,6082,crossing,false,needs dimensional evidence,
+atlas-o-3rail/6083,6083,crossing,false,needs dimensional evidence,
+atlas-o-3rail/6084,6084,crossing,false,needs dimensional evidence,
+atlas-o-3rail/6010,6010,straight,false,needs dimensional evidence,
+atlas-o-3rail/6059,6059,straight,false,needs dimensional evidence,
+atlas-o-3rail/6920,6920,straight,false,needs dimensional evidence,
+atlas-o-3rail/6921,6921,crossing,false,needs dimensional evidence,
+atlas-o-3rail/6923,6923,straight,false,needs dimensional evidence,
+atlas-o-3rail/6918,6918,straight,false,needs dimensional evidence,
+atlas-o-3rail/6040,6040,bumper,false,needs dimensional evidence,
+atlas-o-2rail/7062,7062,curve,false,needs dimensional evidence,
+atlas-o-2rail/7063,7063,curve,false,needs dimensional evidence,
+atlas-o-2rail/7011,7011,curve,false,needs dimensional evidence,
+atlas-o-2rail/7012,7012,curve,false,needs dimensional evidence,
+atlas-o-2rail/7013,7013,curve,false,needs dimensional evidence,
+atlas-o-2rail/7014,7014,curve,false,needs dimensional evidence,
+atlas-o-2rail/7016,7016,curve,false,needs dimensional evidence,
+atlas-o-2rail/7024,7024,turnout,false,needs dimensional evidence,
+atlas-o-2rail/7025,7025,turnout,false,needs dimensional evidence,
+atlas-o-2rail/7074,7074,turnout,false,needs dimensional evidence,
+atlas-o-2rail/7021,7021,turnout,false,needs dimensional evidence,
+atlas-o-2rail/7022,7022,turnout,false,needs dimensional evidence,
+atlas-o-2rail/7050,7050,straight,false,needs dimensional evidence,
+atlas-o-2rail/7051,7051,straight,false,needs dimensional evidence,
+atlas-o-2rail/7052,7052,straight,false,needs dimensional evidence,
+atlas-o-2rail/7080,7080,crossing,false,needs dimensional evidence,
+atlas-o-2rail/7081,7081,crossing,false,needs dimensional evidence,
+atlas-o-2rail/7920,7920,straight,false,needs dimensional evidence,
+atlas-o-2rail/7923,7923,straight,false,needs dimensional evidence,
+atlas-o-2rail/7918,7918,straight,false,needs dimensional evidence,
+lionel-o27-tubular/6-65024,6-65024,straight,false,needs dimensional evidence,
+lionel-o27-tubular/6-65038,6-65038,straight,false,needs dimensional evidence,
+lionel-o27-tubular/6-65019,6-65019,straight,false,needs dimensional evidence,
+lionel-o27-tubular/6-65033,6-65033,curve,false,needs dimensional evidence,
+lionel-o27-tubular/6-65014,6-65014,curve,false,needs dimensional evidence,
+lionel-o27-tubular/6-65049,6-65049,curve,false,needs dimensional evidence,
+lionel-o27-tubular/6-65113,6-65113,curve,false,needs dimensional evidence,
+lionel-o27-tubular/6-65021,6-65021,turnout,false,needs dimensional evidence,
+lionel-o27-tubular/6-65022,6-65022,turnout,false,needs dimensional evidence,
+lionel-o27-tubular/6-65167,6-65167,turnout,false,needs dimensional evidence,
+lionel-o27-tubular/6-65168,6-65168,turnout,false,needs dimensional evidence,
+lionel-o27-tubular/6-65020,6-65020,crossing,false,needs dimensional evidence,
+lionel-o27-tubular/6-65023,6-65023,crossing,false,needs dimensional evidence,
+lionel-o27-tubular/6-12841,6-12841,straight,false,needs dimensional evidence,
+lionel-o27-tubular/6-65149,6-65149,straight,false,needs dimensional evidence,
+lionel-o27-tubular/6-12746,6-12746,straight,false,needs dimensional evidence,
+lionel-o27-tubular/1122-L,1122-L,turnout,false,needs dimensional evidence,
+lionel-o27-tubular/1122-R,1122-R,turnout,false,needs dimensional evidence,
+lionel-o-tubular/6-65523,6-65523,straight,false,added,o-lionel-tubular.6-65523
+lionel-o-tubular/6-65500,6-65500,straight,false,added,o-lionel-tubular.6-65500
+lionel-o-tubular/6-65505,6-65505,straight,false,added,o-lionel-tubular.6-65505
+lionel-o-tubular/6-65501,6-65501,curve,false,existing article,o-lionel-tubular.6-65501
+lionel-o-tubular/6-65504,6-65504,curve,false,needs dimensional evidence,
+lionel-o-tubular/6-12925,6-12925,curve,false,needs dimensional evidence,
+lionel-o-tubular/6-65554,6-65554,curve,false,needs dimensional evidence,
+lionel-o-tubular/6-65572,6-65572,curve,false,needs dimensional evidence,
+lionel-o-tubular/6-14062,6-14062,turnout,false,needs dimensional evidence,
+lionel-o-tubular/6-14063,6-14063,turnout,false,needs dimensional evidence,
+lionel-o-tubular/6-12081,6-12081,turnout,false,needs dimensional evidence,
+lionel-o-tubular/6-12080,6-12080,turnout,false,needs dimensional evidence,
+lionel-o-tubular/6-65166,6-65166,turnout,false,needs dimensional evidence,
+lionel-o-tubular/6-65165,6-65165,turnout,false,needs dimensional evidence,
+lionel-o-tubular/6-65540,6-65540,crossing,false,added,o-lionel-tubular.6-65540
+lionel-o-tubular/6-65545,6-65545,crossing,false,added,o-lionel-tubular.6-65545
+lionel-o-tubular/6-OC,6-OC,curve,false,needs dimensional evidence,
+lionel-o-tubular/6-12840,6-12840,straight,false,added,o-lionel-tubular.6-12840
+lionel-o-tubular/6-65530,6-65530,straight,false,added,o-lionel-tubular.6-65530
+lgb-g/10610,10610,straight,true,existing article,g-lgb.S-1200
+lgb-g/10600,10600,straight,true,existing article,g-lgb.S-600
+lgb-g/10000,10000,straight,true,existing article,g-lgb.S-300
+lgb-g/10150,10150,straight,true,existing article,g-lgb.S-150
+lgb-g/10080,10080,straight,true,existing article,g-lgb.S-82
+lgb-g/10070,10070,straight,true,existing article,g-lgb.S-75
+lgb-g/10050,10050,straight,true,existing article,g-lgb.S-52
+lgb-g/10040,10040,straight,true,existing article,g-lgb.S-41
+lgb-g/11000,11000,curve,true,existing article,g-lgb.C-600-30
+lgb-g/11020,11020,curve,true,existing article,g-lgb.C-600-15
+lgb-g/11040,11040,curve,true,existing article,g-lgb.C-600-8
+lgb-g/15000,15000,curve,true,existing article,g-lgb.C-780-30
+lgb-g/16000,16000,curve,true,existing article,g-lgb.C-1195-23
+lgb-g/18000,18000,curve,true,existing article,g-lgb.C-2320-15
+lgb-g/18020,18020,curve,true,existing article,g-lgb.C-2320-8
+lgb-g/13000,13000,crossing,true,existing article,g-lgb.13000
+lgb-g/13200,13200,crossing,true,existing article,g-lgb.13200
+lgb-g/12360,12360,turnout,true,held LGB route,
+lgb-g/12260,12260,turnout,true,held LGB route,
+lgb-g/12000,12000,turnout,true,held LGB route,
+lgb-g/12100,12100,turnout,true,held LGB route,
+lgb-g/12050,12050,turnout,true,held LGB route,
+lgb-g/12150,12150,turnout,false,needs dimensional evidence,
+lgb-g/16040,16040,turnout,true,held LGB route,
+lgb-g/16140,16140,turnout,true,held LGB route,
+lgb-g/16050,16050,turnout,true,held LGB route,
+lgb-g/16150,16150,turnout,true,held LGB route,
+lgb-g/18050,18050,turnout,true,held LGB route,
+lgb-g/18150,18150,turnout,true,held LGB route,
+lgb-g/10007,10007,straight,false,existing article,g-lgb.10007
+lgb-g/10090,10090,straight,false,needs dimensional evidence,
+lgb-g/10151,10151,straight,false,needs dimensional evidence,
+lgb-g/10153,10153,straight,false,existing article,g-lgb.10153
+lgb-g/10320,10320,straight,false,needs dimensional evidence,
+lgb-g/10520,10520,straight,false,needs dimensional evidence,
+lgb-g/10560,10560,straight,false,existing article,g-lgb.10560
+lgb-g/13100,13100,crossing,false,needs dimensional evidence,

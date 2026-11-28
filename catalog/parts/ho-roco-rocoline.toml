@@ -1,0 +1,111 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, roco-ho-rocoline. See docs/pikeplanner-review.md.
+
+[parts."42410"]
+name = "Straight"
+number = "42410"
+category = "Straights"
+shape = "straight"
+length = 0.23
+
+[parts."42412"]
+name = "Straight"
+number = "42412"
+category = "Straights"
+shape = "straight"
+length = 0.115
+
+[parts."42413"]
+name = "Straight"
+number = "42413"
+category = "Straights"
+shape = "straight"
+length = 0.0575
+
+[parts."42411"]
+name = "Straight"
+number = "42411"
+category = "Straights"
+shape = "straight"
+length = 0.119
+
+[parts."42422"]
+name = "30° curve"
+number = "42422"
+category = "Curves"
+shape = "curve"
+radius = 0.358
+sweep = 30
+
+[parts."42423"]
+name = "30° curve"
+number = "42423"
+category = "Curves"
+shape = "curve"
+radius = 0.4196
+sweep = 30
+
+[parts."42424"]
+name = "30° curve"
+number = "42424"
+category = "Curves"
+shape = "curve"
+radius = 0.4812
+sweep = 30
+
+[parts."42425"]
+name = "30° curve"
+number = "42425"
+category = "Curves"
+shape = "curve"
+radius = 0.5428
+sweep = 30
+
+[parts."42426"]
+name = "30° curve"
+number = "42426"
+category = "Curves"
+shape = "curve"
+radius = 0.6044
+sweep = 30
+
+[parts."42427"]
+name = "15° curve"
+number = "42427"
+category = "Curves"
+shape = "curve"
+radius = 0.8264
+sweep = 15
+
+[parts."42428"]
+name = "15° curve"
+number = "42428"
+category = "Curves"
+shape = "curve"
+radius = 0.888
+sweep = 15
+
+[parts."42430"]
+name = "5° curve"
+number = "42430"
+category = "Curves"
+shape = "curve"
+radius = 1.962
+sweep = 5
+
+[parts."42497"]
+name = "15° crossing"
+number = "42497"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.23
+angle = -15
+
+[parts."42498"]
+name = "30° crossing"
+number = "42498"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.119
+angle = -30

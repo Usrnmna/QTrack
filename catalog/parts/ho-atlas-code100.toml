@@ -1,0 +1,95 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, atlas-ho-code100. See docs/pikeplanner-review.md.
+
+[parts."0821"]
+name = "Straight"
+number = "0821"
+category = "Straights"
+shape = "straight"
+length = 0.2286
+
+[parts."0822"]
+name = "Straight"
+number = "0822"
+category = "Straights"
+shape = "straight"
+length = 0.1524
+
+[parts."0823"]
+name = "Straight"
+number = "0823"
+category = "Straights"
+shape = "straight"
+length = 0.0762
+
+[parts."0825"]
+name = "Straight"
+number = "0825"
+category = "Straights"
+shape = "straight"
+length = 0.0381
+
+[parts."0831"]
+name = "30° curve"
+number = "0831"
+category = "Curves"
+shape = "curve"
+radius = 0.381
+sweep = 30
+
+[parts."0832"]
+name = "15° curve"
+number = "0832"
+category = "Curves"
+shape = "curve"
+radius = 0.381
+sweep = 15
+
+[parts."0833"]
+name = "30° curve"
+number = "0833"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 30
+
+[parts."0834"]
+name = "15° curve"
+number = "0834"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 15
+
+[parts."0835"]
+name = "10° curve"
+number = "0835"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 10
+
+[parts."0836"]
+name = "22.5° curve"
+number = "0836"
+category = "Curves"
+shape = "curve"
+radius = 0.5588
+sweep = 22.5
+
+[parts."0837"]
+name = "22.5° curve"
+number = "0837"
+category = "Curves"
+shape = "curve"
+radius = 0.6096
+sweep = 22.5
+
+[parts."0839"]
+name = "30° crossing"
+number = "0839"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.1524
+angle = -30

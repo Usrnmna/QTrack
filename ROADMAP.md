@@ -4,7 +4,9 @@ QTrack is an offline Qt layout planner for Ubuntu GNOME. The first milestone wou
 
 ## Starting point
 
-QTrack 0.8.1 already browses 88 sectional definitions across ten system records (including separate AC and DC records for Lionel FasTrack), filters compatible connectors, places and joins track, moves connected groups, counts parts and edits a polygonal board. It saves plans locally, preserves imported originals and supports undo and redo during editing. Its elevation workshop calculates constant-grade routes, sizes supports and checks vertical clearance at transverse bridge crossings. Existing fixtures verify 2D v3 exchange for specific sectional layouts. [Desktop guide](README.md) · [Exchange coverage](docs/files-and-data.md) · [Elevation scope and measurements](docs/elevation-workshop.md)
+The QTrack 0.8.1 release browses 88 sectional definitions across ten system records (including separate AC and DC records for Lionel FasTrack), filters compatible connectors, places and joins track, moves connected groups, counts parts and edits a polygonal board. It saves plans locally, preserves imported originals and supports undo and redo during editing. Its elevation workshop calculates constant-grade routes, sizes supports and checks vertical clearance at transverse bridge crossings. Existing fixtures verify 2D v3 exchange for specific sectional layouts. [Desktop guide](README.md) · [Exchange coverage](docs/files-and-data.md) · [Elevation scope and measurements](docs/elevation-workshop.md)
+
+The working catalog now has 367 definitions in 26 system records, including new HO and S series. The [PikePlanner review](docs/pikeplanner-review.md) accounts for all 1,353 source records, including geometry held for further evidence.
 
 ## Proposed order
 
@@ -18,9 +20,22 @@ Each milestone has a user-visible result and a check for completion. Difficulty 
 | 4. Check a layout against the trains that will use it | Check rolling stock against sidings, curves and structures, preview repairs, and try a shunting move in 2D. **High**. | Introduce train profiles and turnout state, then add route-aware checks and reversible repairs. [Plan checks](docs/future-goals.md#plan-checks) · [Operations](docs/future-goals.md#operations-and-visualization) | A long train flags a siding that fits a short train. Preview and undo a repair, then verify that the train follows the selected turnout branch. |
 | 5. Import layouts from other programs | Open layouts from one additional format at a time. **Medium** for sectional XTrackCAD layouts, **High** for broader coverage. | Start with an XTrackCAD turnout and adjoining tracks. Map source articles and coordinates to QTrack geometry, then qualify each additional format separately. [Import goals](docs/future-goals.md#opening-plans-from-other-programs) | Compare the imported turnout and adjoining endpoints with the source layout and account for each unsupported record in the import preview. |
 
+## Phase 6. Offline reference collections
+
+Build on the inventory, construction and operating features in milestones 2–4. This proposed phase covers reference data that the existing sectional catalog and saved-layout library cannot represent. The first deliverable is a local pack and inventory reference. Later collections can be qualified independently. [Source locations, available fields and examples](docs/pikeplanner-review.md#data-for-future-phases)
+
+| Collection | Deliverable and completion check |
+| --- | --- |
+| Retail packs, owned stock and phase costs | Enter supplier, date, currency, pack contents and stock by part. Reconcile requirements for two phases, including both lengths supplied in TOMIX 1099 and spares carried forward. |
+| Starting layouts and T-TRAK modules | Index footprint, access requirements, bill of materials and mating tracks. Generate a Kato module from local records, reopen it and verify both track ends against the module dimensions. |
+| Room, scenery and benchwork components | Record door swings, access envelopes, scaled footprints and stock sizes. Reopen a room, flag an obstructed aisle and reproduce its cut list. |
+| Equipment profiles and planning rules | Record rolling-stock dimensions, measured operating limits, units and sources. Compare two trains on the same route and identify which limit produced a warning. |
+| Wiring components | Model rail gaps, feeders, blocks or districts and reversing sections. Reopen a small wired layout and verify its circuit boundaries independently of geometric joins. |
+| Remaining track records | Qualify the held articles by family, starting with dimensioned routes and adapter interfaces. Compare ordered endpoints, both turnout hands and saved joints across the two catalog backends before enabling placement. [Article review](docs/evidence/pikeplanner-catalog.csv) |
+
 ## Native desktop releases
 
-Native Windows, macOS and ARM64 Linux releases are requested future targets. Portability work can start from the current editor independently of the five feature milestones. The shared Python model, Qt Widgets UI, packaged catalogs and local file formats already provide the common application. The present builder selects Linux shared objects and enforces Ubuntu 26.04 x86_64. The installer relies on XDG directories, POSIX file locks and symbolic links. Each port needs a target-native runtime and an installation lifecycle suited to its OS. [Current builder](tools/package/build.py) · [Current installer](tools/package/manage.py) · [Existing portability notes](docs/offline-implementation.md#portability)
+Native Windows, macOS and ARM64 Linux releases are requested future targets. Portability work can start from the current editor independently of the feature milestones. The shared Python model, Qt Widgets UI, packaged catalogs and local file formats already provide the common application. The present builder selects Linux shared objects and enforces Ubuntu 26.04 x86_64. The installer relies on XDG directories, POSIX file locks and symbolic links. Each port needs a target-native runtime and an installation lifecycle suited to its OS. [Current builder](tools/package/build.py) · [Current installer](tools/package/manage.py) · [Existing portability notes](docs/offline-implementation.md#portability)
 
 | Native target | Difficulty and work required | Acceptance on target |
 | --- | --- | --- |

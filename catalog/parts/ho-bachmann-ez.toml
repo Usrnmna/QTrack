@@ -1,0 +1,147 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, bachmann-ho-ez. See docs/pikeplanner-review.md.
+
+[parts."44511"]
+name = "Straight"
+number = "44511"
+category = "Straights"
+shape = "straight"
+length = 0.2286
+
+[parts."44514"]
+name = "Straight"
+number = "44514"
+category = "Straights"
+shape = "straight"
+length = 0.1143
+
+[parts."44512"]
+name = "Straight"
+number = "44512"
+category = "Straights"
+shape = "straight"
+length = 0.0762
+
+[parts."44513"]
+name = "Straight"
+number = "44513"
+category = "Straights"
+shape = "straight"
+length = 0.05715
+
+[parts."44505"]
+name = "30° curve"
+number = "44505"
+category = "Curves"
+shape = "curve"
+radius = 0.381
+sweep = 30
+
+[parts."44501"]
+name = "30° curve"
+number = "44501"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 30
+
+[parts."44531"]
+name = "15° curve"
+number = "44531"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 15
+
+[parts."44530"]
+name = "10° curve"
+number = "44530"
+category = "Curves"
+shape = "curve"
+radius = 0.4572
+sweep = 10
+
+[parts."44503"]
+name = "22.5° curve"
+number = "44503"
+category = "Curves"
+shape = "curve"
+radius = 0.5588
+sweep = 22.5
+
+[parts."44532"]
+name = "11.25° curve"
+number = "44532"
+category = "Curves"
+shape = "curve"
+radius = 0.5588
+sweep = 11.25
+
+[parts."44519"]
+name = "18° curve"
+number = "44519"
+category = "Curves"
+shape = "curve"
+radius = 0.6604
+sweep = 18
+
+[parts."44506"]
+name = "18° curve"
+number = "44506"
+category = "Curves"
+shape = "curve"
+radius = 0.7112
+sweep = 18
+
+[parts."44504"]
+name = "18° curve"
+number = "44504"
+category = "Curves"
+shape = "curve"
+radius = 0.84455
+sweep = 18
+
+[parts."44509"]
+name = "12° curve"
+number = "44509"
+category = "Curves"
+shape = "curve"
+radius = 0.84455
+sweep = 12
+
+[parts."44508"]
+name = "6° curve"
+number = "44508"
+category = "Curves"
+shape = "curve"
+radius = 0.84455
+sweep = 6
+
+[parts."44507"]
+name = "18° curve"
+number = "44507"
+category = "Curves"
+shape = "curve"
+radius = 0.9017
+sweep = 18
+
+[parts."44561"]
+name = "Left turnout"
+number = "44561"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "left"
+length = 0.2286
+radius = 0.4572
+sweep = 30
+
+[parts."44562"]
+name = "Right turnout"
+number = "44562"
+category = "Turnouts"
+shape = "sectional_turnout"
+hand = "right"
+length = 0.2286
+radius = 0.4572
+sweep = 30

@@ -9,3 +9,56 @@ family = "O31"
 shape = "curve"
 radius = 0.359210244843
 sweep = 45
+
+# PikePlanner 1.50.0, lionel-o-tubular. See docs/pikeplanner-review.md.
+
+[parts."6-65523"]
+name = "Straight"
+number = "6-65523"
+category = "Straights"
+shape = "straight"
+length = 1.016
+
+[parts."6-65500"]
+name = "Straight"
+number = "6-65500"
+category = "Straights"
+shape = "straight"
+length = 0.254
+
+[parts."6-65505"]
+name = "Straight"
+number = "6-65505"
+category = "Straights"
+shape = "straight"
+length = 0.1397
+
+[parts."6-65540"]
+name = "90° crossing"
+number = "6-65540"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.2111375
+angle = 90
+
+[parts."6-65545"]
+name = "45° crossing"
+number = "6-65545"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.29845
+angle = -45
+
+[parts."6-12840"]
+name = "Insulated straight"
+number = "6-12840"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254
+
+[parts."6-65530"]
+name = "Remote-control straight"
+number = "6-65530"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254

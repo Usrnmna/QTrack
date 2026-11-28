@@ -1,0 +1,68 @@
+# Fixed sectional geometry in meters and degrees.
+
+# PikePlanner 1.50.0, bachmann-n-ez. See docs/pikeplanner-review.md.
+
+[parts."44815"]
+name = "Straight"
+number = "44815"
+category = "Straights"
+shape = "straight"
+length = 0.254
+
+[parts."44811"]
+name = "Straight"
+number = "44811"
+category = "Straights"
+shape = "straight"
+length = 0.127
+
+[parts."44820"]
+name = "Terminal rerailer"
+number = "44820"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254
+
+[parts."44897"]
+name = "Under-track terminal"
+number = "44897"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254
+
+[parts."44829A"]
+name = "Assortment straight"
+number = "44829"
+category = "Straights"
+shape = "straight"
+length = 0.1143
+
+[parts."44829B"]
+name = "Assortment straight"
+number = "44829"
+category = "Straights"
+shape = "straight"
+length = 0.05715
+
+[parts."44829C"]
+name = "Assortment straight"
+number = "44829"
+category = "Straights"
+shape = "straight"
+length = 0.028575
+
+[parts."44801"]
+name = "30° curve"
+number = "44801"
+category = "Curves"
+shape = "curve"
+radius = 0.28575
+sweep = 30
+
+[parts."44804"]
+name = "15° curve"
+number = "44804"
+category = "Curves"
+shape = "curve"
+radius = 0.4826
+sweep = 15

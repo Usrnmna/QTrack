@@ -1,6 +1,6 @@
 # Scale and circuit membership are explicit. All dimensions use meters.
 # Each system owns parts/<id>.toml or selects listed passive IDs from a named series.
-revision: sectional-5
+revision: sectional-6
 systems:
 - id: g-lgb
   scale: G
@@ -67,6 +67,10 @@ systems:
   - C-914-23
   - C-914-11
   - C-1067-11
+  - 6-12042
+  - 6-12025
+  - 6-12026
+  - 6-12023
 - id: o-lionel-tubular
   scale: O
   series: Lionel tubular O
@@ -90,4 +94,134 @@ systems:
   rail_count: 3
   width_m: 0.055
   connector_profile: ScaleTrax rail joint
+  power_system: AC
+# PikePlanner additions use schematic drawing bands and series-specific connection profiles.
+# See docs/pikeplanner-review.md for dimensional sources and compatibility limits.
+- id: n-bachmann-ez
+  scale: N
+  series: Bachmann E-Z Track (nickel silver)
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: Bachmann E-Z Track (nickel silver)
+  power_system: DC
+- id: n-tomix-finetrack
+  scale: N
+  series: Tomix Fine Track
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: Tomix Fine Track
+  power_system: DC
+- id: n-fleischmann-unballasted
+  scale: N
+  series: Fleischmann N without roadbed
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: Fleischmann N without roadbed
+  power_system: DC
+- id: n-minitrix-code60
+  scale: N
+  series: Minitrix Code 60, concrete ties
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: Minitrix Code 60, concrete ties
+  power_system: DC
+- id: n-minitrix
+  scale: N
+  series: Minitrix Code 80
+  gauge_m: 0.009
+  rail_count: 2
+  width_m: 0.016
+  connector_profile: Minitrix Code 80
+  power_system: DC
+- id: ho-atlas-code83
+  scale: HO
+  series: Atlas Code 83 Snap-Track
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Atlas Code 83 Snap-Track
+  power_system: DC
+- id: ho-atlas-code100
+  scale: HO
+  series: Atlas Code 100 Snap-Track
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Atlas Code 100 Snap-Track
+  power_system: DC
+- id: ho-bachmann-ez
+  scale: HO
+  series: Bachmann E-Z Track (nickel silver)
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Bachmann E-Z Track (nickel silver)
+  power_system: DC
+- id: ho-kato-unitrack
+  scale: HO
+  series: Kato Unitrack
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Kato Unitrack
+  power_system: DC
+- id: ho-peco-code75
+  scale: HO
+  series: Peco Streamline Code 75
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Peco Streamline Code 75
+  power_system: DC
+- id: ho-roco-geoline
+  scale: HO
+  series: Roco geoLINE
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Roco geoLINE
+  power_system: DC
+- id: ho-roco-rocoline
+  scale: HO
+  series: Roco RocoLine
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Roco RocoLine
+  power_system: DC
+- id: ho-tillig-elite
+  scale: HO
+  series: Tillig Elite (Code 83)
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Tillig Elite (Code 83)
+  power_system: DC
+- id: ho-piko-a
+  scale: HO
+  series: Piko A-Track
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Piko A-Track
+  power_system: DC
+- id: oo-peco-setrack
+  scale: OO
+  series: Peco Setrack (Code 100)
+  gauge_m: 0.0165
+  rail_count: 2
+  width_m: 0.029
+  connector_profile: Peco Setrack (Code 100)
+  power_system: DC
+- id: s-american-flyer-fastrack
+  scale: S
+  series: American Flyer FasTrack (S gauge, by Lionel)
+  gauge_m: 0.022225
+  rail_count: 2
+  width_m: 0.04
+  connector_profile: American Flyer FasTrack (S gauge, by Lionel)
   power_system: AC
