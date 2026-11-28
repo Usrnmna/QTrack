@@ -54,7 +54,7 @@ During editing, keep the **grid visible beside the layout canvas**. Selecting an
 
 ## Preferences and interface appearance
 
-Add a **Preferences** page accessible from QTrack’s main menu. Group application-wide settings into **Appearance**, **Layout**, and **Catalog**.
+Add a **Preferences** page accessible from QTrack’s main menu. Group application-wide settings into **Appearance**, **Layout**, and **Catalog**. [Preferences implementation plan](docs/superpowers/plans/2026-11-27-preferences-and-interface-appearance.md)
 
 | Section | Setting | Behavior |
 | --- | --- | --- |
