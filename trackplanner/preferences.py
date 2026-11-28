@@ -65,6 +65,8 @@ class Preferences(QDialog):
         self.gap.valueChanged.connect(self._limits_changed)
         self.heading.valueChanged.connect(self._limits_changed)
         reset = QPushButton("Restore default joint limits")
+        # Return commits the active numeric field. Reset requires explicit activation.
+        reset.setAutoDefault(False)
         reset.clicked.connect(self._reset_limits)
         form.addRow(reset)
 
@@ -99,6 +101,7 @@ class Preferences(QDialog):
             self._update_parent(parent)
         self.systems.itemChanged.connect(self._inclusion_changed)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.button(QDialogButtonBox.StandardButton.Close).setAutoDefault(False)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
 
