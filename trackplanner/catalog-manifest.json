@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "revision": "sectional-8",
+  "revision": "sectional-9",
   "definitions": [
     "g-lgb.10007",
     "g-lgb.10152",
@@ -226,6 +226,8 @@
     "ho-life-like-power-loc.21317",
     "ho-peco-code75.SL-193",
     "ho-peco-code75.SL-194",
+    "ho-peco-code83.SL-8351",
+    "ho-peco-code83.SL-8352",
     "ho-peco-code83.SL-8390",
     "ho-peco-streamline-100.SL-93",
     "ho-peco-streamline-100.SL-94",
@@ -578,6 +580,8 @@
     "n-tomix-finetrack.1231",
     "n-tomix-finetrack.1232",
     "n-tomix-finetrack.1240",
+    "n-tomix-finetrack.1261",
+    "n-tomix-finetrack.1262",
     "n-tomix-finetrack.1271",
     "n-tomix-finetrack.1272",
     "n-tomix-finetrack.1273",
@@ -789,6 +793,6 @@
     "s-mth-strax.35-1022",
     "s-mth-strax.35-1023"
   ],
-  "source_sha256": "6736211e948adb2f35aff4929c5978ade33c38bdca889879b5a49e8902aecf17",
-  "database_sha256": "f6479cee3671d5a6af409beab38e95a6793f31dcf28c41dc8322074a0f3091a5"
+  "source_sha256": "d45b471eda2a12853eef6533b6aaa6fd90e0fd12c8f47b89584d12e41bedecde",
+  "database_sha256": "8d984a2b64a37c06424019f97060bc20fd0250b5e654778c551137361bd77c2f"
 }

@@ -123,6 +123,54 @@ class SectionalTests(unittest.TestCase):
             self.assertAlmostEqual(outer[1], inner[1])
             self.assertAlmostEqual(1000*(d.paths[0].samples[-1][0]-d.paths[1].samples[-1][0]), 61.88)
 
+    def test_peco_number_five_template(self):
+        """Check each hand at the tangent transitions, rail ends and independent mid-station traces."""
+        for article, side in (("SL-8351", -1), ("SL-8352", 1)):
+            turnout = load_catalog()["ho-peco-code83"][f"ho-peco-code83.{article}"]
+            self.assertEqual([(p.start, p.end) for p in turnout.paths], [(0, 1), (0, 2)])
+            self.assertEqual(turnout.connectors[:2], ((0, 0), (.2098, 0)))
+            x, y = turnout.connectors[2]
+            self.assertAlmostEqual(x * 1000, 210.062, delta=.005)
+            self.assertAlmostEqual(y * 1000, side * 25.449, delta=.005)
+            self.assertAlmostEqual(turnout.headings[2], side * 11.47, delta=.01)
+            samples = turnout.paths[1].samples
+            self.assertEqual(samples[1], (.020, (.020, 0)))
+            self.assertEqual(samples[-1][1], turnout.connectors[2])
+            self.assertAlmostEqual((samples[-1][0] - samples[-2][0]) * 1000, 58.22, delta=.01)
+            for forward, offset in ((.055, 1.70), (.075, 3.24), (.125, 9.03), (.185, 20.38)):
+                for (_, (ax, ay)), (_, (bx, by)) in zip(samples, samples[1:]):
+                    if ax <= forward <= bx:
+                        lateral = ay + (by-ay) * (forward-ax) / (bx-ax)
+                        self.assertAlmostEqual(1000*lateral, side*offset, delta=.15)
+                        break
+                else:
+                    self.fail(f"No traced segment at {forward} m")
+
+    def test_tomix_staggered_yard(self):
+        """Check the two blade orders and reproduce the manufacturer's C541 countercurve arrangement."""
+        for article, first_hand in (("1261", -1), ("1262", 1)):
+            editor = Editor(empty_layout())
+            turnout_id = editor.place(f"n-tomix-finetrack.{article}", (0, 0))
+            turnout = editor.part(turnout_id)
+            self.assertEqual([p.end for p in turnout.paths if p.start == 0], [1, 2, 3])
+            self.assertEqual(len(turnout.paths), 3)
+            self.assertEqual(turnout.connectors[1], (.140, 0))
+            later = turnout.paths[2]
+            self.assertAlmostEqual(later.samples[1][0], .03436)
+            self.assertAlmostEqual(later.samples[-1][0], .03436*2 + .280*math.pi/12)
+            for port, side in ((2, first_hand), (3, -first_hand)):
+                self.assertAlmostEqual(turnout.headings[port] % 360, (side * 15) % 360)
+                x, y = turnout.connectors[port]
+                self.assertAlmostEqual(x * 1000, 140.02, delta=.01)
+                self.assertAlmostEqual(y * 1000, side * 18.43, delta=.01)
+                entry = 0 if side > 0 else 1
+                counter_id = editor.attach("n-tomix-finetrack.1853", entry, (turnout_id, port))
+                counter = editor.part(counter_id)
+                x, y = counter.connectors[1-entry]
+                self.assertAlmostEqual(x * 1000, 280, delta=.15)
+                self.assertAlmostEqual(y * 1000, side * 37, delta=.15)
+                self.assertAlmostEqual(counter.headings[1-entry] % 360, 0)
+
     def test_wye_three_way_and_double_slip(self):
         """Verify turnout exit order, distinct route lengths and paired slip connections."""
         defs = Editor(empty_layout()).definitions

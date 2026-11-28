@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-8",
+  "revision": "sectional-9",
   "libraries": {
     "g-lgb": {
       "scale": "G",
@@ -2907,6 +2907,32 @@
           "shape": "wye_turnout",
           "radius": 0.28,
           "sweep": 15
+        },
+        "1261": {
+          "name": "Electric three-way turnout N-PRL541/280-15(F)",
+          "number": "1261",
+          "category": "Turnouts",
+          "shape": "staggered_three_way",
+          "hand": "right",
+          "length": 0.14,
+          "radius": 0.541,
+          "second_radius": 0.28,
+          "sweep": 15,
+          "entry_lead": 0.03436,
+          "exit_lead": 0.03436
+        },
+        "1262": {
+          "name": "Electric three-way turnout N-PLR541/280-15(F)",
+          "number": "1262",
+          "category": "Turnouts",
+          "shape": "staggered_three_way",
+          "hand": "left",
+          "length": 0.14,
+          "radius": 0.541,
+          "second_radius": 0.28,
+          "sweep": 15,
+          "entry_lead": 0.03436,
+          "exit_lead": 0.03436
         }
       }
     },
@@ -6654,6 +6680,162 @@
           "shape": "angled_crossing",
           "length": 0.0508,
           "angle": 90
+        },
+        "SL-8351": {
+          "name": "No. 5 right-hand turnout (Insulfrog)",
+          "number": "SL-8351",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.2098,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.02,
+              0
+            ],
+            [
+              0.03,
+              0.00043
+            ],
+            [
+              0.04,
+              0.00081
+            ],
+            [
+              0.05,
+              0.00138
+            ],
+            [
+              0.06,
+              0.00205
+            ],
+            [
+              0.07,
+              0.00282
+            ],
+            [
+              0.08,
+              0.00368
+            ],
+            [
+              0.09,
+              0.00464
+            ],
+            [
+              0.1,
+              0.00574
+            ],
+            [
+              0.11,
+              0.00694
+            ],
+            [
+              0.12,
+              0.00829
+            ],
+            [
+              0.13,
+              0.00982
+            ],
+            [
+              0.14,
+              0.0115
+            ],
+            [
+              0.15,
+              0.01333
+            ],
+            [
+              0.153,
+              0.01387
+            ],
+            [
+              0.21006,
+              0.02545
+            ]
+          ]
+        },
+        "SL-8352": {
+          "name": "No. 5 left-hand turnout (Insulfrog)",
+          "number": "SL-8352",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.2098,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.02,
+              0
+            ],
+            [
+              0.03,
+              0.00043
+            ],
+            [
+              0.04,
+              0.00081
+            ],
+            [
+              0.05,
+              0.00138
+            ],
+            [
+              0.06,
+              0.00205
+            ],
+            [
+              0.07,
+              0.00282
+            ],
+            [
+              0.08,
+              0.00368
+            ],
+            [
+              0.09,
+              0.00464
+            ],
+            [
+              0.1,
+              0.00574
+            ],
+            [
+              0.11,
+              0.00694
+            ],
+            [
+              0.12,
+              0.00829
+            ],
+            [
+              0.13,
+              0.00982
+            ],
+            [
+              0.14,
+              0.0115
+            ],
+            [
+              0.15,
+              0.01333
+            ],
+            [
+              0.153,
+              0.01387
+            ],
+            [
+              0.21006,
+              0.02545
+            ]
+          ]
         }
       }
     },

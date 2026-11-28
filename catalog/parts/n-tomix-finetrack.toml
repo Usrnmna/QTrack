@@ -655,3 +655,31 @@ category = "Turnouts"
 shape = "wye_turnout"
 radius = 0.28
 sweep = 15
+
+# Bare three-way turnouts. The two straights on the R280 road are nominal planning equivalents.
+
+[parts."1261"]
+name = "Electric three-way turnout N-PRL541/280-15(F)"
+number = "1261"
+category = "Turnouts"
+shape = "staggered_three_way"
+hand = "right"
+length = 0.14
+radius = 0.541
+second_radius = 0.28
+sweep = 15
+entry_lead = 0.03436
+exit_lead = 0.03436
+
+[parts."1262"]
+name = "Electric three-way turnout N-PLR541/280-15(F)"
+number = "1262"
+category = "Turnouts"
+shape = "staggered_three_way"
+hand = "left"
+length = 0.14
+radius = 0.541
+second_radius = 0.28
+sweep = 15
+entry_lead = 0.03436
+exit_lead = 0.03436

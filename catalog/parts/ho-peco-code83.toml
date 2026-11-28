@@ -9,3 +9,35 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.0508
 angle = 90
+
+# Forward and lateral rail-center stations from the numbered PECO template, in meters.
+
+[parts."SL-8351"]
+name = "No. 5 right-hand turnout (Insulfrog)"
+number = "SL-8351"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "right"
+length = 0.2098
+branch_stations = [
+    [0, 0], [0.020, 0], [0.030, 0.00043], [0.040, 0.00081],
+    [0.050, 0.00138], [0.060, 0.00205], [0.070, 0.00282], [0.080, 0.00368],
+    [0.090, 0.00464], [0.100, 0.00574], [0.110, 0.00694], [0.120, 0.00829],
+    [0.130, 0.00982], [0.140, 0.01150], [0.150, 0.01333], [0.153, 0.01387],
+    [0.21006, 0.02545],
+]
+
+[parts."SL-8352"]
+name = "No. 5 left-hand turnout (Insulfrog)"
+number = "SL-8352"
+category = "Turnouts"
+shape = "traced_turnout"
+hand = "left"
+length = 0.2098
+branch_stations = [
+    [0, 0], [0.020, 0], [0.030, 0.00043], [0.040, 0.00081],
+    [0.050, 0.00138], [0.060, 0.00205], [0.070, 0.00282], [0.080, 0.00368],
+    [0.090, 0.00464], [0.100, 0.00574], [0.110, 0.00694], [0.120, 0.00829],
+    [0.130, 0.00982], [0.140, 0.01150], [0.150, 0.01333], [0.153, 0.01387],
+    [0.21006, 0.02545],
+]

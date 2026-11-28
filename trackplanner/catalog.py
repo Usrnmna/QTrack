@@ -1,13 +1,14 @@
 """Construct original trackbed and rail geometry from packaged sectional dimensions."""
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import pairwise
 import os
 from pathlib import Path
 import sqlite3
 
 from . import catalog_db
 import json
-from math import atan2, ceil, cos, degrees, hypot, radians, sin
+from math import atan2, ceil, cos, degrees, hypot, isfinite, radians, sin
 
 from .model import Point, RailPath
 from .units import length_text
@@ -82,6 +83,39 @@ def _arc(cx, cy, radius, start, sweep):
     return [((cx+radius*cos(a), cy+radius*sin(a)), (cos(a), sin(a))) for a in angles]
 
 
+def _turnout_branch(throat, radius, sweep, entry_lead=0, exit_lead=0):
+    """Return shared approach and diverging sections, in meters from a +x entry tangent."""
+    side = 1 if sweep > 0 else -1
+    start = (throat[0] + entry_lead, throat[1])
+    arc = _arc(start[0], start[1] + side*radius, radius, -side*90, sweep)
+    branch = [arc]
+    if exit_lead:
+        x, y = arc[-1][0]
+        angle = radians(sweep)
+        branch.append(_line((x, y), (x + exit_lead*cos(angle), y + exit_lead*sin(angle))))
+    approach = [_line(throat, start)] if entry_lead else []
+    return approach, branch
+
+
+def _traced_branch(stations, side):
+    """Build a mirrored template polyline in meters and bisect its corners for continuous rail outlines."""
+    if (len(stations) < 3 or tuple(stations[0]) != (0, 0) or stations[1][1] != 0
+            or not all(isfinite(x) and isfinite(y) and y >= 0 for x, y in stations)
+            or not all(a[0] < b[0] for a, b in pairwise(stations))):
+        raise ValueError("A traced branch needs increasing forward stations from a common entry tangent")
+    points = [(x, side*y) for x, y in stations]
+    segments = [_line(a, b) for a, b in pairwise(points)]
+    outline = [segments[0][0]]
+    for before, after in pairwise(segments):
+        point, (ax, ay) = before[-1]
+        bx, by = after[0][1]
+        nx, ny = ax + bx, ay + by
+        length = hypot(nx, ny)
+        outline.append((point, (nx/length, ny/length)))
+    outline.append(segments[-1][-1])
+    return segments, outline
+
+
 def _rail_path(start, end, sections):
     """Join line and arc samples, converting each angular chord to its true centerline length."""
     distance = 0.
@@ -133,22 +167,37 @@ def _definition(item, system):
         side = {"left": 1, "right": -1}[item["hand"]]
         sweep = side * item["sweep"]
         throat = (-size/2, 0)
-        arc_start = (throat[0] + item.get("entry_lead", 0), 0)
-        arc = _arc(arc_start[0], side*secondary, secondary, -side*90, sweep)
-        branch = [arc]
-        end = arc[-1][0]
-        if "exit_lead" in item:
-            x, y = end
-            lead = item["exit_lead"]
-            end = (x + lead*cos(radians(sweep)), y + lead*sin(radians(sweep)))
-            branch.append(_line(arc[-1][0], end))
-        ends = (throat, (size/2, 0), end)
+        entry, branch = _turnout_branch(throat, secondary, sweep,
+                                        item.get("entry_lead", 0), item.get("exit_lead", 0))
+        ends = (throat, (size/2, 0), branch[-1][-1][0])
         headings = (180, 0, sweep)
         routes = [_line(*ends[:2]), *branch]
         # Render the shared entry rail once. Both traversals include its length.
-        entry = [_line(throat, arc_start)] if "entry_lead" in item else []
         sections = [(0, 1, routes[:1]), (0, 2, entry + branch)]
         pattern = "{size} {unit} · R {secondary} {unit} · " + f'{abs(sweep):g}°'
+    elif shape == "traced_turnout":
+        size = item["length"]
+        side = {"left": 1, "right": -1}[item["hand"]]
+        branch, outline = _traced_branch(item["branch_stations"], side)
+        start, end = branch[-1][0][0], branch[-1][-1][0]
+        sweep = degrees(atan2(end[1]-start[1], end[0]-start[0]))
+        ends = ((0, 0), (size, 0), end)
+        headings = (180, 0, sweep)
+        routes = [_line(*ends[:2]), outline[1:]]
+        sections = [(0, 1, routes[:1]), (0, 2, branch)]
+        pattern = "{size} {unit} · " + f"{abs(sweep):.2f}°"
+    elif shape == "staggered_three_way":
+        # Native connectors follow the branching order: throat, through, first road, second road.
+        size, secondary = item["radius"], item["second_radius"]
+        sweep = {"left": 1, "right": -1}[item["hand"]] * item["sweep"]
+        throat, through = (0, 0), (item["length"], 0)
+        _, first = _turnout_branch(throat, size, sweep)
+        entry, second = _turnout_branch(throat, secondary, -sweep, item["entry_lead"], item["exit_lead"])
+        ends = (throat, through, first[-1][-1][0], second[-1][-1][0])
+        headings = (180, 0, sweep, -sweep)
+        routes = [_line(throat, through), *first, *second]
+        sections = [(0, 1, routes[:1]), (0, 2, first), (0, 3, entry + second)]
+        pattern = "R {size} / {secondary} {unit} · " + f'{abs(sweep):g}°'
     elif shape == "two_radius_turnout":
         # Both routes share one throat and tangent. Index 1 always follows the
         # outside road, index 2 the inside road, for either hand.
