@@ -255,3 +255,11 @@ category = "Curves"
 shape = "curve"
 radius = 0.1946
 sweep = 30
+
+[parts."22244"]
+name = "30° crossing"
+number = "22244"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.1042
+angle = 30

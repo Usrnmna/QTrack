@@ -4816,6 +4816,14 @@
           "shape": "curve",
           "radius": 0.1946,
           "sweep": 30
+        },
+        "22244": {
+          "name": "30° crossing",
+          "number": "22244",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.1042,
+          "angle": 30
         }
       }
     },
@@ -5912,6 +5920,20 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.4572
+        },
+        "70000027": {
+          "name": "Through plate girder bridge, single track",
+          "number": "70000027",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.2286
+        },
+        "70000029": {
+          "name": "Through plate girder bridge add-on span",
+          "number": "70000029",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.2286
         }
       }
     },
@@ -6446,6 +6468,20 @@
           "category": "Accessory tracks",
           "shape": "straight",
           "length": 0.4572
+        },
+        "0880": {
+          "name": "Through plate girder bridge, single track",
+          "number": "0880",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.2286
+        },
+        "0882": {
+          "name": "Through plate girder bridge add-on span",
+          "number": "0882",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.2286
         }
       }
     },
@@ -9026,6 +9062,20 @@
               0.01905
             ]
           ]
+        },
+        "G2498L": {
+          "name": "2 in straight, left beveled roadbed",
+          "number": "G2498",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0508
+        },
+        "G2498R": {
+          "name": "2 in straight, right beveled roadbed",
+          "number": "G2498",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.0508
         }
       }
     },
@@ -10419,6 +10469,14 @@
           "length": 0.254,
           "radius": 0.4826,
           "sweep": 30
+        },
+        "35-1009": {
+          "name": "15° half curve",
+          "number": "35-1009",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.635,
+          "sweep": 15
         }
       }
     },
@@ -10677,6 +10735,33 @@
           "inner_sweep": 36,
           "hand": "right",
           "outer_lead": 0.0635
+        },
+        "6162": {
+          "name": "18° crossing · left",
+          "number": "6162",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.2,
+          "other_length": 0.21,
+          "angle": 18
+        },
+        "6163": {
+          "mirror": {
+            "article": "6162",
+            "connectors": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "name": "18° crossing · right",
+          "number": "6163",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.2,
+          "other_length": 0.21,
+          "angle": -18
         }
       }
     },
@@ -10954,6 +11039,114 @@
             [
               0.13615,
               0.01335
+            ]
+          ]
+        },
+        "SL-E391F": {
+          "name": "Small radius right-hand turnout (Electrofrog)",
+          "number": "SL-E391F",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.123,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.017,
+              0
+            ],
+            [
+              0.025,
+              0.00011
+            ],
+            [
+              0.035,
+              0.00073
+            ],
+            [
+              0.045,
+              0.00141
+            ],
+            [
+              0.055,
+              0.00246
+            ],
+            [
+              0.065,
+              0.00376
+            ],
+            [
+              0.075,
+              0.0052
+            ],
+            [
+              0.085,
+              0.00668
+            ],
+            [
+              0.12186,
+              0.01318
+            ]
+          ]
+        },
+        "SL-E392F": {
+          "mirror": {
+            "article": "SL-E391F",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
+          "name": "Small radius left-hand turnout (Electrofrog)",
+          "number": "SL-E392F",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.123,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.017,
+              0
+            ],
+            [
+              0.025,
+              0.00011
+            ],
+            [
+              0.035,
+              0.00073
+            ],
+            [
+              0.045,
+              0.00141
+            ],
+            [
+              0.055,
+              0.00246
+            ],
+            [
+              0.065,
+              0.00376
+            ],
+            [
+              0.075,
+              0.0052
+            ],
+            [
+              0.085,
+              0.00668
+            ],
+            [
+              0.12186,
+              0.01318
             ]
           ]
         }

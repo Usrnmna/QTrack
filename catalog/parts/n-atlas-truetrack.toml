@@ -149,3 +149,17 @@ branch_stations = [
     [0, 0], [0.022, 0], [0.0456, 0.00034], [0.0692, 0.00148],
     [0.0928, 0.00369], [0.1164, 0.00685], [0.14, 0.01153111], [0.1778, 0.01905],
 ]
+
+[parts."G2498L"]
+name = "2 in straight, left beveled roadbed"
+number = "G2498"
+category = "Straights"
+shape = "straight"
+length = 0.0508
+
+[parts."G2498R"]
+name = "2 in straight, right beveled roadbed"
+number = "G2498"
+category = "Straights"
+shape = "straight"
+length = 0.0508

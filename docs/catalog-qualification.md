@@ -1,6 +1,8 @@
 # Sectional-18 catalog qualification
 
-The source review started with 471 held rows in a 1,355-row ledger. Nineteen rows now map to 19 new planning definitions. The catalog has 955 definitions in 44 systems. The 936 pre-existing definitions have identical geometry, ordered connectors, mating profiles and directed route samples under both runtime backends. [Article ledger](evidence/catalog-article-ledger.csv) · [Independent checks](../tests/test_catalog_qualification.py)
+The source review started with 471 held rows in a 1,355-row ledger. Nineteen rows now map to 19 new planning definitions. Sectional-18 had 955 definitions in 44 systems. The 936 pre-existing definitions have identical geometry, ordered connectors, mating profiles and directed route samples under both runtime backends. [Article ledger](evidence/catalog-article-ledger.csv) · [Independent checks](../tests/test_catalog_qualification.py)
+
+The subsequent review covers the 452 holds carried forward here. [Sectional-19 decisions and counts](catalog-qualification-sectional-19.md)
 
 ## Atlas N Code 55 reverse curves
 

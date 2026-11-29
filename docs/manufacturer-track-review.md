@@ -15,6 +15,8 @@ The 350 source sections produce 353 native definitions. Two short straights and 
 
 Filter `disposition` for `manufacturer qualified` to see this revision’s additions. Each row retains the original piece ID, article, type and upstream checked flag. The native ID, manufacturer reference and review note identify the qualified section and nominal dimensions. The native tables store metres and degrees. The notes express lengths and radii in millimetres, using exactly 25.4 mm per inch. Negative crossing angles denote the mirrored branch in QTrack’s coordinate system. PDF page fragments count from the first page of the file, including the cover. [Article ledger](evidence/catalog-article-ledger.csv) · [Editable part tables](../catalog/parts)
 
+A `non-sectional article` row records a retail set, structure or kit whose installed track consists of separate parts or depends on the assembly. It has no independent native ID. [Sectional-19 decisions](catalog-qualification-sectional-19.md#source-record-reconciliation)
+
 Rows beginning with `held:` have no native ID. Their reference points to the article, plan sheet or family catalog used for follow-up. A family reference identifies where the search reached when the exact article or a required dimension could not be established. A missing angle, unlocated intersection or uncertain production version stays open. Rows marked `added` or `existing article` retain the initial import decision and its separate evidence trail. [Initial evidence and source fingerprints](source-catalog-review.md#source-and-coverage)
 
 ## Decisions that affect placement

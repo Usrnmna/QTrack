@@ -1,0 +1,1 @@
+{"version":3,"boundary":[[-0.5,-0.3],[0.5,-0.3],[0.5,0.3],[-0.5,0.3]],"libraries":["ho-fleischmann-profi"],"parts":[[1,"ho-fleischmann-profi.6162",-0.05969581749049421,-0.040874524714828886,0.0],[2,"ho-fleischmann-profi.6163",0.13527076835001225,0.02247395913203533,18.0]],"connections":[[2,0,1,3]]}

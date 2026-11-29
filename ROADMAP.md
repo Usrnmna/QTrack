@@ -17,11 +17,11 @@ One physical check remains. Copy a saved native project with a calibrated tracin
 
 ## Catalog qualification using existing geometry
 
-The ledger lists 452 source records that still need evidence or a modeling decision. Record article-specific dimensions, rail-end positions, headings and routes before admitting further batches. Preserve existing IDs and geometry and cross-reopen the joined examples with the two generated catalogs. [Sectional-18 measurements and reconciliation](docs/catalog-qualification.md) · [Article ledger](docs/evidence/catalog-article-ledger.csv) · [Authoring and checks](docs/qt-and-catalog-review.md#edit-a-catalog-record)
+The ledger retains 420 source records requiring further evidence or a modeling decision. For each admission, preserve existing IDs and ordered connectors, regenerate both catalogs and cross-reopen a joined example. [Sectional-19 measurements and reconciliation](docs/catalog-qualification-sectional-19.md) · [Article ledger](docs/evidence/catalog-article-ledger.csv) · [Authoring checks](docs/qt-and-catalog-review.md#edit-a-catalog-record)
 
-- **Fixed sections.** Resolve the remaining 51 crossing, 39 curve and 41 article-identity or length questions from numbered manufacturer sources.
-- **Turnouts.** Resolve bare leads and exits for 36 records, calibrate 61 templates, trace 23 compound turnout geometries and identify two Lionel 1122 production variants. The separate parallel or compound group retains 78 holds. [Drawing review](docs/turnout-drawing-review.md#remaining-work)
-- **Different geometry models.** Center studs, terminating routes, cant and transitions, circuit interfaces, adjustable geometry and moving turntable exits require their own modeling decisions. Structures supplied without track need evidence of the installed rail path. [Geometry blockers](docs/manufacturer-track-review.md#remaining-work)
+- **Fixed sections.** Resolve 48 crossing geometries, 34 curve geometries and 24 article identities or rail lengths. For Fleischmann 22245, check the 112.6 mm route against the 33.6 mm spacing on the numbered assembly drawing.
+- **Turnouts and parallel sections.** Establish 36 bare leads and exits, measure 57 numbered templates, trace 23 compound turnout geometries and distinguish the two Lionel 1122 production variants. Another 77 rows require independent parallel paths or explicit compound routes. For the PECO large N and three Code 100 turnout pairs, measure the branch mating planes and exit tangents against the recorded raster estimates. [Turnout drawing review](docs/turnout-drawing-review.md)
+- **Interfaces and moving geometry.** Resolve 44 stud-contact, 33 terminating, 14 canted, 10 variable, 11 interface/circuit, one pack/host and six turntable records. Obtain separate approval for any change to the geometry or interface model. [Family-specific blockers](docs/manufacturer-track-review.md#remaining-work)
 
 ## Milestone 4 — installed qualification
 

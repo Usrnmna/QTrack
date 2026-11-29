@@ -220,3 +220,22 @@ inner_radius = 0.3565
 inner_sweep = 36
 hand = "right"
 outer_lead = 0.0635
+
+[parts."6162"]
+name = "18° crossing · left"
+number = "6162"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.200
+other_length = 0.210
+angle = 18
+
+[parts."6163"]
+mirror = { article = "6162", connectors = [0, 1, 2, 3] }
+name = "18° crossing · right"
+number = "6163"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.200
+other_length = 0.210
+angle = -18

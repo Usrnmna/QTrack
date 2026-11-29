@@ -55,8 +55,8 @@ class CatalogRecordTests(unittest.TestCase):
                 if status in {"added", "existing article", "manufacturer qualified"}:
                     self.assertIn(row["qtrack_definition"], parts)
                 else:
-                    self.assertTrue(status.startswith("held: "))
+                    self.assertTrue(status.startswith("held: ") or status == "non-sectional article")
                     self.assertFalse(row["qtrack_definition"])
-                if status == "manufacturer qualified" or status.startswith("held: "):
+                if status in {"manufacturer qualified", "non-sectional article"} or status.startswith("held: "):
                     self.assertTrue(row["manufacturer_reference"].startswith("https://"))
                     self.assertTrue(row["review_note"].strip())

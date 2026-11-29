@@ -2,6 +2,14 @@
 
 Milestone 1 is in the frozen local Ubuntu candidate **0.9.0-rc.1** from `babef48`. Milestones 2 and 3 and the adjustable joint limits are verified in the development checkout through `1cf8c0e`. Phase 6, Editing and projects, the 1/64 in ruler display, appearance preferences, Milestone 4 train operations, indexed catalog interfaces, precision checks and tiled PDF export have since been verified in the development checkout. Installed qualification applies to the frozen candidate. [Candidate verification](releases/0.9.0-rc.1.md) · [Current roadmap](../ROADMAP.md)
 
+## Sectional-19 catalog and joined layouts
+
+All 452 starting holds received a ledger disposition. Twenty-six source rows qualified for new definitions, six retail or accessory rows were resolved and 420 stayed held. One additional Kato bridge member brings the catalog to 982 definitions in 44 systems. Both runtime catalogs reproduced all 955 previous definition fingerprints and all 44 systems retained their metadata. [Article-level evidence and counts](catalog-qualification-sectional-19.md#source-record-reconciliation)
+
+All 14 representative layouts passed SQLite library Save, JSON reopen and native Save As, and SQLite native reopen on GNOME Wayland at 133⅓%. The Atlas branch and Hornby oval retained their recorded route lengths. [Layouts and measured results](catalog-qualification-sectional-19.md#desktop-exchange) · [Native examples](../tests/fixtures/sectional-19/)
+
+Catalog parity passed, as did all three authoring tests in 0.602 s. The 14 focused tests passed under SQLite in 0.483 s and JSON in 0.461 s. Full offscreen discovery ran concurrently in separate processes against the same checkout. SQLite passed 193/193 in 78.353 s and JSON passed 193/193 in 77.357 s.
+
 ## Atlas No. 5 branch and sectional-18 catalog
 
 With default magnetic settings on GNOME Wayland (DP-1 at 133⅓%), the catalog-list drags joined 2050[2] to 2030[0] and 2030[1] to 2002[0]. Undo and Redo removed and restored the straight and its joint. The through exit remained free. Measure track displayed 458.8301 mm along the branch and 457.5316 mm straight-line. The far end lay 31.703331 mm left of the through axis at +0.166672481°. [Fixture and measurement basis](catalog-qualification.md#no-5-branch-fixture)

@@ -12,6 +12,7 @@ CURVES = {
     # Centerline radius, sector and existing compatible section.
     "n-atlas-code55.2030": (30.609 * 25.4, 11.25, "2002"),
     "n-atlas-code55.2031": (71 * 25.4, 8.13, "2002"),
+    "s-mth-strax.35-1009": (25 * 25.4, 15, "35-1002"),
     "n-tomix-finetrack.1171": (280, 45, "1801"),
     "n-tomix-finetrack.1173": (243, 45, "1801"),
     "n-tomix-finetrack.1174": (354, 45, "1801"),
@@ -19,6 +20,12 @@ CURVES = {
     "n-fleischmann-unballasted.22238": (194.6, 30, "22203"),
 }
 STRAIGHTS = {
+    "n-atlas-truetrack.G2498L": (2 * 25.4, "G2401"),
+    "n-atlas-truetrack.G2498R": (2 * 25.4, "G2401"),
+    "ho-atlas-code83.70000027": (9 * 25.4, "0520"),
+    "ho-atlas-code83.70000029": (9 * 25.4, "0520"),
+    "ho-atlas-code100.0880": (9 * 25.4, "0821"),
+    "ho-atlas-code100.0882": (9 * 25.4, "0821"),
     "n-tomix-finetrack.1071": (140, "1801"),
     "n-tomix-finetrack.1072": (280, "1801"),
     "n-tomix-finetrack.1075": (99, "1801"),
@@ -108,6 +115,27 @@ class CatalogQualification(unittest.TestCase):
         for path in part.paths:
             self.assertAlmostEqual(path.samples[-1][0]*1000, 305.62, delta=.05)
 
+    def test_fleischmann_independent_diamond_roads(self):
+        """Compare the four mating planes with the numbered crossing drawings."""
+        for system, sku, axial, diagonal, degrees, mate in (
+            ("n-fleischmann-unballasted", "22244", 104.2, 104.2, 30, "22203"),
+            ("ho-fleischmann-profi", "6162", 200, 210, 18, "6101"),
+            ("ho-fleischmann-profi", "6163", 200, 210, -18, "6101"),
+        ):
+            with self.subTest(article=sku):
+                lib = active_catalog().libraries[system]
+                part = lib[f"{system}.{sku}"]
+                angle = math.radians(degrees)
+                x, y = diagonal / 2 * math.cos(angle), diagonal / 2 * math.sin(angle)
+                ends = [(-axial / 2, 0), (axial / 2, 0), (-x, -y), (x, y)]
+                for i, (point, heading) in enumerate(zip(ends, (180, 0, 180 + degrees, degrees))):
+                    self.assertLess(math.dist(tuple(v * 1000 for v in part.connectors[i]), point), 1e-6)
+                    self.assertAlmostEqual(part.headings[i], heading)
+                    self.assertTrue(part.mates(i, lib[f"{system}.{mate}"], 0))
+                self.assertEqual([(p.start, p.end) for p in part.paths], [(0, 1), (2, 3)])
+                for path, length in zip(part.paths, (axial, diagonal), strict=True):
+                    self.assertAlmostEqual(path.samples[-1][0] * 1000, length)
+
     def test_number_six_turnout_hands(self):
         library = active_catalog().libraries["ho-peco-code83"]
         for article, side in (("SL-8361", -1), ("SL-8362", 1)):
@@ -147,6 +175,20 @@ class CatalogQualification(unittest.TestCase):
                     else:
                         self.fail(f"Missing forward station {x} mm")
 
+    def test_code55_small_turnout_hands(self):
+        """Check measured raster faces, the ten-degree exit tangent and the two legal paths."""
+        lib = active_catalog().libraries["n-peco-code55"]
+        for article, side in (("SL-E391F", -1), ("SL-E392F", 1)):
+            with self.subTest(article=article):
+                part = lib["n-peco-code55." + article]
+                for i, (x, y, heading) in enumerate(((0, 0, 180), (123, 0, 0),
+                                                      (121.86, side * 13.18, side * 10))):
+                    self.assertLess(math.dist(tuple(v * 1000 for v in part.connectors[i]), (x, y)), .35)
+                    self.assertAlmostEqual(part.headings[i], heading, delta=.6)
+                    self.assertTrue(part.mates(i, lib["n-peco-code55.SL-E394F"], 0))
+                self.assertEqual([(p.start, p.end) for p in part.paths], [(0, 1), (0, 2)])
+                self.assertAlmostEqual(part.paths[1].samples[-1][0] * 1000, 122.87, delta=.35)
+
     def test_curved_bridge_set_members(self):
         """A four-span bridge is assembled from four individually joinable 15-degree sections."""
         for article, radius in (("20-466", 448), ("20-470", 481)):
@@ -154,6 +196,19 @@ class CatalogQualification(unittest.TestCase):
             x, y = radius * (1 - math.cos(half)), radius * math.sin(half)
             self.check_section("n-kato-unitrack." + article, [(x, -y), (x, y)], [277.5, 82.5],
                                radius * math.radians(15), "20-000")
+
+    def test_distinct_rail_interfaces(self):
+        """Reject gauge or rail-profile mismatches even when both rail ends are straight."""
+        libraries = active_catalog().libraries
+        for key, other in (("n-atlas-truetrack.G2498L", "n-atlas-code55.2002"),
+                           ("o-lionel-fastrack.6-81294", "s-american-flyer-fastrack.6-49895")):
+            with self.subTest(article=key):
+                part = libraries[key.split(".")[0]][key]
+                other_part = libraries[other.split(".")[0]][other]
+                for i in (0, 1):
+                    for j in (0, 1):
+                        self.assertFalse(part.mates(i, other_part, j))
+                        self.assertFalse(other_part.mates(j, part, i))
 
     def test_adapter_interfaces(self):
         libraries = active_catalog().libraries

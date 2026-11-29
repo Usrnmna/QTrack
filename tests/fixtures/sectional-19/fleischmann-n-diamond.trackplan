@@ -1,0 +1,1 @@
+{"version":3,"boundary":[[-0.5,-0.3],[0.5,-0.3],[0.5,0.3],[-0.5,0.3]],"libraries":["n-fleischmann-unballasted"],"parts":[[1,"n-fleischmann-unballasted.22244",-0.10759581749049421,-0.040874524714828886,0.0],[2,"n-fleischmann-unballasted.22203",-0.0173559704161557,0.011225475285171118,210.0]],"connections":[[2,0,1,3]]}

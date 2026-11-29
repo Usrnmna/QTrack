@@ -303,3 +303,17 @@ number = "0593"
 category = "Accessory tracks"
 shape = "straight"
 length = 0.4572
+
+[parts."70000027"]
+name = "Through plate girder bridge, single track"
+number = "70000027"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."70000029"]
+name = "Through plate girder bridge add-on span"
+number = "70000029"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
