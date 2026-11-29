@@ -282,6 +282,7 @@
     "ho-piko-a.55203",
     "ho-piko-a.55204",
     "ho-piko-a.55205",
+    "ho-piko-a.55208",
     "ho-piko-a.55211",
     "ho-piko-a.55212",
     "ho-piko-a.55213",
@@ -306,6 +307,7 @@
     "ho-roco-geoline.61113",
     "ho-roco-geoline.61118",
     "ho-roco-geoline.61119",
+    "ho-roco-geoline.61120",
     "ho-roco-geoline.61122",
     "ho-roco-geoline.61123",
     "ho-roco-geoline.61124",
@@ -923,6 +925,9 @@
     "oo-peco-setrack.ST-238",
     "oo-peco-setrack.ST-240",
     "oo-peco-setrack.ST-241",
+    "s-american-flyer-fastrack.6-47986",
+    "s-american-flyer-fastrack.6-47987",
+    "s-american-flyer-fastrack.6-47988",
     "s-american-flyer-fastrack.6-49852",
     "s-american-flyer-fastrack.6-49853",
     "s-american-flyer-fastrack.6-49854",
@@ -953,6 +958,6 @@
     "z-atlas-code55.2811",
     "z-atlas-code55.2812"
   ],
-  "source_sha256": "6920ebc406d3f247ef5815990f200fba60ad5ef3da00d32269b3877be20bb583",
-  "database_sha256": "24743cdf55151d45feabd79814a95acf442940aca9e4c538ff591a9871d4245f"
+  "source_sha256": "18fdb5efc507898f93bde74b5ecc624a4f18199dae09dc9885f3dba63e19827e",
+  "database_sha256": "82fbd65cb684fb622f35b2a8780c746bb6c4a327a6b894892af52d628ef130b8"
 }

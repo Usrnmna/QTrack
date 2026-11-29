@@ -1,8 +1,11 @@
 """Catalog expectations in millimetres, using numbered manufacturer dimensions."""
 import math
+from pathlib import Path
 import unittest
 
 from trackplanner.catalog import active_catalog
+from trackplanner.elevation import continuations, directed_paths, route_distances
+from trackplanner.importer import open_plan
 
 
 CURVES = {
@@ -11,7 +14,10 @@ CURVES = {
     "n-atlas-code55.2031": (71 * 25.4, 8.13, "2002"),
     "n-fleischmann-unballasted.22238": (194.6, 30, "22203"),
 }
-BRIDGES = {
+STRAIGHTS = {
+    "s-american-flyer-fastrack.6-47986": (4.5 * 25.4, "6-49852"),
+    "s-american-flyer-fastrack.6-47987": (1.75 * 25.4, "6-49852"),
+    "s-american-flyer-fastrack.6-47988": (1.375 * 25.4, "6-49852"),
     "n-atlas-code55.2070": (10 * 25.4, "2002"),
     "n-atlas-code55.2080": (6 * 25.4, "2002"),
     "n-atlas-c80.2570": (10 * 25.4, "S-127"),
@@ -45,6 +51,21 @@ class CatalogQualification(unittest.TestCase):
         self.assertEqual((path.start, path.end), (0, 1))
         self.assertAlmostEqual(path.samples[-1][0] * 1000, length, delta=1e-6)
 
+    def test_saved_atlas_branch(self):
+        plan = open_plan(Path(__file__).parent / "fixtures/atlas-no5-reverse-curve.trackplan")
+        self.assertEqual([(p.id, p.definition_id) for p in plan.parts], list(enumerate(ATLAS, 1)))
+        self.assertEqual([(j.a.part_id, j.a.index, j.b.part_id, j.b.index) for j in plan.joints],
+                         [(2, 0, 1, 2), (3, 0, 2, 1)])
+        paths = directed_paths(plan)
+        legs = [(1, 0, 2)]
+        for next_leg in ((2, 0, 1), (3, 0, 1)):
+            self.assertEqual(continuations(plan, legs, paths), [next_leg])
+            legs.append(next_leg)
+        self.assertEqual(continuations(plan, [(1, 0, 1)], paths), [])
+        run, direct = route_distances(plan, legs, paths)
+        self.assertAlmostEqual(run*1000, BRANCH_MM, delta=1e-6)
+        self.assertAlmostEqual(direct*1000, math.hypot(*ATLAS_POINTS_MM[-1]), delta=1e-6)
+
     def test_fixed_sections(self):
         for article, (radius, sweep, mate) in CURVES.items():
             with self.subTest(article=article):
@@ -52,7 +73,7 @@ class CatalogQualification(unittest.TestCase):
                 x, y = radius * (1 - math.cos(half)), radius * math.sin(half)
                 self.check_section(article, [(x, -y), (x, y)], [270+sweep/2, 90-sweep/2],
                                    radius * math.radians(sweep), mate)
-        for article, (length, mate) in BRIDGES.items():
+        for article, (length, mate) in STRAIGHTS.items():
             with self.subTest(article=article):
                 self.check_section(article, [(length/2, 0), (-length/2, 0)], [0, 180], length, mate)
 
@@ -89,18 +110,25 @@ class CatalogQualification(unittest.TestCase):
                 for path, length in zip(part.paths, (233.5, 235.03), strict=True):
                     self.assertAlmostEqual(path.samples[-1][0]*1000, length, delta=.05)
 
-    def test_minitrix_transition(self):
+    def test_adapter_interfaces(self):
         libraries = active_catalog().libraries
-        modern = libraries["n-minitrix-code60"]
-        part = modern["n-minitrix-code60.14590"]
-        self.assertEqual(part.connectors, ((.0521, 0), (-.0521, 0)))
-        self.assertEqual(part.headings, (0, 180))
-        path, = part.paths
-        self.assertEqual((path.start, path.end), (0, 1))
-        self.assertAlmostEqual(path.samples[-1][0], .1042)
-        for system, sku, compatible in (("n-minitrix-code60", "14507", 0), ("n-minitrix", "14907", 1)):
-            mate = libraries[system][system + "." + sku]
-            for i in (0, 1):
-                for j in (0, 1):
-                    self.assertEqual(part.mates(i, mate, j), i == compatible)
-                    self.assertEqual(mate.mates(j, part, i), i == compatible)
+        cases = (
+            ("n-minitrix-code60.14590", 104.2, "n-minitrix-code60.14507", "n-minitrix.14907"),
+            ("ho-piko-a.55208", 61.88, "ho-piko-a.55200", "ho-fleischmann-profi.6101"),
+            ("ho-roco-geoline.61120", 100, "ho-roco-geoline.61110", "ho-roco-rocoline.42410"),
+        )
+        for key, length, first, second in cases:
+            with self.subTest(adapter=key):
+                part = libraries[key.split(".")[0]][key]
+                for point, x in zip(part.connectors, (length/2, -length/2), strict=True):
+                    self.assertLess(math.dist((point[0]*1000, point[1]*1000), (x, 0)), 1e-6)
+                self.assertEqual(part.headings, (0, 180))
+                path, = part.paths
+                self.assertEqual((path.start, path.end), (0, 1))
+                self.assertAlmostEqual(path.samples[-1][0]*1000, length)
+                for compatible, partner in enumerate((first, second)):
+                    mate = libraries[partner.split(".")[0]][partner]
+                    for i in (0, 1):
+                        for j in (0, 1):
+                            self.assertEqual(part.mates(i, mate, j), i == compatible)
+                            self.assertEqual(mate.mates(j, part, i), i == compatible)

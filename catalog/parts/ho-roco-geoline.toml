@@ -150,3 +150,11 @@ inner_radius = 0.4345
 inner_sweep = 30
 hand = "right"
 outer_lead = 0.0765
+
+[parts."61120"]
+name = "G100 adapter to ROCO LINE"
+number = "61120"
+category = "Straights"
+shape = "straight"
+length = 0.1
+interfaces = [{system = "ho-roco-geoline"}, {system = "ho-roco-rocoline"}]

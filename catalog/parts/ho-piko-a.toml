@@ -213,3 +213,11 @@ category = "Turnouts"
 shape = "double_slip"
 length = 0.23907
 angle = 15
+
+[parts."55208"]
+name = "GUE62-U adapter to PROFI track"
+number = "55208"
+category = "Straights"
+shape = "straight"
+length = 0.06188
+interfaces = [{system = "ho-piko-a"}, {system = "ho-fleischmann-profi"}]

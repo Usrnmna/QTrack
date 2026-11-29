@@ -14,7 +14,7 @@ The development checkout includes handed turnout placement, strand selection and
 
 ## Track systems and geometry
 
-Further catalog batches could add plastic toy railways, Gauge 1 and more TT and Z sections. The working catalog has 936 part definitions across 44 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
+Further catalog batches could add plastic toy railways, Gauge 1 and more TT and Z sections. The working catalog has 955 part definitions across 44 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |

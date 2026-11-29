@@ -116,3 +116,24 @@ hand = "right"
 length = 0.381
 radius = 0.6858
 sweep = 30
+
+[parts."6-47986"]
+name = "Straight"
+number = "6-47986"
+category = "Straights"
+shape = "straight"
+length = 0.1143
+
+[parts."6-47987"]
+name = "Straight"
+number = "6-47987"
+category = "Straights"
+shape = "straight"
+length = 0.04445
+
+[parts."6-47988"]
+name = "Straight"
+number = "6-47988"
+category = "Straights"
+shape = "straight"
+length = 0.034925

@@ -210,11 +210,11 @@ class MagneticWorkshop(unittest.TestCase):
         self.b.scale.setCurrentText("N")
         self.b.series.setCurrentIndex(self.b.series.findData("n-atlas-code55"))
         self.counts(0, 0)
-        for i, key in enumerate(ATLAS):
-            target = (-.24, -.025) if i == 0 else self.c.plan.parts[-1].connectors[3-i]
+        for i, (key, fixed_end) in enumerate(zip(ATLAS, (None, 2, 1), strict=True)):
+            target = (-.24, -.025) if fixed_end is None else self.c.plan.parts[-1].connectors[fixed_end]
             self.begin(self.screen(target), key)
             if i:
-                self.assertEqual(indexed_joints(self.c.proposed_joints), [(i+1, 0, i, 3-i)])
+                self.assertEqual(indexed_joints(self.c.proposed_joints), [(i+1, 0, i, fixed_end)])
             self.release()
             if i == 1:
                 before_straight = self.c.plan

@@ -2,6 +2,14 @@
 
 Milestone 1 is in the frozen local Ubuntu candidate **0.9.0-rc.1** from `babef48`. Milestones 2 and 3 and the adjustable joint limits are verified in the development checkout through `1cf8c0e`. Phase 6, Editing and projects, the 1/64 in ruler display, appearance preferences, Milestone 4 train operations, indexed catalog interfaces, precision checks and tiled PDF export have since been verified in the development checkout. Installed qualification applies to the frozen candidate. [Candidate verification](releases/0.9.0-rc.1.md) · [Current roadmap](../ROADMAP.md)
 
+## Atlas No. 5 branch and sectional-18 catalog
+
+With default magnetic settings on GNOME Wayland (DP-1 at 133⅓%), the catalog-list drags joined 2050[2] to 2030[0] and 2030[1] to 2002[0]. Undo and Redo removed and restored the straight and its joint. The through exit remained free. Measure track displayed 458.8301 mm along the branch and 457.5316 mm straight-line. The far end lay 31.703331 mm left of the through axis at +0.166672481°. [Fixture and measurement basis](catalog-qualification.md#no-5-branch-fixture)
+
+Three fresh native desktop processes saved 19 joined examples with SQLite, reopened all 19 with the JSON catalog and saved native copies, then reopened the exact copies with SQLite. The plan data, indexed joints, open ends, quantities and directed route samples agreed. The existing Hornby oval remains the closed-loop control. [Verified Atlas native copy](../tests/fixtures/atlas-no5-reverse-curve.trackplan) · [Remaining evidence and catalog counts](catalog-qualification.md#source-record-reconciliation)
+
+Catalog parity and all three authoring tests passed. Eight focused checks passed with each backend, including the saved Atlas branch and the Hornby closed-loop control. Full discovery ran concurrently on the same checkout. SQLite passed 187/187 in 78.526 s and the JSON catalog passed 187/187 in 79.143 s. The physical A4 template check and installed qualification remain pending.
+
 ## Hornby TT:120 closed oval
 
 On GNOME Wayland at 133⅓% on DP-1, a fresh profile opened on the blank board. Catalog-list drags placed two TT8002 straights and twelve TT8003 R1 curves with default magnetic settings. The final preview showed both closing joints. Undo restored the 13-piece, 12-joint layout, and Redo restored all 14 pieces and 14 joints. The measured centerline was 700 × 534 mm. Measure track displayed 2009.61 mm for one circuit, with a straight-line residual below 0.000001 mm.

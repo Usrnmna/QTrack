@@ -50,7 +50,7 @@ In `O-1.atps`, article 6060 forms half a circle between centerline positions (74
 
 ## Retained holds
 
-Each held article retains its disposition and measurement or modeling requirement in the ledger. The four turnout dispositions cover 124 records. The separate parallel/compound category covers 79 additional records, including multi-track sections. [Article ledger](evidence/catalog-article-ledger.csv) · [Turnout measurement backlog](turnout-drawing-review.md#remaining-work)
+The table below records the sectional-14 review. The [sectional-18 review](catalog-qualification.md#source-record-reconciliation) gives current counts and decisions. Each held article retains its disposition and measurement or modeling requirement in the ledger. The four turnout dispositions cover 124 records. The separate parallel/compound category covers 79 additional records, including multi-track sections. [Article ledger](evidence/catalog-article-ledger.csv) · [Turnout measurement backlog](turnout-drawing-review.md#remaining-work)
 
 | Ledger group | Held | Evidence and required qualification |
 | --- | ---: | --- |
