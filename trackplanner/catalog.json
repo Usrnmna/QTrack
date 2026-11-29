@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-15",
+  "revision": "sectional-16",
   "libraries": {
     "g-lgb": {
       "brand_id": "lgb",
@@ -2481,6 +2481,22 @@
           "shape": "wye_turnout",
           "radius": 0.481,
           "sweep": 15
+        },
+        "20-045": {
+          "name": "Conversion straight",
+          "number": "20-045",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.062,
+          "interfaces": [
+            {
+              "system": "n-kato-unitrack"
+            },
+            {
+              "system": "n-minitrix",
+              "mating": "receiver"
+            }
+          ]
         }
       }
     },
@@ -11090,6 +11106,57 @@
               0.11,
               0.0124
             ]
+          ]
+        }
+      }
+    },
+    "tt-hornby": {
+      "brand_id": "hornby",
+      "brand": "Hornby",
+      "scale": "TT",
+      "series": "Hornby TT:120 Code 80",
+      "gauge_m": 0.012,
+      "rail_count": 2,
+      "width_m": 0.02,
+      "connector_profile": "Hornby TT:120 rail joiner",
+      "power_system": "DC",
+      "parts": {
+        "TT8002": {
+          "name": "Straight",
+          "number": "TT8002",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.166
+        }
+      }
+    },
+    "toy-brio": {
+      "brand_id": "brio",
+      "brand": "BRIO",
+      "scale": "Toy",
+      "series": "BRIO Wooden Railway",
+      "gauge_m": 0.026,
+      "rail_count": 0,
+      "width_m": 0.04,
+      "connector_profile": "BRIO wooden peg and slot",
+      "power_system": "Unpowered",
+      "parts": {
+        "33341": {
+          "name": "Long straight",
+          "number": "33341",
+          "category": "Straights",
+          "family": "D",
+          "shape": "straight",
+          "length": 0.216,
+          "interfaces": [
+            {
+              "system": "toy-brio",
+              "mating": "pin"
+            },
+            {
+              "system": "toy-brio",
+              "mating": "socket"
+            }
           ]
         }
       }

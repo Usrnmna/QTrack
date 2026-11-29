@@ -10,12 +10,14 @@ QTrack lets model railroad planners browse sectional track, see how each part is
 | Scale | Available track |
 | --- | --- |
 | G | 27 PIKO parts including the R3/R5 curved turnouts, plus 34 LGB sections. [PIKO dimensions](docs/piko-g-track.md) · [LGB inventory](docs/sectional-track-crosscheck.md#lgb-and-piko-g) |
-| N | Atlas, Bachmann, Fleischmann, Kato, Life-Like, Minitrix, PECO and TOMIX, including the 140 mm and 280 mm slab straights. |
+| N | Atlas, Bachmann, Fleischmann, Kato, Life-Like, Minitrix, PECO and TOMIX, including slab straights and the Kato 20-045 conversion track for a Minitrix connection. |
 | HO | Atlas, Bachmann, Fleischmann, Kato, Life-Like, PECO, PIKO, Roco and Tillig sectional track. |
 | O | Lionel FasTrack, Lionel tubular, M.T.H. RealTrax and ScaleTrax. Curves display the O designation and center-rail radius. [Included O curves and circuits](docs/sectional-track-crosscheck.md#o-gauge) |
 | OO | Hornby and PECO Setrack. |
 | S | American Flyer FasTrack and MTH S-Trax. |
+| TT | Hornby TT:120 TT8002 straight on 12 mm gauge. |
 | Z | Atlas Code 55. |
+| Toy | BRIO 33341 wooden straight with a pin and socket. [Dimensions and mating ends](docs/indexed-track-interfaces.md) |
 
 ![First-launch catalog beside the editable board, with the second straight aligned at the highlighted connector](docs/images/first-drag.png)
 
@@ -41,7 +43,9 @@ Drag from either the **Catalog list** or the **Type grid**. During a drag, the n
 
 ![Two proposed joints where the twelfth PIKO R3 curve closes the loop](docs/images/loop-preview.png)
 
-Open **View → Geometry checks…** to locate an overhanging trackbed, a board-opening intrusion, duplicate track or an unjoined pair of abutting connectors. **File → Export whole plan as PNG…** fits the entire plan at the chosen image size. **View → Offline reference collections…** includes a starting layout with a room, a framing cut list, equipment references and a two-feeder wiring example. [Geometry checks and PNG controls](docs/plan-inspection.md) · [Offline reference collections](docs/offline-references.md)
+**View → Geometry checks…** locates track outside the board, intrusions into openings, duplicate placements, abutting free ends and S-curves. Ignore an unchanged finding for the layout session or enter a minimum flex radius and fixed accessory dimensions under **Precision settings…**. The **File** menu exports the whole plan as a PNG or a full-size A4 PDF with numbered tiles. [Geometry checks and PNG controls](docs/plan-inspection.md) · [Precision checks](docs/precision-checks.md) · [Print and assemble a template](docs/tiled-template.md)
+
+**View → Offline reference collections…** includes a starting layout with a room, framing cut list, equipment references and a two-feeder wiring example. [Offline reference collections](docs/offline-references.md)
 
 **Edit → Preferences… → Catalog** sets the startup scale and preferred view. A fresh profile opens at **Any scale** and includes every system. Uncheck a brand to omit all its systems or expand it to omit individual systems. Quick placement, the list and the grid use the same exclusions. Opening a saved plan still resolves its track from the full catalog. Changing the scale in the browser affects the current session.
 
@@ -133,7 +137,7 @@ Open the [Garden overpass example](docs/examples/garden-overpass.trackplan) and 
 
 The 0.8.0 → QTrack 0.8.1 upgrade passed on GNOME 50.1 with Qt 6.12.0 on Wayland. Each catalog backend reopened the same nine-part plan with all three joints after the source copy was moved. Both launches displayed **Atlas and Kato junction — QTrack** and recorded zero IP socket attempts or listeners. To repeat the [installed upgrade check](tools/gnome/verify_installed.sh), place both bundles in `dist/` and run `bash tools/gnome/verify_installed.sh qtrack`. Build the current bundle with `.venv/bin/python tools/package/build.py 0.8.1` in the [pinned Ubuntu build environment](docs/phase-4-review.md#build-and-reproduce).
 
-The working catalog has 932 planning definitions across 42 system records. The [Phase 6 catalog review](docs/phase-6-catalog.md) documents the 26 additions and the evidence still needed for held articles. The [manufacturer review](docs/manufacturer-track-review.md) lists verified additions and open geometry questions. The [Source catalog review](docs/source-catalog-review.md) covers the source systems and features reserved for later phases. Edit [track systems in YAML](catalog/systems.yaml) and [section dimensions in TOML](catalog/parts). See the [manufacturer cross-check, circuit rules and installed verification](docs/sectional-track-crosscheck.md) and the [Qt and editable catalog maintenance guide](docs/qt-and-catalog-review.md).
+The working catalog has 935 planning definitions across 44 system records. The [Phase 6 catalog review](docs/phase-6-catalog.md) documents the 26 additions and the evidence still needed for held articles. The [manufacturer review](docs/manufacturer-track-review.md) lists verified additions and open geometry questions. The [Source catalog review](docs/source-catalog-review.md) covers the source systems and features reserved for later phases. Edit [track systems in YAML](catalog/systems.yaml) and [section dimensions in TOML](catalog/parts). See the [manufacturer cross-check, circuit rules and installed verification](docs/sectional-track-crosscheck.md) and the [Qt and editable catalog maintenance guide](docs/qt-and-catalog-review.md).
 
 The 0.6.0 PIKO catalog passed the portable and Qt suites with SQLite and JSON (33 tests each). A restricted GNOME installation saved a PIKO turnout-to-curve joint and reopened it through JSON with zero endpoint gap. Both launches recorded zero IP socket attempts. [PIKO geometry, research gaps and installed verification](docs/piko-g-track.md)
 

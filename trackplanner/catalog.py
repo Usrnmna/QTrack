@@ -30,18 +30,43 @@ class TrackSystem:
 
     def __post_init__(self):
         """Reject unclassified rails or power before a system can supply any joint targets."""
+        if (self.rail_count, self.power_system) == (0, "Unpowered"):
+            return
         if self.rail_count not in (2, 3) or self.power_system not in ("AC", "DC"):
             raise ValueError(f"Unqualified rail or power system for {self.series}")
 
     @property
     def electrical_group(self):
         """Identify a conventional planning circuit independently of its mechanical joiner."""
-        return f"{self.rail_count}-rail {self.power_system}"
+        return f"{self.rail_count}-rail {self.power_system}" if self.rail_count else "Unpowered"
 
     def compatible(self, other):
         """Require the same planning interface, including any explicitly qualified joiner."""
         return (self.scale, self.gauge_m, self.rail_count, self.power_system, self.connector_profile) == (
             other.scale, other.gauge_m, other.rail_count, other.power_system, other.connector_profile)
+
+
+@dataclass(frozen=True)
+class ConnectorInterface:
+    """A physical end with an optional exact series match and mechanical mating type."""
+    system: TrackSystem
+    mating: str = "neutral"
+    exact: bool = False
+
+    def compatible(self, other):
+        """Match qualified adapter interfaces strictly and retain legacy joints elsewhere."""
+        if self.exact or other.exact:
+            if self.system != other.system:
+                return False
+        elif not self.system.compatible(other.system):
+            return False
+        if self.mating == "pin":
+            return other.mating == "socket"
+        if self.mating == "socket":
+            return other.mating == "pin"
+        if self.mating == "receiver":
+            return other.mating == "neutral"
+        return other.mating in ("neutral", "receiver")
 
 
 @dataclass(frozen=True)
@@ -63,6 +88,18 @@ class Definition:
     paths: tuple[RailPath, ...] = ()
     shape: str = ""
     mirror: tuple[str, tuple[int, ...]] | None = None
+
+    interfaces: tuple[ConnectorInterface, ...] = ()
+
+    def interface(self, index):
+        """Return the indexed physical interface, using the series default for older records."""
+        return self.interfaces[index] if self.interfaces else ConnectorInterface(self.system)
+
+    def mates(self, index, other, other_index):
+        """Decide whether two indexed interfaces admit a planning joint in either direction."""
+        if not self.interfaces and not other.interfaces:
+            return self.system.compatible(other.system)
+        return self.interface(index).compatible(other.interface(other_index))
 
     def dimensions(self, unit):
         """Format the measured length in the selected unit; branch and sweep angles remain degrees."""
@@ -141,7 +178,7 @@ def _rail_path(start, end, sections):
     return RailPath(start, end, tuple(samples))
 
 
-def _definition(item, system):
+def _definition(item, system, systems):
     """Generate routes in the hosted placement frame. Endpoint order is file-format data."""
     width, gauge = item.get("deck_width", system.width_m), system.gauge_m
     secondary = None
@@ -324,9 +361,23 @@ def _definition(item, system):
     beds = tuple(offset(route, width/2) + offset(route, -width/2)[::-1] for route in routes)
     offsets = (-1, 0, 1) if system.rail_count == 3 else (-1, 1)
     rails = tuple(offset(route, side*gauge/2) for route in routes for side in offsets)
+    interfaces = []
+    if "interfaces" in item:
+        if len(item["interfaces"]) != len(ends):
+            raise ValueError("Expected one interface per indexed connector")
+        for record in item["interfaces"]:
+            target = systems[record["system"]]
+            mating = record.get("mating", "neutral")
+            if mating not in ("neutral", "receiver", "pin", "socket"):
+                raise ValueError(f"Unknown connector mating type {mating!r}")
+            if (target.scale, target.gauge_m, target.electrical_group) != (
+                    system.scale, system.gauge_m, system.electrical_group):
+                raise ValueError("Straight interfaces require a shared scale, gauge and circuit")
+            interfaces.append(ConnectorInterface(target, mating, True))
     return Definition(ends, headings, beds, rails, system, item["name"], item["category"],
                       item.get("family", ""), size, pattern, item["number"], secondary,
-                      item.get("designation", ""), tuple(_rail_path(*s) for s in sections), shape)
+                      item.get("designation", ""), tuple(_rail_path(*s) for s in sections), shape,
+                      interfaces=tuple(interfaces))
 
 
 @dataclass(frozen=True)
@@ -366,11 +417,12 @@ def resolve_catalog(directory, disable=False):
     failures = (OSError, sqlite3.Error, ValueError, TypeError, KeyError, IndexError, ArithmeticError)
     def geometry(data):
         libraries = {}
-        for lib, spec in data["libraries"].items():
-            system = TrackSystem(spec["scale"], spec["series"], spec["gauge_m"],
+        systems = {lib: TrackSystem(spec["scale"], spec["series"], spec["gauge_m"],
                                  spec["rail_count"], spec["width_m"], spec["power_system"], spec.get("connector_profile"),
                                  spec["brand_id"], spec["brand"])
-            libraries[lib] = {f"{lib}.{key}": _definition(item, system)
+                   for lib, spec in data["libraries"].items()}
+        for lib, spec in data["libraries"].items():
+            libraries[lib] = {f"{lib}.{key}": _definition(item, systems[lib], systems)
                               for key, item in spec["parts"].items()}
             _link_mirrors(lib, spec["parts"], libraries[lib])
         return libraries

@@ -12,9 +12,13 @@ Open **View → Geometry checks…** in an editable or read-only plan. Select a 
 | Coincident compatible ends are unjoined | Facing free ends coincide within the editor’s alignment tolerances. Leave a deliberate break in place, or use **Snap and join** on the listed ends. |
 | Abutting incompatible ends need a transition | The ends meet, but their catalog systems have different planning interfaces. Check the scale, gauge, rail count, power system and connector profile before adjusting the layout. |
 
-![Five geometry findings with the outer-edge violation selected and an orange ring on the overhanging trackbed of part 1](images/plan-geometry-checks.png)
+![Located missing transition between Kato connector 1[0] and Minitrix connector 2[1] on the template board](images/transition-finding.png)
 
-In an editable plan, correct the cause and choose **Run again**. Changing the layout clears stale results. An intentional siding with an isolated open end is valid. The checker never creates a joint. **Fit to view** returns from a located finding to the whole layout. For a read-only file, choose **File → Create editable local copy** before making corrections.
+Use **Ignore** to hide one cause during this layout session. **Run again** retains it across unrelated edits. Moving an affected section, repairing the joint or reopening a layout allows the issue to be reported again. The list groups duplicate reports at an identical footprint or break and identifies the affected instances. Edge and opening findings give the affected area and its zero-area limit. Abutting ends show the gap, heading error and alignment limits. An isolated open siding end is valid.
+
+To try a repair, open the [missing-transition fixture](../tests/fixtures/missing-transition.trackplan) and choose **File → Create editable local copy**. Kato connector 1[0] abuts Minitrix connector 2[1] at x = 190 mm. Move part 2 to x = 277 mm. Drag Kato **20-045**, connector 0, onto the open Kato end. Run the checks again, locate the remaining unjoined ends and choose **Snap and join** for adapter connector 1 and Minitrix connector 1. The two other free ends remain open. **Fit to view** restores the whole board after locating an issue.
+
+**Precision settings…** adds optional limits for flex and fixed accessory placement. **File → Export full-size tiled PDF…** prints the same board and opening across two A4 sheets. [Precision criteria and fixtures](precision-checks.md) · [Tiled template and assembly](tiled-template.md)
 
 ## Export the whole plan as PNG
 

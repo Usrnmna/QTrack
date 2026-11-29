@@ -38,7 +38,7 @@ kato-n-unitrack/20-092B,20-092B,straight,false,manufacturer qualified,n-kato-uni
 kato-n-unitrack/20-021,20-021,straight,false,added,n-kato-unitrack.20-021,,
 kato-n-unitrack/20-032,20-032,straight,false,manufacturer qualified,n-kato-unitrack.20-032,https://www.katomodels.com/unitrackplan/common_parts_namelist.pdf,64 mm
 kato-n-unitrack/20-041,20-041,straight,false,added,n-kato-unitrack.20-041,,
-kato-n-unitrack/20-045,20-045,straight,false,held: interface or circuit,,https://www.katomodels.com/unitrackplan/common_parts_namelist.pdf,"Verify the two end profiles, supply compatibility and installed length."
+kato-n-unitrack/20-045,20-045,straight,true,manufacturer qualified,n-kato-unitrack.20-045,https://unitrack.katomodels.com/products/line_single/straight_line,"62 mm. End 0 Kato UniJoiner and end 1 recessed rail shoe qualified with Minitrix Code 80. See docs/indexed-track-interfaces.md."
 kato-n-unitrack/20-050,20-050,straight,false,held: variable geometry,,https://www.katomodels.com/unitrackplan/common_parts_namelist.pdf,Installed length or path varies. Qualify range and how it is saved.
 kato-n-unitrack/20-605-1,20-605-1,straight,false,manufacturer qualified,n-kato-unitrack.20-605-1,https://katousa.com/wp-content/uploads/2023/12/Unitrack-Catalog-final.pdf,124 mm
 kato-n-unitrack/20-015,20-015,straight,false,manufacturer qualified,n-kato-unitrack.20-015,https://www.katomodels.com/product/n/unitrack_ashupitto,186 mm

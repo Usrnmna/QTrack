@@ -1,0 +1,9 @@
+# BRIO D rail installed length between mating faces, excluding peg overhang.
+[parts."33341"]
+name = "Long straight"
+number = "33341"
+category = "Straights"
+family = "D"
+shape = "straight"
+length = 0.216
+interfaces = [{system = "toy-brio", mating = "pin"}, {system = "toy-brio", mating = "socket"}]

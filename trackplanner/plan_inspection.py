@@ -1,12 +1,12 @@
 """On-demand trackbed and connector inspection and local whole-plan PNG rendering."""
 from collections import defaultdict
-from dataclasses import dataclass
-from itertools import product
+from dataclasses import replace
+from itertools import pairwise, product
 from math import dist, floor, remainder
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QIODevice, QPoint, QPointF, QSaveFile, QSize, Qt
-from PySide6.QtGui import QColor, QImage, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF
+from PySide6.QtGui import QColor, QImage, QPainter, QPainterPath, QPalette, QPen, QPixmap
 from PySide6.QtWidgets import (
     QDialog, QDialogButtonBox, QDockWidget, QFileDialog, QFormLayout, QHBoxLayout,
     QLabel, QListWidget, QListWidgetItem, QPushButton, QSpinBox, QVBoxLayout, QWidget,
@@ -15,58 +15,40 @@ from PySide6.QtWidgets import (
 from .canvas import LayoutCanvas
 from .editing import GAP_LIMIT_M, HEADING_LIMIT_DEG
 from .library import LibraryFailure
-from .model import Point
+from .geometry_findings import Finding, Measurement, _location, _polygon
+from .tiled_pdf import choose_tiled_pdf
+from .precision_geometry import precision_findings, PrecisionOptions
+from .precision_dialog import PrecisionDialog
 
 
-@dataclass(frozen=True)
-class Finding:
-    """One reported location in world metres with stable part and connector identities."""
-    kind: str
-    description: str
-    parts: tuple[int, ...]
-    point: Point
-    ends: tuple[tuple[int, int], ...] = ()
-
-    @property
-    def references(self):
-        if self.ends:
-            return " ↔ ".join(f"{part}[{index}]" for part, index in self.ends)
-        return ("Part " if len(self.parts) == 1 else "Parts ") + ", ".join(map(str, self.parts))
+def _area(region):
+    """Sum filled area using Qt's rewound polygons, including any holes in a region."""
+    return sum(abs(sum(a.x()*b.y() - b.x()*a.y() for a, b in pairwise(polygon))) / 2
+               for polygon in region.toFillPolygons())
 
 
-def _polygon(vertices):
-    """Return a closed filled path for one world-space catalog bed or board contour."""
-    path = QPainterPath()
-    path.addPolygon(QPolygonF([QPointF(*pt) for pt in vertices]))
-    path.closeSubpath()
-    return path
+def _pose(part):
+    return part.definition_id, part.center, part.degrees % 360, part.flex
 
 
-def _location(region):
-    """Choose a point on the actual protruding area, including disconnected or concave regions."""
-    for polygon in region.toSubpathPolygons():
-        if len(polygon) >= 3:
-            center = polygon.boundingRect().center()
-            point = center if region.contains(center) else polygon[0]
-            return point.toTuple()
-    return None
-
-
-def _board_findings(plan):
-    """Subtract the board from each trackbed and intersect its filled area with every opening."""
+def _board_findings(plan, groups):
+    """Test each distinct footprint once. Coincident copies share one intrusion report."""
     outer = _polygon(plan.boundary)
     openings = [_polygon(vertices) for vertices in plan.openings]
-    for part in plan.parts:
+    for copies in groups:
         bed = QPainterPath()
-        for polygon in part.beds:
+        for polygon in copies[0].beds:
             bed = bed.united(_polygon(polygon))
-        outside = _location(bed.subtracted(outer))
-        if outside is not None:
-            yield Finding("edge", "Trackbed extends past board edge", (part.id,), outside)
-        for i, opening in enumerate(openings, start=1):
-            point = _location(bed.intersected(opening))
+        ids = tuple(sorted(part.id for part in copies))
+        regions = [("edge", "Trackbed extends past board edge", bed.subtracted(outer), ())]
+        regions.extend(("opening", f"Trackbed enters opening {i}", bed.intersected(opening),
+                        (plan.openings[i-1],)) for i, opening in enumerate(openings, 1))
+        for kind, message, region, cause in regions:
+            point = _location(region)
             if point is not None:
-                yield Finding("opening", f"Trackbed enters opening {i}", (part.id,), point)
+                yield Finding(kind, message, ids, point, measurements=(
+                    Measurement("Trackbed area outside usable board", _area(region), 0, "area"),
+                ), cause=cause)
 
 
 def _unjoined_ends(plan, definitions):
@@ -93,26 +75,48 @@ def _unjoined_ends(plan, definitions):
                     ) <= HEADING_LIMIT_DEG), None)
                     if pair is None:
                         continue
-                    compatible = definitions[other.definition_id].system.compatible(
-                        definitions[part.definition_id].system)
+                    compatible = definitions[other.definition_id].mates(
+                        pair[0], definitions[part.definition_id], pair[1])
                     kind, label = (("unjoined", "Coincident compatible ends are unjoined") if compatible
                                    else ("transition", "Abutting incompatible ends need a transition"))
                     yield Finding(kind, label, (other.id, part.id), point,
-                                  ((other.id, pair[0]), (part.id, pair[1])))
+                                  ((other.id, pair[0]), (part.id, pair[1])),
+                                  (Measurement("Gap", dist(point, previous), GAP_LIMIT_M),
+                                   Measurement("Heading error", abs(remainder(
+                                       other.headings[pair[0]] + 180 - part.headings[pair[1]], 360)),
+                                               HEADING_LIMIT_DEG, "°")))
             cells[x, y].append((part, point, indices))
 
 
-def check_geometry(plan, definitions):
+def _group_ends(plan, definitions):
+    """Report coincident copies at one physical break once, retaining every indexed pair."""
+    pose = {part.id: _pose(part) for part in plan.parts}
+    groups = defaultdict(list)
+    for row in _unjoined_ends(plan, definitions):
+        break_ends = frozenset((pose[key], index) for key, index in row.ends)
+        groups[break_ends].append(row)
+    for rows in groups.values():
+        first = rows[0]
+        if len(rows) == 1:
+            yield first
+        else:
+            pairs = tuple(row.ends for row in rows)
+            ends = tuple(dict.fromkeys(end for pair in pairs for end in pair))
+            yield replace(first, parts=tuple(sorted({key for key, _ in ends})), ends=ends, pairs=pairs)
+
+
+def check_geometry(plan, definitions, options=None):
     """Inspect immutable geometry without changing joints, posing track or running save validation."""
-    findings = list(_board_findings(plan))
     poses = defaultdict(list)
     for part in plan.parts:
-        poses[part.definition_id, part.center, part.degrees % 360, part.flex].append(part.id)
+        poses[_pose(part)].append(part)
+    findings = list(_board_findings(plan, poses.values()))
     for (_, point, _, _), parts in poses.items():
         if len(parts) > 1:
             findings.append(Finding("duplicate", "Duplicate track at the same pose",
-                                    tuple(sorted(parts)), point))
-    findings.extend(_unjoined_ends(plan, definitions))
+                                    tuple(sorted(p.id for p in parts)), point))
+    findings.extend(_group_ends(plan, definitions))
+    findings.extend(precision_findings(plan, options))
     return findings
 
 
@@ -267,7 +271,10 @@ class InspectionDock(QDockWidget):
     def __init__(self, window):
         super().__init__("Geometry checks", window)
         self.window = window
+        self.precision_options = None
         self.checked_plan = None
+        self.observed_plan = None
+        self.ignored = {}
         self.findings = []
         self.marker = FindingMarker(window.canvas)
         self.summary = QLabel()
@@ -279,16 +286,22 @@ class InspectionDock(QDockWidget):
         self.results.itemActivated.connect(self.locate_finding)
         self.locate = QPushButton("&Locate")
         self.locate.clicked.connect(self.locate_finding)
+        self.ignore = QPushButton("&Ignore")
+        self.ignore.clicked.connect(self.ignore_selected)
         self.again = QPushButton("Run &again")
         self.again.clicked.connect(self.check)
         row = QHBoxLayout()
         row.addWidget(self.locate)
+        row.addWidget(self.ignore)
         row.addWidget(self.again)
         body = QWidget()
         layout = QVBoxLayout(body)
         layout.addWidget(self.summary)
         layout.addWidget(self.results)
         layout.addLayout(row)
+        self.precision = QPushButton("&Precision settings…")
+        self.precision.clicked.connect(self.configure_precision)
+        layout.addWidget(self.precision)
         self.setWidget(body)
         window.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self)
         self.hide()
@@ -297,15 +310,77 @@ class InspectionDock(QDockWidget):
         file_menu = window.export_action.parent()
         self.check_action = view_menu.addAction("Geometry checks…", self.check)
         self.png_action = file_menu.addAction("Export whole plan as PNG…", self.export)
+        self.pdf_action = file_menu.addAction("Export full-size tiled PDF…", lambda: choose_tiled_pdf(window))
         self.sync()
+
+    def configure_precision(self):
+        """Apply optional session inputs only after the precision dialog is accepted."""
+        form = PrecisionDialog(self, self.precision_options or PrecisionOptions(), self.window.canvas.unit)
+        form.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+
+        def apply_options():
+            self.precision_options = form.options()
+            self.check()
+
+        form.accepted.connect(apply_options)
+        form.open()
 
     def _visibility(self, visible):
         if not visible:
             self.marker.hide()
 
+    def reset(self):
+        """Discard session-only decisions when opening or replacing a document."""
+        self.ignored.clear()
+        self.precision_options = None
+        self.observed_plan = self.checked_plan = None
+        self.marker.finding = None
+        self.marker.hide()
+
+    @staticmethod
+    def _dependencies(finding, plan):
+        """Track changes to the reported cause between scans, including repair then Undo."""
+        parts = tuple((p.id, _pose(p)) for p in plan.parts if p.id in finding.parts)
+        board = plan.boundary if finding.kind == "footprint-edge" else ()
+        if finding.kind in ("opening", "footprint-opening"):
+            board = finding.cause[-1] in plan.openings
+        if finding.kind in ("edge", "opening", "duplicate") and parts:
+            # Adding or removing a coincident copy changes the affected IDs.
+            pose = parts[0][1]
+            parts = tuple((p.id, pose) for p in plan.parts if _pose(p) == pose)
+        part_map = {p.id: p for p in plan.parts if p.id in finding.parts}
+        ends = {(key, part_map[key].connectors[index]) for key, index in finding.ends
+                if key in part_map and index < len(part_map[key].connectors)}
+        joints = tuple(j for j in plan.joints if any(
+            (e.part_id, e.point) in ends for e in (j.a, j.b))) if ends else ()
+        return parts, board, joints
+
+    def _still_applies(self, finding, dependencies, plan):
+        """Revisit only the ignored footprint when a board reshape may have repaired it."""
+        if self._dependencies(finding, plan) != dependencies:
+            return False
+        if finding.kind == "edge" and self.observed_plan.boundary != plan.boundary:
+            copies = [p for p in plan.parts if p.id in finding.parts]
+            return finding in _board_findings(plan, [copies])
+        return True
+
+    def ignore_selected(self):
+        """Hide one unchanged cause for the current document without recording an edit."""
+        row = self.results.currentRow()
+        if 0 <= row < len(self.findings):
+            finding = self.findings.pop(row)
+            self.ignored[finding] = self._dependencies(finding, self.checked_plan)
+            self.populate(row)
+
     def sync(self):
         """Invalidate stale locations after an edit or layout switch without running a new check."""
         plan = self.window.canvas.plan
+        if self.observed_plan is not plan:
+            if plan is not None:
+                self.ignored = {f: deps for f, deps in self.ignored.items()
+                                if self._still_applies(f, deps, plan)}
+            self.observed_plan = plan
+        self.pdf_action.setEnabled(plan is not None)
         self.png_action.setEnabled(plan is not None)
         self.check_action.setEnabled(plan is not None)
         if self.checked_plan is not plan:
@@ -313,6 +388,7 @@ class InspectionDock(QDockWidget):
             self.findings.clear()
             self.results.clear()
             self.marker.hide()
+            self.ignore.setEnabled(False)
             self.locate.setEnabled(False)
             self.summary.setText("Run again to check the current layout.")
 
@@ -322,22 +398,31 @@ class InspectionDock(QDockWidget):
             return
         self.window.catalog_action.setChecked(False)
         self.checked_plan = self.window.canvas.plan
-        self.findings = check_geometry(self.checked_plan, self.window.browser.definitions)
-        self.marker.hide()
-        self.results.clear()
-        for finding in self.findings:
-            self.results.addItem(QListWidgetItem(f"{finding.description}\n{finding.references}"))
-        count = len(self.findings)
-        self.summary.setText("No findings." if not count else f"{count} finding{'s' if count != 1 else ''}")
-        self.locate.setEnabled(bool(count))
-        self.results.setCurrentRow(0 if count else -1)
+        active = check_geometry(self.checked_plan, self.window.browser.definitions, self.precision_options)
+        self.ignored = {f: self.ignored[f] for f in active if f in self.ignored}
+        self.findings = [f for f in active if f not in self.ignored]
+        self.populate()
         self.show()
         self.raise_()
         self.results.setFocus()
 
+    def populate(self, row=0):
+        """Refresh visible findings in current units without rescanning geometry."""
+        self.marker.hide()
+        self.results.clear()
+        for finding in self.findings:
+            self.results.addItem(QListWidgetItem(finding.text(self.window.canvas.unit)))
+        count = len(self.findings)
+        self.summary.setText("No findings." if not count else f"{count} finding{'s' if count != 1 else ''}")
+        if self.ignored:
+            self.summary.setText(self.summary.text() + f" · {len(self.ignored)} ignored")
+        self.results.setCurrentRow(min(row, count - 1))
+        self.select_result(self.results.currentRow())
+
     def select_result(self, row):
         self.marker.hide()
         self.locate.setEnabled(0 <= row < len(self.findings))
+        self.ignore.setEnabled(self.locate.isEnabled())
 
     def locate_finding(self, *_):
         """Frame the finding and select its first implicated track or indexed connector for editing."""
@@ -362,14 +447,14 @@ def locate_on_canvas(window, finding, marker):
     window.catalog_action.setChecked(False)
     if finding.ends:
         window._pick_node(*finding.ends[0], record=False)
-    else:
+    elif finding.parts:
         window._pick_part(finding.parts[0], record=False)
     canvas = window.canvas
     parts = [part for part in canvas.plan.parts if part.id in finding.parts]
     x, y = finding.point
     points = [pt for part in parts for bed in part.beds for pt in bed]
-    span_x = 2 * max(abs(pt[0] - x) for pt in points)
-    span_y = 2 * max(abs(pt[1] - y) for pt in points)
+    span_x = 2 * max(abs(pt[0] - x) for pt in points) if points else .1
+    span_y = 2 * max(abs(pt[1] - y) for pt in points) if points else .1
     canvas.scale = min((canvas.width()-64)/max(.03, span_x),
                        (canvas.height()-64)/max(.03, span_y), canvas.fit_scale*256)
     canvas.offset = QPointF(canvas.width()/2 - x*canvas.scale, canvas.height()/2 + y*canvas.scale)

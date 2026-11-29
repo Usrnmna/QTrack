@@ -1,6 +1,7 @@
 """Bounded sectional gap search and tangent-constrained flex fallback in world metres."""
 
 from collections import deque
+from functools import lru_cache
 from math import cos, dist, radians, remainder, sin
 
 from . import board, elevation
@@ -14,43 +15,54 @@ def _routes(editor, source, target):
     end, i = editor.part(target[0]), target[1]
     goal, heading = end.connectors[i], (end.headings[i] + 180) % 360
     options = []
+    start_interface = editor.definitions[base.definition_id].interface(index)
+    finish_interface = editor.definitions[end.definition_id].interface(i)
     library = base.definition_id.split(".")[0]
     for key, d in sorted(
         editor.definitions.items(), key=lambda item: (item[0] != base.definition_id, item[0])
     ):
         if (
-            key.split(".")[0] != library
+            (key.split(".")[0] != library and not any(
+                start_interface.compatible(interface) for interface in d.interfaces))
             or d.shape not in ("straight", "curve")
             or d.category == "Accessory tracks"
         ):
             continue
-        for entry in range(2) if d.shape == "curve" else (0,):
+        for entry in range(2) if d.shape == "curve" or d.interfaces else (0,):
             exit_i = 1 - entry
             delta = (
                 d.connectors[exit_i][0] - d.connectors[entry][0],
                 d.connectors[exit_i][1] - d.connectors[entry][1],
             )
             step = _rotate(delta, 180 - d.headings[entry])
-            options.append((key, entry, step, (d.headings[exit_i] + 180 - d.headings[entry]) % 360))
-    queue = deque([(base.connectors[index], base.headings[index], ())])
+            turn = (d.headings[exit_i] + 180 - d.headings[entry]) % 360
+            options.append((d.interface(entry), key, entry, step, turn, d.interface(exit_i)))
+
+    @lru_cache(maxsize=None)
+    def mates(interface):
+        """Cache choices per physical interface across thousands of bounded search poses."""
+        return [row[1:] for row in options if interface.compatible(row[0])]
+
+    queue = deque([(base.connectors[index], base.headings[index], start_interface, ())])
     visited = set()
     while queue:
-        pt, angle, route = queue.popleft()
+        pt, angle, interface, route = queue.popleft()
         if (
             dist(pt, goal) <= GAP_LIMIT_M
             and abs(remainder(angle - heading, 360)) <= HEADING_LIMIT_DEG
+            and interface.compatible(finish_interface)
         ):
             yield route
         if len(route) == 4 or len(visited) >= 20000:
             continue
-        for key, entry, step, turn in options:
+        for key, entry, step, turn, next_interface in mates(interface):
             dx, dy = _rotate(step, angle)
             point = pt[0] + dx, pt[1] + dy
             direction = (angle + turn) % 360
-            signature = round(point[0], 9), round(point[1], 9), round(direction, 7) % 360
+            signature = round(point[0], 9), round(point[1], 9), round(direction, 7) % 360, next_interface
             if signature not in visited and len(visited) < 20000:
                 visited.add(signature)
-                queue.append((point, direction, (*route, (key, entry))))
+                queue.append((point, direction, next_interface, (*route, (key, entry))))
 
 
 def _inside_bed(point, polygon):
@@ -132,13 +144,14 @@ def propose(editor, source, target, allow_flex):
     """Return a detached validated closure snapshot. Source poses and history stay untouched."""
     base, end = editor.part(source[0]), editor.part(target[0])
     start, finish = editor._end(source), editor._end(target)
+    first = editor.definitions[base.definition_id]
+    last = editor.definitions[end.definition_id]
     if (
         source[0] == target[0]
         or source in editor.occupied()
         or target in editor.occupied()
-        or not editor.definitions[base.definition_id].system.compatible(
-            editor.definitions[end.definition_id].system
-        )
+        or (first.system.scale, first.system.gauge_m, first.system.electrical_group) !=
+           (last.system.scale, last.system.gauge_m, last.system.electrical_group)
     ):
         raise EditFailure("Choose compatible open ends on two different sections.")
     heights = endpoint_heights(editor.plan)
@@ -156,7 +169,7 @@ def propose(editor, source, target, allow_flex):
         draft.join_aligned(fixed, target)
         if _clear(draft.plan, ids):
             return draft.plan
-    if allow_flex:
+    if allow_flex and not first.interfaces and first.mates(1, last, finish.index):
         gap = dist(start.point, finish.point)
         if gap > GAP_LIMIT_M:
             angle = base.headings[source[1]]

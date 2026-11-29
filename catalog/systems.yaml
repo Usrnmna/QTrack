@@ -1,6 +1,6 @@
 # Scale and circuit membership are explicit. All dimensions use meters.
 # Each system owns parts/<id>.toml or selects listed passive IDs from a named series.
-revision: sectional-15
+revision: sectional-16
 systems:
 - id: g-lgb
   brand_id: lgb
@@ -440,3 +440,23 @@ systems:
   width_m: 0.010
   power_system: DC
   connector_profile: Atlas Z Code 55
+- id: tt-hornby
+  brand_id: hornby
+  brand: Hornby
+  scale: TT
+  series: Hornby TT:120 Code 80
+  gauge_m: 0.012
+  rail_count: 2
+  width_m: 0.02
+  connector_profile: Hornby TT:120 rail joiner
+  power_system: DC
+- id: toy-brio
+  brand_id: brio
+  brand: BRIO
+  scale: Toy
+  series: BRIO Wooden Railway
+  gauge_m: 0.026
+  rail_count: 0
+  width_m: 0.04
+  connector_profile: BRIO wooden peg and slot
+  power_system: Unpowered

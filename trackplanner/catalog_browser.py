@@ -153,7 +153,7 @@ class CatalogBrowser(QWidget):
         self.definitions = definitions
         self.unit = "mm"
         self.icons = {key: QIcon(PaletteIcon(partial(track_icon, d))) for key, d in definitions.items()}
-        self.system = None
+        self.system = self.interface = None
         self.excluded_brands = set()
         self.excluded_systems = set()
         self.session_filters = None
@@ -291,7 +291,7 @@ class CatalogBrowser(QWidget):
         self._connector_article = None
         self.end.setAccessibleName("New track connector")
         self.attach = QPushButton("Attach to selected connector")
-        self.attach.clicked.connect(lambda: self.attach_track.emit(self.selected_key(), self.end.currentIndex()))
+        self.attach.clicked.connect(lambda: self.attach_track.emit(self.selected_key(), self.end.currentData()))
         for widget in (self.place, self.end_label, self.end, self.attach):
             row.addWidget(widget)
         row.addStretch()
@@ -390,12 +390,14 @@ class CatalogBrowser(QWidget):
         self._systems()
         self.filters_changed.emit()
 
-    def set_context(self, system, description, available, editable):
+    def set_context(self, interface, description, available, editable):
         """Temporarily constrain the session to the selected endpoint's interface."""
+        system = interface.system if interface else None
         restore = self.session_filters if self.system and system is None else None
         if system and self.system is None:
             self.session_filters = (self.scale.currentText(), self.circuit.currentText(), self.series.currentData())
-        changed = (system, available, editable) != (self.system, self.available, self.editable)
+        changed = (interface, available, editable) != (self.interface, self.available, self.editable)
+        self.interface = interface
         self.system, self.available, self.editable = system, available, editable
         self.scale.setEnabled(system is None)
         self.context.setText(description)
@@ -423,7 +425,8 @@ class CatalogBrowser(QWidget):
             for key, d in self.definitions.items():
                 if (self.included(key, d) and self.scale.currentText() in ("Any scale", d.system.scale)
                         and self.circuit.currentText() in ("Any circuit", d.system.electrical_group)
-                        and (self.system is None or self.system.compatible(d.system))):
+                        and (self.interface is None or any(self.interface.compatible(d.interface(i))
+                                                           for i in range(len(d.connectors))))):
                     yield key, d
 
     def candidates(self, *, by_type=True, by_path=True):
@@ -587,11 +590,20 @@ class CatalogBrowser(QWidget):
         if d and self.tabs.currentIndex() == 0 and self.items_by_key[key][1]:
             self.gallery.setCurrentItem(self.items_by_key[key][1])
         # Qt may report a column change when the user presses the already selected row.
-        if key != self._connector_article:
-            self._connector_article = key
+        selection = (key, self.interface)
+        if selection != self._connector_article:
+            self._connector_article = selection
             self.end.clear()
             if d:
-                self.end.addItems([str(i) for i in range(len(d.connectors))])
+                for i in range(len(d.connectors)):
+                    interface = d.interface(i)
+                    if self.interface is None or self.interface.compatible(interface):
+                        label = str(i)
+                        if d.interfaces:
+                            detail = (interface.system.series if interface.mating == "neutral"
+                                      else f"{interface.system.series} · {interface.mating}")
+                            label += f" · {detail}"
+                        self.end.addItem(label, i)
         self.show_article(key)
         self.place.setVisible(self.editable)
         self.place.setEnabled(d is not None)
@@ -613,7 +625,8 @@ class CatalogBrowser(QWidget):
         self.preview.setPixmap(self.icons[key].pixmap(QSize(138, 78)))
         series = " · ".join(filter(None, (d.system.series, d.number, d.designation, d.system.connector_profile)))
         description = (f"{d.name} · {d.dimensions(self.unit)}\n{series} · "
-                       f"{length_text(d.system.gauge_m, self.unit)} {self.unit} gauge · {d.system.electrical_group} · "
+                       f"{length_text(d.system.gauge_m, self.unit)} {self.unit} "
+                       f"{'gauge' if d.system.rail_count else 'groove centers'} · {d.system.electrical_group} · "
                        f"{len(set(d.connectors))} connectors")
         if self.editable and d.mirror:
             description += "\n" + self.tr("Press H while dragging to flip hand.")

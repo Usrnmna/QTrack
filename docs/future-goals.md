@@ -14,11 +14,11 @@ The development checkout includes handed turnout placement, strand selection and
 
 ## Track systems and geometry
 
-Candidate catalog additions include TT, additional Z track, Gauge 1, and wooden and plastic toy railways. The working catalog has 932 part definitions across 42 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
+Further catalog batches could add plastic toy railways, Gauge 1 and more TT and Z sections. The working catalog has 935 part definitions across 44 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| More manufacturers, scales, toy systems and transition pieces | Medium per family using existing geometry | Source dimensions and article numbers, model connector type and direction, author YAML/TOML records and regenerate SQLite and JSON. Check both matching and incompatible ends against fixtures, including toy pin/socket ends where applicable. |
+| More manufacturers, scales, toy systems and transition pieces | Medium per family using existing geometry | Extend the [first qualified batch](indexed-track-interfaces.md) with additional sourced articles and verified mating ends. |
 | Special track such as turntables, transfer tables and configurable exits | High | Model moving alignment and valid travel paths separately from fixed connections. Record exit angles, board cutouts and the selected position. Verify that a vehicle can enter and leave only via aligned tracks. |
 | Custom-cut straights, curves and turnouts retained in inventory | High | Retain the parent article, cut position and revised end geometry. Validate remaining turnout paths and give cut pieces distinct inventory identities. |
 | Stretch an oval, extend a run and slide or insert a turnout | High | Find eligible connected runs, fit sets of real sectional lengths, preserve branches and show the replacement before committing it. Test closures where no exact combination fits. |
@@ -47,13 +47,13 @@ Milestone 4 train profiles, turnout traversal, train checks, siding repair and 2
 
 ## Plan checks
 
-QTrack validates saved joints and profile continuity and calculates selected bridge and platform margins. A plan-wide checker would also need to inspect geometrically valid layouts for problems a builder can act on. [QTrack import validation](../trackplanner/importer.py) · [QTrack elevation calculations](../trackplanner/elevation.py)
+QTrack validates saved joints and profile continuity and calculates selected bridge and platform margins. The on-demand Geometry checks panel reports geometric findings and supports session-only Ignore and Locate. [QTrack import validation](../trackplanner/importer.py) · [QTrack elevation calculations](../trackplanner/elevation.py)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| Findings from broader plan checks | Medium | Associate each finding with the affected parts, a measured value, a limit and a canvas marker. Group duplicates and retain ignored findings only while their cause applies. |
+| Findings from broader plan checks | Medium | Available in the [Geometry checks panel](plan-inspection.md). Reuse the measured values, cause grouping and ignore lifecycle for future rules. |
 | Basic geometry checks | Medium | Available on demand for board boundaries and openings, duplicates, unjoined coincident ends and missing transitions. [Fixtures and acceptance](../ROADMAP.md#phase-6-lay-check-and-export-a-plan) |
-| Precision geometry checks | High with flex and scenery | Use signed curvature for S-curves and flex radius, and add accessory-specific checks for backdrop and turntable placement. |
+| Precision geometry checks | High with flex and scenery | Available for reverse curves, flex minimum radius, and fixed backdrop and turntable reservations. [Criteria and limits](precision-checks.md) |
 | Train-specific radius, usable length and operational checks | High | Store train length and minimum radius. Walk valid routes through stations and sidings, identifying runarounds, short reversing tails, missing staging or uncouplers, turnout orientation and reversing loops. Keep scale defaults available for plans without a roster. |
 | Height, structure and swept-clearance checks | High | Sample actual route heights and curve overhang, intersect envelopes with neighboring tracks, bridges, portals and motor footprints above and below the board. Use rolling-stock and structure dimensions for grade transitions, pier fit and clearances. Report unknown inputs. |
 | Preview, apply and undo a suggested repair | High | Generate a candidate layout, recheck nearby joints and grades and commit one undoable replacement. Candidate repairs include inserting a straight in an S-curve, easing a downgrade, increasing radius and leveling a turnout between ramps. |
@@ -118,7 +118,7 @@ Whole-plan PNG export is available in the development checkout. The printing and
 
 | Optional feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| Full-size tiled PDF template | Medium | Map world units to physical page coordinates, paginate the board on A4, add registration and calibration marks and include openings. Verify a 100 mm reference in the PDF and across a page join on a print at 100%. |
+| Full-size tiled PDF template | Medium | Implemented with A4 registration marks and a measured digital reference. Actual-size paper assembly remains pending. [Template guide](tiled-template.md) |
 | DXF cutting contours and construction sheets for ribs, risers and roadbed | High | Export closed board outlines and holes with explicit units. Derive section drawings from board, route and support dimensions. Verify contours and known distances in a second viewer before physical cutting. |
 | Schematic control panel as printable PDF or Rocrail workspace | High | Convert connected routes into a grid diagram, preserve switch branches and map levels and usable block lengths. Export a panel with adjustable cell size and check the workspace in Rocview. Leave device address assignment to Rocrail. |
 

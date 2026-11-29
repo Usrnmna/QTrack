@@ -30,7 +30,7 @@ def preview(editor, article, index, point, radius, moving_id=None):
     draft = editor.draft()
     moving = editor._component(moving_id) if moving_id is not None else set()
     targets = [] if radius is None else [
-        ref for ref in editor.drop_targets(article, point, radius) if ref[0] not in moving
+        ref for ref in editor.drop_targets(article, point, radius, index) if ref[0] not in moving
     ]
     if moving_id is None:
         if targets:

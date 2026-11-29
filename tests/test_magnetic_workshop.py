@@ -105,6 +105,33 @@ class MagneticWorkshop(unittest.TestCase):
             self.w.undo_action.trigger()
             self.counts(0, 0)
 
+    def test_indexed_transition_and_toy_catalog_drops(self):
+        """Preview each numbered connector on the real canvas, release, then undo the drop."""
+        adapter, toy = "n-kato-unitrack.20-045", "toy-brio.33341"
+        for base, article, matches in (
+            ("n-kato-unitrack.S-62", adapter, {(0, 0), (0, 1)}),
+            ("n-minitrix.14907", adapter, {(1, 0), (1, 1)}),
+            (toy, toy, {(0, 1), (1, 0)}),
+        ):
+            self.w._display(empty_layout(), "Mating fixture", None)
+            self.w.start_edit()
+            self.w.command(self.w.editor.place, base, (0, 0))
+            self.w.clear_track_selection()
+            self.b.search.setText(article)
+            for index in (0, 1):
+                for fixed in (0, 1):
+                    with self.subTest(base=base, index=index, fixed=fixed):
+                        self.b.end.setCurrentIndex(self.b.end.findData(index))
+                        self.begin(self.screen(self.c.plan.parts[0].connectors[fixed]), article)
+                        expected = (index, fixed) in matches
+                        self.assertEqual(bool(self.c.proposed_joints), expected)
+                        self.release()
+                        self.counts(2, int(expected))
+                        if expected:
+                            joint, = self.c.plan.joints
+                            self.assertEqual((joint.a.index, joint.b.index), (index, fixed))
+                        self.w.undo_action.trigger()
+
     def test_list_click_to_place_retains_catalog(self):
         key = self.b.selected_key()
         point = self.c.rect().center()

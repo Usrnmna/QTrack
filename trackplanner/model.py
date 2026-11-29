@@ -41,6 +41,8 @@ class Part:
     def place(cls, part_id, definition_id, center, degrees, definition, flex=None):
         """Rotate catalog meters counterclockwise about the center, then translate."""
         if flex is not None:
+            if definition.interfaces:
+                raise ValueError("Choose a uniform track interface for shaped flex.")
             definition = flex.geometry(definition)
         theta = radians(degrees % 360)
         c, s = cos(theta), sin(theta)

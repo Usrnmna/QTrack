@@ -1,6 +1,6 @@
 {
-  "schema": 5,
-  "revision": "sectional-15",
+  "schema": 6,
+  "revision": "sectional-16",
   "definitions": [
     "g-lgb.10007",
     "g-lgb.10152",
@@ -502,6 +502,7 @@
     "n-kato-unitrack.20-032",
     "n-kato-unitrack.20-038",
     "n-kato-unitrack.20-041",
+    "n-kato-unitrack.20-045",
     "n-kato-unitrack.20-054",
     "n-kato-unitrack.20-055",
     "n-kato-unitrack.20-091A",
@@ -932,9 +933,11 @@
     "s-mth-strax.35-1019",
     "s-mth-strax.35-1022",
     "s-mth-strax.35-1023",
+    "toy-brio.33341",
+    "tt-hornby.TT8002",
     "z-atlas-code55.2811",
     "z-atlas-code55.2812"
   ],
-  "source_sha256": "18a5fa2f5989ab4c94c229fbb2aed8ee412c5501b341e756dc4841efd0359d76",
-  "database_sha256": "6adb45aafa1e85b4aa11340351a7de69c39ea737cbe247d172ecd9b3c3ff1f45"
+  "source_sha256": "716a10546c4aab4d24460768ba7e24771729be3c3bcfe3c2fe22e657dfe3ad67",
+  "database_sha256": "d3c617410d88249daac930973d62bb1c174f6fbeb4578a6d72bc78735e394e7c"
 }

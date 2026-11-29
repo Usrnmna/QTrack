@@ -379,7 +379,7 @@ def system_choice(dialog, existing=None):
     combo = QComboBox()
     systems = {}
     for key, d in window.editor.definitions.items():
-        if d.shape == "straight" and window.browser.included(key, d):
+        if d.shape == "straight" and not d.interfaces and window.browser.included(key, d):
             systems.setdefault(key.split(".")[0], (key, d.system.series))
     if existing is not None:
         systems[existing.split(".")[0]] = (

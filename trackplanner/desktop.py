@@ -193,6 +193,8 @@ class MainWindow(QMainWindow):
         unit = self.units.currentData()
         self.settings.setValue("lengthUnit", unit)
         self.canvas.unit = unit
+        if hasattr(self, "inspection") and self.inspection.checked_plan is not None:
+            self.inspection.populate(self.inspection.results.currentRow())
         if hasattr(self, "trains") and self.trains.isVisible():
             self.trains.refresh()
         self.canvas.update()
@@ -277,7 +279,7 @@ class MainWindow(QMainWindow):
     def _tile_drag(self, key, global_point, finished, modifiers, flipped):
         """Resolve the source row and route index to the effective catalog article for this drag."""
         if self.browser.selected_key() == key:
-            index = self.browser.end.currentIndex()
+            index = self.browser.end.currentData()
             mirror = self.browser.definitions[key].mirror
             if flipped and mirror and index >= 0:
                 key, indices = mirror
@@ -446,6 +448,8 @@ class MainWindow(QMainWindow):
         """Install a verified layout, fit it, then update the visible name and counts."""
         self._clear_joint_error()
         self.cancel_placement()
+        if hasattr(self, "inspection"):
+            self.inspection.reset()
         if hasattr(self, "trains"):
             self.trains.reset()
         self.editor = self.source = None
@@ -634,7 +638,10 @@ class MainWindow(QMainWindow):
 
     def choose_sections(self, keys, connector=None, *, record=True):
         """Synchronize one canvas or workshop pick with its single session history entry."""
-        self.editor.select(keys, connector, record=record)
+        if record:
+            self.editor.select(keys, connector)
+        else:
+            self.editor.inspect_selection(keys, connector)
         self.panel.refresh()
         self._actions()
 
@@ -658,7 +665,7 @@ class MainWindow(QMainWindow):
                      for joint in self.canvas.plan.joints for e in (joint.a, joint.b))
         description = f"{'Flex track' if part.flex else track.name} {key} · Connector {index}" + (" is joined." if joined else "")
         self.canvas.selected, self.canvas.selected_connector = key, index
-        self.browser.set_context(track.system, description, not joined, False)
+        self.browser.set_context(track.interface(index), description, not joined, False)
         self.canvas.update()
 
     def construction(self, dialog, *args):

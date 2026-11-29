@@ -1,9 +1,10 @@
 """Train-specific limits and canvas locations in world metres."""
 
 from dataclasses import dataclass
-from math import cos, hypot, inf, radians, remainder, sin, sqrt
+from math import hypot, inf, remainder, sqrt
 
 from . import elevation
+from .flex import tightest_on_plan
 from .units import length_text
 
 
@@ -61,20 +62,14 @@ def check_train(rail, route, train, definitions):
     for part in rail.plan.parts:
         definition = definitions[part.definition_id]
         if part.flex or definition.shape == "curve":
-            radius, local = (
-                part.flex.tightest_bend() if part.flex else (definition.size_m, None)
-            )
+            if part.flex:
+                radius, point = tightest_on_plan(part)
+            else:
+                radius = definition.size_m
+                line = part.paths[0].samples
+                point = elevation.at(line, line[-1][0] / 2)[0]
             if radius == inf:
                 continue
-            line = part.paths[0].samples
-            point = elevation.at(line, line[-1][0] / 2)[0]
-            if local is not None:
-                angle = radians(part.degrees % 360)
-                x, y = local
-                point = (
-                    part.center[0] + x * cos(angle) - y * sin(angle),
-                    part.center[1] + x * sin(angle) + y * cos(angle),
-                )
             rows.append(
                 Reading(
                     "Flex radius" if part.flex else "Curve radius",
@@ -195,7 +190,7 @@ def extend_siding(editor, route):
         draft.plan, parts=(end, draft.part(key)), joints=(draft.plan.joints[-1],)
     )
     _validate_joints(local, JointLimits())
-    if any(row.parts == (key,) for row in _board_findings(local)):
+    if any(_board_findings(local, [(draft.part(key),)])):
         raise EditFailure("The extension would cross the board edge or an opening.")
     if not _clear(draft.plan, {key}):
         raise EditFailure("The proposed trackbed overlaps placed track.")

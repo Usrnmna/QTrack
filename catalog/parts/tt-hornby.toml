@@ -1,0 +1,7 @@
+# Hornby TT8002 product specification. Single length in meters.
+[parts.TT8002]
+name = "Straight"
+number = "TT8002"
+category = "Straights"
+shape = "straight"
+length = 0.166

@@ -31,10 +31,25 @@ class BrowserTests(unittest.TestCase):
         self.w.show()
         self.app.processEvents()
 
+    def test_adapter_filters_the_selected_end_and_preserves_real_indexes(self):
+        w, b = self.w, self.w.browser
+        w.command(w.editor.place, "n-minitrix.14907", (0, 0))
+        w._pick_node(1, 0)
+        b.search.setText("20-045")
+        self.assertEqual(b.selected_key(), "n-kato-unitrack.20-045")
+        self.assertEqual([b.end.itemData(i) for i in range(b.end.count())], [1])
+        b.attach.click()
+        joint, = w.editor.plan.joints
+        self.assertEqual((joint.a.index, joint.b.index), (1, 0))
+        w._pick_node(2, 0)
+        b.search.clear()
+        self.assertIn("n-kato-unitrack.S-62", dict(b.candidates()))
+        self.assertNotIn("n-minitrix.14907", dict(b.candidates()))
+
     def test_discovery(self):
         b = self.w.browser
         self.assertTrue(b.isVisible())
-        self.assertEqual([b.scale.itemText(i) for i in range(b.scale.count())], ["Any scale", "G", "HO", "N", "O", "OO", "S", "Z"])
+        self.assertEqual([b.scale.itemText(i) for i in range(b.scale.count())], ["Any scale", "G", "HO", "N", "O", "OO", "S", "TT", "Toy", "Z"])
         self.assertEqual(set(dict(b.candidates())), set(b.definitions))
         b.scale.setCurrentText("N")
         self.assertEqual(set(dict(b.candidates())),

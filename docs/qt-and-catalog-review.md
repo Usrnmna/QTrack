@@ -17,7 +17,7 @@ The desktop uses PySide6 Widgets, with layouts and signal connections defined in
 | Numeric fields | [length_input.py](../trackplanner/length_input.py) — `LengthInput`, `AngleInput` and [units.py](../trackplanner/units.py) — `parse_length`, `length_text` | The spin box returns meters while displaying the selected unit. Validation admits partial typing. Applying a pose preserves untouched source values through display rounding. Display unit and grid settings live in QSettings. |
 | GNOME launcher, Qt modules and plugins | [manage.py](../tools/package/manage.py) — `desktop_entry`, [build.py](../tools/package/build.py) — `inputs` and [launcher](../tools/package/trackplanner) | The launcher starts the bundled interpreter and the packaged Qt Wayland platform. Review the plugin list and its notices when changing desktop dependencies. Reference screenshots live in [images](images). |
 
-**Trace a node click.** `LayoutCanvas.mousePressEvent` emits `node_picked(part_id, index)`. `MainWindow._pick_node` selects the part and connector. `EditorPanel._targets` checks occupancy and sends that system to `CatalogBrowser.set_context`. Both selection menus use `candidates`. The detailed view emits `attach_track(definition_id, connector_index)`. `MainWindow.attach_track` sends the command to `Editor.attach`, which rechecks compatibility and creates the aligned part and joint. The canvas receives the validated immutable layout. [Browser](../trackplanner/catalog_browser.py) · [Editor](../trackplanner/editing.py) · [Joint validation during import](../trackplanner/importer.py)
+**Trace a node click.** `LayoutCanvas.mousePressEvent` emits `node_picked(part_id, index)`. `MainWindow._pick_node` selects the part and connector. `EditorPanel._targets` checks occupancy and sends the selected physical interface to `CatalogBrowser.set_context`. Both selection menus use `candidates`. The detailed view emits `attach_track(definition_id, connector_index)`. `MainWindow.attach_track` sends the command to `Editor.attach`, which rechecks compatibility and creates the aligned part and joint. The canvas receives the validated immutable layout. [Browser](../trackplanner/catalog_browser.py) · [Editor](../trackplanner/editing.py) · [Joint validation during import](../trackplanner/importer.py)
 
 ## Edit a catalog record
 
@@ -37,6 +37,8 @@ TRACKPLANNER_CATALOG=file QT_QPA_PLATFORM=offscreen .venv/bin/python -m unittest
 ```
 
 For a handed pair, set `mirror = { article = "T-C2-R", connectors = [0, 1, 2, 3] }` on one article in the system. Each position maps that source connector index to the opposite article’s index. Preserve route direction and the distinct indices at shared physical endpoints. Catalog loading validates the mapping and constructs its inverse. [Hornby source](../catalog/parts/ho-hornby.toml) · [Placement fixture](handed-placement.md#hornby-fixture)
+
+For asymmetric ends, an article can supply one `interfaces` table entry per connector index in native order. Each names the compatible catalog `system` and an optional `mating` value. Neutral ends within that series mate symmetrically, a receiver accepts a neutral end, and pins accept sockets. Existing records without an override use the series compatibility rule. For unpowered wooden track, set `rail_count: 0`, `power_system: Unpowered` and use the groove-center spacing for `gauge_m`. [Indexed articles, measurements and qualification](indexed-track-interfaces.md)
 
 ## Review a rendering change
 

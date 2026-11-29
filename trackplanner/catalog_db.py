@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 
-SCHEMA = 5
+SCHEMA = 6
 SOURCE = Path(__file__).with_name("catalog.json")
 DATABASE = SOURCE.with_suffix(".sqlite3")
 MANIFEST = SOURCE.with_name("catalog-manifest.json")
@@ -61,7 +61,7 @@ def generate(source, database, manifest):
                 CREATE TABLE metadata(revision TEXT, source_sha256 TEXT);
                 CREATE TABLE libraries(id TEXT PRIMARY KEY, width_m REAL NOT NULL, scale TEXT NOT NULL,
                                       series TEXT NOT NULL, gauge_m REAL NOT NULL, rail_count INTEGER NOT NULL,
-                                      power_system TEXT NOT NULL CHECK(power_system IN ('AC','DC')), connector_profile TEXT,
+                                      power_system TEXT NOT NULL CHECK(power_system IN ('AC','DC','Unpowered')), connector_profile TEXT,
                                       brand_id TEXT NOT NULL, brand TEXT NOT NULL);
                 CREATE TABLE definitions(library TEXT REFERENCES libraries(id), id TEXT PRIMARY KEY,
                                          dimensions TEXT NOT NULL);

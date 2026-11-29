@@ -20,6 +20,8 @@ htmlcov/
 !/tests/fixtures/mixed-junction.trackapp
 !/tests/fixtures/strand-junction.trackapp
 !/tests/fixtures/annotated-turnout.trackapp
+!/tests/fixtures/missing-transition.trackplan
+!/tests/fixtures/transition-template.trackplan
 !/docs/examples/garden-overpass.trackplan
 !/docs/examples/helix-board.trackplan
 !/docs/examples/switching-yard.trackplan

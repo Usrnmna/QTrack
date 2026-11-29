@@ -71,7 +71,7 @@ def _joints(records, parts, definitions):
         field = f"connections[{i}]"
         a, ai, b, bi = _array(record, field, 4)
         joint = Joint(endpoint(a, ai, field), endpoint(b, bi, field))
-        if not definitions[parts[a].definition_id].system.compatible(definitions[parts[b].definition_id].system):
+        if not definitions[parts[a].definition_id].mates(ai, definitions[parts[b].definition_id], bi):
             raise ImportFailure(f"{field}: incompatible track scale, gauge, rail count, power system or connector profile.")
         result.append(joint)
     return tuple(result)

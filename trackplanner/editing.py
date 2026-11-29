@@ -183,6 +183,7 @@ class Editor:
 
     def __init__(self, plan, *, saved=True):
         self._history = [(plan, Selection())]
+        self._inspection_selection = None
         self._index = 0
         self.saved = plan if saved else None
         self.pristine = None  # The untouched first-launch board has no library revision.
@@ -196,12 +197,17 @@ class Editor:
 
     @property
     def selection(self):
-        return self._history[self._index][1]
+        return self._inspection_selection or self._history[self._index][1]
+
+    def inspect_selection(self, keys, connector=None):
+        """Locate an inspection result while retaining the selection saved in every undo step."""
+        self._inspection_selection = Selection(tuple(keys), connector, True)
 
     def select(self, keys, connector=None, *, record=True, filter_catalog=True):
         """Record a deliberate selection, or fold an automatic selection into its edit."""
         keys = tuple(dict.fromkeys(keys))
         selection = Selection(keys, connector, filter_catalog) if keys else Selection()
+        self._inspection_selection = None
         if selection == self.selection:
             return
         state = self.plan, selection
@@ -228,10 +234,12 @@ class Editor:
 
     def undo(self):
         if self.can_undo:
+            self._inspection_selection = None
             self._index -= 1
 
     def redo(self):
         if self.can_redo:
+            self._inspection_selection = None
             self._index += 1
 
     def _commit(self, plan):
@@ -247,6 +255,7 @@ class Editor:
             except ValueError as exc:
                 raise EditFailure(str(exc)) from exc
             self._history[self._index + 1 :] = [(plan, self.selection)]
+            self._inspection_selection = None
             self._index += 1
 
     def select_strand(self):
@@ -417,16 +426,16 @@ class Editor:
                              joints=(*self.plan.joints, *joints), libraries=libs, profiles=tuple(profiles)))
         return next(iter(copies.values())).id
 
-    def drop_targets(self, definition, point, radius):
+    def drop_targets(self, definition, point, radius, index=0):
         """Rank compatible open connectors within the pointer's hit radius.
 
         Resolve equal distances by stable part ID and indexed connector, independent of draw order.
         """
         used = self.occupied()
-        source = self.definitions[definition].system
+        source = self.definitions[definition]
         matches = ((math.dist(point, pos), p.id, i) for p in self.plan.parts
-                   if source.compatible(self.definitions[p.definition_id].system)
-                   for i, pos in enumerate(p.connectors) if (p.id, i) not in used)
+                   for i, pos in enumerate(p.connectors) if (p.id, i) not in used
+                   and source.mates(index, self.definitions[p.definition_id], i))
         return [(key,i) for distance,key,i in sorted(item for item in matches if item[0] <= radius)]
 
     def set_boundary(self, vertices):
@@ -521,14 +530,14 @@ class Editor:
         if moving in used:
             return
         parts = {p.id: p for p in self.plan.parts}
-        source = self.definitions[parts[a.part_id].definition_id].system
+        source = self.definitions[parts[a.part_id].definition_id]
         group = self._component(a.part_id)
         for part in parts.values():
-            if part.id == a.part_id or not source.compatible(self.definitions[part.definition_id].system):
+            if part.id == a.part_id:
                 continue
             for index, point in enumerate(part.connectors):
                 b = Endpoint(part.id, index, point)
-                if (part.id, index) in used:
+                if (part.id, index) in used or not source.mates(a.index, self.definitions[part.definition_id], index):
                     continue
                 if part.id in group and (math.dist(a.point, point) > GAP_LIMIT_M or
                                          abs(_alignment_delta(parts, a, b)) > HEADING_LIMIT_DEG):
@@ -540,12 +549,12 @@ class Editor:
         target = self._end(fixed)
         base = self.part(target.part_id)
         track = self.definitions.get(definition)
-        if track is None or not self.definitions[base.definition_id].system.compatible(track.system):
-            raise EditFailure("Choose track with compatible scale, gauge, rail count, power system and connector profile.")
         if fixed in self.occupied():
             raise EditFailure("That connector already has a joint. Disconnect it first.")
-        if type(index) is not int or not 0 <= index < len(track.connectors):
+        if not track or type(index) is not int or not 0 <= index < len(track.connectors):
             raise EditFailure("Select a connector on the new track.")
+        if not track.mates(index, self.definitions[base.definition_id], target.index):
+            raise EditFailure("Choose a compatible track system and mating connector.")
         angle = (base.headings[target.index] + 180 - track.headings[index]) % 360
         dx, dy = _rotate(track.connectors[index], angle)
         return (target.point[0]-dx, target.point[1]-dy), angle
@@ -566,8 +575,8 @@ class Editor:
         a, b = self._end(moving), self._end(fixed)
         if a.part_id == b.part_id:
             raise EditFailure("Select endpoints on two different parts.")
-        source = self.definitions[self.part(a.part_id).definition_id].system
-        if not source.compatible(self.definitions[self.part(b.part_id).definition_id].system):
+        source = self.definitions[self.part(a.part_id).definition_id]
+        if not source.mates(a.index, self.definitions[self.part(b.part_id).definition_id], b.index):
             raise EditFailure("Choose track with compatible scale, gauge, rail count, power system and connector profile.")
         occupied = self.occupied()
         if moving in occupied or fixed in occupied:
@@ -592,8 +601,8 @@ class Editor:
         a, b = self._end(first), self._end(second)
         parts = {p.id:p for p in self.plan.parts}
         if (a.part_id == b.part_id or first in self.occupied() or second in self.occupied()
-                or not self.definitions[parts[a.part_id].definition_id].system.compatible(
-                    self.definitions[parts[b.part_id].definition_id].system)
+                or not self.definitions[parts[a.part_id].definition_id].mates(
+                    a.index, self.definitions[parts[b.part_id].definition_id], b.index)
                 or math.dist(a.point,b.point) > GAP_LIMIT_M
                 or abs(_alignment_delta(parts,a,b)) > HEADING_LIMIT_DEG):
             raise EditFailure("The selected free ends must be compatible and precisely aligned.")

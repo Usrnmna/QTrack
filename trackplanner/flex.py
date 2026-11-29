@@ -1,8 +1,9 @@
 """Native per-instance flex centerlines. Dimensions and local Bézier handles use metres."""
 
 from dataclasses import dataclass, replace
-from math import atan2, ceil, cos, degrees, inf, isfinite, radians, sin
+from math import atan2, ceil, cos, degrees, inf, isfinite, radians, sin, ulp
 
+from . import elevation
 from .model import RailPath
 
 
@@ -75,6 +76,35 @@ class Flex:
         a, b, c = (complex(*self.values[i : i + 2]) for i in (0, 2, 4))
         position = (0, 3 * a, 3 * (b - 2 * a), c - 3 * b + 3 * a)
         return position, _derivative(position)
+
+    def cubic_bends(self):
+        """Return endpoint curvature signs and local inflections of a regular freehand cubic.
+
+        The numerator of signed curvature, cross(v, a), is quadratic. Test each
+        interval between its candidate roots so repeated roots do not report a reversal.
+        """
+        controls = [complex(*self.values[i:i+2]) for i in (0, 2, 4)]
+        chord = controls[-1]
+        # Collinear controls entered separately can round in different directions.
+        error = 16 * ulp(max(map(abs, controls))) * abs(chord)
+        if all(abs((chord.conjugate()*p).imag) <= error for p in controls[:2]):
+            return 0, 0, []
+        position, velocity = self._cubic()
+        acceleration = _derivative(velocity)
+        cross = [z.imag for z in _product([z.conjugate() for z in velocity], acceleration)]
+        # The cubic coefficient is cross(v2, 2*v2), identically zero.
+        roots = sorted(set(_roots(cross[:3])))
+        bounds = [0, *roots, 1]
+        signs = []
+        for start, end in zip(bounds, bounds[1:]):
+            value = _value(cross[:3], (start + end) / 2)
+            signs.append((value > 0) - (value < 0))
+        inflections = []
+        for i, t in enumerate(roots):
+            if signs[i] * signs[i + 1] < 0:
+                point = _value(position, t)
+                inflections.append((point.real, point.imag))
+        return signs[0], signs[-1], inflections
 
     def minimum_radius(self):
         """Find maximum curvature over the full cubic, including endpoints and interior extrema."""
@@ -172,3 +202,20 @@ class Flex:
             dimension_format="{size} {unit}",
             shape="flex",
         )
+
+
+def flex_world(part, local):
+    """Rotate a local Bézier point about its placed origin, then translate to board metres."""
+    angle = radians(part.degrees % 360)
+    x, y = local
+    return (part.center[0] + x * cos(angle) - y * sin(angle),
+            part.center[1] + x * sin(angle) + y * cos(angle))
+
+
+def tightest_on_plan(part):
+    """Return the native minimum radius and its board location; a constant arc uses midspan."""
+    radius, local = part.flex.tightest_bend()
+    if local is not None:
+        return radius, flex_world(part, local)
+    line = part.paths[0].samples
+    return radius, elevation.at(line, line[-1][0] / 2)[0]

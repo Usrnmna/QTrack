@@ -573,3 +573,12 @@ category = "Turnouts"
 shape = "wye_turnout"
 radius = 0.481
 sweep = 15
+
+# Qualified receiver and UniJoiner are indexed in docs/indexed-track-interfaces.md.
+[parts."20-045"]
+name = "Conversion straight"
+number = "20-045"
+category = "Straights"
+shape = "straight"
+length = 0.062
+interfaces = [{system = "n-kato-unitrack"}, {system = "n-minitrix", mating = "receiver"}]

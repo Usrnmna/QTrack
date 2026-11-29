@@ -199,10 +199,10 @@ class EditorPanel(QDockWidget):
         ed, key, index = window.editor, self.selected_id(), self.moving.currentData()
         old_fixed = self.fixed.currentData()
         self.fixed.clear()
-        system, description, occupied = None, "", False
+        interface, description, occupied = None, "", False
         if ed and key is not None and index is not None:
             selected = ed.definitions[ed.part(key).definition_id]
-            system = selected.system
+            interface = selected.interface(index)
             occupied = (key, index) in ed.occupied()
             description = f"{'Flex track' if ed.part(key).flex else selected.name} {key} · Connector {index}"
             if occupied:
@@ -218,7 +218,7 @@ class EditorPanel(QDockWidget):
         window.canvas.selected_connector = index
         window.canvas.update()
         if ed and ed.selection.filter_catalog:
-            window.browser.set_context(system, description, not occupied, True)
+            window.browser.set_context(interface, description, not occupied, True)
         else:
             window.browser.set_context(None, "", True, ed is not None)
         self.sync_catalog()

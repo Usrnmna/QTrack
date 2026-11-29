@@ -1,6 +1,8 @@
 # Phase 6 sectional catalog qualification
 
-Revision `sectional-14` adds 26 planning definitions across six existing systems. The 932 definitions include 16 new curves, six crossings and four turnouts. The ledger retains each upstream ID, the manufacturer reference and its disposition. Of the original 1,353 source records, 881 now map to QTrack and 472 remain held. Two later TOMIX records bring the ledger itself to 1,355 rows. [Article ledger](evidence/catalog-article-ledger.csv) · [Generated manifest](../trackplanner/catalog-manifest.json)
+Revision `sectional-14` adds 26 planning definitions across six existing systems. The 932 definitions include 16 new curves, six crossings and four turnouts. The ledger retains each upstream ID, the manufacturer reference and its disposition. At that revision, 881 of the original 1,353 source records mapped to QTrack and 472 were held. Two later TOMIX records bring the ledger itself to 1,355 rows. [Article ledger](evidence/catalog-article-ledger.csv) · [Generated manifest](../trackplanner/catalog-manifest.json)
+
+The subsequent TT, wooden and transition batch qualifies Kato 20-045 from the held list. [Current indexed catalog](indexed-track-interfaces.md)
 
 ## Fixed crossings
 
