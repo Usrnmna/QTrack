@@ -289,3 +289,17 @@ length = 0.2667
 entry_lead = 0.0521
 radius = 0.5588
 sweep = 22.5
+
+[parts."0592"]
+name = "Plate girder bridge"
+number = "0592"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."0593"]
+name = "Through truss bridge"
+number = "0593"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.4572

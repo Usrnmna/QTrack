@@ -202,6 +202,47 @@ class MagneticWorkshop(unittest.TestCase):
         self.w.snap.click()
         self.counts(2, 0)
 
+    def test_atlas_reverse_curve_branch(self):
+        """Join the No. 5 branch, reverse curve and straight using the startup list."""
+        from tests.test_catalog_qualification import ATLAS, ATLAS_POINTS_MM, BRANCH_MM, EXIT_DEG
+        from tests.test_hornby_oval import indexed_joints
+
+        self.b.scale.setCurrentText("N")
+        self.b.series.setCurrentIndex(self.b.series.findData("n-atlas-code55"))
+        self.counts(0, 0)
+        for i, key in enumerate(ATLAS):
+            target = (-.24, -.025) if i == 0 else self.c.plan.parts[-1].connectors[3-i]
+            self.begin(self.screen(target), key)
+            if i:
+                self.assertEqual(indexed_joints(self.c.proposed_joints), [(i+1, 0, i, 3-i)])
+            self.release()
+            if i == 1:
+                before_straight = self.c.plan
+        self.counts(3, 2)
+        plan = self.c.plan
+        self.assertNotIn((1, 1), self.w.editor.occupied())
+        self.w.undo_action.trigger()
+        self.assertEqual(self.c.plan, before_straight)
+        self.w.redo_action.trigger()
+        self.assertEqual(self.c.plan, plan)
+        a, b, c = plan.parts
+        origin = a.connectors[0]
+        for point, expected in zip((a.connectors[2], b.connectors[1], c.connectors[1]), ATLAS_POINTS_MM):
+            local = tuple((v-o)*1000 for v, o in zip(point, origin))
+            self.assertLess(math.dist(local, expected), 1e-6)
+        self.assertAlmostEqual(math.remainder(c.headings[1]-EXIT_DEG, 360), 0, delta=1e-9)
+        self.w.measure_action.trigger()
+        dialog = self.app.activeModalWidget()
+        dialog.next.setCurrentIndex(next(i for i in range(dialog.next.count())
+                                         if tuple(dialog.next.itemData(i)) == (1, 0, 2)))
+        for _ in ATLAS:
+            dialog.add.click()
+        self.assertEqual(dialog.legs, [(1, 0, 2), (2, 0, 1), (3, 0, 1)])
+        run, _ = elevation.route_distances(plan, dialog.legs, dialog.paths)
+        self.assertAlmostEqual(run*1000, BRANCH_MM, delta=1e-6)
+        self.assertIn("458.8301 mm", dialog.summary.text())
+        dialog.reject()
+
     def test_hornby_tt_oval(self):
         """Build the R1 oval on the startup board and measure it through the View menu."""
         from tests.test_hornby_oval import ARTICLES, CIRCUIT_MM, TOL_MM, indexed_joints

@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-17",
+  "revision": "sectional-18",
   "libraries": {
     "g-lgb": {
       "brand_id": "lgb",
@@ -1860,6 +1860,13 @@
               0.0165
             ]
           ]
+        },
+        "2570": {
+          "name": "Through truss bridge",
+          "number": "2570",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.254
         }
       }
     },
@@ -4727,6 +4734,14 @@
           "radius": 0.3626,
           "sweep": 15,
           "exit_lead": 0.01714604
+        },
+        "22238": {
+          "name": "R1 feeder curve",
+          "number": "22238",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.1946,
+          "sweep": 30
         }
       }
     },
@@ -5013,6 +5028,21 @@
           "sweep": 15,
           "hand": "right",
           "exit_lead": 0.0175
+        },
+        "14590": {
+          "name": "Code 60 to Code 80 adapter straight",
+          "number": "14590",
+          "category": "Straights",
+          "shape": "straight",
+          "length": 0.1042,
+          "interfaces": [
+            {
+              "system": "n-minitrix-code60"
+            },
+            {
+              "system": "n-minitrix"
+            }
+          ]
         }
       }
     },
@@ -5794,6 +5824,20 @@
           "entry_lead": 0.0521,
           "radius": 0.5588,
           "sweep": 22.5
+        },
+        "0592": {
+          "name": "Plate girder bridge",
+          "number": "0592",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.2286
+        },
+        "0593": {
+          "name": "Through truss bridge",
+          "number": "0593",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.4572
         }
       }
     },
@@ -6314,6 +6358,20 @@
           "shape": "angled_crossing",
           "length": 0.0762,
           "angle": 45
+        },
+        "0885": {
+          "name": "Plate girder bridge",
+          "number": "0885",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.2286
+        },
+        "0888": {
+          "name": "Through truss bridge",
+          "number": "0888",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.4572
         }
       }
     },
@@ -8566,6 +8624,36 @@
               0.01588
             ]
           ]
+        },
+        "2030": {
+          "name": "No. 5 turnout reverse curve",
+          "number": "2030",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.7774686,
+          "sweep": 11.25
+        },
+        "2031": {
+          "name": "No. 7 turnout reverse curve",
+          "number": "2031",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 1.8034,
+          "sweep": 8.13
+        },
+        "2070": {
+          "name": "Through truss bridge",
+          "number": "2070",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "2080": {
+          "name": "Single-track through girder bridge",
+          "number": "2080",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.1524
         }
       }
     },
@@ -10904,6 +10992,234 @@
             [
               0.21006,
               0.02545
+            ]
+          ]
+        },
+        "SL-8364": {
+          "name": "No. 6 diamond crossing (Insulfrog)",
+          "number": "SL-8364",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.30562,
+          "angle": 9.49
+        },
+        "SL-8361": {
+          "name": "No. 6 right-hand turnout (Insulfrog)",
+          "number": "SL-8361",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.2335,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.02,
+              0
+            ],
+            [
+              0.025,
+              0.0001934
+            ],
+            [
+              0.035,
+              0.0006296
+            ],
+            [
+              0.045,
+              0.0011536
+            ],
+            [
+              0.055,
+              0.0017873
+            ],
+            [
+              0.065,
+              0.0025472
+            ],
+            [
+              0.075,
+              0.0033627
+            ],
+            [
+              0.085,
+              0.0042157
+            ],
+            [
+              0.095,
+              0.0051034
+            ],
+            [
+              0.105,
+              0.0060647
+            ],
+            [
+              0.115,
+              0.0071445
+            ],
+            [
+              0.125,
+              0.0083026
+            ],
+            [
+              0.135,
+              0.0095454
+            ],
+            [
+              0.145,
+              0.0109934
+            ],
+            [
+              0.155,
+              0.0124664
+            ],
+            [
+              0.165,
+              0.0139459
+            ],
+            [
+              0.175,
+              0.0155851
+            ],
+            [
+              0.185,
+              0.0172548
+            ],
+            [
+              0.195,
+              0.0189347
+            ],
+            [
+              0.205,
+              0.0206202
+            ],
+            [
+              0.215,
+              0.0223098
+            ],
+            [
+              0.225,
+              0.0240028
+            ],
+            [
+              0.233323,
+              0.0254091
+            ]
+          ]
+        },
+        "SL-8362": {
+          "mirror": {
+            "article": "SL-8361",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
+          "name": "No. 6 left-hand turnout (Insulfrog)",
+          "number": "SL-8362",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.2335,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.02,
+              0
+            ],
+            [
+              0.025,
+              0.0001934
+            ],
+            [
+              0.035,
+              0.0006296
+            ],
+            [
+              0.045,
+              0.0011536
+            ],
+            [
+              0.055,
+              0.0017873
+            ],
+            [
+              0.065,
+              0.0025472
+            ],
+            [
+              0.075,
+              0.0033627
+            ],
+            [
+              0.085,
+              0.0042157
+            ],
+            [
+              0.095,
+              0.0051034
+            ],
+            [
+              0.105,
+              0.0060647
+            ],
+            [
+              0.115,
+              0.0071445
+            ],
+            [
+              0.125,
+              0.0083026
+            ],
+            [
+              0.135,
+              0.0095454
+            ],
+            [
+              0.145,
+              0.0109934
+            ],
+            [
+              0.155,
+              0.0124664
+            ],
+            [
+              0.165,
+              0.0139459
+            ],
+            [
+              0.175,
+              0.0155851
+            ],
+            [
+              0.185,
+              0.0172548
+            ],
+            [
+              0.195,
+              0.0189347
+            ],
+            [
+              0.205,
+              0.0206202
+            ],
+            [
+              0.215,
+              0.0223098
+            ],
+            [
+              0.225,
+              0.0240028
+            ],
+            [
+              0.233323,
+              0.0254091
             ]
           ]
         }

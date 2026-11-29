@@ -294,3 +294,33 @@ branch_stations = [
     [0, 0], [0.014, 0], [0.0426, 0.00103], [0.0712, 0.00359],
     [0.0998, 0.00614], [0.1284, 0.0087], [0.157, 0.01125505], [0.2032, 0.01588],
 ]
+
+[parts."2030"]
+name = "No. 5 turnout reverse curve"
+number = "2030"
+category = "Curves"
+shape = "curve"
+radius = 0.7774686
+sweep = 11.25
+
+[parts."2031"]
+name = "No. 7 turnout reverse curve"
+number = "2031"
+category = "Curves"
+shape = "curve"
+radius = 1.8034
+sweep = 8.13
+
+[parts."2070"]
+name = "Through truss bridge"
+number = "2070"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254
+
+[parts."2080"]
+name = "Single-track through girder bridge"
+number = "2080"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1524

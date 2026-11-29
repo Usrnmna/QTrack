@@ -299,3 +299,17 @@ category = "Crossings"
 shape = "angled_crossing"
 length = 0.0762
 angle = 45
+
+[parts."0885"]
+name = "Plate girder bridge"
+number = "0885"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.2286
+
+[parts."0888"]
+name = "Through truss bridge"
+number = "0888"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.4572

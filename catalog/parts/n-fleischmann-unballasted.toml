@@ -247,3 +247,11 @@ length = 0.1126
 radius = 0.3626
 sweep = 15
 exit_lead = 0.01714604
+
+[parts."22238"]
+name = "R1 feeder curve"
+number = "22238"
+category = "Curves"
+shape = "curve"
+radius = 0.1946
+sweep = 30

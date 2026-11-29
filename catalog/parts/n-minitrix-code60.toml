@@ -271,3 +271,11 @@ radius = 0.3626
 sweep = 15
 hand = "right"
 exit_lead = 0.0175
+
+[parts."14590"]
+name = "Code 60 to Code 80 adapter straight"
+number = "14590"
+category = "Straights"
+shape = "straight"
+length = 0.1042
+interfaces = [{system = "n-minitrix-code60"}, {system = "n-minitrix"}]

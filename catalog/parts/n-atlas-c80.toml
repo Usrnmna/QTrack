@@ -321,3 +321,10 @@ branch_stations = [
     [0, 0], [0.0442, 0], [0.0624, 0.00077], [0.0806, 0.00288],
     [0.0988, 0.005], [0.117, 0.00727995], [0.1905, 0.0165],
 ]
+
+[parts."2570"]
+name = "Through truss bridge"
+number = "2570"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254

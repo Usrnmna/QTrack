@@ -23,6 +23,7 @@ htmlcov/
 !/tests/fixtures/missing-transition.trackplan
 !/tests/fixtures/transition-template.trackplan
 !/tests/fixtures/hornby-tt-oval.trackplan
+!/tests/fixtures/atlas-no5-reverse-curve.trackplan
 !/docs/examples/garden-overpass.trackplan
 !/docs/examples/helix-board.trackplan
 !/docs/examples/switching-yard.trackplan
