@@ -15,7 +15,7 @@ QTrack lets model railroad planners browse sectional track, see how each part is
 | O | Lionel FasTrack, Lionel tubular, M.T.H. RealTrax and ScaleTrax. Curves display the O designation and center-rail radius. [Included O curves and circuits](docs/sectional-track-crosscheck.md#o-gauge) |
 | OO | Hornby and PECO Setrack. |
 | S | American Flyer FasTrack and MTH S-Trax. |
-| TT | Hornby TT:120 TT8002 straight on 12 mm gauge. |
+| TT | Hornby TT:120 TT8002 straight and TT8003 first-radius curve on 12 mm gauge. [Closed oval](tests/fixtures/hornby-tt-oval.trackplan) |
 | Z | Atlas Code 55. |
 | Toy | BRIO 33341 wooden straight with a pin and socket. [Dimensions and mating ends](docs/indexed-track-interfaces.md) |
 
@@ -137,7 +137,7 @@ Open the [Garden overpass example](docs/examples/garden-overpass.trackplan) and 
 
 The 0.8.0 → QTrack 0.8.1 upgrade passed on GNOME 50.1 with Qt 6.12.0 on Wayland. Each catalog backend reopened the same nine-part plan with all three joints after the source copy was moved. Both launches displayed **Atlas and Kato junction — QTrack** and recorded zero IP socket attempts or listeners. To repeat the [installed upgrade check](tools/gnome/verify_installed.sh), place both bundles in `dist/` and run `bash tools/gnome/verify_installed.sh qtrack`. Build the current bundle with `.venv/bin/python tools/package/build.py 0.8.1` in the [pinned Ubuntu build environment](docs/phase-4-review.md#build-and-reproduce).
 
-The working catalog has 935 planning definitions across 44 system records. The [Phase 6 catalog review](docs/phase-6-catalog.md) documents the 26 additions and the evidence still needed for held articles. The [manufacturer review](docs/manufacturer-track-review.md) lists verified additions and open geometry questions. The [Source catalog review](docs/source-catalog-review.md) covers the source systems and features reserved for later phases. Edit [track systems in YAML](catalog/systems.yaml) and [section dimensions in TOML](catalog/parts). See the [manufacturer cross-check, circuit rules and installed verification](docs/sectional-track-crosscheck.md) and the [Qt and editable catalog maintenance guide](docs/qt-and-catalog-review.md).
+The working catalog has 936 planning definitions across 44 system records. The [Phase 6 catalog review](docs/phase-6-catalog.md) documents the 26 additions and the evidence still needed for held articles. The [manufacturer review](docs/manufacturer-track-review.md) lists verified additions and open geometry questions. The [Source catalog review](docs/source-catalog-review.md) covers the source systems and features reserved for later phases. Edit [track systems in YAML](catalog/systems.yaml) and [section dimensions in TOML](catalog/parts). See the [manufacturer cross-check, circuit rules and installed verification](docs/sectional-track-crosscheck.md) and the [Qt and editable catalog maintenance guide](docs/qt-and-catalog-review.md).
 
 The 0.6.0 PIKO catalog passed the portable and Qt suites with SQLite and JSON (33 tests each). A restricted GNOME installation saved a PIKO turnout-to-curve joint and reopened it through JSON with zero endpoint gap. Both launches recorded zero IP socket attempts. [PIKO geometry, research gaps and installed verification](docs/piko-g-track.md)
 

@@ -5,7 +5,7 @@
 The first catalog batch, on-demand findings, precision checks and A4 tiled export are available in the development checkout. Development results and fixtures are recorded in [completed workflows](docs/completed-workflows.md#catalog-interfaces-plan-checks-and-tiled-templates).
 
 - **Physical template check.** Print both pages of the [transition-board template](docs/examples/transition-template-a4.pdf) on A4 at 100%. Measure each calibration bar, align both pairs of crosshairs, and measure the 100 mm opening across the assembled join. Record the physical readings alongside the [PDF measurements](docs/tiled-template.md#digital-measurements).
-- **Installed qualification.** When a separately authorized candidate includes the changes, upgrade a disposable installation, reopen the shared plan with both catalogs and run the installed checks. [Installed acceptance](docs/phase-4-review.md#installed-acceptance)
+- **Installed qualification.** When a separately authorized candidate includes the changes, upgrade a disposable installation, reopen the shared transition plan and the [Hornby TT oval](tests/fixtures/hornby-tt-oval.trackplan) with both catalogs and run the installed checks. For the oval, verify 14 indexed joints and a 2009.61 mm circuit. [Installed acceptance](docs/phase-4-review.md#installed-acceptance)
 
 ## Preferences and interface appearance
 

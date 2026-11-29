@@ -202,6 +202,49 @@ class MagneticWorkshop(unittest.TestCase):
         self.w.snap.click()
         self.counts(2, 0)
 
+    def test_hornby_tt_oval(self):
+        """Build the R1 oval on the startup board and measure it through the View menu."""
+        from tests.test_hornby_oval import ARTICLES, CIRCUIT_MM, TOL_MM, indexed_joints
+
+        self.counts(0, 0)
+        self.assertTrue(self.w.snap.isChecked())
+        self.assertEqual(self.w.sensitivity, "Standard")
+        self.b.scale.setCurrentText("TT")
+        self.b.series.setCurrentIndex(self.b.series.findData("tt-hornby"))
+        self.assertEqual(self.b.series.currentData(), "tt-hornby")
+        # At zero rotation the straight's dragged end 0 lies 83 mm east of its midpoint.
+        for i, article in enumerate(ARTICLES):
+            target = self.c.plan.parts[-1].connectors[1] if i else (.083, -.267)
+            self.assertIn(article, self.b.items_by_key)
+            self.begin(self.screen(target), article)
+            if i == 13:
+                before = self.c.plan
+                self.assertEqual(indexed_joints(self.c.proposed_joints),
+                                 [(14, 0, 13, 1), (14, 1, 1, 0)])
+            self.release()
+        self.counts(14, 14)
+        self.assertEqual(len(self.w.editor.occupied()), 28)
+        closed = self.c.plan
+        self.w.undo_action.trigger()
+        self.assertEqual(self.c.plan, before)
+        self.counts(13, 12)
+        self.w.redo_action.trigger()
+        self.assertEqual(self.c.plan, closed)
+        self.w.measure_action.trigger()
+        dialog = self.app.activeModalWidget()
+        dialog.next.setCurrentIndex(next(i for i in range(dialog.next.count())
+                                         if tuple(dialog.next.itemData(i)) == (1, 0, 1)))
+        for _ in ARTICLES:
+            self.assertTrue(dialog.add.isEnabled())
+            dialog.add.click()
+        self.assertFalse(dialog.add.isEnabled())
+        self.assertEqual(dialog.legs, [(i, 0, 1) for i in range(1, 15)])
+        run, direct = elevation.route_distances(dialog.plan, dialog.legs, dialog.paths)
+        self.assertAlmostEqual(run * 1000, CIRCUIT_MM, delta=TOL_MM)
+        self.assertAlmostEqual(direct * 1000, 0, delta=TOL_MM)
+        self.assertIn("2009.61 mm", dialog.summary.text())
+        dialog.reject()
+
     def test_piko_loop_preview_history_and_controls(self):
         self.w.preferences_action.trigger()
         prefs = self.app.activeModalWidget()

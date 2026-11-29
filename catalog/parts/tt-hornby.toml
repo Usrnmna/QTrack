@@ -5,3 +5,13 @@ number = "TT8002"
 category = "Straights"
 shape = "straight"
 length = 0.166
+
+# Hornby first radius, https://uk.hornby.com/products/curve-1st-radius-tt8003
+[parts.TT8003]
+name = "30° curve"
+number = "TT8003"
+category = "Curves"
+family = "R1"
+shape = "curve"
+radius = 0.267
+sweep = 30

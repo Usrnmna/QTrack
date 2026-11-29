@@ -22,6 +22,7 @@ htmlcov/
 !/tests/fixtures/annotated-turnout.trackapp
 !/tests/fixtures/missing-transition.trackplan
 !/tests/fixtures/transition-template.trackplan
+!/tests/fixtures/hornby-tt-oval.trackplan
 !/docs/examples/garden-overpass.trackplan
 !/docs/examples/helix-board.trackplan
 !/docs/examples/switching-yard.trackplan

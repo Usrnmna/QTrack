@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "revision": "sectional-16",
+  "revision": "sectional-17",
   "definitions": [
     "g-lgb.10007",
     "g-lgb.10152",
@@ -935,9 +935,10 @@
     "s-mth-strax.35-1023",
     "toy-brio.33341",
     "tt-hornby.TT8002",
+    "tt-hornby.TT8003",
     "z-atlas-code55.2811",
     "z-atlas-code55.2812"
   ],
-  "source_sha256": "716a10546c4aab4d24460768ba7e24771729be3c3bcfe3c2fe22e657dfe3ad67",
-  "database_sha256": "d3c617410d88249daac930973d62bb1c174f6fbeb4578a6d72bc78735e394e7c"
+  "source_sha256": "5f3b55cb4d12c61db30beaab99cd41cbe58f304b09417d23e745887028ff1641",
+  "database_sha256": "a9c7750183f7aa77955002b16863c639513b1c65889360434322ab9de10712aa"
 }
