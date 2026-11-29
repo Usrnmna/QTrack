@@ -1,10 +1,11 @@
 """Qt Widgets drawing and navigation in device-independent pixels."""
 from math import ceil, floor, log10
 
+from .appearance import drawing_colors
 from . import elevation
 from .annotation_panel import draw_markings, draw_tracing
 from .units import FACTORS, length_text
-from PySide6.QtCore import QPointF, QRectF, Qt, Signal
+from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPainterPath, QPen, QPolygonF, QTransform
 from PySide6.QtWidgets import QWidget
 
@@ -29,6 +30,7 @@ class LayoutCanvas(QWidget):
     def __init__(self):
         """Initialize a fitted camera and independent selection, drag and grid display state."""
         super().__init__()
+        self.colors = drawing_colors(self.palette())
         self.plan = None
         self.scale = self.fit_scale = 1.0
         self.offset = QPointF()
@@ -51,6 +53,12 @@ class LayoutCanvas(QWidget):
         self.unit = "mm"
         self.setMinimumSize(240, 180)
         self.setAccessibleName("Track plan")
+
+    def changeEvent(self, event):
+        """Keep the drawing palette current even when a dock or catalog hides the canvas."""
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.PaletteChange:
+            self.colors = drawing_colors(self.palette())
 
     def set_plan(self, plan):
         """Install a complete layout and frame its boundary and track outlines."""
@@ -101,7 +109,7 @@ class LayoutCanvas(QWidget):
 
     def _draw_grid(self, painter, step):
         """Draw visible Cartesian grid lines in screen pixels, anchored at world (0, 0)."""
-        painter.setPen(_pen("#e3e9e7", 1))
+        painter.setPen(_pen(self.colors.grid, 1))
         spacing = self.scale * step
         # At extreme zoom-out draw major lines only; every visible line still falls on a square.
         if spacing < 3:
@@ -143,7 +151,7 @@ class LayoutCanvas(QWidget):
     def _draw_located_joint(self, painter, transform):
         """Draw a ring and a smaller square with opposite labels, including at exact overlap."""
         joint = self.located_joint
-        for end, label, color in ((joint.a, "A", "#86205a"), (joint.b, "B", "#124b89")):
+        for end, label, color in ((joint.a, "A", self.colors.marker_a), (joint.b, "B", self.colors.marker_b)):
             at = transform.map(QPointF(*end.point))
             painter.setBrush(Qt.BrushStyle.NoBrush)
             painter.setPen(QPen(QColor(color), 3))
@@ -155,7 +163,7 @@ class LayoutCanvas(QWidget):
                 label_center = at + QPointF(0, 22)
             bounds = painter.fontMetrics().boundingRect(label).adjusted(-4, -2, 4, 2)
             bounds.moveCenter(label_center.toPoint())
-            painter.fillRect(bounds, QColor("white"))
+            painter.fillRect(bounds, QColor(self.colors.background))
             painter.drawText(bounds, Qt.AlignmentFlag.AlignCenter, label)
 
     def world_to_view(self):
@@ -268,21 +276,19 @@ class LayoutCanvas(QWidget):
         self.zoom(1.25 ** max(-8, min(8, steps)), event.position())
         event.accept()
 
-    @staticmethod
-    def _draw_structure(painter, polygon):
+    def _draw_structure(self, painter, polygon):
         """Draw a deck or support in plan coordinates beneath the rails it carries."""
-        painter.setPen(_pen("#92733d", 1))
-        painter.setBrush(QColor("#f2e3bf"))
+        painter.setPen(_pen(self.colors.structure, 1))
+        painter.setBrush(QColor(self.colors.structure_fill))
         painter.drawPolygon(polygon)
 
-    @staticmethod
-    def _draw_track(painter, part):
+    def _draw_track(self, painter, part):
         """Render the placed trackbed and rails using the active world transform and clip."""
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(QColor("#c6d1cf"))
+        painter.setBrush(QColor(self.colors.bed))
         for bed in part.beds:
             painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in bed]))
-        painter.setPen(_pen("#263c39", 1.5))
+        painter.setPen(_pen(self.colors.rail, 1.5))
         for rail in part.rails:
             painter.drawPolyline(QPolygonF([QPointF(*pt) for pt in rail]))
 
@@ -290,7 +296,7 @@ class LayoutCanvas(QWidget):
         """Outline the strand, mark its boundary joints and show locks at fixed screen size."""
         if len(self.selection_keys) > 1:
             painter.setBrush(QColor(43, 132, 181, 55))
-            painter.setPen(_pen("#236a95", 2))
+            painter.setPen(_pen(self.colors.selection, 2))
             for part in self.plan.parts:
                 if part.id in self.selection_keys:
                     for bed in part.beds:
@@ -302,21 +308,22 @@ class LayoutCanvas(QWidget):
                     at = transform.map(QPointF(*point))
                     painter.drawRect(QRectF(at.x()-7, at.y()-7, 14, 14))
         if self.plan.locked:
-            painter.setPen(_pen("#563b13", 2))
+            painter.setPen(_pen(self.colors.structure, 2))
             for part in self.plan.parts:
                 if part.id in self.plan.locked:
                     at = transform.map(QPointF(*part.center)) + QPointF(0, -10)
                     painter.setBrush(Qt.BrushStyle.NoBrush)
                     painter.drawRoundedRect(QRectF(at.x()-3, at.y()-6, 6, 8), 3, 3)
-                    painter.setBrush(QColor("#ffdc8e"))
+                    painter.setBrush(QColor(self.colors.structure_fill))
                     painter.drawRect(QRectF(at.x()-5, at.y()-1, 10, 7))
 
     def paintEvent(self, event):
         """Paint Cartesian shapes first, then screen-sized markers at both saved ends."""
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.fillRect(self.rect(), QColor("#ffffff"))
+        painter.fillRect(self.rect(), QColor(self.colors.background))
         if self.plan is None:
+            painter.setPen(QColor(self.colors.caption))
             painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter,
                              "Create a layout from File, or open a .trackapp file")
             return
@@ -326,11 +333,11 @@ class LayoutCanvas(QWidget):
         transform = self.world_to_view()
         painter.setWorldTransform(transform)
         draw_tracing(self, painter)
-        painter.setPen(_pen("#53766c", 2))
+        painter.setPen(_pen(self.colors.boundary, 2))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in self.plan.boundary]))
-        painter.setPen(_pen("#995c34",2))
-        brush = QColor("#f3e9db")
+        painter.setPen(_pen(self.colors.opening,2))
+        brush = QColor(self.colors.opening_fill)
         brush.setAlpha(145)
         painter.setBrush(brush)
         for opening in self.plan.openings:
@@ -369,12 +376,12 @@ class LayoutCanvas(QWidget):
         for profile in self.plan.profiles:
             if profile.name == self.highlight:
                 line = elevation.stations(profile.legs, paths)
-                pen = _pen("#167f79", 2)
+                pen = _pen(self.colors.preview, 2)
                 pen.setStyle(Qt.PenStyle.DashLine)
                 painter.setPen(pen)
                 painter.drawPolyline(QPolygonF([QPointF(*pt) for _,pt in line]))
                 painter.setBrush(Qt.BrushStyle.NoBrush)
-                painter.setPen(_pen("#94672f", 1.5))
+                painter.setPen(_pen(self.colors.structure, 1.5))
                 for polygon in selected:
                     painter.drawPolygon(polygon)
 
@@ -382,7 +389,7 @@ class LayoutCanvas(QWidget):
         # in logical pixels and the window handles fractional display scaling.
         if self.drop_preview:
             part, targets = self.drop_preview
-            painter.setPen(_pen("#007780", 2))
+            painter.setPen(_pen(self.colors.preview, 2))
             painter.setBrush(QColor(0, 150, 158, 45))
             for moving in self.preview_group:
                 for bed in moving.beds:
@@ -400,7 +407,7 @@ class LayoutCanvas(QWidget):
         painter.resetTransform()
         self._draw_selection(painter, transform)
         if self.selected is not None:
-            painter.setPen(_pen("#236a95", 1))
+            painter.setPen(_pen(self.colors.selection, 1))
             painter.setBrush(Qt.BrushStyle.NoBrush)
             for part in self.plan.parts:
                 if part.id == self.selected:
@@ -411,15 +418,15 @@ class LayoutCanvas(QWidget):
                         painter.drawEllipse(at, radius, radius)
                         painter.drawText(at + QPointF(6, -6), "/".join(map(str, indices)))
         if self.track_drag:
-            painter.setPen(_pen("#236a95", 1))
+            painter.setPen(_pen(self.colors.selection, 1))
             painter.drawLine(self.track_drag[1], self.pointer)
-        painter.setPen(QPen(QColor("#91451a"), 1))
-        painter.setBrush(QColor("#ffab55"))
+        painter.setPen(QPen(QColor(self.colors.joint), 1))
+        painter.setBrush(QColor(self.colors.joint_fill))
         for joint in self.plan.joints:
             for end in (joint.a, joint.b):
                 painter.drawEllipse(transform.map(QPointF(*end.point)), 4, 4)
         if self.show_grid:
-            painter.setPen(QColor("#49645a"))
+            painter.setPen(QColor(self.colors.caption))
             label = f"Grid {length_text(step, self.unit)} {self.unit}"
             if self.fixed_grid and self.scale * step < 3:
                 label += " · major lines only"

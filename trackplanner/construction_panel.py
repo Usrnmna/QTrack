@@ -128,7 +128,7 @@ class PreviewCanvas(LayoutCanvas):
         super().paintEvent(event)
         painter = QPainter(self)
         transform = self.world_to_view()
-        painter.setPen(QPen(QColor("#007e74"), 2))
+        painter.setPen(QPen(QColor(self.colors.preview), 2))
         if self.new_ids and self.plan:
             for part in self.plan.parts:
                 if part.id in self.new_ids:
@@ -136,9 +136,9 @@ class PreviewCanvas(LayoutCanvas):
                         painter.drawPolyline(
                             QPolygonF([transform.map(QPointF(*p)) for _, p in path.samples])
                         )
-        pen = QPen(QColor("#155c80"), 2)
+        pen = QPen(QColor(self.colors.selection), 2)
         painter.setPen(pen)
-        painter.setBrush(QColor("#fff"))
+        painter.setBrush(QColor(self.colors.background))
         points = [self.world_to_view().map(QPointF(*p)) for p in self.handles]
         if self.held is not None and self.pointer is not None:
             points[self.held] = self.pointer

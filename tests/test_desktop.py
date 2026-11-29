@@ -97,7 +97,7 @@ class DesktopTests(unittest.TestCase):
         w.save()
         self.assertFalse(w.grid.isChecked())
         before = c.grab().toImage()
-        self.assertEqual(before.pixelColor(0,0).name(), "#ffffff")
+        self.assertEqual(before.pixelColor(0,0).name(), c.colors.background)
         w.grid.click()
         self.assertTrue(c.show_grid)
         self.assertNotEqual(c.grab().toImage(), before)
@@ -122,8 +122,8 @@ class DesktopTests(unittest.TestCase):
         w.grid.click()
         self.assertFalse(c.show_grid)
         off = c.grab().toImage()
-        self.assertTrue(any(off.pixelColor(i, y).name() == "#ffffff" and
-                            on.pixelColor(i, y).lightness() < 255
+        self.assertTrue(any(off.pixelColor(i, y).name() == c.colors.background and
+                            on.pixelColor(i, y) != off.pixelColor(i, y)
                             for i in range(max(0, x-2), min(x+3, on.width()))))
 
     def test_both_catalogs_unavailable(self):
@@ -243,5 +243,5 @@ class DesktopTests(unittest.TestCase):
         ed.set_profiles([Profile("Above",((1,1,0),),.1,.1,(deck,))])
         w._display(ed.plan,"Crossing",None)
         self.assertNotEqual(before,color(.0225,0))
-        self.assertEqual(color(.0225,0),"#c6d1cf")
+        self.assertEqual(color(.0225,0),c.colors.bed)
         self.assertEqual(outside,color(.0225,.15))

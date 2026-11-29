@@ -1,7 +1,9 @@
 """Small offline Qt action glyphs. Track silhouettes come from the actual catalog rail geometry."""
 
+from functools import partial
+
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QIcon, QPainter, QPalette, QPen, QPixmap
+from PySide6.QtGui import QIcon, QIconEngine, QPainter, QPalette, QPen, QPixmap
 from PySide6.QtWidgets import QApplication, QStyle
 
 
@@ -17,7 +19,41 @@ STANDARD = {
 }
 
 
+class PaletteIcon(QIconEngine):
+    """Share a palette-aware icon across item views without rebuilding rows or changing focus."""
+
+    def __init__(self, render):
+        super().__init__()
+        self.render = render
+        self.palette_key = None
+        self.icon = None
+
+    def clone(self):
+        return PaletteIcon(self.render)
+
+    def current(self):
+        """Render once per effective palette, including after a live desktop change."""
+        key = QApplication.palette().cacheKey()
+        if self.palette_key != key:
+            self.icon = self.render()
+            self.palette_key = key
+        return self.icon
+
+    def paint(self, painter, rect, mode, state):
+        self.current().paint(painter, rect, Qt.AlignmentFlag.AlignCenter, mode, state)
+
+    def scaledPixmap(self, size, mode, state, scale):
+        return self.current().pixmap(size, scale, mode, state)
+
+    def pixmap(self, size, mode, state):
+        return self.current().pixmap(size, mode, state)
+
+
 def action_icon(name):
+    return QIcon(PaletteIcon(partial(_action_icon, name)))
+
+
+def _action_icon(name):
     """Return a native style icon or draw a symbolic 24-pixel action at high DPI in palette ink."""
     if name in STANDARD:
         return QApplication.style().standardIcon(getattr(QStyle.StandardPixmap, STANDARD[name]))

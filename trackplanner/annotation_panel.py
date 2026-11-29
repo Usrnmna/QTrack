@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QLineEdit, QListWidget, QPushButton, QVBoxLayout, QWidget,
 )
 
+from .appearance import drawing_colors
 from . import annotations
 from .length_input import AngleInput, LengthInput
 
@@ -125,7 +126,9 @@ class TracePreview(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        painter.fillRect(self.rect(), QColor("#eef2f1"))
+        colors = drawing_colors(self.palette())
+        painter.fillRect(self.rect(), QColor(colors.chart))
+        painter.setPen(QColor(colors.caption))
         if self.image.isNull():
             painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, "Choose a local PNG or JPEG image")
             return
@@ -293,7 +296,7 @@ def draw_tracing(canvas, painter):
 def draw_markings(canvas, painter, transform):
     """Draw connector leaders and route or chord dimensions using fixed-size text at every zoom."""
     reserved = []
-    palette = {"label": "#294655", "direct": "#884c11", "along": "#28674a"}
+    palette = {"label": canvas.colors.caption, "direct": canvas.colors.opening, "along": canvas.colors.grade}
     for mark in annotations.markings(canvas.plan, canvas.unit):
         points = [transform.map(QPointF(*pt)) for pt in mark.points]
         color = QColor(palette[mark.kind])
@@ -316,5 +319,5 @@ def draw_markings(canvas, painter, transform):
             bounds.translate(0, offset)
         reserved.append(bounds)
         painter.drawLine(anchor, QPointF(bounds.center()))
-        painter.fillRect(bounds, QColor("#fffff8"))
+        painter.fillRect(bounds, QColor(canvas.colors.background))
         painter.drawText(bounds, Qt.AlignmentFlag.AlignCenter, mark.text)

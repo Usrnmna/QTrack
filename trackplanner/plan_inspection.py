@@ -6,7 +6,7 @@ from math import dist, floor, remainder
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QIODevice, QPoint, QPointF, QSaveFile, QSize, Qt
-from PySide6.QtGui import QColor, QImage, QPainter, QPainterPath, QPen, QPixmap, QPolygonF
+from PySide6.QtGui import QColor, QImage, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF
 from PySide6.QtWidgets import (
     QDialog, QDialogButtonBox, QDockWidget, QFileDialog, QFormLayout, QHBoxLayout,
     QLabel, QListWidget, QListWidgetItem, QPushButton, QSpinBox, QVBoxLayout, QWidget,
@@ -140,11 +140,11 @@ class FindingMarker(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         at = self.parentWidget().world_to_view().map(QPointF(*self.finding.point))
-        painter.setPen(QPen(QColor("#a74000"), 3))
+        painter.setPen(QPen(QColor(self.parentWidget().colors.opening), 3))
         painter.drawEllipse(at, 12, 12)
         rect = painter.fontMetrics().boundingRect(self.finding.references).adjusted(-5, -3, 5, 3)
         rect.moveBottomLeft((at + QPointF(14,-12)).toPoint())
-        painter.fillRect(rect, QColor("#fff7e9"))
+        painter.fillRect(rect, QColor(self.parentWidget().colors.background))
         painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, self.finding.references)
 
 
@@ -162,6 +162,9 @@ def render_plan(plan, width, height, preview_size=None):
         raise OSError("Insufficient memory for the requested image dimensions.")
     image.fill(Qt.GlobalColor.white)
     canvas = LayoutCanvas()
+    # PNGs have a fixed white paper background regardless of desktop appearance.
+    paper = QPalette(QColor("white"))
+    canvas.setPalette(paper)
     canvas.setMinimumSize(1, 1)
     canvas.resize(size)
     canvas.set_plan(plan)

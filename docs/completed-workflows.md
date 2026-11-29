@@ -1,6 +1,6 @@
 # Completed QTrack workflows
 
-Milestone 1 is in the frozen local Ubuntu candidate **0.9.0-rc.1** from `babef48`. Milestones 2 and 3 and the adjustable joint limits are verified in the development checkout through `1cf8c0e`. The installed qualification applies to the frozen candidate. [Candidate verification](releases/0.9.0-rc.1.md) · [Current roadmap](../ROADMAP.md)
+Milestone 1 is in the frozen local Ubuntu candidate **0.9.0-rc.1** from `babef48`. Milestones 2 and 3 and the adjustable joint limits are verified in the development checkout through `1cf8c0e`. Phase 6, Editing and projects, the 1/64 in ruler display, and appearance preferences have since been verified in the development checkout. Installed qualification applies to the frozen candidate. [Candidate verification](releases/0.9.0-rc.1.md) · [Current roadmap](../ROADMAP.md)
 
 ## Milestone 1. Measure track and locate a failed joint
 
@@ -41,6 +41,8 @@ The v3 importer fixtures record a 2 mm sideways gap, coincident ends with a 1° 
 
 ## Editing and projects
 
+The editing and library features are complete in the development checkout. Practice layouts, tracing images, annotations and locks are optional. Selection and edit history lasts for the active layout session. Autosave, crash recovery and persistent Undo history remain outside the completed scope. The outstanding physical qualification is reopening a tracing on a second machine. [Remaining qualification](../ROADMAP.md#editing-and-projects--remaining-qualification)
+
 | Workflow | Fixture and observed result |
 | --- | --- |
 | Flip a turnout | With a Hornby R600 on the board, H changed the dragged R8074 to R8075 and a second press restored the left-hand geometry. The right-hand drop saved the real article and joint `[2,3,1,1]`. Escape canceled the preview. One Undo removed the drop and Redo restored it. The catalog has 110 qualified pairs and retains all 932 existing definitions. [Controls and native-input screenshot](handed-placement.md) |
@@ -50,11 +52,24 @@ The v3 importer fixtures record a 2 mm sideways gap, coincident ends with a 1° 
 | Trace a board survey | The 160 × 80 px survey used two points 50 px apart and a 150 mm reference. Reopening the moved native file recovered its image and 3 mm/px calibration at (190, −120) mm and 180°. The test removed the source, opened the copy in an empty library and repeated the check in a new process. Transfer to a second physical machine remains open. [Survey and relocation check](editor-annotations.md) |
 | Organize the library | The duplicate received the saved 250 mm pose under a fresh ID while the source had an unsaved 330 mm edit. Saving 400 mm to the copy left the source at 250 mm. Trash and Restore preserved the source project ID, joint and all 277 original import bytes. [Project controls and screenshot](projects-and-practice.md) |
 | Optional practice | The oval, station and siding exercises ran through the named desktop controls in en_US with millimeters and fr_FR with inches. Each locale saved three projects. [Layouts, expected distances and French screenshots](projects-and-practice.md#practice-with-an-editable-example) |
-| Fractional inches | A 62 mm Kato straight reads **≈2 7/16 in** along its route. Entering **1/3** in the imperial grid field produces a third-inch grid with a ruler readout of **≈21/64 in**. The default joint tolerance remains 0.0001 mm. Units and fractions affect display and entry. Native geometry continues to use meters. [Unit and Qt field checks](../tests/test_units.py) |
 
 The combined workshop extended the optional siding to six sections with a flipped Atlas turnout, locked the two-section strand, pinned the through-siding measurements and calibrated a tracing. After duplication, pasting two sections and restoring the duplicate from Trash, the copy had eight sections, six joints, the original locks, both pins, the label and the embedded tracing. The source retained its six sections. [Combined desktop walkthrough](../tests/test_project_workshop.py)
 
 Both catalog backends reopened the two `babef48` v3 fixtures and emitted the same track, joint, pose and board records. The two fixtures contained 2 parts / 1 joint and 9 parts / 3 joints. The frozen `0.9.0-rc.1` bundle matched its recorded SHA-256. [Frozen baseline](releases/0.9.0-rc.1.md)
+
+### Inch measurements on a 1/64 in ruler
+
+Inch readouts use the nearest 1/64 in and reduce the fraction. An exact 2/64 in reads **1/32 in**. A 62 mm Kato straight reads **≈2 7/16 in** in the catalog and route dialog. The approximation sign marks rounded values. Entering **1/3 in** as the grid spacing gives a readout of **≈21/64 in** and retains the entered spacing. [Ruler, grid and route checks](../tests/test_units.py)
+
+Editable dimensions preserve the precision needed for calculations and storage. Changing only the straight’s Y coordinate, saving and reopening preserved both its 62 mm X coordinate and its 62 mm track length. A gap just above the default 0.0001 mm limit still triggered the joint warning even when its inch readout was **≈0 in**. [Save and reopen fixture](../tests/test_units.py) · [Joint-limit fixture](../tests/test_track_inspection.py)
+
+## Preferences and interface appearance
+
+The development walkthrough used the garden overpass on GNOME Wayland at 133⅓% scaling on DP-1. With the plan open, switching GNOME from Light to Dark updated QTrack in System mode. Both explicit overrides survived a desktop appearance change and were active before the first window appeared in separate restarted processes. Returning to System adopted GNOME’s current Light appearance and followed its next switch to Dark. The walkthrough restored the original GNOME setting. [Walkthrough](../tools/gnome/exercise_appearance.py) · [Screenshots and controls](../README.md#choose-the-interface-appearance)
+
+The fixtures cover the catalog list and Type grid, the selected article preview, menu and toolbar icons, selected track and open connectors, the elevation profile, a snapped placement preview and both markers on a coincident joint. Changing appearance preserved selection, camera and editing history on a modified plan and kept a clean plan clean. The exported plan PNG retained its white background in Dark. A pre-existing settings file retained its units, fixed grid sizes, magnetic controls, startup scale, view and exclusions. [Appearance tests](../tests/test_appearance.py)
+
+Installed upgrade, cross-backend reopen and socket-trace qualification for appearance await an authorized candidate containing this change. The installed results for 0.9.0-rc.1 apply to its original bundle.
 
 ## Recorded verification
 
@@ -65,5 +80,8 @@ Both catalog backends reopened the two `babef48` v3 fixtures and emitted the sam
 | Milestone 3 development | 91 / 91 tests passed on each backend | 22 Wayland tests passed at 133⅓% scaling, including construction and earlier workflow checks. [Construction walkthrough](../tests/test_construction_desktop.py) |
 | Phase 6 development | 117/117 on SQLite in 66.175 s and 117/117 on JSON in 66.250 s, run concurrently | 37/37 GNOME Wayland checks passed at 133⅓% in 40.494 s. The private Mutter compositor passed four native-input checks, including stationary Shift transitions on both catalog views and a placed group. Catalog parity and all three authoring tests passed. |
 | Editing and projects with fractional inches | Concurrent offscreen runs passed 133/133 on SQLite in 88.707 s and 133/133 on JSON in 89.549 s. Application, test, tool and catalog file hashes matched before and after. | GNOME Wayland passed 44/44 in 50.716 s. Five native-input checks passed on a private Mutter compositor. Catalog parity and all three authoring tests passed. Both localized practice checks also passed from an isolated package directory in 2.964 s using the development Qt runtime. |
+| Preferences and interface appearance | Concurrent offscreen suites passed 137/137 on SQLite in 57.943 s and 137/137 on JSON in 57.685 s. | 11/11 Wayland checks passed in 13.722 s at 133⅓%, alongside the three-process desktop appearance walkthrough. Catalog parity and all three authoring tests passed. |
+
+The ruler-display follow-up passed 24 focused checks in 19.707 s and seven GNOME Wayland checks in 6.217 s. The concurrent full suites passed 133/133 on SQLite in 87.887 s and 133/133 on JSON in 87.795 s. Across 1,954 distinct catalog measurements, every readout was within half a ruler division and every editable value parsed back to its original stored length.
 
 The combined PIKO walkthrough built the loop using catalog rows and a fixed grid, traced all twelve indexed connections, located the track outside the original board and exported a 640 × 480 image. A fresh window using the other catalog backend reopened the saved loop from the same library. The desktop regression set also exercised Milestone 1 measurement, coincident markers and joint repair, Milestone 2 reuse and inventory, and Milestone 3 construction. The frozen Milestone 1 installed qualification remains specific to its original bundle.

@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QDialog, QDialogButtonBox, QListWidget, QListWidgetItem, QSplitter, QMainWindow, QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem, QStackedWidget, QVBoxLayout, QWidget,
 )
 
+from .appearance import THEMES, apply_theme
 from .annotation_panel import AnnotationDialog, TracingDialog
 from .canvas import LayoutCanvas
 from .construction_panel import BoardDialog, FlexDialog, GapDialog
@@ -40,7 +41,16 @@ class MainWindow(QMainWindow):
 
     def __init__(self, data_dir=None):
         """Wire the catalog, canvas and docks. An optional data directory isolates plans and preferences."""
+        settings = (QSettings(str(Path(data_dir) / "display.ini"), QSettings.Format.IniFormat)
+                    if data_dir else QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope,
+                                               "TrackPlanner", "display"))
+        theme = settings.value("theme", "System")
+        if theme not in THEMES:
+            theme = "System"
+        apply_theme(theme)
         super().__init__()
+        self.settings = settings
+        self.theme = theme
         self.setWindowTitle(DISPLAY_NAME)
         self.resize(1000, 680)
         self.canvas = LayoutCanvas()
@@ -97,9 +107,6 @@ class MainWindow(QMainWindow):
         self.units.setAccessibleName(editor_text("Measurement units"))
         for symbol, label in UNIT_NAMES.items():
             self.units.addItem(f"{editor_text(label)} ({symbol})", symbol)
-        self.settings = (QSettings(str(Path(data_dir) / "display.ini"), QSettings.Format.IniFormat)
-                         if data_dir else QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope,
-                                                    "TrackPlanner", "display"))
         self.browser.excluded_brands = set(self.settings.value("excludedBrands", [], type=list))
         self.browser.excluded_systems = set(self.settings.value("excludedSystems", [], type=list))
         self.browser.scale.setCurrentText(self.settings.value("startupScale", "Any scale"))
@@ -527,6 +534,12 @@ class MainWindow(QMainWindow):
         cancel.triggered.connect(self.cancel_placement)
         self.addAction(cancel)
         self._actions()
+
+    def set_theme(self, choice):
+        """Persist the appearance preference independently of the active layout."""
+        self.theme = choice
+        self.settings.setValue("theme", choice)
+        apply_theme(choice)
 
     def preferences(self):
         dialog = Preferences(self)

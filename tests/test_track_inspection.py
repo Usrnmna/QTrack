@@ -286,7 +286,7 @@ class InspectionDesktopTests(unittest.TestCase):
         image = canvas.grab().toImage()
         ratio = image.devicePixelRatio()
         # Sample two distinct outlines centered on the endpoints in logical pixels.
-        for point, radius, color in zip(points, (11, 6), ("#86205a", "#124b89"), strict=True):
+        for point, radius, color in zip(points, (11, 6), (canvas.colors.marker_a, canvas.colors.marker_b), strict=True):
             x = round((point.x() + radius) * ratio)
             y = round(point.y() * ratio)
             self.assertIn(color, {image.pixelColor(i, y).name() for i in range(x-2, x+3)})

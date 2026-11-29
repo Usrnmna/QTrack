@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
     QLabel, QPushButton, QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
+from .appearance import THEMES
 from .placement import CAPTURE_PIXELS
 from .editing import JointLimits
 from .length_input import AngleInput, LengthInput
@@ -27,6 +28,14 @@ class Preferences(QDialog):
         layout_page, catalog_page = QWidget(), QWidget()
         pages.addTab(layout_page, "Layout")
         pages.addTab(catalog_page, "Catalog")
+        appearance = QWidget()
+        pages.addTab(appearance, "Appearance")
+        self.theme = QComboBox()
+        self.theme.setAccessibleName("Theme")
+        self.theme.addItems(THEMES)
+        self.theme.setCurrentText(window.theme)
+        self.theme.currentTextChanged.connect(window.set_theme)
+        QFormLayout(appearance).addRow("&Theme", self.theme)
         form = QFormLayout(layout_page)
         self.units = QComboBox()
         self.units.addItems([window.units.itemText(i) for i in range(window.units.count())])

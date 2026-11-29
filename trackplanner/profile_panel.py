@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
 
 from . import annotations
 from . import elevation as el
+from .appearance import drawing_colors
 from .gui_icons import action_icon
 from .editor_help import editor_text
 from .editing import EditFailure
@@ -365,7 +366,8 @@ class SideView(QWidget):
     def paintEvent(self, event):
         """Map horizontal station and vertical elevation independently to the visible profile area."""
         p = QPainter(self)
-        p.fillRect(self.rect(), QColor("#f5f8f6"))
+        colors = drawing_colors(self.palette())
+        p.fillRect(self.rect(), QColor(colors.chart))
         profile = self.panel.current()
         if not profile:
             return
@@ -379,18 +381,18 @@ class SideView(QWidget):
             if asset.kind in el.SUPPORTS:
                 height, _ = el.support_height(profile, run, asset)
                 if height is not None:
-                    lines.append((s, asset.base, s, asset.base + height, "#a26c29", 4))
+                    lines.append((s, asset.base, s, asset.base + height, colors.structure, 4))
             else:
                 if asset.kind == "Station platform":
                     top = top_end = asset.base
-                lines.append((s, top, t, top_end, "#a26c29", 3))
+                lines.append((s, top, t, top_end, colors.structure, 3))
                 if asset.thickness is not None:
-                    lines.append((s, top - asset.thickness, t, top_end - asset.thickness, "#a26c29", 2))
+                    lines.append((s, top - asset.thickness, t, top_end - asset.thickness, colors.structure, 2))
             for loc, _, z, gap in hits:
                 if z is not None:
-                    lines.append((loc - 0.015 * run, z, loc + 0.015 * run, z, "#5265a0", 3))
+                    lines.append((loc - 0.015 * run, z, loc + 0.015 * run, z, colors.crossing, 3))
                     if gap is not None:
-                        lines.append((loc, z, loc, z + gap, "#5265a0", 1))
+                        lines.append((loc, z, loc, z + gap, colors.crossing, 1))
         for _, a, _, b, _, _ in lines:
             heights.extend((a, b))
         lo, hi = min(heights), max(heights)
@@ -405,13 +407,13 @@ class SideView(QWidget):
 
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         for s, a, t, b, color, width in [
-            (0, 0, run, 0, "#c3cdc7", 1),
+            (0, 0, run, 0, colors.baseline, 1),
             *lines,
-            (0, profile.start_z, run, profile.end_z, "#235d4e", 2),
+            (0, profile.start_z, run, profile.end_z, colors.grade, 2),
         ]:
             p.setPen(QPen(QColor(color), width))
             p.drawLine(point(s, a), point(t, b))
-        p.setPen(QColor("#26493c"))
+        p.setPen(QColor(colors.caption))
         p.drawText(8, 15, measure(profile.start_z, unit))
         end = measure(profile.end_z, unit)
         p.drawText(self.width() - 8 - p.fontMetrics().horizontalAdvance(end), 15, end)

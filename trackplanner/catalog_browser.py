@@ -1,12 +1,15 @@
 """Scale-first Qt catalog browser and offline symbols drawn from the actual sectional rails."""
-from PySide6.QtCore import QPointF, QSize, Qt, Signal
+from functools import partial
+
+from PySide6.QtCore import QEvent, QPointF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPen, QPixmap, QPolygonF
 from PySide6.QtWidgets import (
     QApplication, QAbstractItemView, QListView, QListWidget, QListWidgetItem, QStackedWidget, QComboBox, QGridLayout, QTabBar, QToolButton, QSizePolicy, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QPushButton,
     QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
-from .gui_icons import action_icon
+from .appearance import drawing_colors
+from .gui_icons import PaletteIcon, action_icon
 from .units import length_text
 
 ROLE = Qt.ItemDataRole.UserRole
@@ -125,11 +128,12 @@ def track_icon(track):
 
     painter = QPainter(pixmap)
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-    painter.setPen(QPen(QColor("#467369"), 1.4))
-    painter.setBrush(QColor("#c8ded6"))
+    colors = drawing_colors(QApplication.palette())
+    painter.setPen(QPen(QColor(colors.boundary), 1.4))
+    painter.setBrush(QColor(colors.bed))
     for bed in track.beds:
         painter.drawPolygon(polygon(bed))
-    painter.setPen(QPen(QColor("#203e38"), 2.4))
+    painter.setPen(QPen(QColor(colors.rail), 2.4))
     for rail in track.rails:
         painter.drawPolyline(polygon(rail))
     painter.end()
@@ -148,7 +152,7 @@ class CatalogBrowser(QWidget):
         super().__init__()
         self.definitions = definitions
         self.unit = "mm"
-        self.icons = {key: track_icon(d) for key, d in definitions.items()}
+        self.icons = {key: QIcon(PaletteIcon(partial(track_icon, d))) for key, d in definitions.items()}
         self.system = None
         self.excluded_brands = set()
         self.excluded_systems = set()
@@ -301,6 +305,12 @@ class CatalogBrowser(QWidget):
         self.search.textChanged.connect(self._filter_changed)
         self.tree.currentItemChanged.connect(self._details)
         self.set_context(None, "", True, False)
+
+    def changeEvent(self, event):
+        """Refresh the selected article's pixmap. View items retain their live icons."""
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.PaletteChange and hasattr(self, "displayed_article"):
+            self.show_article(self.displayed_article)
 
     def _view_changed(self, index):
         """Switch discovery modes without replacing the project or selected connector."""

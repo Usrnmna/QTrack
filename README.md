@@ -29,7 +29,7 @@ With an empty library, QTrack opens an editable **Untitled layout** beside the c
 
 In the editor, click a connector or choose it from **Moving connector**, then open **Browse track catalog…**. The menu shows compatible parts for that free endpoint. Select the new part’s connector and choose **Attach to selected connector**. A single Undo removes the addition and its joint. **Clear track selection** restores browsing across scales. Read-only inspection also supports connector filtering.
 
-The white workspace frames the entire trackbed, including track extending past the drawn board. Press **F** to fit the whole layout after zooming or panning. Select **Show grid** below the canvas for faint square guides anchored at the layout origin. The lower-left label gives the distance between lines in the selected units. The preference survives restart.
+The workspace frames the entire trackbed, including track extending past the drawn board. Press **F** to fit the whole layout after zooming or panning. Select **Show grid** below the canvas for faint square guides anchored at the layout origin. The lower-left label gives the distance between lines in the selected units. The preference survives restart.
 
 Choose a category beside the **Catalog list** table. **Switches** and **Curved switches** have separate tabs. **All tracks** clears the category and retains the browsing filters. In **Type grid**, open a category, a track system when several match, and a named family when available. **Back** returns keyboard focus to the tile that opened the page. **Home** returns to categories.
 
@@ -44,6 +44,16 @@ Drag from either the **Catalog list** or the **Type grid**. During a drag, the n
 Open **View → Geometry checks…** to locate an overhanging trackbed, a board-opening intrusion, duplicate track or an unjoined pair of abutting connectors. **File → Export whole plan as PNG…** fits the entire plan at the chosen image size. **View → Offline reference collections…** includes a starting layout with a room, a framing cut list, equipment references and a two-feeder wiring example. [Geometry checks and PNG controls](docs/plan-inspection.md) · [Offline reference collections](docs/offline-references.md)
 
 **Edit → Preferences… → Catalog** sets the startup scale and preferred view. A fresh profile opens at **Any scale** and includes every system. Uncheck a brand to omit all its systems or expand it to omit individual systems. Quick placement, the list and the grid use the same exclusions. Opening a saved plan still resolves its track from the full catalog. Changing the scale in the browser affects the current session.
+
+## Choose the interface appearance
+
+Open **Edit → Preferences… → Appearance** and choose **System**, **Light**, or **Dark**. System is the default for new profiles and existing profiles without a saved theme. It follows GNOME appearance changes while a plan is open. Light and Dark apply immediately and persist after restart. Select System again to resume following the desktop.
+
+The theme covers menus, dialogs, catalog thumbnails, placement previews, joint markers, and the elevation chart. Switching themes preserves the open plan, selection, zoom, and Undo/Redo history. Exported plan PNGs retain their white background. [Appearance control](docs/images/appearance-preferences.png)
+
+| Light | Dark |
+| --- | --- |
+| ![Garden overpass with its grid, selected connector, and elevation profile in Light](docs/images/appearance-light.png) | ![The same garden overpass, selection, and elevation profile in Dark](docs/images/appearance-dark.png) |
 
 ## Run on Ubuntu GNOME
 
@@ -135,7 +145,7 @@ The editor passed two independent launches on Ubuntu 26.04.1, GNOME 50.1 and Qt 
 | [Hosted application architecture](docs/application-architecture.md) | Original browser application's screens, geometry and storage |
 | [Phased implementation plan](docs/superpowers/plans/2026-11-27-offline-trackplanner.md) | Viewer, library, editor and Ubuntu installation milestones |
 | [Completed workflows](docs/completed-workflows.md) | Features and verification for milestones 1–3, including the scope of the frozen installed candidate |
-| [QTrack roadmap](ROADMAP.md) | Phase 6 deliverables, remaining Preferences work and verification criteria |
+| [QTrack roadmap](ROADMAP.md) | Open qualification, catalog evidence and deferred milestones |
 | [Future goals and implementation estimates](docs/future-goals.md) | Feature proposals, current coverage, difficulty and work required |
 
 ## Connect a checkout to GitHub

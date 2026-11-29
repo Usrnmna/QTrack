@@ -36,7 +36,7 @@ def inputs():
     patterns = ["shiboken6/*.py", "shiboken6/*.so*", "PySide6/*.py",
                 "PySide6/libpyside6.abi3.so.*", "*6*dist-info/METADATA",
                 "PySide6/Qt/lib/libicu*.so.73"]
-    patterns += [f"PySide6/Qt{module}.abi3.so" for module in ("Core", "Gui", "Widgets", "Test")]
+    patterns += [f"PySide6/Qt{module}.abi3.so" for module in ("Core", "Gui", "Widgets", "Test", "DBus")]
     patterns += [f"PySide6/Qt/lib/libQt6{module}.so.6" for module in
                  ("Core", "Gui", "Widgets", "Test", "DBus", "Svg", "WaylandClient", "OpenGL")]
     plugins = ["platforms/libqwayland", "platformthemes/libqgtk3", "iconengines/libqsvgicon",
