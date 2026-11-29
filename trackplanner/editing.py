@@ -554,7 +554,7 @@ class Editor:
         if not track or type(index) is not int or not 0 <= index < len(track.connectors):
             raise EditFailure("Select a connector on the new track.")
         if not track.mates(index, self.definitions[base.definition_id], target.index):
-            raise EditFailure("Choose a compatible track system and mating connector.")
+            raise EditFailure("Choose track with compatible scale, gauge, rail count, power system and mating connectors.")
         angle = (base.headings[target.index] + 180 - track.headings[index]) % 360
         dx, dy = _rotate(track.connectors[index], angle)
         return (target.point[0]-dx, target.point[1]-dy), angle
