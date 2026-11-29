@@ -435,6 +435,14 @@ shape = "curve"
 radius = 0.448
 sweep = 15
 
+[parts."20-466"]
+name = "15° green deck girder bridge curve"
+number = "20-466"
+category = "Curves"
+shape = "curve"
+radius = 0.448
+sweep = 15
+
 [parts."20-470"]
 name = "15° deck girder bridge curve"
 number = "20-470"

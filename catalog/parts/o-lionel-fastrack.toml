@@ -364,3 +364,17 @@ hand = "right"
 length = 0.288925
 radius = 0.3937
 sweep = 33.75
+
+[parts."6-81294"]
+name = "LCS SensorTrack"
+number = "6-81294"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.127
+
+[parts."6-12060"]
+name = "Block section (jumpers fitted)"
+number = "6-12060"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.127

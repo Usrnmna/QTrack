@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-18",
+  "revision": "sectional-19",
   "libraries": {
     "g-lgb": {
       "brand_id": "lgb",
@@ -2318,6 +2318,14 @@
           "radius": 0.448,
           "sweep": 15
         },
+        "20-466": {
+          "name": "15° green deck girder bridge curve",
+          "number": "20-466",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.448,
+          "sweep": 15
+        },
         "20-470": {
           "name": "15° deck girder bridge curve",
           "number": "20-470",
@@ -2910,6 +2918,20 @@
           "length": 0.288925,
           "radius": 0.3937,
           "sweep": 33.75
+        },
+        "6-81294": {
+          "name": "LCS SensorTrack",
+          "number": "6-81294",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.127
+        },
+        "6-12060": {
+          "name": "Block section (jumpers fitted)",
+          "number": "6-12060",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.127
         }
       }
     },
@@ -4453,6 +4475,58 @@
           "family": "Slab straights",
           "shape": "straight",
           "length": 0.28
+        },
+        "1071": {
+          "name": "Wood-sleeper viaduct straight",
+          "number": "1071",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.14
+        },
+        "1072": {
+          "name": "Wood-sleeper viaduct straight",
+          "number": "1072",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.28
+        },
+        "1075": {
+          "name": "Wood-sleeper viaduct straight",
+          "number": "1075",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.099
+        },
+        "1076": {
+          "name": "Wood-sleeper viaduct straight",
+          "number": "1076",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.1585
+        },
+        "1171": {
+          "name": "45° wood-sleeper viaduct curve",
+          "number": "1171",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.28,
+          "sweep": 45
+        },
+        "1173": {
+          "name": "45° wood-sleeper viaduct curve",
+          "number": "1173",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.243,
+          "sweep": 45
+        },
+        "1174": {
+          "name": "45° wood-sleeper viaduct curve",
+          "number": "1174",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.354,
+          "sweep": 45
         }
       }
     },
@@ -8170,6 +8244,20 @@
           "category": "Straights",
           "shape": "straight",
           "length": 0.034925
+        },
+        "6-49085": {
+          "name": "Activator rail",
+          "number": "6-49085",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.254
+        },
+        "6-49895": {
+          "name": "Uncoupling straight",
+          "number": "6-49895",
+          "category": "Accessory tracks",
+          "shape": "straight",
+          "length": 0.127
         }
       }
     },
@@ -10691,6 +10779,14 @@
           "radius": 0.228,
           "sweep": 22.5,
           "hand": "left"
+        },
+        "ST-4-1994": {
+          "name": "No. 1 radius half curve (1994 catalog)",
+          "number": "ST-4",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.228,
+          "sweep": 11.25
         }
       }
     },
@@ -11271,6 +11367,234 @@
             [
               0.233323,
               0.0254091
+            ]
+          ]
+        },
+        "SL-8381": {
+          "name": "No. 8 right-hand turnout (Insulfrog)",
+          "number": "SL-8381",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.3213,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0224,
+              0
+            ],
+            [
+              0.025,
+              6.6e-05
+            ],
+            [
+              0.035,
+              0.000366
+            ],
+            [
+              0.045,
+              0.000701
+            ],
+            [
+              0.055,
+              0.00107
+            ],
+            [
+              0.065,
+              0.001474
+            ],
+            [
+              0.075,
+              0.001912
+            ],
+            [
+              0.085,
+              0.002384
+            ],
+            [
+              0.095,
+              0.002891
+            ],
+            [
+              0.105,
+              0.003392
+            ],
+            [
+              0.115,
+              0.003905
+            ],
+            [
+              0.125,
+              0.004478
+            ],
+            [
+              0.135,
+              0.00511
+            ],
+            [
+              0.145,
+              0.005802
+            ],
+            [
+              0.155,
+              0.006553
+            ],
+            [
+              0.165,
+              0.007363
+            ],
+            [
+              0.175,
+              0.008233
+            ],
+            [
+              0.185,
+              0.009162
+            ],
+            [
+              0.195,
+              0.010151
+            ],
+            [
+              0.205,
+              0.011199
+            ],
+            [
+              0.215,
+              0.012308
+            ],
+            [
+              0.225,
+              0.013478
+            ],
+            [
+              0.227,
+              0.013716
+            ],
+            [
+              0.3212931,
+              0.0255746
+            ]
+          ]
+        },
+        "SL-8382": {
+          "mirror": {
+            "article": "SL-8381",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
+          "name": "No. 8 left-hand turnout (Insulfrog)",
+          "number": "SL-8382",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.3213,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0224,
+              0
+            ],
+            [
+              0.025,
+              6.6e-05
+            ],
+            [
+              0.035,
+              0.000366
+            ],
+            [
+              0.045,
+              0.000701
+            ],
+            [
+              0.055,
+              0.00107
+            ],
+            [
+              0.065,
+              0.001474
+            ],
+            [
+              0.075,
+              0.001912
+            ],
+            [
+              0.085,
+              0.002384
+            ],
+            [
+              0.095,
+              0.002891
+            ],
+            [
+              0.105,
+              0.003392
+            ],
+            [
+              0.115,
+              0.003905
+            ],
+            [
+              0.125,
+              0.004478
+            ],
+            [
+              0.135,
+              0.00511
+            ],
+            [
+              0.145,
+              0.005802
+            ],
+            [
+              0.155,
+              0.006553
+            ],
+            [
+              0.165,
+              0.007363
+            ],
+            [
+              0.175,
+              0.008233
+            ],
+            [
+              0.185,
+              0.009162
+            ],
+            [
+              0.195,
+              0.010151
+            ],
+            [
+              0.205,
+              0.011199
+            ],
+            [
+              0.215,
+              0.012308
+            ],
+            [
+              0.225,
+              0.013478
+            ],
+            [
+              0.227,
+              0.013716
+            ],
+            [
+              0.3212931,
+              0.0255746
             ]
           ]
         }

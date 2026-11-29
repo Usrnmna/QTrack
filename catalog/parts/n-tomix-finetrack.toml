@@ -705,3 +705,55 @@ category = "Straights"
 family = "Slab straights"
 shape = "straight"
 length = 0.28
+
+[parts."1071"]
+name = "Wood-sleeper viaduct straight"
+number = "1071"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.14
+
+[parts."1072"]
+name = "Wood-sleeper viaduct straight"
+number = "1072"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.28
+
+[parts."1075"]
+name = "Wood-sleeper viaduct straight"
+number = "1075"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.099
+
+[parts."1076"]
+name = "Wood-sleeper viaduct straight"
+number = "1076"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.1585
+
+[parts."1171"]
+name = "45° wood-sleeper viaduct curve"
+number = "1171"
+category = "Curves"
+shape = "curve"
+radius = 0.28
+sweep = 45
+
+[parts."1173"]
+name = "45° wood-sleeper viaduct curve"
+number = "1173"
+category = "Curves"
+shape = "curve"
+radius = 0.243
+sweep = 45
+
+[parts."1174"]
+name = "45° wood-sleeper viaduct curve"
+number = "1174"
+category = "Curves"
+shape = "curve"
+radius = 0.354
+sweep = 45

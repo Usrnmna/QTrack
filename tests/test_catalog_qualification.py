@@ -12,9 +12,21 @@ CURVES = {
     # Centerline radius, sector and existing compatible section.
     "n-atlas-code55.2030": (30.609 * 25.4, 11.25, "2002"),
     "n-atlas-code55.2031": (71 * 25.4, 8.13, "2002"),
+    "n-tomix-finetrack.1171": (280, 45, "1801"),
+    "n-tomix-finetrack.1173": (243, 45, "1801"),
+    "n-tomix-finetrack.1174": (354, 45, "1801"),
+    "n-peco-setrack.ST-4-1994": (228, 11.25, "ST-1"),
     "n-fleischmann-unballasted.22238": (194.6, 30, "22203"),
 }
 STRAIGHTS = {
+    "n-tomix-finetrack.1071": (140, "1801"),
+    "n-tomix-finetrack.1072": (280, "1801"),
+    "n-tomix-finetrack.1075": (99, "1801"),
+    "n-tomix-finetrack.1076": (158.5, "1801"),
+    "s-american-flyer-fastrack.6-49895": (5 * 25.4, "6-49852"),
+    "s-american-flyer-fastrack.6-49085": (10 * 25.4, "6-49852"),
+    "o-lionel-fastrack.6-81294": (5 * 25.4, "S-127"),
+    "o-lionel-fastrack.6-12060": (5 * 25.4, "S-127"),
     "s-american-flyer-fastrack.6-47986": (4.5 * 25.4, "6-49852"),
     "s-american-flyer-fastrack.6-47987": (1.75 * 25.4, "6-49852"),
     "s-american-flyer-fastrack.6-47988": (1.375 * 25.4, "6-49852"),
@@ -109,6 +121,39 @@ class CatalogQualification(unittest.TestCase):
                 self.assertEqual([(p.start, p.end) for p in part.paths], [(0, 1), (0, 2)])
                 for path, length in zip(part.paths, (233.5, 235.03), strict=True):
                     self.assertAlmostEqual(path.samples[-1][0]*1000, length, delta=.05)
+
+    def test_number_eight_stock_rail_traces(self):
+        """Compare both hands with independently scaled PECO rail faces and mating planes."""
+        lib = active_catalog().libraries["ho-peco-code83"]
+        for article, side, offset in (("SL-8381", -1, 25.5751), ("SL-8382", 1, 25.5741)):
+            with self.subTest(article=article):
+                part = lib["ho-peco-code83." + article]
+                ends = [(0, 0), (321.3, 0), (321.2931, side * offset)]
+                for index, (point, heading) in enumerate(zip(ends, [180, 0, side * 7.17])):
+                    self.assertLess(math.dist(tuple(v * 1000 for v in part.connectors[index]), point), .05)
+                    self.assertAlmostEqual(part.headings[index], heading, delta=.03)
+                    self.assertTrue(part.mates(index, lib["ho-peco-code83.SL-8390"], 0))
+                self.assertEqual([(p.start, p.end) for p in part.paths], [(0, 1), (0, 2)])
+                through, branch = part.paths
+                self.assertAlmostEqual(through.samples[-1][0] * 1000, 321.3, delta=.05)
+                self.assertAlmostEqual(branch.samples[-1][0] * 1000, 322.5702, delta=.05)
+                for x, y in [(22.4, 0), (75, 1.912), (155, 6.553), (227, 13.716)]:
+                    # Compare lateral offsets at fixed forward stations regardless of sampling.
+                    for (_, a), (_, b) in zip(branch.samples, branch.samples[1:]):
+                        if a[0] <= x / 1000 <= b[0]:
+                            t = (x / 1000 - a[0]) / (b[0] - a[0])
+                            self.assertAlmostEqual(1000 * (a[1] + t * (b[1] - a[1])), side * y, delta=.05)
+                            break
+                    else:
+                        self.fail(f"Missing forward station {x} mm")
+
+    def test_curved_bridge_set_members(self):
+        """A four-span bridge is assembled from four individually joinable 15-degree sections."""
+        for article, radius in (("20-466", 448), ("20-470", 481)):
+            half = math.radians(7.5)
+            x, y = radius * (1 - math.cos(half)), radius * math.sin(half)
+            self.check_section("n-kato-unitrack." + article, [(x, -y), (x, y)], [277.5, 82.5],
+                               radius * math.radians(15), "20-000")
 
     def test_adapter_interfaces(self):
         libraries = active_catalog().libraries

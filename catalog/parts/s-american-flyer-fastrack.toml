@@ -137,3 +137,17 @@ number = "6-47988"
 category = "Straights"
 shape = "straight"
 length = 0.034925
+
+[parts."6-49085"]
+name = "Activator rail"
+number = "6-49085"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.254
+
+[parts."6-49895"]
+name = "Uncoupling straight"
+number = "6-49895"
+category = "Accessory tracks"
+shape = "straight"
+length = 0.127

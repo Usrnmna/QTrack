@@ -83,3 +83,11 @@ length = 0.087
 radius = 0.228
 sweep = 22.5
 hand = "left"
+
+[parts."ST-4-1994"]
+name = "No. 1 radius half curve (1994 catalog)"
+number = "ST-4"
+category = "Curves"
+shape = "curve"
+radius = 0.228
+sweep = 11.25

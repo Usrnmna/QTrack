@@ -1,6 +1,6 @@
 # Scale and circuit membership are explicit. All dimensions use meters.
 # Each system owns parts/<id>.toml or selects listed passive IDs from a named series.
-revision: sectional-18
+revision: sectional-19
 systems:
 - id: g-lgb
   brand_id: lgb
