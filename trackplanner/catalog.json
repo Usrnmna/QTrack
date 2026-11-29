@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-13",
+  "revision": "sectional-14",
   "libraries": {
     "g-lgb": {
       "brand_id": "lgb",
@@ -290,6 +290,29 @@
           "radius": 2.32,
           "sweep": 15,
           "hand": "left"
+        },
+        "13100": {
+          "name": "90° crossing",
+          "number": "13100",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.15,
+          "angle": 90,
+          "other_length": 0.185,
+          "other_start_to_intersection": 0.0825
+        },
+        "12360": {
+          "name": "R1 electric three-way turnout",
+          "number": "12360",
+          "family": "R1",
+          "category": "Turnouts",
+          "shape": "staggered_three_way",
+          "hand": "right",
+          "length": 0.375,
+          "radius": 0.6,
+          "second_radius": 0.6,
+          "sweep": 30,
+          "entry_lead": 0.075
         }
       }
     },
@@ -867,6 +890,24 @@
               0.03279
             ]
           ]
+        },
+        "R614": {
+          "name": "22.5° crossing, left",
+          "number": "R614",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.168,
+          "angle": 22.5,
+          "other_length": 0.181
+        },
+        "R615": {
+          "name": "22.5° crossing, right",
+          "number": "R615",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.168,
+          "angle": -22.5,
+          "other_length": 0.181
         }
       }
     },
@@ -5741,6 +5782,14 @@
               0.0254
             ]
           ]
+        },
+        "0174": {
+          "name": "45° crossing",
+          "number": "0174",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.0762,
+          "angle": 45
         }
       }
     },
@@ -8217,6 +8266,14 @@
           "entry_lead": 0.0521,
           "radius": 0.5588,
           "sweep": 30
+        },
+        "0476": {
+          "name": "90° crossing",
+          "number": "0476",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.0508,
+          "angle": 90
         }
       }
     },
@@ -8595,6 +8652,169 @@
           "length": 0.254,
           "radius": 0.5715,
           "sweep": 30
+        },
+        "6043": {
+          "name": "45° curve",
+          "number": "6043",
+          "family": "O-27",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.3429,
+          "sweep": 45
+        },
+        "6044": {
+          "name": "22.5° curve",
+          "number": "6044",
+          "family": "O-27",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.3429,
+          "sweep": 22.5
+        },
+        "6066": {
+          "name": "30° curve",
+          "number": "6066",
+          "family": "O-36",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 30
+        },
+        "6068": {
+          "name": "7.5° curve",
+          "number": "6068",
+          "family": "O-36",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.4572,
+          "sweep": 7.5
+        },
+        "6045": {
+          "name": "30° curve",
+          "number": "6045",
+          "family": "O-45",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5715,
+          "sweep": 30
+        },
+        "6046": {
+          "name": "7.5° curve",
+          "number": "6046",
+          "family": "O-45",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.5715,
+          "sweep": 7.5
+        },
+        "6060": {
+          "name": "22.5° curve",
+          "number": "6060",
+          "family": "O-54",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.6858,
+          "sweep": 22.5
+        },
+        "6061": {
+          "name": "11.25° curve",
+          "number": "6061",
+          "family": "O-54",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.6858,
+          "sweep": 11.25
+        },
+        "6064": {
+          "name": "22.5° curve",
+          "number": "6064",
+          "family": "O-63",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.8001,
+          "sweep": 22.5
+        },
+        "6062": {
+          "name": "22.5° curve",
+          "number": "6062",
+          "family": "O-72",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.9144,
+          "sweep": 22.5
+        },
+        "6063": {
+          "name": "11.25° curve",
+          "number": "6063",
+          "family": "O-72",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 0.9144,
+          "sweep": 11.25
+        },
+        "6011": {
+          "name": "22.5° curve",
+          "number": "6011",
+          "family": "O-81",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 1.0287,
+          "sweep": 22.5
+        },
+        "6012": {
+          "name": "7.5° curve",
+          "number": "6012",
+          "family": "O-81",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 1.0287,
+          "sweep": 7.5
+        },
+        "6013": {
+          "name": "22.5° curve",
+          "number": "6013",
+          "family": "O-90",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 1.143,
+          "sweep": 22.5
+        },
+        "6014": {
+          "name": "22.5° curve",
+          "number": "6014",
+          "family": "O-99",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 1.2573,
+          "sweep": 22.5
+        },
+        "6016": {
+          "name": "22.5° curve",
+          "number": "6016",
+          "family": "O-108",
+          "category": "Curves",
+          "shape": "curve",
+          "radius": 1.3716,
+          "sweep": 22.5
+        },
+        "6081": {
+          "name": "45° crossing",
+          "number": "6081",
+          "category": "Crossings",
+          "shape": "angled_crossing",
+          "length": 0.2095,
+          "angle": 45
+        },
+        "6074": {
+          "name": "O-72 remote wye",
+          "number": "6074",
+          "family": "O-72",
+          "category": "Turnouts",
+          "shape": "wye_turnout",
+          "radius": 1.177,
+          "sweep": 11.25,
+          "entry_lead": 0.0381,
+          "exit_lead": 0.0635
         }
       }
     },
@@ -9485,6 +9705,138 @@
           "shape": "angled_crossing",
           "length": 0.104,
           "angle": 20
+        },
+        "SL-E395F": {
+          "name": "Medium radius turnout, right",
+          "number": "SL-E395F",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "right",
+          "length": 0.137,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.01,
+              0
+            ],
+            [
+              0.02,
+              0.00013
+            ],
+            [
+              0.03,
+              0.0003
+            ],
+            [
+              0.04,
+              0.00043
+            ],
+            [
+              0.05,
+              0.00095
+            ],
+            [
+              0.06,
+              0.001795
+            ],
+            [
+              0.07,
+              0.002815
+            ],
+            [
+              0.08,
+              0.004031
+            ],
+            [
+              0.09,
+              0.005388
+            ],
+            [
+              0.1,
+              0.006984
+            ],
+            [
+              0.11,
+              0.008725
+            ],
+            [
+              0.12,
+              0.01052
+            ],
+            [
+              0.13615,
+              0.01335
+            ]
+          ]
+        },
+        "SL-E396F": {
+          "name": "Medium radius turnout, left",
+          "number": "SL-E396F",
+          "category": "Turnouts",
+          "shape": "traced_turnout",
+          "hand": "left",
+          "length": 0.137,
+          "branch_stations": [
+            [
+              0,
+              0
+            ],
+            [
+              0.01,
+              0
+            ],
+            [
+              0.02,
+              0.00013
+            ],
+            [
+              0.03,
+              0.0003
+            ],
+            [
+              0.04,
+              0.00043
+            ],
+            [
+              0.05,
+              0.00095
+            ],
+            [
+              0.06,
+              0.001795
+            ],
+            [
+              0.07,
+              0.002815
+            ],
+            [
+              0.08,
+              0.004031
+            ],
+            [
+              0.09,
+              0.005388
+            ],
+            [
+              0.1,
+              0.006984
+            ],
+            [
+              0.11,
+              0.008725
+            ],
+            [
+              0.12,
+              0.01052
+            ],
+            [
+              0.13615,
+              0.01335
+            ]
+          ]
         }
       }
     },

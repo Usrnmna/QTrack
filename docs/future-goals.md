@@ -20,7 +20,7 @@ QTrack already offers catalog search, exact pose input, group movement, pan, zoo
 
 ## Track systems and geometry
 
-Candidate catalog additions include TT, additional Z track, Gauge 1, and wooden and plastic toy railways. The working catalog has 906 part definitions across 42 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
+Candidate catalog additions include TT, additional Z track, Gauge 1, and wooden and plastic toy railways. The working catalog has 932 part definitions across 42 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ QTrack validates saved joints and profile continuity and calculates selected bri
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
 | Findings from broader plan checks | Medium | Associate each finding with the affected parts, a measured value, a limit and a canvas marker. Group duplicates and retain ignored findings only while their cause applies. |
-| Basic geometry checks | Medium | Phase 6 covers board boundaries and openings, duplicates, unjoined coincident ends and missing transitions. [Fixtures and acceptance](../ROADMAP.md#phase-6-lay-check-and-export-a-plan) |
+| Basic geometry checks | Medium | Available on demand for board boundaries and openings, duplicates, unjoined coincident ends and missing transitions. [Fixtures and acceptance](../ROADMAP.md#phase-6-lay-check-and-export-a-plan) |
 | Precision geometry checks | High with flex and scenery | Use signed curvature for S-curves and flex radius, and add accessory-specific checks for backdrop and turntable placement. |
 | Train-specific radius, usable length and operational checks | High | Store train length and minimum radius. Walk valid routes through stations and sidings, identifying runarounds, short reversing tails, missing staging or uncouplers, turnout orientation and reversing loops. Keep scale defaults available for plans without a roster. |
 | Height, structure and swept-clearance checks | High | Sample actual route heights and curve overhang, intersect envelopes with neighboring tracks, bridges, portals and motor footprints above and below the board. Use rolling-stock and structure dimensions for grade transitions, pier fit and clearances. Report unknown inputs. |
@@ -120,7 +120,7 @@ QTrack’s installed desktop currently runs with IP networking restricted. Ident
 
 ## Deferred printing and drawing exports
 
-PNG plan export is scheduled in Phase 6. The printing and drawing formats below remain optional. [PNG workflow and acceptance](../ROADMAP.md#phase-6-lay-check-and-export-a-plan)
+Whole-plan PNG export is available in the development checkout. The printing and drawing formats below remain optional. [PNG workflow and acceptance](plan-inspection.md#export-the-whole-plan-as-png)
 
 | Optional feature | Difficulty | What QTrack would need |
 | --- | --- | --- |

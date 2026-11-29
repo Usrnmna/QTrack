@@ -23,6 +23,7 @@ class LayoutCanvas(QWidget):
     placed = Signal(object)
     node_picked = Signal(object, int)
     moved = Signal(object, object)
+    node_dragged = Signal(object, int, object, bool, object)
 
     def __init__(self):
         """Initialize a fitted camera and independent selection, drag and grid display state."""
@@ -35,6 +36,11 @@ class LayoutCanvas(QWidget):
         self.selected_connector = None
         self.drag = None
         self.drop_preview = None
+        self.preview_group = self.proposed_joints = ()
+        self.node_drag = None
+        self.fixed_grid = False
+        self.metric_grid = 10.0
+        self.imperial_grid = .25
         self.fitted = True
         self.highlight = None
         self.located_joint = None
@@ -74,7 +80,11 @@ class LayoutCanvas(QWidget):
             self.update()
 
     def grid_step(self):
-        """Choose a labeled world interval at least 32 logical pixels wide at the current zoom."""
+        """Return the fixed physical square size, or a readable interval at the current zoom."""
+        if self.fixed_grid:
+            if self.unit in ("in", "ft"):
+                return self.imperial_grid * FACTORS["in"]
+            return self.metric_grid * FACTORS["mm"]
         minimum = 32 / self.scale
         if self.unit in ("in", "ft"):
             for inches in (1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 3, 6):
@@ -90,6 +100,9 @@ class LayoutCanvas(QWidget):
         """Draw visible Cartesian grid lines in screen pixels, anchored at world (0, 0)."""
         painter.setPen(_pen("#e3e9e7", 1))
         spacing = self.scale * step
+        # At extreme zoom-out draw major lines only; every visible line still falls on a square.
+        if spacing < 3:
+            spacing *= 10 ** ceil(log10(3 / spacing))
         for origin, extent, vertical in ((self.offset.x(), self.width(), True),
                                          (self.offset.y(), self.height(), False)):
             for i in range(ceil(-origin / spacing), floor((extent-origin)/spacing)+1):
@@ -187,6 +200,11 @@ class LayoutCanvas(QWidget):
             if nearest:
                 self.node_picked.emit(nearest[2], nearest[3])
                 if self.editing:
+                    key, index = nearest[2:]
+                    part = next(p for p in self.plan.parts if p.id == key)
+                    if not any(e.part_id == key and e.point == part.connectors[index]
+                               for joint in self.plan.joints for e in (joint.a, joint.b)):
+                        self.node_drag = (key, index, event.position())
                     return
             for part in (() if nearest else reversed(self.plan.parts)):
                 if any(QPolygonF([QPointF(*p) for p in bed]).containsPoint(
@@ -203,6 +221,10 @@ class LayoutCanvas(QWidget):
 
     def mouseMoveEvent(self, event):
         """Preview a track drag or translate the camera by the pointer delta in logical pixels."""
+        if self.node_drag:
+            key, index, start = self.node_drag
+            if self.drop_preview or (event.position() - start).manhattanLength() > 2:
+                self.node_dragged.emit(key, index, event.globalPosition().toPoint(), False, event.modifiers())
         if self.track_drag:
             self.pointer = event.position()
             self.update()
@@ -215,6 +237,11 @@ class LayoutCanvas(QWidget):
     def mouseReleaseEvent(self, event):
         """Commit a completed track drag once in world meters and release the pan cursor."""
         if event.button() == Qt.MouseButton.LeftButton:
+            if self.node_drag:
+                key, index, start = self.node_drag
+                self.node_drag = None
+                if self.drop_preview or (event.position() - start).manhattanLength() > 2:
+                    self.node_dragged.emit(key, index, event.globalPosition().toPoint(), True, event.modifiers())
             if self.track_drag:
                 part, start = self.track_drag
                 self.track_drag = None
@@ -322,13 +349,18 @@ class LayoutCanvas(QWidget):
             part, targets = self.drop_preview
             painter.setPen(_pen("#007780", 2))
             painter.setBrush(QColor(0, 150, 158, 45))
-            for bed in part.beds:
-                painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in bed]))
+            for moving in self.preview_group:
+                for bed in moving.beds:
+                    painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in bed]))
             painter.resetTransform()
             for target in targets[1:]:
                 painter.drawEllipse(transform.map(QPointF(*target)), 5, 5)
             if targets:
                 at = transform.map(QPointF(*targets[0]))
+                painter.drawRect(QRectF(at.x()-8, at.y()-8, 16, 16))
+            for joint in self.proposed_joints:
+                at = transform.map(QPointF(*joint.a.point))
+                painter.drawEllipse(at, 4, 4)
                 painter.drawRect(QRectF(at.x()-8, at.y()-8, 16, 16))
         painter.resetTransform()
         if self.selected is not None:
@@ -351,6 +383,9 @@ class LayoutCanvas(QWidget):
                 painter.drawEllipse(transform.map(QPointF(*end.point)), 4, 4)
         if self.show_grid:
             painter.setPen(QColor("#49645a"))
-            painter.drawText(QPointF(8, self.height()-7), f"Grid {length_text(step, self.unit)} {self.unit}")
+            label = f"Grid {length_text(step, self.unit)} {self.unit}"
+            if self.fixed_grid and self.scale * step < 3:
+                label += " · major lines only"
+            painter.drawText(QPointF(8, self.height()-7), label)
         if self.located_joint is not None:
             self._draw_located_joint(painter, transform)

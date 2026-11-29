@@ -281,3 +281,26 @@ length = 0.6
 radius = 2.32
 sweep = 15
 hand = "left"
+
+[parts."13100"]
+name = "90° crossing"
+number = "13100"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.15
+angle = 90
+other_length = 0.185
+other_start_to_intersection = 0.0825
+
+[parts."12360"]
+name = "R1 electric three-way turnout"
+number = "12360"
+family = "R1"
+category = "Turnouts"
+shape = "staggered_three_way"
+hand = "right"
+length = 0.375
+radius = 0.6
+second_radius = 0.6
+sweep = 30
+entry_lead = 0.075

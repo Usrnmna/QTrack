@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .elevation import Profile
     from .flex import Flex
+    from .references import ReferenceNotes
 
 Point = tuple[float, float]
 
@@ -82,6 +83,7 @@ class Layout:
     profiles: tuple["Profile", ...] = ()
 
     openings: tuple[tuple[Point, ...], ...] = ()
+    references: "ReferenceNotes | None" = None
 
     def bounds(self):
         """Return the left, bottom, right and top extent for fitting the canvas."""

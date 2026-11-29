@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from . import board, elevation
+from . import board, elevation, references
 from .catalog import load_catalog
 from .flex import Flex
 from .importer import MAX_BYTES, MAX_METERS
@@ -103,11 +103,15 @@ def serialize(plan, *, flat=False, limits=JointLimits()):
         connections=[[j.a.part_id, j.a.index, j.b.part_id, j.b.index] for j in plan.joints],
     )
     shapes = [[p.id, p.flex.kind, p.flex.values] for p in plan.parts if p.flex]
-    if plan.openings or shapes:
+    if plan.references is not None and flat:
+        raise EditFailure("Room and wiring references require a native .trackplan file.")
+    if plan.openings or shapes or plan.references is not None:
         if flat:
             raise EditFailure("Board openings and flex track require a native .trackplan file.")
         record = dict(nativeVersion=2, layout=record, profiles=elevation.encode(plan),
                       openings=plan.openings, flex=shapes)
+        if plan.references is not None:
+            record.update(nativeVersion=3, references=references.encode(plan.references))
     elif plan.profiles and not flat:
         record = dict(nativeVersion=1, layout=record, profiles=elevation.encode(plan))
     raw = (json.dumps(record, separators=(",", ":"), allow_nan=False) + "\n").encode()
@@ -161,6 +165,7 @@ class Editor:
         self._history = [plan]
         self._index = 0
         self.saved = plan if saved else None
+        self.pristine = None  # The untouched first-launch board has no library revision.
         self.definitions = {
             key: value for library in load_catalog().values() for key, value in library.items()
         }
@@ -171,7 +176,7 @@ class Editor:
 
     @property
     def dirty(self):
-        return self.plan != self.saved
+        return self.plan != self.saved and (self.saved is not None or self.plan is not self.pristine)
 
     @property
     def can_undo(self):

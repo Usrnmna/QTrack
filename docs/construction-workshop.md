@@ -48,3 +48,5 @@ World lengths below are in millimeters. The fixture checks allow 0.001 mm for le
 | Two-turn helix | Radius 500, rise 100 per revolution. Run per turn = 1000π = 3,141.592654. Grade = +3.183099%. Railhead heights progress 0 → 100 → 200. With the upper underside 15 below its railhead, clearance is 85. An 80-high vehicle leaves 5 margin. |
 
 The combined native example has nine flex instances and eight indexed joints. The restart check opens the library revision and native copy under the other catalog backend, reshapes the joined exit, and undoes that edit. The existing Garden overpass retains its 90 mm transverse clearance. [Portable fixtures](../tests/test_buildable.py) · [Desktop and restart walkthrough](../tests/test_construction_desktop.py) · [Garden overpass](elevation-workshop.md)
+
+The optional [room survey and cut-list example](offline-references.md#read-the-room-and-cut-list) uses the current board outline to calculate finished framing lengths and the clear aisle beside a cabinet.

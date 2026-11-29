@@ -175,3 +175,11 @@ length = 0.2667
 entry_lead = 0.0521
 radius = 0.5588
 sweep = 30
+
+[parts."0476"]
+name = "90° crossing"
+number = "0476"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.0508
+angle = 90

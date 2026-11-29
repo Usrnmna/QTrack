@@ -22,10 +22,8 @@ TYPE_LABELS = {None: "All tracks", "Straights": "Straight", "Curves": "Curved",
 NAV = ROLE + 1
 
 
-class TrackTiles(QListWidget):
+class _CatalogDrag:
     """Keep the implicit Qt mouse grab until a local canvas drag ends or is cancelled."""
-    drag_position = Signal(str, object, bool)
-    drag_cancelled = Signal()
 
     def __init__(self):
         super().__init__()
@@ -34,16 +32,18 @@ class TrackTiles(QListWidget):
     def mousePressEvent(self, event):
         super().mousePressEvent(event)
         item = self.itemAt(event.position().toPoint())
-        if event.button() == Qt.MouseButton.LeftButton and item and item.data(ROLE):
+        key = self.article_key(item) if item else None
+        if event.button() == Qt.MouseButton.LeftButton and key:
+            self.setFocus(Qt.FocusReason.MouseFocusReason)
             self.press = event.position()
-            self.drag_key = item.data(ROLE)
+            self.drag_key = key
 
     def mouseMoveEvent(self, event):
         if self.press is not None and self.drag_key:
             if (self.press - event.position()).manhattanLength() >= QApplication.startDragDistance():
                 self.press = None
         if self.drag_key and self.press is None:
-            self.drag_position.emit(self.drag_key, event.globalPosition().toPoint(), False)
+            self.drag_position.emit(self.drag_key, event.globalPosition().toPoint(), False, event.modifiers())
         else:
             super().mouseMoveEvent(event)
 
@@ -52,7 +52,7 @@ class TrackTiles(QListWidget):
         self.cancel_drag()
         super().mouseReleaseEvent(event)
         if key and dragging and event.button() == Qt.MouseButton.LeftButton:
-            self.drag_position.emit(key, event.globalPosition().toPoint(), True)
+            self.drag_position.emit(key, event.globalPosition().toPoint(), True, event.modifiers())
 
     def keyPressEvent(self, event):
         if self.drag_key and event.key() == Qt.Key.Key_Escape:
@@ -64,6 +64,24 @@ class TrackTiles(QListWidget):
 
     def cancel_drag(self):
         self.press = self.drag_key = None
+
+
+class TrackTiles(_CatalogDrag, QListWidget):
+    drag_position = Signal(str, object, bool, object)
+    drag_cancelled = Signal()
+
+    @staticmethod
+    def article_key(item):
+        return item.data(ROLE)
+
+
+class TrackRows(_CatalogDrag, QTreeWidget):
+    drag_position = Signal(str, object, bool, object)
+    drag_cancelled = Signal()
+
+    @staticmethod
+    def article_key(item):
+        return item.data(0, ROLE)
 
 
 def browse_type(track):
@@ -190,14 +208,17 @@ class CatalogBrowser(QWidget):
             self.type_buttons[category] = tile
             self.type_layout.addWidget(tile)
         self.type_layout.addStretch()
-        self.tree = QTreeWidget()
+        self.tree = TrackRows()
         self.tree.setAccessibleName("Available track")
-        self.tree.setHeaderLabels(["Track", "Dimensions", "Product number"])
-        self.tree.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.tree.setHeaderLabels(["Track", "Dimensions", "Article"])
+        self.tree.header().moveSection(2, 1)
+        self.tree.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
+        self.tree.setColumnWidth(0, 182)
         self.tree.header().setStretchLastSection(False)
-        for col in (1, 2):
-            self.tree.header().setSectionResizeMode(col, QHeaderView.ResizeMode.ResizeToContents)
-        self.tree.setIconSize(QSize(80, 40))
+        self.tree.header().setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)
+        self.tree.setColumnWidth(1, 115)
+        self.tree.header().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        self.tree.setIconSize(QSize(60, 32))
         self.tree.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.tree.setAlternatingRowColors(True)
         self.tree.setIndentation(14)

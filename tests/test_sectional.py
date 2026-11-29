@@ -66,7 +66,7 @@ class SectionalTests(unittest.TestCase):
                     10610:1200,10007:300,10152:150,10153:150,10560:150}
         curves = {11000:(600,30),11020:(600,15),11040:(600,7.5),11152:(600,15),
                   15000:(780,30),16000:(1195,22.5),18000:(2320,15),18020:(2320,7.5)}
-        crossings = {13000:(341,300,30),13200:(375,375,22.5)}
+        crossings = {13000:(341,300,30),13100:(150,185,90),13200:(375,375,22.5)}
         # Through length (mm), center radius (mm) and signed sweep (degrees).
         switches = {
             12000:(300,600,-30), 12050:(300,600,-30), 12100:(300,600,30), 12150:(300,600,30),
@@ -75,7 +75,7 @@ class SectionalTests(unittest.TestCase):
         }
         parts = load_catalog()["g-lgb"]
         self.assertEqual({int(d.number) for d in parts.values()},
-                         straight.keys()|curves.keys()|crossings.keys()|switches.keys())
+                         straight.keys()|curves.keys()|crossings.keys()|switches.keys()|{12360})
         self.assertTrue({"g-lgb.S-410", "g-lgb.S-520"}.isdisjoint(parts))
         for d in parts.values():
             sku = int(d.number)
@@ -85,6 +85,9 @@ class SectionalTests(unittest.TestCase):
                 r, a = curves[sku]
                 self.assertAlmostEqual(d.size_m*1000, r)
                 self.assertAlmostEqual(math.dist(*d.connectors)*1000, 2*r*math.sin(math.radians(a/2)))
+            elif sku == 12360:
+                self.assertEqual(d.headings, (180, 0, -30, 30))
+                self.assertAlmostEqual(d.paths[2].samples[-1][0] - d.paths[1].samples[-1][0], .075)
             elif sku in switches:
                 throat, through, branch = d.connectors
                 length, radius, sweep = switches[sku]

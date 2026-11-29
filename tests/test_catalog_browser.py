@@ -54,7 +54,7 @@ class BrowserTests(unittest.TestCase):
         b.tree.setCurrentItem(b.items_by_key[CURVED][0])
         self.assertEqual(b.selected_key(), CURVED)
         self.assertEqual(b.tree.currentItem().parent().text(0), "Hornby · Curved points")
-        self.assertFalse(b.place.isVisible())
+        self.assertTrue(b.place.isVisible())  # First launch includes an editable board.
         b.search.setText("unmatched")
         self.assertFalse(b.selected_key())
         self.assertEqual(b.tree.topLevelItemCount(), 0)

@@ -195,7 +195,7 @@ def _definition(item, system):
         sweep = {"left": 1, "right": -1}[item["hand"]] * item["sweep"]
         throat, through = (0, 0), (item["length"], 0)
         _, first = _turnout_branch(throat, size, sweep)
-        entry, second = _turnout_branch(throat, secondary, -sweep, item["entry_lead"], item["exit_lead"])
+        entry, second = _turnout_branch(throat, secondary, -sweep, item["entry_lead"], item.get("exit_lead", 0))
         ends = (throat, through, first[-1][-1][0], second[-1][-1][0])
         headings = (180, 0, sweep, -sweep)
         routes = [_line(throat, through), *first, *second]
@@ -220,17 +220,31 @@ def _definition(item, system):
                    " · Inner R {secondary} {unit} " + f"{inner:g}°")
     elif shape in ("wye_turnout", "three_way_turnout"):
         size, sweep = item["radius"], item["sweep"]
-        routes = [_arc(0, side*size, size, -side*90, side*sweep) for side in (1, -1)]
+        branches = [_turnout_branch((0, 0), size, side*sweep,
+                                    item.get("entry_lead", 0), item.get("exit_lead", 0))
+                    for side in (1, -1)]
+        approach = branches[0][0]
+        # Both itineraries include the common lead. Draw that length once.
+        routes = list(approach)
+        paths_from_throat = []
+        exits = []
+        for entry, branch in branches:
+            routes.extend(branch)
+            exits.append(branch[-1][-1][0])
+            paths_from_throat.append(entry + branch)
         exit_angles = [sweep, -sweep]
         pattern = "R {size} {unit} · " + f"±{sweep:g}°"
         if shape == "three_way_turnout":
             secondary = item["length"]
-            routes.insert(0, _line((0, 0), (secondary, 0)))
+            through = _line((0, 0), (secondary, 0))
+            routes.insert(0, through)
+            exits.insert(0, (secondary, 0))
             exit_angles.insert(0, 0)
+            paths_from_throat.insert(0, [through])
             pattern += " · through {secondary} {unit}"
-        ends = ((0, 0), *(route[-1][0] for route in routes))
+        sections = [(0, index, path) for index, path in enumerate(paths_from_throat, 1)]
+        ends = ((0, 0), *exits)
         headings = (180, *exit_angles)
-        sections = [(0, i, [route]) for i, route in enumerate(routes, 1)]
     elif shape == "double_slip":
         # Equal intersecting straights with two circular slip roads. The drawn
         # through length and crossing angle fix the radius at the four rail ends.
@@ -247,13 +261,17 @@ def _definition(item, system):
             ((0, 1), (2, 3), (0, 3), (2, 1)), routes, strict=True)]
         pattern = "{size} {unit} · " + f"{angle:g}° double slip"
     elif shape == "angled_crossing":
-        # Two independent through tracks bisected at the intersection.
+        # The two through tracks share a geometric intersection without sharing a route.
         size = item["length"]
         half = size / 2
         angle = item["angle"]
-        other_half = item.get("other_length", size) / 2
-        x, y = other_half*cos(radians(angle)), other_half*sin(radians(angle))
-        ends = ((-half, 0), (half, 0), (-x, -y), (x, y))
+        other_length = item.get("other_length", size)
+        before = item.get("other_start_to_intersection", other_length / 2)
+        if not 0 < before < other_length:
+            raise ValueError("The crossing intersection must lie between the rail ends")
+        after = other_length - before
+        dx, dy = cos(radians(angle)), sin(radians(angle))
+        ends = ((-half, 0), (half, 0), (-before*dx, -before*dy), (after*dx, after*dy))
         headings = (180, 0, 180+angle, angle)
         routes = [_line(*ends[:2]), _line(*ends[2:])]
         pattern = "{size} {unit} each"

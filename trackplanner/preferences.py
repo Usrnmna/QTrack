@@ -1,10 +1,11 @@
 """Application-wide layout and catalog settings, applied through the desktop controls."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout,
+    QCheckBox, QComboBox, QDoubleSpinBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout,
     QLabel, QPushButton, QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
+from .placement import CAPTURE_PIXELS
 from .editing import JointLimits
 from .length_input import AngleInput, LengthInput
 
@@ -38,6 +39,30 @@ class Preferences(QDialog):
         grid.toggled.connect(window.grid.setChecked)
         window.grid.toggled.connect(grid.setChecked)
         form.addRow(grid)
+        self.spacing = QComboBox()
+        self.spacing.addItems(["Automatic", "Fixed"])
+        self.spacing.setCurrentIndex(int(window.canvas.fixed_grid))
+        form.addRow("Grid spacing", self.spacing)
+        self.metric_grid = QDoubleSpinBox()
+        self.imperial_grid = QDoubleSpinBox()
+        for field, label, unit, value in (
+            (self.metric_grid, "Metric square size", "mm", window.canvas.metric_grid),
+            (self.imperial_grid, "Imperial square size", "in", window.canvas.imperial_grid),
+        ):
+            field.setDecimals(4)
+            field.setRange(.0001, 1000000)
+            field.setSuffix(" " + unit)
+            field.setValue(value)
+            field.setKeyboardTracking(False)
+            field.setEnabled(window.canvas.fixed_grid)
+            form.addRow(label, field)
+            field.valueChanged.connect(self._grid_changed)
+        self.spacing.currentIndexChanged.connect(self._grid_changed)
+        self.sensitivity = QComboBox()
+        self.sensitivity.addItems(CAPTURE_PIXELS)
+        self.sensitivity.setCurrentText(window.sensitivity)
+        self.sensitivity.currentTextChanged.connect(self._sensitivity_changed)
+        form.addRow("Connector snap sensitivity", self.sensitivity)
         form.addRow(QLabel("Warn on Save or Export when a recorded joint exceeds either limit."))
         limits = window.joint_limits()
         row = QHBoxLayout()
@@ -104,6 +129,23 @@ class Preferences(QDialog):
         buttons.button(QDialogButtonBox.StandardButton.Close).setAutoDefault(False)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
+
+    def _grid_changed(self):
+        """Persist both physical square sizes independently of the current display unit."""
+        canvas, settings = self.window.canvas, self.window.settings
+        canvas.fixed_grid = self.spacing.currentIndex() == 1
+        for field in (self.metric_grid, self.imperial_grid):
+            field.setEnabled(canvas.fixed_grid)
+        canvas.metric_grid = self.metric_grid.value()
+        canvas.imperial_grid = self.imperial_grid.value()
+        settings.setValue("fixedGrid", canvas.fixed_grid)
+        settings.setValue("metricGridMM", canvas.metric_grid)
+        settings.setValue("imperialGridIn", canvas.imperial_grid)
+        canvas.update()
+
+    def _sensitivity_changed(self, value):
+        self.window.sensitivity = value
+        self.window.settings.setValue("snapSensitivity", value)
 
     def _gap_unit(self, unit):
         """Change the gap editor's display while retaining its meter-valued threshold."""

@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from . import board, elevation
+from . import board, elevation, references
 from .catalog import load_catalog
 from .flex import Flex
 from .model import Endpoint, Joint, Layout, Part
@@ -110,11 +110,16 @@ def parse_plan(raw: bytes) -> Layout:
     native = "nativeVersion" in data
     openings = ()
     shapes = {}
+    reference_data = None
     if native:
-        if (type(data["nativeVersion"]) is not int or data["nativeVersion"] not in (1, 2)
+        if (type(data["nativeVersion"]) is not int or data["nativeVersion"] not in (1, 2, 3)
                 or not isinstance(data.get("layout"), dict) or "profiles" not in data):
             raise ImportFailure("Unsupported or incomplete native elevation plan.")
-        if data["nativeVersion"] == 2:
+        if data["nativeVersion"] == 3:
+            reference_data = data.get("references")
+            if not isinstance(reference_data, dict):
+                raise ImportFailure("Missing native reference collection.")
+        if data["nativeVersion"] >= 2:
             for row in _array(data.get("flex"), "flex"):
                 key, kind, values = _array(row, "flex section", 3)
                 if type(key) is not int or key in shapes or not isinstance(kind, str):
@@ -170,6 +175,8 @@ def parse_plan(raw: bytes) -> Layout:
             if openings:
                 board.validate(boundary, openings)
             plan = replace(plan, profiles=elevation.decode(records), openings=openings)
+            if reference_data is not None:
+                plan = replace(plan, references=references.decode(reference_data, plan, definitions))
             elevation.validate(plan)
         except (TypeError, KeyError, ValueError, OverflowError) as exc:
             raise ImportFailure(f"Invalid native plan: {exc}") from exc

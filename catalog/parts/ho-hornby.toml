@@ -207,3 +207,21 @@ branch_stations = [
     [0.105, 0.00659], [0.120, 0.00889], [0.135, 0.01131], [0.1492, 0.01381],
     [0.2448, 0.03279],
 ]
+
+[parts."R614"]
+name = "22.5° crossing, left"
+number = "R614"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.168
+angle = 22.5
+other_length = 0.181
+
+[parts."R615"]
+name = "22.5° crossing, right"
+number = "R615"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.168
+angle = -22.5
+other_length = 0.181

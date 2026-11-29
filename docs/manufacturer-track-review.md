@@ -31,7 +31,7 @@ Rows beginning with `held:` have no native ID. Their reference points to the art
 
 ## Remaining work
 
-Each held row has one primary reason for counting. Some require more than one piece of evidence. Phase 6 tracks the following work. [Roadmap](../ROADMAP.md#phase-6-offline-reference-collections)
+Each held row has one primary reason for counting. Some require more than one piece of evidence. The table records the starting dispositions at `sectional-12`. Phase 6 subsequently qualified 26 articles and identified the fitted signal track for the Kato 20-421 viaduct. [Current dispositions and evidence](phase-6-catalog.md#retained-holds). [Roadmap](../ROADMAP.md#phase-6-offline-reference-collections)
 
 | Open rows | Next qualification step |
 | ---: | --- |

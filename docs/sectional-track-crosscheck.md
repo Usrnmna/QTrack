@@ -17,13 +17,14 @@ All 58 distinct entries on the four pages of LGB’s English Railtracks index we
 | 12000, 12050, 12100, 12150 | Selectable R1 manual/electric turnouts from the LGB planning equivalence to 10000 and 11000. [Turnout drawing review](turnout-drawing-review.md#qualified-turnouts) |
 | 16040, 16050, 16140, 16150 | R3 manual/electric turnouts. The 440 mm through and full R1195 × 22.5° branch are selectable. [LGB profile measurements](turnout-lead-review.md#lgb-r3-and-r5) |
 | 18050, 18150 | R5 turnouts with 600 mm through and an R2320 × 15° branch. The supplied 150 mm straight is separate. |
-| 12260, 12360, 13100 | Double slip, three-way and 90° crossing. Branch geometry, route ordering or intersection offset still needs independent qualification. |
+| 12360, 13100 | Staggered three-way and offset 90° crossing. [Qualified geometry and connector order](phase-6-catalog.md) |
+| 12260 | The 375 mm through roads and R600 slip arcs need measured tangent transitions. [Remaining compound geometry](phase-6-catalog.md#retained-holds) |
 | 10090, 10320 | The adjustable straight covers 88–120 mm. The old-style buffer stop terminates a route. Neither has the fixed two-ended through geometry of a standard straight. |
 | 10003, 10005, 10210, 10220 | Flex components, rack and rack holders. Installed shape depends on assembly or supporting track. |
 | 10001, 10260, 10310, 10316, 10520, 10710, 11500, 12010, 12040, 12060, 12070, 12140, 17050 | Joiners, bumpers, uncoupler, cable holders, clips, turnout fittings and magnet. These add to existing track. |
 | 10151, 19901, 19902, 19904 | Reverse loop, siding, station and starter assortments. Count and place the individual sections. |
 
-The hosted catalog’s 21 entries include 10040 and 10050 at 410 and 520 mm. The native 41 and 52 mm pieces have distinct IDs. Opening a plan containing either erroneous hosted ID reports a missing definition. The hosted library also retains a deprecated R3 turnout. The native catalog uses manufacturer product numbers for the two qualified diamonds. LGB and PIKO can meet at the qualified 45 mm brass slip joint. Their different radii and sectional lengths remain visible after attachment. [LGB 10040](https://www.lgb.com/products/details/article/10040) · [LGB 10050](https://www.lgb.com/products/details/article/10050) · [PIKO production-year investigation](piko-g-track.md#r5-evidence-across-production-years)
+The hosted catalog’s 21 entries include 10040 and 10050 at 410 and 520 mm. The native 41 and 52 mm pieces have distinct IDs. Opening a plan containing either erroneous hosted ID reports a missing definition. The hosted library also retains a deprecated R3 turnout. The native catalog uses manufacturer product numbers for the qualified diamonds. LGB and PIKO can meet at the qualified 45 mm brass slip joint. Their different radii and sectional lengths remain visible after attachment. [LGB 10040](https://www.lgb.com/products/details/article/10040) · [LGB 10050](https://www.lgb.com/products/details/article/10050) · [PIKO production-year investigation](piko-g-track.md#r5-evidence-across-production-years)
 
 ## O gauge
 

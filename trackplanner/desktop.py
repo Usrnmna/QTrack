@@ -5,7 +5,7 @@ import sys
 
 from . import DISPLAY_NAME
 
-from PySide6.QtCore import QSize, Qt, QStandardPaths, QSettings
+from PySide6.QtCore import QEvent, QSize, Qt, QStandardPaths, QSettings
 from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDockWidget, QFileDialog, QHBoxLayout, QHeaderView, QInputDialog, QLabel,
@@ -17,8 +17,10 @@ from .construction_panel import BoardDialog, FlexDialog, GapDialog
 from .catalog import active_catalog
 from .catalog_browser import CatalogBrowser, ROLE
 from .editing import Editor, EditFailure, JointAlignmentError, empty_layout, quantities, serialize, write_atomic
-from .model import Part
+from .plan_inspection import install as install_plan_inspection
+from .placement import CAPTURE_PIXELS, preview as placement_preview
 from .preferences import Preferences
+from .reference_panel import show_references
 from .stock_panel import StockDialog
 from .editing import JointLimits
 from .gui_icons import action_icon
@@ -110,11 +112,29 @@ class MainWindow(QMainWindow):
         self.statusBar().addPermanentWidget(self.grid)
         self.grid.hide()
         self.pages.currentChanged.connect(lambda _: self.grid.setVisible(self.pages.currentWidget() == self.canvas))
+        self.snap = QCheckBox("Snap to connectors")
+        self.snap.setToolTip("Snap to connectors · Hold Shift to place without joining")
+        self.snap.setChecked(self.settings.value("snapConnectors", True, type=bool))
+        self.snap.toggled.connect(lambda enabled: self.settings.setValue("snapConnectors", enabled))
+        self.statusBar().addPermanentWidget(self.snap)
+        self.canvas.fixed_grid = self.settings.value("fixedGrid", False, type=bool)
+        for key, field, default in (("metricGridMM", "metric_grid", 10.),
+                                    ("imperialGridIn", "imperial_grid", .25)):
+            value = self.settings.value(key, default, type=float)
+            setattr(self.canvas, field, value if .0001 <= value <= 1_000_000 else default)
+        self.sensitivity = self.settings.value("snapSensitivity", "Standard")
+        if self.sensitivity not in CAPTURE_PIXELS:
+            self.sensitivity = "Standard"
+        self._drag_request = self._preview_key = self._proposal = None
+        self._shift_down = False
+        self.canvas.node_dragged.connect(self._node_drag)
+        QApplication.instance().installEventFilter(self)
         self._build_editor()
         self._build_joint_diagnostic()
         self.browser.tabs.currentChanged.connect(self._arrange_catalog)
-        self.browser.gallery.drag_cancelled.connect(self.cancel_placement)
-        self.browser.gallery.drag_position.connect(self._tile_drag)
+        for source in (self.browser.gallery, self.browser.tree):
+            source.drag_cancelled.connect(self.cancel_placement)
+            source.drag_position.connect(self._tile_drag)
         self.units.currentIndexChanged.connect(self._change_units)
         self.browser.filters_changed.connect(self.panel.sync_catalog)
         self.browser.clear_context.connect(self.clear_track_selection)
@@ -129,8 +149,15 @@ class MainWindow(QMainWindow):
             for entry in self.library.entries():
                 self._show_entry(entry)
             self.dock.setVisible(bool(self.listing.topLevelItemCount()))
+            if not self.listing.topLevelItemCount() and definitions:
+                self._display(empty_layout(), "Untitled layout", None)
+                self.start_edit(pristine=True)
+                self.catalog_action.setChecked(True)
+                self.statusBar().showMessage("Drag a catalog article onto the board")
         except LibraryFailure as exc:
             self.statusBar().showMessage(str(exc))
+
+        install_plan_inspection(self)
 
     def _toggle_grid(self, checked):
         """Persist the display preference separately from the saved layout."""
@@ -174,9 +201,9 @@ class MainWindow(QMainWindow):
             self.panel.place.setChecked(False)
 
     def _arrange_catalog(self):
-        """Move the single live browser beside the canvas while editing in the grid."""
+        """Keep either catalog view beside an editable plan and retain full-width inspection."""
         show = self.catalog_action.isChecked()
-        side = bool(show and self.editor and self.browser.tabs.currentIndex() == 1)
+        side = bool(show and self.editor)
         if side:
             if self.pages.indexOf(self.browser) >= 0:
                 self.pages.removeWidget(self.browser)
@@ -197,46 +224,84 @@ class MainWindow(QMainWindow):
         self.panel.place.setChecked(False)
         self.canvas.placing = False
         self.browser.gallery.cancel_drag()
+        self.browser.tree.cancel_drag()
+        self.canvas.node_drag = self.canvas.track_drag = None
+        self._end_drag()
+
+    def _end_drag(self):
+        """Clear transient pointer, modifier and outline state at every gesture boundary."""
+        if self._drag_request:
+            self.statusBar().clearMessage()
+        self._drag_request = self._preview_key = self._proposal = None
+        self._shift_down = False
         self.canvas.drop_preview = None
+        self.canvas.preview_group = self.canvas.proposed_joints = ()
         self.canvas.update()
 
-    def _tile_drag(self, key, global_point, finished):
-        """Preview or commit the same free placement or indexed attach at the pointer."""
+    def eventFilter(self, watched, event):
+        """Recompute the preview on Shift transitions even with a stationary pointer."""
+        if self._drag_request and event.type() in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease):
+            pressed = event.type() == QEvent.Type.KeyPress
+            if event.key() == Qt.Key.Key_Shift and not event.isAutoRepeat() and pressed != self._shift_down:
+                self._shift_down = pressed
+                self._update_drag(*self._drag_request, False, Qt.KeyboardModifier.NoModifier)
+        return super().eventFilter(watched, event)
+
+    def _tile_drag(self, key, global_point, finished, modifiers):
+        """Preview a product using the active catalog connector override."""
+        if self.browser.selected_key() == key:
+            self._update_drag(key, self.browser.end.currentIndex(), None, global_point, finished, modifiers)
+
+    def _node_drag(self, key, index, global_point, finished, modifiers):
+        if self.editor:
+            self._update_drag(self.editor.part(key).definition_id, index, key, global_point, finished, modifiers)
+
+    def _update_drag(self, article, index, moving_id, global_point, finished, modifiers):
+        """Use the same proposal for rendering and release in all three drag sources."""
         canvas = self.canvas
-        canvas.drop_preview = None
-        canvas.update()
         point = canvas.mapFromGlobal(global_point)
-        if not (self.editor and canvas.isVisible() and canvas.rect().contains(point)
-                and self.browser.selected_key() == key):
+        if not (self.editor and canvas.isVisible() and canvas.rect().contains(point)):
+            self._end_drag()
             return
+        self._drag_request = (article, index, moving_id, global_point)
         world = canvas.world_to_view().inverted()[0].map(point.toPointF())
-        center, angle = (world.x(),world.y()), 0
-        targets = self.editor.drop_targets(key, center, 14/canvas.scale)
-        fixed = targets[0] if targets else None
-        index = self.browser.end.currentIndex()
-        if finished:
-            try:
-                if fixed:
-                    self.editor.attach(key,index,fixed)
-                else:
-                    self.editor.place(key,center)
-            except EditFailure as exc:
-                self.statusBar().showMessage(str(exc))
+        if modifiers & Qt.KeyboardModifier.ShiftModifier:
+            self._shift_down = True
+        magnetic = self.snap.isChecked() and not self._shift_down
+        pixels = CAPTURE_PIXELS.get(self.sensitivity, CAPTURE_PIXELS["Standard"])
+        try:
+            preview_key = (self._drag_request, magnetic, pixels)
+            if finished and self._preview_key == preview_key:
+                proposal = self._proposal
+            else:
+                proposal = placement_preview(self.editor, article, index, (world.x(), world.y()),
+                                             pixels / canvas.scale if magnetic else None, moving_id)
+                self._preview_key, self._proposal = preview_key, proposal
+            if finished:
+                self.editor.apply_proposal(proposal.original, proposal.result)
+                self._end_drag()
+                self.refresh_edit()
                 return
-            self.refresh_edit()
+        except EditFailure as exc:
+            self._end_drag()
+            self.statusBar().showMessage(str(exc))
             return
-        if fixed:
-            center, angle = self.editor.attachment_pose(key,index,fixed)
-        points = [self.editor.part(part_id).connectors[i] for part_id, i in targets]
-        canvas.drop_preview = Part.place(0,key,center,angle,self.editor.definitions[key]), points
+        canvas.drop_preview = proposal.outlines[0], proposal.candidates
+        canvas.preview_group = proposal.outlines
+        canvas.proposed_joints = proposal.joints
+        if proposal.joints:
+            hint = "Release to close loop" if len(proposal.joints) > 1 else "Release to join"
+        else:
+            hint = "Release to place freely"
+        if self.snap.isChecked():
+            hint += " · Hold Shift to place without joining"
+        self.statusBar().showMessage(hint)
         canvas.update()
 
     def choose_placement(self, key):
         """Arm free placement from a leaf in the catalog using its stable exchange ID."""
         index = self.panel.catalog.findData(key)
         if self.editor and index >= 0:
-            if self.browser.tabs.currentIndex() == 0:
-                self.catalog_action.setChecked(False)
             self.panel.catalog.setCurrentIndex(index)
             self.panel.place.setChecked(True)
 
@@ -421,6 +486,7 @@ class MainWindow(QMainWindow):
         self.flex_action = action(edit, "Draw flex track…", lambda: self.construction(FlexDialog))
         self.reshape_action = action(edit, "Edit selected flex…", self.reshape_flex)
         self.gap_action = action(edit, "Close track gap…", lambda: self.construction(GapDialog))
+        self.references_action = action(view, "Offline reference collections…", lambda: show_references(self))
         self.inventory_action = action(view, "Personal track inventory…", self.inventory)
         self.undo_action = action(edit, "Undo", lambda: self.command(self.editor.undo),
                                   QKeySequence.StandardKey.Undo)
@@ -584,6 +650,7 @@ class MainWindow(QMainWindow):
     def _actions(self):
         """Reflect library ownership, edit history and dirty state in the available commands."""
         ed = self.editor
+        self.snap.setVisible(ed is not None)
         self.group_copy_action.setEnabled(bool(self.canvas.plan and self.canvas.plan.parts))
         self.paste_action.setEnabled(bool(ed and self.track_group))
         self.measure_action.setEnabled(self.canvas.plan is not None)
@@ -603,6 +670,9 @@ class MainWindow(QMainWindow):
         self.export_action.setEnabled(ed is not None)
         self.export_action.setText("Export 2D .trackapp as…" if ed and ed.plan.profiles else "Export .trackapp as…")
         self.backup_action.setEnabled(self.displayed_id is not None)
+
+        if hasattr(self, "inspection"):
+            self.inspection.sync()
 
     def _counts(self, plan):
         """Use the same current layout for the parts table, total and status summary."""
@@ -658,10 +728,12 @@ class MainWindow(QMainWindow):
         self._display(plan, entry.name, entry.id)
         self.start_edit()
 
-    def start_edit(self):
-        """Start from the displayed library revision or the newly named empty layout."""
+    def start_edit(self, *, pristine=False):
+        """Open a working snapshot. The untouched startup board needs no discard prompt."""
         try:
             self.editor = Editor(self.canvas.plan, saved=self.displayed_id is not None)
+            if pristine:
+                self.editor.pristine = self.editor.plan
         except ValueError as exc:
             self.statusBar().showMessage(str(exc))
             return
@@ -782,6 +854,9 @@ class MainWindow(QMainWindow):
 
     def choose_export(self):
         """Request explicit 2D exchange when a native layout contains elevations or structures."""
+        if self.editor.plan.references is not None:
+            self.statusBar().showMessage("Room and wiring references require Save native copy as… (.trackplan).")
+            return
         if self.editor.plan.openings or any(p.flex for p in self.editor.plan.parts):
             self.statusBar().showMessage("Board openings and flex track require Save native copy as… (.trackplan).")
             return

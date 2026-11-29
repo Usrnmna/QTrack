@@ -286,3 +286,11 @@ branch_stations = [
     [0, 0], [0.019, 0], [0.056, 0.00123], [0.093, 0.00277],
     [0.13, 0.00485], [0.167, 0.00759], [0.204, 0.0122285], [0.309, 0.0254],
 ]
+
+[parts."0174"]
+name = "45° crossing"
+number = "0174"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.0762
+angle = 45

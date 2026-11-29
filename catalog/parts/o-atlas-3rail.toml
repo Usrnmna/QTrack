@@ -220,3 +220,166 @@ hand = "right"
 length = 0.254
 radius = 0.5715
 sweep = 30
+
+[parts."6043"]
+name = "45° curve"
+number = "6043"
+family = "O-27"
+category = "Curves"
+shape = "curve"
+radius = 0.34290
+sweep = 45
+
+[parts."6044"]
+name = "22.5° curve"
+number = "6044"
+family = "O-27"
+category = "Curves"
+shape = "curve"
+radius = 0.34290
+sweep = 22.5
+
+[parts."6066"]
+name = "30° curve"
+number = "6066"
+family = "O-36"
+category = "Curves"
+shape = "curve"
+radius = 0.45720
+sweep = 30
+
+[parts."6068"]
+name = "7.5° curve"
+number = "6068"
+family = "O-36"
+category = "Curves"
+shape = "curve"
+radius = 0.45720
+sweep = 7.5
+
+[parts."6045"]
+name = "30° curve"
+number = "6045"
+family = "O-45"
+category = "Curves"
+shape = "curve"
+radius = 0.57150
+sweep = 30
+
+[parts."6046"]
+name = "7.5° curve"
+number = "6046"
+family = "O-45"
+category = "Curves"
+shape = "curve"
+radius = 0.57150
+sweep = 7.5
+
+[parts."6060"]
+name = "22.5° curve"
+number = "6060"
+family = "O-54"
+category = "Curves"
+shape = "curve"
+radius = 0.68580
+sweep = 22.5
+
+[parts."6061"]
+name = "11.25° curve"
+number = "6061"
+family = "O-54"
+category = "Curves"
+shape = "curve"
+radius = 0.68580
+sweep = 11.25
+
+[parts."6064"]
+name = "22.5° curve"
+number = "6064"
+family = "O-63"
+category = "Curves"
+shape = "curve"
+radius = 0.80010
+sweep = 22.5
+
+[parts."6062"]
+name = "22.5° curve"
+number = "6062"
+family = "O-72"
+category = "Curves"
+shape = "curve"
+radius = 0.91440
+sweep = 22.5
+
+[parts."6063"]
+name = "11.25° curve"
+number = "6063"
+family = "O-72"
+category = "Curves"
+shape = "curve"
+radius = 0.91440
+sweep = 11.25
+
+[parts."6011"]
+name = "22.5° curve"
+number = "6011"
+family = "O-81"
+category = "Curves"
+shape = "curve"
+radius = 1.02870
+sweep = 22.5
+
+[parts."6012"]
+name = "7.5° curve"
+number = "6012"
+family = "O-81"
+category = "Curves"
+shape = "curve"
+radius = 1.02870
+sweep = 7.5
+
+[parts."6013"]
+name = "22.5° curve"
+number = "6013"
+family = "O-90"
+category = "Curves"
+shape = "curve"
+radius = 1.14300
+sweep = 22.5
+
+[parts."6014"]
+name = "22.5° curve"
+number = "6014"
+family = "O-99"
+category = "Curves"
+shape = "curve"
+radius = 1.25730
+sweep = 22.5
+
+[parts."6016"]
+name = "22.5° curve"
+number = "6016"
+family = "O-108"
+category = "Curves"
+shape = "curve"
+radius = 1.37160
+sweep = 22.5
+
+[parts."6081"]
+name = "45° crossing"
+number = "6081"
+category = "Crossings"
+shape = "angled_crossing"
+length = 0.2095
+angle = 45
+
+[parts."6074"]
+name = "O-72 remote wye"
+number = "6074"
+family = "O-72"
+category = "Turnouts"
+shape = "wye_turnout"
+radius = 1.177
+sweep = 11.25
+entry_lead = 0.0381
+exit_lead = 0.0635
