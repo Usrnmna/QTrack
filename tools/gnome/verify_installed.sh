@@ -10,6 +10,11 @@ if [[ ${1:-} == geometry ]]; then first=0.6.0; latest=0.7.0; fi
 if [[ ${1:-} == elevation ]]; then first=0.7.0; latest=0.8.0; fi
 if [[ ${1:-} == qtrack ]]; then first=0.8.0; latest=0.8.1; fi
 if [[ ${1:-} == milestone-1 ]]; then first=0.8.1; latest=${2:-0.9.0-rc.1}; fi
+if [[ ${1:-} == rc2 ]]; then
+    first=0.9.0-rc.1
+    latest=0.9.0-rc.2
+    baseline=${2:?Supply the published RC1 zipapp path}
+fi
 out=$(mktemp -d /var/tmp/trackplanner-install-XXXXXXXX)
 echo "Lifecycle evidence: $out"
 mkdir -p "$out"/{data,cache,config,media,sources,driver/tools/gnome,driver/tests}
@@ -18,7 +23,15 @@ archive_name() {
     if [[ -f "$root/dist/qtrack-$1-ubuntu-amd64.pyz" ]]; then prefix=qtrack; fi
     echo "$prefix-$1-ubuntu-amd64.pyz"
 }
-for version in "$first" "$latest"; do cp "$root/dist/$(archive_name "$version")" "$out/media/"; done
+for version in "$first" "$latest"; do
+    name=$(archive_name "$version")
+    source_archive="$root/dist/$name"
+    if [[ ${1:-} == rc2 && $version == "$first" ]]; then
+        name="qtrack-$version-ubuntu-amd64.pyz"
+        source_archive=$baseline
+    fi
+    cp "$source_archive" "$out/media/$name"
+done
 cp "$root"/tools/gnome/*.py "$out/driver/tools/gnome/"
 if [[ ${1:-} == milestone-1 ]]; then cp "$root/tests/test_track_inspection.py" "$out/driver/tests/"; fi
 cp -r "$root/tests/fixtures" "$out/driver/tests/"
@@ -39,7 +52,13 @@ unit+=("--setenv=XDG_DATA_HOME=$out/data")
 "${unit[@]}" /usr/bin/python3 "$out/driver/tools/gnome/check_filter.py" | tee filter.log
 cp /etc/os-release os-release
 gnome-shell --version > gnome-version
-artifact() { echo "$out/media/$(archive_name "$1")"; }
+artifact() {
+    if [[ -f "$out/media/qtrack-$1-ubuntu-amd64.pyz" ]]; then
+        echo "$out/media/qtrack-$1-ubuntu-amd64.pyz"
+    else
+        echo "$out/media/trackplanner-$1-ubuntu-amd64.pyz"
+    fi
+}
 installer() {
     local label=$1 archive=$2 command=$3
     mkdir "$label"
@@ -63,20 +82,36 @@ launch() {
     test -s "$label/result.json"
     python3 "$out/driver/tools/gnome/audit_trace.py" "$label/trace.log" > "$label/summary.log"
 }
+if [[ ${1:-} == rc2 ]]; then
+    (cd media && sha256sum -c "$root/dist/$(archive_name "$latest").sha256")
+    echo "e7514480a45cac2136c7ac95642361d2b2a40b25780f43cb0f741543fb26f84d  $(artifact "$first")" | sha256sum -c
+fi
 installer clean "$(artifact "$first")" install
 desktop-file-validate "$out/data/applications/$id.desktop"
-launch first "$first" sqlite
+if [[ ${1:-} == rc2 ]]; then
+    launch rc1-save "$first" sqlite
+else
+    launch first "$first" sqlite
+fi
 mv sources unavailable-source-copies
-if [[ ${1:-} == catalog || ${1:-} == piko || ${1:-} == geometry || ${1:-} == elevation || ${1:-} == qtrack || ${1:-} == milestone-1 ]]; then
+if [[ ${1:-} == catalog || ${1:-} == piko || ${1:-} == geometry || ${1:-} == elevation || ${1:-} == qtrack || ${1:-} == milestone-1 || ${1:-} == rc2 ]]; then
     installer update "$(artifact "$latest")" install
     desktop-file-validate "$out/data/applications/$id.desktop"
-    if [[ ${1:-} == qtrack || ${1:-} == milestone-1 ]]; then
+    if [[ ${1:-} == qtrack || ${1:-} == milestone-1 || ${1:-} == rc2 ]]; then
         grep -Fxq 'Name=QTrack' "$out/data/applications/$id.desktop"
         test -x "$prefix/current/qtrack"
     fi
     launch "$1-sqlite" "$latest" sqlite
     launch "$1-file" "$latest" file
+    if [[ $1 == rc2 ]]; then
+        sha256sum "$out/data/TrackPlanner/plans.sqlite3" > "$out/library-before-removal.sha256"
+    fi
     installer removal "$(artifact "$latest")" remove
+    if [[ $1 == rc2 ]]; then
+        sha256sum -c "$out/library-before-removal.sha256"
+        test ! -e "$prefix"
+        test ! -e "$out/data/applications/$id.desktop"
+    fi
     for label in clean update removal; do
         python3 "$out/driver/tools/gnome/audit_trace.py" "$label/trace.log" > "$label/summary.log"
     done

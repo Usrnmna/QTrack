@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Application architecture](application-architecture.md) · [Offline implementation](offline-implementation.md)
 
+For QTrack's catalogs, ordered connectors and native records, start at [Native compatibility](#native-compatibility). The deployment and browser-storage sections below describe the hosted planner used for exchange testing.
+
 ## Deployed files
 
 These are public URL paths observed on November 27, 2026. The filenames identify the deployment inspected and can change with a new build. The nine JavaScript responses totaled 6,181,413 bytes before transfer compression. The HTML and entry assets reported a November 15, 2026 HTTP `Last-Modified` date.
@@ -127,7 +129,7 @@ Maintain system metadata in [YAML](../catalog/systems.yaml) and sectional dimens
 
 The two original N-scale libraries use a 9 mm rail gauge. Native trackbed widths are 16 mm for Atlas and 25 mm for Kato. The rails and beds are original dimensional drawings. Catalog identifiers, numeric dimensions and ordered endpoints are interoperability facts from the hosted catalogs and test layout. Arc samples span at most one degree. Manufacturer artwork, turnout mechanisms and decorative details are outside this representation.
 
-The mixed fixture was produced on November 27, 2026 in a fresh hosted browser context. A disposable seed supplied the five-vertex board and positioned representative parts. The hosted editor loaded both N-scale libraries. Its Add Track controls attached Kato straights to the Atlas curve, turnout and crossing. Menu → Export to File produced the retained nine-part download. The fixture SHA-256 is `a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77`. Only the two disposable exports are allowlisted by filename in version control. [Mixed hosted export](../tests/fixtures/mixed-junction.trackapp) · [Earlier straight pair](../tests/fixtures/atlas-pair.trackapp)
+The mixed fixture was produced on November 27, 2026 in a fresh hosted browser context. A disposable seed supplied the five-vertex board and positioned representative parts. The hosted editor loaded both N-scale libraries. Its Add Track controls attached Kato straights to the Atlas curve, turnout and crossing. Menu → Export to File produced the retained nine-part download. The fixture SHA-256 is `a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77`. Both original exports are retained as byte-preserving fixtures. [Mixed hosted export](../tests/fixtures/mixed-junction.trackapp) · [Earlier straight pair](../tests/fixtures/atlas-pair.trackapp)
 
 Expected transforms and joint identities come from the export. Ordered connector coordinates and analytic world-space centerlines were measured in the running hosted editor before closing it. The measurement file SHA-256 is `f6b6aabc85bddc927c49c8db4b251648acc536d5137880643d144e018c5cf7d6`. The native comparison uses these values independently of the packaged definitions. Earlier formats, other definition IDs and other scales have no native compatibility claim. [Hosted geometry measurements](../tests/fixtures/mixed-geometry.json) · [Native acceptance evidence](phase-2-review.md)
 

@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import sqlite3
 import sys
 import traceback
 
@@ -80,7 +81,13 @@ def exercise():
             window.close()
             return
         oracle = {r["id"]: r for r in json.loads((FIXTURES / "mixed-geometry.json").read_bytes())}
-        if mode in ("first", "fresh-file", "fresh-missing"):
+        if mode == "rc1-save":
+            assert not window.library.entries()
+            pair.select_file(window, home / "sources" / MIXED.name, window.import_action)
+            compare_model(window.canvas.plan, MIXED, oracle)
+            rename(window, RENAMED)
+            window.units.setCurrentIndex(window.units.findData("m"))
+        elif mode in ("first", "fresh-file", "fresh-missing"):
             inputs = home / ("sources" if mode == "first" else mode + "-inputs")
             assert not window.library.entries()
             pair.select_file(window, inputs / pair.SOURCE.name)
@@ -97,19 +104,21 @@ def exercise():
         else:
             assert not (home / "sources").exists()
             reopen(window, RENAMED)
-            previous = {"milestone-1-sqlite":"first", "milestone-1-file":"first",
+            previous = {"rc2-sqlite":"rc1-save", "rc2-file":"rc1-save",
+                        "milestone-1-sqlite":"first", "milestone-1-file":"first",
                         "qtrack-sqlite":"first", "qtrack-file":"first", "failed":"first", "upgrade":"first", "disabled":"upgrade",
                         "missing":"disabled", "restored":"missing", "backup":"restored", "command":"restored",
                         "again-file":"fresh-file", "again-missing":"fresh-missing"}[mode]
             before = json.loads((home / previous / "result.json").read_bytes())["saved"]
             assert json.loads(json.dumps(snapshot(window))) == before
-        if mode in ("first", "upgrade", "disabled", "missing", "fresh-file", "fresh-missing"):
+        if mode in ("rc1-save", "first", "upgrade", "disabled", "missing", "fresh-file", "fresh-missing"):
             if mode in ("disabled", "missing"):
                 pair.select_file(window, home / "upgrade/exchanged.trackapp")
                 assert window.editor is None and len(window.canvas.plan.joints) == 3
                 reopen(window, RENAMED)
             window.edit_action.trigger()
-            assert window.panel.catalog.count() == 6
+            if mode != "rc1-save":
+                assert window.panel.catalog.count() == 6
             # Translate the turnout group by an exact, independently checked amount.
             original = window.canvas.plan
             selected = original.parts[2]
@@ -134,11 +143,21 @@ def exercise():
             assert result.testsRun and result.wasSuccessful(), out / "milestone-tests.log"
             report["milestone_ui_tests"] = result.testsRun
             assert json.loads(json.dumps(snapshot(window))) == before
-        if mode.startswith(("qtrack-", "milestone-1-")):
+        if mode.startswith(("qtrack-", "milestone-1-", "rc2-")):
             assert app.applicationDisplayName() == "QTrack"
             assert window.windowTitle() == f"{RENAMED} — QTrack"
             report["title"] = window.windowTitle()
         report["saved"] = snapshot(window)
+        if mode in ("rc1-save", "rc2-sqlite", "rc2-file"):
+            assert window.units.currentData() == "m"
+            with sqlite3.connect(f"{window.library.path.as_uri()}?mode=ro", uri=True) as db:
+                (revision,) = db.execute("SELECT content FROM revisions WHERE id=?",
+                                         (window.displayed_id,)).fetchone()
+            report["revision_sha256"] = sha256(revision).hexdigest()
+            assert report["revision_sha256"] != report["saved"]["original_sha256"]
+            if mode.startswith("rc2-"):
+                baseline = json.loads((home / "rc1-save/result.json").read_bytes())
+                assert report["revision_sha256"] == baseline["revision_sha256"]
         if mode == "upgrade":
             save_as(window, out / "recovered.trackapp", window.backup_action)
             assert sha256((out / "recovered.trackapp").read_bytes()).hexdigest() == report["saved"]["original_sha256"]

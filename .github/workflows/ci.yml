@@ -1,6 +1,6 @@
 name: QTrack CI
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -44,10 +44,10 @@ jobs:
           python-version-file: .python-version
           cache: pip
           cache-dependency-path: requirements.txt
-      - name: Install system libraries for Qt offscreen rendering
+      - name: Install Qt system libraries and independent PDF measurement tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0 poppler-utils
       - name: Install Qt dependencies
         run: python -m pip install -r requirements.txt
       - name: Run portable and Qt regression tests

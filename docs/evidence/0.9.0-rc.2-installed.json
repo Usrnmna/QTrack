@@ -1,0 +1,417 @@
+{
+  "platform": "Ubuntu 26.04.1 LTS amd64",
+  "desktop": "GNOME Shell 50.1",
+  "artifacts": {
+    "qtrack-0.9.0-rc.1-ubuntu-amd64.pyz": "e7514480a45cac2136c7ac95642361d2b2a40b25780f43cb0f741543fb26f84d",
+    "qtrack-0.9.0-rc.2-ubuntu-amd64.pyz": "1aaf2953594da2185bdfbab52c1ff90099f4b7954a36abda522c9c54d6859b2c"
+  },
+  "rc1_source_export_revision": "f07a2a8f1e3d1932409baeae2fa138ef5d4986ca",
+  "rc1_application_revision": "babef485ee09180fc80b2442aa9ab333bd69d1b6",
+  "rc2_application_revision": "6aa0cffda4bbd2f3ba145f0d6aa3298cff19d217",
+  "fixture": "tests/fixtures/mixed-junction.trackapp",
+  "saved_revision_sha256": "537ff5b14c5607be3686d9f8457a18be41f3b5d4a9af1fe249de8bf7dee95c59",
+  "snapshot": {
+    "entries": [
+      {
+        "id": 1,
+        "name": "Atlas and Kato junction",
+        "parts": 9
+      }
+    ],
+    "id": 1,
+    "boundary": [
+      [
+        -0.38,
+        -0.18
+      ],
+      [
+        0.38,
+        -0.18
+      ],
+      [
+        0.38,
+        0.12
+      ],
+      [
+        0.23,
+        0.23
+      ],
+      [
+        -0.38,
+        0.23
+      ]
+    ],
+    "quantities": {
+      "n-atlas-c80.S-127": 1,
+      "n-atlas-c80.C-248-30": 1,
+      "n-atlas-c80.T-4L": 1,
+      "n-atlas-c80.X-90": 1,
+      "n-kato-unitrack.S-62": 4,
+      "n-kato-unitrack.S-64": 1
+    },
+    "parts": [
+      [
+        1,
+        "n-atlas-c80.S-127",
+        -0.2,
+        -0.05,
+        16.0,
+        [
+          [
+            -0.13895988230791675,
+            -0.032497027905620555
+          ],
+          [
+            -0.26104011769208324,
+            -0.06750297209437944
+          ]
+        ]
+      ],
+      [
+        2,
+        "n-atlas-c80.C-248-30",
+        0.01,
+        0.08,
+        24.0,
+        [
+          [
+            0.04377933523037127,
+            0.02487713481422968
+          ],
+          [
+            -0.008361484963195748,
+            0.1419873343905088
+          ]
+        ]
+      ],
+      [
+        3,
+        "n-atlas-c80.T-4L",
+        0.05,
+        -0.07,
+        -12.0,
+        [
+          [
+            -0.012112372646596654,
+            -0.056797607633072254
+          ],
+          [
+            0.11211237264659665,
+            -0.08320239236692775
+          ],
+          [
+            0.11348611235810697,
+            -0.06668711037705488
+          ]
+        ]
+      ],
+      [
+        4,
+        "n-atlas-c80.X-90",
+        0.23,
+        0.04,
+        12.999999999999998,
+        [
+          [
+            0.1761504817511034,
+            0.07364891356881753
+          ],
+          [
+            0.28384951824889665,
+            0.0063510864311824705
+          ],
+          [
+            0.19635108643118246,
+            -0.013849518248896603
+          ],
+          [
+            0.26364891356881753,
+            0.0938495182488966
+          ]
+        ]
+      ],
+      [
+        5,
+        "n-kato-unitrack.S-62",
+        -0.22,
+        0.11,
+        -16.0,
+        [
+          [
+            -0.19020088742591212,
+            0.10145524196967304
+          ],
+          [
+            -0.24979911257408788,
+            0.11854475803032696
+          ]
+        ]
+      ],
+      [
+        6,
+        "n-kato-unitrack.S-62",
+        -0.013210953379442893,
+        0.1726056729489581,
+        -81.00000000000001,
+        [
+          [
+            -0.008361484963195743,
+            0.1419873343905088
+          ],
+          [
+            -0.018060421795690042,
+            0.20322401150740738
+          ]
+        ]
+      ],
+      [
+        7,
+        "n-kato-unitrack.S-64",
+        0.0,
+        0.024999999999999967,
+        0.0,
+        [
+          [
+            0.032,
+            0.024999999999999967
+          ],
+          [
+            -0.032,
+            0.024999999999999967
+          ]
+        ]
+      ],
+      [
+        8,
+        "n-kato-unitrack.S-62",
+        0.14444446272981643,
+        -0.06508070374656665,
+        -177.0296270285899,
+        [
+          [
+            0.11348611235810696,
+            -0.06668711037705483
+          ],
+          [
+            0.1754028131015259,
+            -0.06347429711607847
+          ]
+        ]
+      ],
+      [
+        9,
+        "n-kato-unitrack.S-62",
+        0.2800764107600469,
+        0.12013900922974581,
+        -122.00000000000003,
+        [
+          [
+            0.26364891356881753,
+            0.09384951824889662
+          ],
+          [
+            0.2965039079512763,
+            0.146428500210595
+          ]
+        ]
+      ]
+    ],
+    "joints": [
+      [
+        {
+          "part_id": 2,
+          "index": 1,
+          "point": [
+            -0.008361484963195748,
+            0.1419873343905088
+          ]
+        },
+        {
+          "part_id": 6,
+          "index": 0,
+          "point": [
+            -0.008361484963195743,
+            0.1419873343905088
+          ]
+        }
+      ],
+      [
+        {
+          "part_id": 3,
+          "index": 2,
+          "point": [
+            0.11348611235810697,
+            -0.06668711037705488
+          ]
+        },
+        {
+          "part_id": 8,
+          "index": 0,
+          "point": [
+            0.11348611235810696,
+            -0.06668711037705483
+          ]
+        }
+      ],
+      [
+        {
+          "part_id": 4,
+          "index": 3,
+          "point": [
+            0.26364891356881753,
+            0.0938495182488966
+          ]
+        },
+        {
+          "part_id": 9,
+          "index": 0,
+          "point": [
+            0.26364891356881753,
+            0.09384951824889662
+          ]
+        }
+      ]
+    ],
+    "original_sha256": "a8ec977fc790dd23454184b25eaf82e421687cf463f93a26af086d0dd1fb1f77"
+  },
+  "launches": {
+    "rc1-save": {
+      "release": "0.9.0-rc.1",
+      "catalog": "sqlite",
+      "backend": "wayland",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "catalog_file": "catalog.sqlite3",
+      "display_unit": "m"
+    },
+    "rc2-sqlite": {
+      "release": "0.9.0-rc.2",
+      "catalog": "sqlite",
+      "backend": "wayland",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "catalog_file": "catalog.sqlite3",
+      "display_unit": "m"
+    },
+    "rc2-file": {
+      "release": "0.9.0-rc.2",
+      "catalog": "file",
+      "backend": "wayland",
+      "qt": "6.12.0",
+      "pyside": "6.12.0",
+      "screen": "DP-1",
+      "scale": 1.3333333333333333,
+      "proc_restriction": [
+        "NoNewPrivs:\t1",
+        "Seccomp:\t2",
+        "Seccomp_filters:\t4"
+      ],
+      "catalog_file": "catalog.json",
+      "display_unit": "m"
+    }
+  },
+  "traces": {
+    "clean": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {},
+      "violations": [],
+      "trace_sha256": "ae365e3101b3238f85c35a690ee6314b7705933cfbcdfb3107946b69067a48d0"
+    },
+    "rc1-save": {
+      "traced_tasks": 1412,
+      "socket_operations": {
+        "AF_UNIX": 51
+      },
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2,
+        "/run/user/1000/gvfsd/socket-S7E5lNsV": 1,
+        "/run/dbus/system_bus_socket": 1,
+        "/var/run/nscd/socket": 4,
+        "/run/systemd/userdb/org.gnome.DisplayManager": 2,
+        "/run/systemd/userdb/io.systemd.DynamicUser": 2,
+        "/var/lib/sss/pipes/nss": 2,
+        "/run/user/1000/gvfsd/socket-PD9tNq9o": 1
+      },
+      "violations": [],
+      "trace_sha256": "25de5ebcedcc6c10d6053b00b055d7f2a4b6726e9eed734f5809ca3c7d252cd8"
+    },
+    "update": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {},
+      "violations": [],
+      "trace_sha256": "948f11acc7b064aaca94fd9d5113f16c1a676e1e98d4ae1c96bc723a4fc51d25"
+    },
+    "rc2-sqlite": {
+      "traced_tasks": 28,
+      "socket_operations": {
+        "AF_UNIX": 10
+      },
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2
+      },
+      "violations": [],
+      "trace_sha256": "fa08a0804d119195a8f0b72cadf3724bdb0ce95fe15332c6f22fa7ac7d54e46c"
+    },
+    "rc2-file": {
+      "traced_tasks": 28,
+      "socket_operations": {
+        "AF_UNIX": 10
+      },
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {
+        "/run/user/1000/wayland-0": 3,
+        "/run/user/1000/bus": 5,
+        "/run/user/1000/at-spi/bus": 2
+      },
+      "violations": [],
+      "trace_sha256": "725b77cd3e948a1243930a7e426ab9cac4b91eeeb01bf7628d40fb5502286a6c"
+    },
+    "removal": {
+      "traced_tasks": 1,
+      "socket_operations": {},
+      "ip_calls": 0,
+      "listeners_or_local_binds": 0,
+      "unix_peer_attempts": {},
+      "violations": [],
+      "trace_sha256": "22f9a7999b77c18234e50a10eb76c12f46fcdf9b20bffca163e4bd2c9ae05c25"
+    }
+  },
+  "address_family_control": [
+    "AF_INET/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_STREAM: Address family not supported by protocol",
+    "AF_INET6/SOCK_DGRAM: Address family not supported by protocol",
+    "AF_UNIX allowed"
+  ],
+  "tasks_total": 1471,
+  "retained_library_sha256_after_removal": "4e6dcfe4f4f5186bb997b042fa63c0f4742316fe29444e77809d30167f600885"
+}

@@ -5,11 +5,11 @@
 The first catalog batch, on-demand findings, precision checks and A4 tiled export are available in the development checkout. Development results and fixtures are recorded in [completed workflows](docs/completed-workflows.md#catalog-interfaces-plan-checks-and-tiled-templates).
 
 - **Physical template check.** Print both pages of the [transition-board template](docs/examples/transition-template-a4.pdf) on A4 at 100%. Measure each calibration bar, align both pairs of crosshairs, and measure the 100 mm opening across the assembled join. Record the physical readings alongside the [PDF measurements](docs/tiled-template.md#digital-measurements).
-- **Installed qualification.** When a separately authorized candidate includes the changes, upgrade a disposable installation, reopen the shared transition plan and the [Hornby TT oval](tests/fixtures/hornby-tt-oval.trackplan) with both catalogs and run the installed checks. For the oval, verify 14 indexed joints and a 2009.61 mm circuit. [Installed acceptance](docs/phase-4-review.md#installed-acceptance)
+- **Installed qualification.** The local [0.9.0-rc.2 candidate](docs/releases/0.9.0-rc.2.md) includes these changes. The RC1 upgrade, both-catalog reopen of its saved junction and lifecycle traces passed. In a feature-specific installed run, reopen the shared transition plan and the [Hornby TT oval](tests/fixtures/hornby-tt-oval.trackplan) with both catalogs and run the installed checks. For the oval, verify 14 indexed joints and a 2009.61 mm circuit. [Installed acceptance](docs/phase-4-review.md#installed-acceptance)
 
 ## Preferences and interface appearance
 
-System, Light and Dark are complete in the development checkout. When a separately authorized candidate includes appearance, upgrade a disposable installation with an existing plan and saved preferences. Check initial System behavior for a profile without a theme key, override persistence across restart, live desktop changes, and the normal installed reopen and socket-trace checks. The frozen Milestone 1 candidate predates this feature. [Development results](docs/completed-workflows.md#preferences-and-interface-appearance) · [Installed acceptance](docs/phase-4-review.md#installed-acceptance) · [Appearance plan](docs/superpowers/plans/2026-11-27-preferences-and-interface-appearance.md)
+System, Light and Dark are complete in the development checkout. The local RC2 bundle includes appearance. The installed upgrade preserved the saved measurement unit. Check initial System behavior for a profile without a theme key, override persistence across restart, and live desktop changes in the installed application. The frozen Milestone 1 candidate predates this feature. [Development results](docs/completed-workflows.md#preferences-and-interface-appearance) · [Installed acceptance](docs/phase-4-review.md#installed-acceptance) · [Appearance plan](docs/superpowers/plans/2026-11-27-preferences-and-interface-appearance.md)
 
 ## Editing and projects — remaining qualification
 
@@ -25,7 +25,7 @@ The ledger retains 420 source records requiring further evidence or a modeling d
 
 ## Milestone 4 — installed qualification
 
-The development checkout includes train checks, siding-extension previews and 2D shunting. When a separately authorized candidate includes this work, qualify the installed upgrade, both-backend reopen and socket traces. [Development checks](docs/completed-workflows.md#milestone-4-check-a-layout-against-its-trains) · [Switching fixture](docs/train-workshop.md)
+The development checkout includes train checks, siding-extension previews and 2D shunting. The local RC2 bundle includes these controls. The shared upgrade and socket checks passed with the RC1 junction. Complete the feature-specific installed train walkthrough. [Development checks](docs/completed-workflows.md#milestone-4-check-a-layout-against-its-trains) · [Switching fixture](docs/train-workshop.md)
 
 ## Optional future milestones
 

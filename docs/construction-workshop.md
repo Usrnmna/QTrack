@@ -1,6 +1,6 @@
 # Design a board and route
 
-Open the [two-turn helix example](examples/helix-board.trackplan) in the development checkout. It has a 300 × 200 mm board opening, two ascending turns and a clockwise flex exit. Choose **File → Create editable local copy** to try the controls. Use **Save to library** or **Save native copy as…** to retain the construction geometry. The frozen 0.9.0-rc.1 predates these tools.
+Open the [two-turn helix example](examples/helix-board.trackplan) in QTrack. It has a 300 × 200 mm board opening, two ascending turns and a clockwise flex exit. Choose **File → Create editable local copy** to try the controls. Use **Save to library** or **Save native copy as…** to retain the construction geometry. The frozen 0.9.0-rc.1 predates these tools.
 
 ## Shape the board
 

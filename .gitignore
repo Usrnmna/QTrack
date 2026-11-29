@@ -11,6 +11,10 @@ __pycache__/
 htmlcov/
 /build/
 /dist/
+*.pyz
+*.pyz.sha256
+*.deb
+*.deb.sha256
 
 # Disposable GNOME traces, personal exports and writable plan libraries
 /.verification/

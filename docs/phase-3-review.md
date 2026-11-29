@@ -2,19 +2,6 @@
 
 The editor created a three-part layout on Ubuntu GNOME, saved it to the library, and reopened it in a second process. The exported file reopened through the native file picker and in the hosted planner. The hosted shopping list and the native parts list agreed. Both restricted native processes completed with zero IP socket attempts. [Acceptance record](evidence/phase-3-exchange.json) · [Editor screenshot](images/phase-3-editor.png)
 
-## From inspection to editing
-
-| Action | Code and behavior |
-| --- | --- |
-| Launch or inspect | [Module entry](../trackplanner/__main__.py) starts the Qt window. [Open](../trackplanner/desktop.py) reads one bounded snapshot. The displayed file stays read-only. [Parser](../trackplanner/importer.py) and [six supported definitions](files-and-data.md#native-compatibility) are shared by inspection and editing. |
-| Choose an editable plan | [`MainWindow.new_layout`](../trackplanner/desktop.py) starts an unsaved board. [`MainWindow.copy_inspection`](../trackplanner/desktop.py) imports the exact bytes already inspected and starts editing the copy. Reopen a saved entry and select **Edit → Edit library plan** to change that entry. |
-| Place and select | [`EditorPanel`](../trackplanner/editor_panel.py) supplies the catalog and indexed endpoint selectors. [`LayoutCanvas.mousePressEvent`](../trackplanner/canvas.py) maps a click to a placement or hit-tests transformed beds. [`Editor.place`](../trackplanner/editing.py) assigns the new ID and retains existing IDs. User-facing coordinates are meters, and positive angles turn counterclockwise. |
-| Move, rotate and join | [`Editor.transform`](../trackplanner/editing.py) carries the connected group rigidly about the selected part. [`Editor.connect`](../trackplanner/editing.py) rotates and translates the moving group to oppose the chosen fixed connector. Joining within one group requires its free endpoints to align already. [`Editor.disconnect`](../trackplanner/editing.py) removes one indexed joint and retains the positions. [`Part.place`](../trackplanner/model.py) transforms rail geometry, connector centers and outward headings together. |
-| Boundary and history | [`Editor.set_boundary`](../trackplanner/editing.py) validates the perimeter as one edit. [`Editor._commit`](../trackplanner/editing.py) adds one immutable snapshot per completed operation and discards the redo branch after a new edit. Pointer movement previews the displacement. Releasing the drag commits once. Undo restores poses and joint identities together. Returning to the saved layout clears the title asterisk. |
-| Save or leave | [`MainWindow.may_leave`](../trackplanner/desktop.py) handles Save, Discard and Cancel. [`PlanLibrary.save`](../trackplanner/library.py) validates and writes the working revision and count in one SQLite transaction. An existing revision must still match the editor's saved baseline. A failed commit retains the previous revision and the in-memory edits. |
-| Backup and export | [`PlanLibrary.original`](../trackplanner/library.py) retrieves the original import bytes or the first save of a native layout. **File → Recover original to file…** writes them to a separate destination. [`PlanLibrary.protect_destination`](../trackplanner/library.py) guards the database and recorded sources. Phase 2 rows had no source path, so the guard also recognizes their original bytes. [`serialize`](../trackplanner/editing.py) emits v3 records after checking joint alignment. [`write_atomic`](../trackplanner/editing.py) flushes a sibling temporary file before replacing a destination. Export keeps the library's save point. |
-| Count and paint | [`quantities`](../trackplanner/editing.py) counts full definition IDs. [`MainWindow._counts`](../trackplanner/desktop.py) updates the visible rows, total and status bar. [`LayoutCanvas.paintEvent`](../trackplanner/canvas.py) projects boundary, rails, selected connector indices and joint markers using the same camera. |
-
 ## Desktop acceptance
 
 The fixture was created through the production Qt controls in a fresh XDG data directory. The five ordered board vertices in meters were (−0.25, −0.15), (0.25, −0.15), (0.25, 0.08), (0.18, 0.15) and (−0.25, 0.15). Both native processes and the hosted return matched them exactly. The independent geometry oracle uses the crossing's 44.9 mm half-span along each axis and the straight's 31 mm half-length. [`expected`](../tools/gnome/exercise_editor.py) · [Expected and observed values](evidence/phase-3-exchange.json)
@@ -43,40 +30,7 @@ The online check used Chromium 159.0.8154.6 and Playwright 1.65.1 in a fresh bro
 
 ## Runtime and reproduction
 
-Ubuntu 26.04.1 LTS, GNOME Shell 50.1, Wayland session, Qt `wayland` backend, Python 3.14.4, Qt/PySide6 Essentials/shiboken6 6.12.0, SQLite 3.46.1, systemd 259.9 and strace 6.19. The edit process reported DP-1 with a window scale of 1⅓ and a screen device-pixel ratio of 2. The restart process reported HDMI-1 at 100%. The packaged catalog revision was `n-sectional-2`, SHA-256 `e7053a2f00c2d9fcbe514c1c186a22ea8cbd931a486ff66d557ec604cfa1adcc`. [Catalog](../trackplanner/catalog.json) · [Runtime measurements](evidence/phase-3-exchange.json)
+The editor and restart traces recorded zero IP attempts across 1,404 and 1,399 tasks respectively. The development suite passed 21 tests. The hosted exchange ran separately in a disposable browser. Run `bash tools/gnome/verify.sh phase3` on GNOME Wayland. [Verification launcher](../tools/gnome/verify.sh) · [Current installation and verification](phase-4-review.md)
 
-| Native process | Traced tasks | Unix socket or socketpair calls | Netlink | IP attempts | Listeners, custom peers, browser processes or mappings |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Edit, failures, saves, export and recovery | 1,404 | 49 | 2 | 0 | 0 |
-| Restart, reopen and compare | 1,399 | 42 | 2 | 0 | 0 |
 
-The restriction control verified denial of IPv4 and IPv6 stream and datagram socket creation, including any possible loopback destination. Ordinary Unix IPC included Wayland, D-Bus, accessibility, GVfs and system account lookup. The traces also recorded the bubblewrap probe and the system SVG loader. Each audit inspected the entire descendant trace through exit and 120 distinct executable mappings. The online browser ran separately. Raw traces, per-process audits, screenshots and source copies are under `.verification/run-UQu1Db8v/`. The portable evidence includes hashes of both traces and audits. [Restriction launcher](../tools/gnome/verify.sh) · [`audit`](../tools/gnome/audit_trace.py) · [Evidence](evidence/phase-3-exchange.json)
-
-Run these commands from the repository root.
-
-```sh
-.venv/bin/python -m trackplanner
-QT_QPA_PLATFORM=offscreen .venv/bin/python -m unittest discover -s tests -v
-bash tools/gnome/verify.sh phase3
-```
-
-The launcher runs each mode under the following filter and tracer. It supplies the fresh XDG data, configuration and cache paths and preserves the current GNOME session environment. The logged-in account's other processes retain their network access.
-
-```sh
-systemd-run --user --wait --pipe --collect --working-directory="$ROOT" \
-  -p 'RestrictAddressFamilies=AF_UNIX AF_NETLINK' -p NoNewPrivileges=yes \
-  -p SystemCallArchitectures=native -p 'SystemCallFilter=~io_uring_setup' \
-  --setenv="PYTHONPATH=$ROOT" --setenv="XDG_DATA_HOME=$OUT/data" \
-  --setenv="XDG_CACHE_HOME=$OUT/cache" --setenv="XDG_CONFIG_HOME=$OUT/config" \
-  strace -f -yy -s 160 -o "$OUT/$MODE/trace.log" "$ROOT/.venv/bin/python" \
-  tools/gnome/exercise_editor.py "$OUT/$MODE" "$MODE"
-"$ROOT/.venv/bin/python" tools/gnome/audit_trace.py "$OUT/$MODE/trace.log"
-```
-
-To repeat the separate hosted check, set `OUT` to the Phase 3 run directory, `NODE_PATH` to the directory containing Playwright, and `CHROMIUM_PATH` to the test Chromium executable. These are verification dependencies only.
-
-```sh
-node tools/hosted/roundtrip.cjs "$OUT/edit/crossing-exchange.trackapp" "$OUT/hosted.json"
-```
-
-Before changes, all 12 Phase 2 regression tests and both live library launches passed. The finished application passed all 21 regression tests, including portable editing and storage, Qt, trace auditing and review bookmarks. The six portable editing tests also passed with Python site packages disabled. Documentation validation resolved 164 repository-relative links and 77 named Python bookmarks. The previous GNOME workflows passed (`bash tools/gnome/verify.sh phase1` and `bash tools/gnome/verify.sh phase2`). The original Open run is under `.verification/run-CHReKArK/`, and the final library regression is under `.verification/run-HzhK8Vnc/`. Both previous workflows retained zero IP attempts. Testing covers Ubuntu GNOME, the six packaged definitions and the stated exchange fixture. Installers, upgrades, additional catalogs and platform ports remain outside this phase. [Phase checklist](superpowers/plans/2026-11-27-offline-trackplanner.md)
+To repeat the hosted exchange, use the Phase 3 run directory as `OUT`, set `NODE_PATH` to Playwright and `CHROMIUM_PATH` to Chromium, then run `node tools/hosted/roundtrip.cjs "$OUT/edit/crossing-exchange.trackapp" "$OUT/hosted.json"`. [Hosted driver](../tools/hosted/roundtrip.cjs)

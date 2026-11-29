@@ -6,7 +6,7 @@ These proposed QTrack features cover laying track, checking train fit, managing 
 
 ## Editing and projects
 
-The development checkout includes handed turnout placement, strand selection and locks, connector labels, pinned measurements, a calibrated tracing image, project organization and optional guided exercises. The active layout keeps an in-memory history of selections and edits. A physical transfer of a tracing project to another machine remains to be verified. [Editor controls](../README.md#edit-a-layout) · [Library and practice](projects-and-practice.md) · [Acceptance checks](../ROADMAP.md#editing-and-projects--remaining-qualification)
+The current candidate includes handed turnout placement, strand selection and locks, connector labels, pinned measurements, a calibrated tracing image, project organization and optional guided exercises. The active layout keeps an in-memory history of selections and edits. A physical transfer of a tracing project to another machine remains to be verified. [Editor controls](../README.md#edit-a-layout) · [Library and practice](projects-and-practice.md) · [Acceptance checks](../ROADMAP.md#editing-and-projects--remaining-qualification)
 
 | Unscheduled feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ The development checkout includes handed turnout placement, strand selection and
 
 ## Track systems and geometry
 
-Further catalog batches could add plastic toy railways, Gauge 1 and more TT and Z sections. The working catalog has 955 part definitions across 44 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
+Further catalog batches could add plastic toy railways, Gauge 1 and more TT and Z sections. The sectional-19 catalog has 982 part definitions across 44 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Further catalog batches could add plastic toy railways, Gauge 1 and more TT and 
 
 ## Boards and elevations
 
-The development checkout edits one polygonal outer board and closed inner openings. The board preview can follow trackbed margins and its control points remain editable. Flex geometry, bounded gap closure and helix design are available in the [construction workshop](construction-workshop.md). Its profiles measure rise over true route length and retain route-relative risers, piers, platforms and bridges. Bridge checks cover transverse crossings and coincident passes and report unknown dimensions explicitly. These capabilities supply starting measurements for more extensive construction tools. [Boundary editor](../trackplanner/editing.py) · [Current elevation and clearance scope](elevation-workshop.md)
+The current candidate edits one polygonal outer board and closed inner openings. The board preview can follow trackbed margins and its control points remain editable. Flex geometry, bounded gap closure and helix design are available in the [construction workshop](construction-workshop.md). Its profiles measure rise over true route length and retain route-relative risers, piers, platforms and bridges. Bridge checks cover transverse crossings and coincident passes and report unknown dimensions explicitly. These capabilities supply starting measurements for more extensive construction tools. [Boundary editor](../trackplanner/editing.py) · [Current elevation and clearance scope](elevation-workshop.md)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ If module work resumes, generate the 308 × 305 mm single Kato module with a 20-
 
 ## Optional milestones
 
-Milestone 4 train profiles, turnout traversal, train checks, siding repair and 2D shunting are available in the development checkout. [Controls and verification fixtures](train-workshop.md)
+Milestone 4 train profiles, turnout traversal, train checks, siding repair and 2D shunting are included in the current candidate. [Controls and verification fixtures](train-workshop.md)
 
 **Milestone 5 — Import layouts from other programs.** Start with an XTrackCAD turnout, adjoining sections and one known unsupported record. Record expected articles, coordinates and headings independently of the reader. Compare the imported endpoints, identify unsupported records in the preview and verify that the original bytes can be recovered. Qualify flex, elevations and layers with separate fixtures. [Reader backlog](#opening-plans-from-other-programs)
 
@@ -114,11 +114,10 @@ QTrack’s installed desktop currently runs with IP networking restricted. Ident
 
 ## Deferred printing and drawing exports
 
-Whole-plan PNG export is available in the development checkout. The printing and drawing formats below remain optional. [PNG workflow and acceptance](plan-inspection.md#export-the-whole-plan-as-png)
+The candidate exports whole-plan PNGs and full-size tiled A4 PDFs. Physical paper assembly remains pending. [Template guide](tiled-template.md) The printing and drawing formats below remain optional. [PNG workflow and acceptance](plan-inspection.md#export-the-whole-plan-as-png)
 
 | Optional feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| Full-size tiled PDF template | Medium | Implemented with A4 registration marks and a measured digital reference. Actual-size paper assembly remains pending. [Template guide](tiled-template.md) |
 | DXF cutting contours and construction sheets for ribs, risers and roadbed | High | Export closed board outlines and holes with explicit units. Derive section drawings from board, route and support dimensions. Verify contours and known distances in a second viewer before physical cutting. |
 | Schematic control panel as printable PDF or Rocrail workspace | High | Convert connected routes into a grid diagram, preserve switch branches and map levels and usable block lengths. Export a panel with adjustable cell size and check the workspace in Rocview. Leave device address assignment to Rocrail. |
 
