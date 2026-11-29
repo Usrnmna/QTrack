@@ -17,6 +17,44 @@ For the No. 8, the shared entry runs to about 22.4 mm and the exit tangent start
 
 The Code 55 Electrofrog pair has a raster plan sheet. Calibrating each hand against its 123 mm through road gives 0.08477 and 0.08480 mm/pixel. Rail caps locate the exit. A stock-rail fit over the final straight gives absolute slopes of 9.47° and 9.73°. The planning trace uses the manufacturer's 10° exit, a shared lead to about 17 mm, and a final tangent from about 85 mm. Both rail-cap midpoints support the shared nominal endpoint (121.86, ±13.18) mm. Allow 0.35 mm and 0.6° at the mating planes and about 0.5 mm when reading internal stations. All four turnouts use throat 0, through exit 1 and branch exit 2. The two throat-to-exit routes are reversible. The exits have no route to one another. [Paired sheet](https://peco-uk.com/products/sl-e391f-sl-e392f-plan-sheet) · [Numbered product and nominal geometry](https://peco-uk.com/products/sle391f-peco-streamline-n-turnout-c55-sm-rad-rh-ele) · [Catalog stations](../catalog/parts/n-peco-code55.toml)
 
+### Code 100 Insulfrog rail-end review
+
+All six articles remain held. The numbered OO/HO sheets identify SL-91/95/88 as right-hand and SL-92/96/89 as left-hand. They share illustrations with the corresponding SL-E Electrofrog versions. PECO's 1994 catalog confirms the six unsuffixed Insulfrog numbers and hands. The current SL92 product title says right-hand, in conflict with both the catalog and the drawing. The sheets give no tooling revision or specimen identifiers. [Small sheet, p. 1](https://peco-uk.com/products/sl-91-sl-92-plan-sheet) · [Medium sheet, p. 1](https://peco-uk.com/products/sl-95-sl-96-plan-sheet) · [Large sheet, p. 1](https://peco-uk.com/products/sl-88-sl-89-plan-sheet) · [PECO catalog, printed p. 26](https://www.ness-st.co.uk/pdf/Peco%201994%20Catalogue.pdf) · [SL92 listing](https://peco-uk.com/products/sl92-peco-streamline-oo-ho-turnout-c100-sm-rad-rh-ins)
+
+**Sheet measurements.** The throat midpoint is (0, 0), with +X toward the through exit and +Y to its left. Connector 0 faces 180° and connector 1 faces 0° in this reference frame. The through length is the printed calibration dimension. The branch columns are approximate readings from each labeled illustration. Physical endpoint positions, terminal headings and branch route lengths still need independent confirmation.
+
+| Article | Hand | mm/pixel | Through (mm) | Branch face midpoint (X, Y mm) | Branch exit tangent | Along branch (mm) |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| SL-91 | Right | 0.08478 | 185.5 | (182.8, −24.8) | −13.0° | 184.9 |
+| SL-92 | Left | 0.08478 | 185.5 | (182.8, +24.8) | +13.0° | 184.9 |
+| SL-95 | Right | 0.08470 | 219.5 | (216.7, −24.9) | −12.2° | 218.6 |
+| SL-96 | Left | 0.08468 | 219.5 | (216.7, +24.9) | +12.2° | 218.6 |
+| SL-88 | Right | 0.08474 | 259 | (256.1, −25.3) | −10.5° | 257.7 |
+| SL-89 | Left | 0.08472 | 259 | (256.1, +25.3) | +10.5° | 257.7 |
+
+The first review estimated (X, |Y|) at (182.87, 24.21) mm for small, (216.68–216.72, 24.60) mm for medium and (256.06, 25.18–25.27) mm for large. Those picks located contrasting pixels near the ends. The revised picks locate the running head within the visible face. This matters most on the small turnout, where it changes the transverse reading by about 0.6 mm.
+
+**Rail-face picks.** Extract page 1 with `pdfimages -png`. Pixel coordinates below use the top-left of each embedded raster, with left-hand images flipped horizontally for reading. Each pair marks the centers of the running heads where the metal ends. Shadow edges and projections beyond the rail head are excluded. Average the two points at each end. Rotate onto the axis between the throat and through midpoints, scale by the printed length and restore the hand's sign.
+
+| Article | PDF image index | Throat faces (px) | Through faces (px) | Branch faces (px) |
+| --- | ---: | --- | --- | --- |
+| SL-91 | 0 | (129,2222) (335,2222) | (125,33) (330,35) | (418,44) (622,86) |
+| SL-92 | 1 | (129,2222) (335,2222) | (125,33) (330,35) | (418,44) (622,86) |
+| SL-95 | 1 | (173,2608) (379,2611) | (162,18) (366,18) | (460,27) (656,73) |
+| SL-96 | 0 | (173,2611) (379,2613) | (162,20) (366,20) | (460,28) (657,75) |
+| SL-88 | 1 | (155,3106) (358,3107) | (149,50) (351,50) | (448,60) (649,107) |
+| SL-89 | 0 | (157,3110) (360,3110) | (151,53) (354,53) | (451,63) (652,110) |
+
+For the branch trace, follow the continuous outside rail head from the shared throat past the frog. At 5 mm X intervals, take the median lateral position within 2 mm of the station. Offset toward the centerline by half the throat rail-head spacing, accounting for local slope. Join these stations to the measured branch midpoint and sum the segment lengths. At X = 50, 100 and 150 mm the absolute offsets are approximately 2.3, 8.4 and 18.1 mm for the small size, 1.3, 5.3 and 12.0 mm for the medium, and 1.3, 4.7 and 9.4–9.5 mm for the large. Doubling the station interval changed the route estimates by at most 0.03 mm. This checks sampling only.
+
+Fit each branch running head over the interval 4–20 mm back from its tip and evaluate the mean of the two fitted lines at the branch midpoint's X. The resulting absolute Y differs from the face pick by about 0.64 mm (small), 0.42–0.45 mm (medium) and less than 0.02 mm (large). Changing the fit interval to 2–12 or 5–28 mm gives absolute headings of 12.3–13.6°, 12.0–12.4° and 10.4–10.5°, respectively. The earlier stock-rail method gave about 13.7°, 13.0–13.1° and 12.2–12.3°. Three pixels alone span about 0.25 mm. In particular, the large pair's agreement in Y conceals a substantial disagreement in heading. These method differences preclude an article acceptance tolerance from the sheets alone.
+
+**Independence of the evidence.** After reflection, sleeper grain and surface details coincide between the two hands on every sheet. For example, compare 375 × 120 px patches starting at x = 120 and y = 240, 1050 and 1930 in image 0 against image 1. Align by (0,0) px for small, (0,−2) for medium and (−3,−3) for large in the branch-right orientation. Pearson correlations after subtracting a 2 px Gaussian blur exceed 0.99 in all nine patches. The two labels support the intended hands, but contain effectively the same photographic evidence for each size.
+
+Paul J. Dolkos's independent turnout survey gives straight-leg and straight-line diverging-leg measurements for three matching left-hand article numbers. The reported pairs in inches are 7 1/4 and 7 3/16 (SL-92), 8 5/8 and 8 1/2 (SL-96), and 10 3/16 and 10 1/16 (SL-89). The table identifies a 10° **frog** angle for each and marks the diverging rail as curved through the frog. It gives neither the branch's transverse rail-face coordinate nor its terminal tangent. Its diverging-leg dimension cannot certify an along-rail length. No corresponding right-hand samples are identified in the table. [“Will the turnouts fit?”, definitions on p. 54 and HO measurements on p. 57](https://www.trains.com/wp-content/uploads/2023/09/Model-Railroad-Planning-2007.pdf#page=57)
+
+**Evidence needed for admission.** For each numbered Insulfrog article, obtain a dimensioned drawing or measurements of an identified, untrimmed specimen. Locate both rail faces at each end relative to the throat and record branch centerline stations through the curve and on the terminal tangent with their uncertainty. For the small and medium pairs, distinguish the two competing lateral positions at the branch face. For the large pair, distinguish an approximately 10.5° terminal tangent from the earlier approximately 12.3° fit. The six holds have no placeable IDs or native examples. A future joined check can use a straight road of the existing same-profile SL-93 or SL-94 diamond, or a straight flex section of the same system. [Current Code 100 catalog](../catalog/parts/ho-peco-streamline-100.toml) · [Article dispositions](evidence/catalog-article-ledger.csv)
+
 ## Fixed sections and interfaces
 
 The catalog inherits gauge, circuit and mating profile from each existing system. Nominal straight length L puts connectors 0 and 1 at (+L/2, 0) and (−L/2, 0) with outward headings 0° and 180°. On a circular section of radius R and sweep A, both endpoints have x = R(1 − cos(A/2)), and y is −R sin(A/2) at 0 and +R sin(A/2) at 1. Outward headings are 270° + A/2 and 90° − A/2. Arc length is R times A in radians. Each section has one reversible rail path. The tests compare nominal positions and lengths to within 0.000001 mm. Trackbed outlines and structures are schematic. [Mating profiles and gauges](../catalog/systems.yaml) · [Article evidence and variant limits](evidence/catalog-article-ledger.csv)

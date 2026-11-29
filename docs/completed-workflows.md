@@ -10,6 +10,10 @@ All 14 representative layouts passed SQLite library Save, JSON reopen and native
 
 Catalog parity passed, as did all three authoring tests in 0.602 s. The 14 focused tests passed under SQLite in 0.483 s and JSON in 0.461 s. Full offscreen discovery ran concurrently in separate processes against the same checkout. SQLite passed 193/193 in 78.353 s and JSON passed 193/193 in 77.357 s.
 
+The subsequent PECO Code 100 review measured the six labeled illustrations and compared them with an independent survey of the three left-hand articles. Each paired sheet repeats the same photograph for the two hands. The survey omits the transverse rail-end positions and terminal tangents. All six remain held, leaving 982 definitions in 44 systems and 420 holds. Desktop placement and cross-backend reopen of these six await qualified definitions. [Per-article measurements, uncertainty and sources](catalog-qualification-sectional-19.md#code-100-insulfrog-rail-end-review)
+
+Both runtimes confirmed the six articles have no catalog definitions. Catalog parity passed and the three authoring tests passed in 0.634 s. The 11 existing qualification and joined-example tests passed under SQLite in 0.058 s and JSON in 0.044 s. Concurrent full offscreen discovery passed 193/193 under SQLite in 77.984 s and 193/193 under JSON in 77.267 s.
+
 ## Atlas No. 5 branch and sectional-18 catalog
 
 With default magnetic settings on GNOME Wayland (DP-1 at 133⅓%), the catalog-list drags joined 2050[2] to 2030[0] and 2030[1] to 2002[0]. Undo and Redo removed and restored the straight and its joint. The through exit remained free. Measure track displayed 458.8301 mm along the branch and 457.5316 mm straight-line. The far end lay 31.703331 mm left of the through axis at +0.166672481°. [Fixture and measurement basis](catalog-qualification.md#no-5-branch-fixture)
