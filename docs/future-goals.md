@@ -1,8 +1,8 @@
 # QTrack future goals
 
-These proposed QTrack features cover laying track, checking train fit, managing parts and exchanging plans. The local baseline is QTrack 0.8.1 at `2b19e78`, including its recorded desktop checks. [Roadmap and native platform targets](../ROADMAP.md)
+These proposed QTrack features cover laying track, checking train fit, managing parts and exchanging plans. The roadmap identifies the next implementation work. The completed-workflow record describes the current development checkout and its verified release baseline. [Roadmap](../ROADMAP.md) · [Completed workflows](completed-workflows.md)
 
-**How to read the estimates.** Each rating covers the work beyond the QTrack baseline. **Low** means an existing data model and rendering or editing path can serve the feature. **Medium** adds a bounded tool, data set or file output. **High** requires a new representation, geometric algorithm, external format or target-specific delivery work. **Very high** combines several such dependencies or introduces an ongoing service. Estimates assume the scope named in each row. A single track family and a whole manufacturer's range have different costs.
+**How to read the estimates.** Each rating estimates the additional work for the scope in its row. **Low** means an existing data model and rendering or editing path can serve the feature. **Medium** adds a bounded tool, data set or file output. **High** requires a new representation, geometric algorithm, external format or target-specific delivery work. **Very high** combines several such dependencies or introduces an ongoing service. Estimates assume the scope named in each row. A single track family and a whole manufacturer's range have different costs.
 
 ## Editing and projects
 
@@ -10,8 +10,8 @@ QTrack already offers catalog search, exact pose input, group movement, pan, zoo
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| Drag from catalog, snap on approach, repeat placement and flip handed parts | Medium | Preview compatible open endpoints under the pointer, resolve ties, and commit the existing attach command on drop. Pair mirrored catalog IDs and connector indices so flipping selects a real article. |
-| Select a strand up to the next turnout, lock, delete, duplicate and copy between plans | Medium | Track selected IDs and lock state. Define where a strand stops at a branch. On paste, remap internal joints and profiles and report references that cross the selection. Apply each edit as one undo step. |
+| Flip handed parts during placement | Medium | Extend the existing placement preview to pair mirrored catalog IDs and connector indices so flipping selects a real article. |
+| Select and lock a strand up to the next turnout | Medium | Extend the existing instance selection and group commands. Define where a strand stops at a branch and how locks affect moving, copying and deleting its sections. |
 | Place labels and pin measurements | Medium | The development checkout measures straight-line and along-track distances in a temporary route dialog. Store label anchors and the chosen turnout branch so dimensions follow edits and survive reopening. |
 | Bring in a tracing image or reference document | Medium | Store the local asset with the native project, support alignment and scale calibration, and recover it after moving the project to another machine. |
 | Search, filter, sort and duplicate projects, with recoverable deletion | Medium | Extend library queries and UI, copy a working revision under a fresh identity and add trash/restore operations that retain the original import. |
@@ -20,17 +20,15 @@ QTrack already offers catalog search, exact pose input, group movement, pan, zoo
 
 ## Track systems and geometry
 
-Candidate catalog additions include TT, additional Z track, Gauge 1, and wooden and plastic toy railways. The working catalog has 904 part definitions across 42 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
+Candidate catalog additions include TT, additional Z track, Gauge 1, and wooden and plastic toy railways. The working catalog has 906 part definitions across 42 system records, including separate Lionel FasTrack AC and DC records. It already stores manufacturer numbers and ordered connectors and filters by scale, gauge and circuit. Adding a family of straights and curves costs less than modeling a new moving mechanism. [System records](../catalog/systems.yaml) · [Turnout drawings and outstanding measurements](turnout-drawing-review.md) · [Manufacturer review and remaining track records](manufacturer-track-review.md) · [Earlier dimensional evidence](sectional-track-crosscheck.md) · [Authoring guide](qt-and-catalog-review.md)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
 | More manufacturers, scales, toy systems and transition pieces | Medium per family using existing geometry | Source dimensions and article numbers, model connector type and direction, author YAML/TOML records and regenerate SQLite and JSON. Check both matching and incompatible ends against fixtures, including toy pin/socket ends where applicable. |
 | Special track such as turntables, transfer tables and configurable exits | High | Model moving alignment and valid travel paths separately from fixed connections. Record exit angles, board cutouts and the selected position. Verify that a vehicle can enter and leave only via aligned tracks. |
-| Flex track drawn straight, by radius and angle, or freehand | High | Add per-instance centerline geometry, tangent handles, true length and minimum-radius evaluation. Preserve the drawn shape in native files and calculate material consumed. |
 | Custom-cut straights, curves and turnouts retained in inventory | High | Retain the parent article, cut position and revised end geometry. Validate remaining turnout paths and give cut pieces distinct inventory identities. |
 | Stretch an oval, extend a run and slide or insert a turnout | High | Find eligible connected runs, fit sets of real sectional lengths, preserve branches and show the replacement before committing it. Test closures where no exact combination fits. |
 | Generate parallel track and crossovers | High | Add system-specific track spacing, paired curve radii and turnout combinations. Preview inner or outer offsets and verify end tangents, spacing and closure. |
-| Route between two open ends around existing track | High | Search a bounded set of catalog curves, straights and optional flex segments using endpoint headings, elevation and collision tests. Show flex usage and unresolved constraints before applying. |
 
 ## Boards and elevations
 
@@ -38,10 +36,20 @@ The development checkout edits one polygonal outer board and closed inner openin
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| Draw rectangular, L-shaped or curved boards, round corners and add openings | Medium for point editing, High for curves and holes | Add canvas handles and exact edge dimensions to the polygon editor. Represent curved edges and closed inner contours, validating containment and intersections. |
-| Generate a board around the track | High | Offset trackbed footprints by the selected margin, build a rectangular, orthogonal or organic outline, and let the user accept and reshape the result. Check narrow necks and internal openings. |
-| Stack boards, group track into layers and construct a helix | High | Give boards stable identities and heights. Store repeated turns as distinct passes with entry and exit heights, then check rise per revolution, grade and deck clearance. QTrack currently rejects a route returning to the same fixed endpoint at a different height. [Current profile constraint](elevation-workshop.md#set-the-railhead-profile) |
+| Round corners and draw curved board edges | High | Extend the polygon and opening editor with curved boundaries. Preserve dimensions and check containment and intersections when editing an arc. |
+| Generate an orthogonal board outline | High | Extend the rectangular and track-following presets to stepped outlines with right-angle edges. Verify the chosen margin at inside corners, narrow necks and openings. |
+| Stack boards and group track into layers | High | Give boards stable identities and heights. Keep track, openings and structures associated with the correct board when moving between layers. Preserve the existing helix turn profiles and clearance measurements. |
 | Set elevation anchors, distribute grades and place matching supports | High | Extend constant-grade profiles with intermediate fixed heights, propagate slopes across junctions, keep designated turnouts level and match catalog piers to required contact heights. Show conflicts when neighboring constraints disagree. |
+
+## Deferred Kato T-TRAK modules
+
+If module work resumes, generate the 308 × 305 mm single Kato module with a 20-000 and a 20-040 on each of its two routes. Record the source, footprint, access requirements, individual sections, joints and mating ends. Save and reopen the module, verify both 310 mm runs and their edge offsets, and check the position and heading of each mating end against the specification before joining neighboring modules. [Module reference](source-catalog-review.md#data-for-future-phases)
+
+## Optional milestones
+
+**Milestone 4 — Check a layout against its trains.** Start with sectional track, a long and a short train, and a turnout. Check that only the long train exceeds the siding length and that each train follows the selected branch. Preview, apply and undo one repair. After verifying traversal, exercise shunting in 2D. Extend the checks to flex curvature and stacked clearance. [Plan checks](#plan-checks) · [Operations](#operations-and-visualization)
+
+**Milestone 5 — Import layouts from other programs.** Start with an XTrackCAD turnout, adjoining sections and one known unsupported record. Record expected articles, coordinates and headings independently of the reader. Compare the imported endpoints, identify unsupported records in the preview and verify that the original bytes can be recovered. Qualify flex, elevations and layers with separate fixtures. [Reader backlog](#opening-plans-from-other-programs)
 
 ## Plan checks
 
@@ -50,33 +58,19 @@ QTrack validates saved joints and profile continuity and calculates selected bri
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
 | Findings from broader plan checks | Medium | Associate each finding with the affected parts, a measured value, a limit and a canvas marker. Group duplicates and retain ignored findings only while their cause applies. |
-| Basic and precision geometry checks | Medium for sectional geometry, High with flex and scenery | Compare footprint to board edge, detect duplicate sections, unjoined coincident ends and missing system transitions. Use signed curvature for S-curves and flex radius, and add accessory-specific checks for backdrop and turntable placement. |
+| Basic geometry checks | Medium | Phase 6 covers board boundaries and openings, duplicates, unjoined coincident ends and missing transitions. [Fixtures and acceptance](../ROADMAP.md#phase-6-lay-check-and-export-a-plan) |
+| Precision geometry checks | High with flex and scenery | Use signed curvature for S-curves and flex radius, and add accessory-specific checks for backdrop and turntable placement. |
 | Train-specific radius, usable length and operational checks | High | Store train length and minimum radius. Walk valid routes through stations and sidings, identifying runarounds, short reversing tails, missing staging or uncouplers, turnout orientation and reversing loops. Keep scale defaults available for plans without a roster. |
 | Height, structure and swept-clearance checks | High | Sample actual route heights and curve overhang, intersect envelopes with neighboring tracks, bridges, portals and motor footprints above and below the board. Use rolling-stock and structure dimensions for grade transitions, pier fit and clearances. Report unknown inputs. |
 | Preview, apply and undo a suggested repair | High | Generate a candidate layout, recheck nearby joints and grades and commit one undoable replacement. Candidate repairs include inserting a straight in an S-curve, easing a downgrade, increasing radius and leveling a turnout between ramps. |
 
 ### Milestone 1 joint inspection
 
-In the development checkout, when **Save to library** or an export of the current layout fails an alignment check, the error identifies the recorded joint that blocked the operation. An imported plan can retain a misaligned connection. An intentionally open siding end has no recorded partner and is outside this check. [Joint import](../trackplanner/importer.py) · [Alignment checks](../trackplanner/editing.py) · [Library save](../trackplanner/library.py) · [Desktop export](../trackplanner/desktop.py)
-
-The following limits are the defaults. **Edit → Preferences… → Layout** can change either for subsequent library saves and current-layout exports.
-
-| Check | When to flag the recorded joint at default settings |
-| --- | --- |
-| Position | The straight-line distance between the two connector positions in plan view exceeds 0.0001 mm (0.0000001 m). This includes a sideways offset. |
-| Direction | The two outward track directions at the joint differ from the expected 180° opposition by more than 0.000001°. The ends can occupy the same point and still fail this check. |
-
-**Locate joint** brings both track ends into view and marks them with a labeled ring and square. The error identifies each part and connector and reports each discrepancy above its limit. The serializer scans recorded joints when saving or exporting the current layout. Ordinary edits skip this scan. Retrying after a repair validates the current snapshot.
-
-For acceptance, import one layout with a 2 mm joint gap and another with coincident ends and a 1° heading error. Edit an unrelated part and verify that neither layout triggers a joint scan. Attempt a library save on the first layout and an export on the second. Each operation should fail with a selectable error that highlights the correct connector pair and reports the measured discrepancy. Disconnect and correctly reconnect each pair, then verify that retrying the original operation succeeds.
+The implemented joint inspection workflow, default limits, fixtures and repair checks are recorded with the completed milestones. [Measurement and joint repair](completed-workflows.md#milestone-1-measure-track-and-locate-a-failed-joint)
 
 ## Parts inventory
 
-QTrack stores owned piece counts by qualified definition ID and shows the required, owned and missing pieces for each plan. Its catalogs contain article numbers, and its native layouts retain the dimensions of user-entered structures. These can feed a local build plan before any retail integration. [Counting placed track](../trackplanner/editing.py) · [Structure inputs](elevation-workshop.md#place-the-structures)
-
-| Proposed feature | Difficulty | What QTrack would need |
-| --- | --- | --- |
-| Owned inventory, build list and shopping quantities | Medium | Track stock by qualified article, subtract owned pieces, account for pack sizes and show required, owned and missing quantities. Break out benchwork, track and scenery. Distinguish custom cuts from unopened stock. |
+Personal inventory already reports required, owned and missing individual sections for each plan. A broader build list could group track, benchwork and scenery quantities and identify custom-cut sections separately. [Current stock workflow](../README.md#count-stock-and-shortages)
 
 ## Operations and visualization
 
@@ -107,11 +101,10 @@ QTrack currently reads native snapshots and supported v3 `.trackapp` files. Each
 
 ## Services and platforms
 
-QTrack’s installed desktop currently runs with IP networking restricted. Identity, hosting, retailer feeds and browser deployment would each require a separate scope and architecture decision. The native platform targets have their own packaging and acceptance criteria. [Desktop release roadmap](../ROADMAP.md#native-desktop-releases) · [QTrack offline design](offline-implementation.md#native-runtime)
+QTrack’s installed desktop currently runs with IP networking restricted. Identity, hosting and browser deployment would each require a separate scope and architecture decision. The native platform targets have their own packaging and acceptance criteria. [Native desktop targets](#native-desktop-releases) · [QTrack offline design](offline-implementation.md#native-runtime)
 
 | Proposed feature | Difficulty | What implementation would require |
 | --- | --- | --- |
-| Retail prices, shipping, set comparisons and cart handoff | High | Normalize retailer SKUs, pack contents, currency, freight and stock freshness. Compare fulfilled baskets, then support each participating retailer’s cart interface. Local price-file import could support offline budgeting independently. |
 | Public plan link, forum embed, gallery, interactive preview and copy | High | Provide a read-only viewer with zoom, 3D and quantities, versioned published snapshots, attribution, visibility and revocation. Copying needs a fresh plan identity. |
 | Accounts, cloud autosave and multi-device sync | Very high | Add identity, durable remote storage, offline change queues, conflict recovery and visible sync status. Keep the local library usable when disconnected. |
 | Private or unlisted plans, invitations, roles and simultaneous editing | Very high | Enforce view/edit roles and revocation, reconcile concurrent edits to the same track or joint and expose presence and recoverable history. |
@@ -122,18 +115,28 @@ QTrack’s installed desktop currently runs with IP networking restricted. Ident
 | Goal | Difficulty | What QTrack would need |
 | --- | --- | --- |
 | Fit elevated track to a catalog pier family | Medium | Compare required support heights with available piers and show which joint heights need adjustment. Exercise the workflow from a selected rail joint. |
-| Import local pricing data | Medium | Define article ID, currency, pack quantity and date. Preview ambiguous matches and duplicate offers before updating local prices. |
 | Add TOMIX and BTTB curved turnouts | Medium per supported geometry | Verify handedness, gauge, connector order and branch dimensions against manufacturer drawings. Check mirrored endpoints in both local catalogs. |
 | Produce electrical plans | High, pending scope | Define the drawing first. A candidate scope is rail polarity, insulated gaps, feeders and electrical blocks tied to physical joints. Circuit compatibility metadata alone cannot determine a wiring diagram. |
-| List construction items unavailable to order | Low once orderability data exists | Keep unmatched articles and quantities visible in a separate shopping-list group and include them in the exported build plan. |
 
 ## Deferred printing and drawing exports
 
-These options are reserved for later consideration. The estimates and verification steps below apply if development resumes.
+PNG plan export is scheduled in Phase 6. The printing and drawing formats below remain optional. [PNG workflow and acceptance](../ROADMAP.md#phase-6-lay-check-and-export-a-plan)
 
 | Optional feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| PNG plan export | Low | Render existing geometry offscreen at a chosen size with margins and a consistent background. Check that track extending past the board stays visible. |
 | Full-size tiled PDF template | Medium | Map world units to physical page coordinates, paginate the board on A4, add registration and calibration marks and include openings. Verify a 100 mm reference in the PDF and across a page join on a print at 100%. |
 | DXF cutting contours and construction sheets for ribs, risers and roadbed | High | Export closed board outlines and holes with explicit units. Derive section drawings from board, route and support dimensions. Verify contours and known distances in a second viewer before physical cutting. |
 | Schematic control panel as printable PDF or Rocrail workspace | High | Convert connected routes into a grid diagram, preserve switch branches and map levels and usable block lengths. Export a panel with adjustable cell size and check the workspace in Rocview. Leave device address assignment to Rocrail. |
+
+## Native desktop releases
+
+Native Windows, macOS and ARM64 Linux releases are requested future targets. Portability work can start from the current editor independently of the feature milestones. The shared Python model, Qt Widgets UI, packaged catalogs and local file formats already provide the common application. The present builder selects Linux shared objects and enforces Ubuntu 26.04 x86_64. The installer relies on XDG directories, POSIX file locks and symbolic links. Each port needs a target-native runtime and an installation lifecycle suited to its OS. [Current builder](../tools/package/build.py) · [Current installer](../tools/package/manage.py) · [Existing portability notes](offline-implementation.md#portability)
+
+| Native target | Difficulty and work required | Acceptance on target |
+| --- | --- | --- |
+| Ubuntu 26.04 Linux amd64 (x86_64), GNOME Wayland | **Low for routine release qualification.** The frozen 0.9.0-rc.1 bundle passed installed upgrade and offline checks. Maintain the pinned bundle, checksums, desktop launcher and upgrade path as shared features and dependencies evolve. [Installed QTrack upgrade results](releases/0.9.0-rc.1.md#package-and-qualification) | On Ubuntu 26.04 amd64, install and upgrade the bundle, reopen existing plans under SQLite and JSON, and repeat the installed GUI and socket-trace checks for each candidate. |
+| Windows 10 and Windows 11, x86_64 | **High.** Build a native x64 executable and offline installer with Python, PySide6, the Windows Qt platform plugin and required DLLs. Use per-user application data and handle file locks during upgrade. Establish a Windows 10 baseline supported by the entire bundle. Qt lists Windows 10 1809+ for 6.12 and identifies 6.12 as its last series supporting Windows 10, so future dependency upgrades need a Windows 10 compatibility decision. [Qt 6.12 desktop platforms](https://doc.qt.io/qt-6.12/supported-platforms.html) | Install and launch on clean **Windows 10 x64 and Windows 11 x64 separately**. Exercise native file dialogs, a path containing spaces and non-ASCII characters, display scaling, upgrade and uninstall with the plan library preserved. |
+| macOS, Apple silicon (arm64) | **High.** Package a Finder-launchable application with the Cocoa plugin, embedded runtime and catalogs. Prepare signing and notarization for public distribution. Supply arm64 builds of Python, Qt and each bundled native dependency. Set the minimum macOS version from the assembled bundle. [Qt platform matrix](https://doc.qt.io/qt-6.12/supported-platforms.html) · [Apple distribution guide](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution) | Launch the installed app from Finder offline on Apple silicon and confirm the executable and loaded libraries run natively. Check Retina rendering, standard shortcuts, file dialogs and library recovery after replacing the app. For public distribution, check Gatekeeper on a clean Mac. |
+| Linux ARM64 (aarch64) | **Medium.** Reuse the Linux installation flow, supply ARM64 Python, Qt/PySide6 and Wayland libraries, and make architecture detection, manifests and filenames target-specific. Ubuntu GNOME Wayland is the proposed first desktop. Select the release after checking wheel availability and glibc compatibility. [Linux build inputs](../tools/package/build.py) · [Qt ARM desktop reference](https://doc.qt.io/qt-6.12/supported-platforms.html) | Install on a real ARM64 desktop with networking disabled, launch from GNOME, check native architecture and exercise pan, zoom and the elevation workshop. Repeat the upgrade and offline socket checks used for amd64. |
+
+For each port, open the same [mixed-track layout](../tests/fixtures/mixed-junction.trackapp) and [garden overpass](examples/garden-overpass.trackplan), edit and save locally, restart and reopen with both catalog backends. Exchange the saved files with the existing Ubuntu amd64 release and compare part IDs, joint endpoints, quantities, elevations and recovered source bytes. Record exact OS, CPU, runtime and install results before listing the target as supported.

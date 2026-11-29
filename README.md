@@ -120,7 +120,8 @@ The editor passed two independent launches on Ubuntu 26.04.1, GNOME 50.1 and Qt 
 | [Offline implementation](docs/offline-implementation.md) | Native runtime, offline boundaries and earlier hosted tests |
 | [Hosted application architecture](docs/application-architecture.md) | Original browser application's screens, geometry and storage |
 | [Phased implementation plan](docs/superpowers/plans/2026-11-27-offline-trackplanner.md) | Viewer, library, editor and Ubuntu installation milestones |
-| [QTrack roadmap](ROADMAP.md) | Proposed feature milestones and native release targets for Ubuntu amd64, Windows 10/11 x86_64, Apple silicon macOS and Linux ARM64 |
+| [Completed workflows](docs/completed-workflows.md) | Features and verification for milestones 1–3, including the scope of the frozen installed candidate |
+| [QTrack roadmap](ROADMAP.md) | Phase 6 deliverables, remaining Preferences work and verification criteria |
 | [Future goals and implementation estimates](docs/future-goals.md) | Feature proposals, current coverage, difficulty and work required |
 
 ## Connect a checkout to GitHub
