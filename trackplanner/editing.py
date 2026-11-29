@@ -1,7 +1,7 @@
 """Portable commands for sectional track in Cartesian meters and counterclockwise degrees."""
 
 from collections import Counter
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from decimal import Decimal
 import json
 import math
@@ -104,11 +104,13 @@ def serialize(plan, *, flat=False, limits=JointLimits()):
     )
     shapes = [[p.id, p.flex.kind, p.flex.values] for p in plan.parts if p.flex]
     extended = bool(plan.labels or plan.pins or plan.tracing or plan.locked)
+    if plan.trains and flat:
+        raise EditFailure("Train profiles require a native .trackplan file.")
     if extended and flat:
         raise EditFailure("Labels, pinned measurements, tracing images and track locks require a native .trackplan file.")
     if plan.references is not None and flat:
         raise EditFailure("Room and wiring references require a native .trackplan file.")
-    if extended or plan.openings or shapes or plan.references is not None:
+    if plan.trains or extended or plan.openings or shapes or plan.references is not None:
         if flat:
             raise EditFailure("Board openings and flex track require a native .trackplan file.")
         record = dict(nativeVersion=2, layout=record, profiles=elevation.encode(plan),
@@ -120,6 +122,8 @@ def serialize(plan, *, flat=False, limits=JointLimits()):
                           pins=[[pin.kind, pin.legs] for pin in plan.pins],
                           tracing=plan.tracing.encode() if plan.tracing else None,
                           locked=sorted(plan.locked))
+        if plan.trains:
+            record.update(nativeVersion=5, trains=[asdict(train) for train in plan.trains])
     elif plan.profiles and not flat:
         record = dict(nativeVersion=1, layout=record, profiles=elevation.encode(plan))
     raw = (json.dumps(record, separators=(",", ":"), allow_nan=False) + "\n").encode()

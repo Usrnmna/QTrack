@@ -1,6 +1,6 @@
 # Completed QTrack workflows
 
-Milestone 1 is in the frozen local Ubuntu candidate **0.9.0-rc.1** from `babef48`. Milestones 2 and 3 and the adjustable joint limits are verified in the development checkout through `1cf8c0e`. Phase 6, Editing and projects, the 1/64 in ruler display, and appearance preferences have since been verified in the development checkout. Installed qualification applies to the frozen candidate. [Candidate verification](releases/0.9.0-rc.1.md) · [Current roadmap](../ROADMAP.md)
+Milestone 1 is in the frozen local Ubuntu candidate **0.9.0-rc.1** from `babef48`. Milestones 2 and 3 and the adjustable joint limits are verified in the development checkout through `1cf8c0e`. Phase 6, Editing and projects, the 1/64 in ruler display, appearance preferences and Milestone 4 train operations have since been verified in the development checkout. Installed qualification applies to the frozen candidate. [Candidate verification](releases/0.9.0-rc.1.md) · [Current roadmap](../ROADMAP.md)
 
 ## Milestone 1. Measure track and locate a failed joint
 
@@ -28,6 +28,16 @@ The v3 importer fixtures record a 2 mm sideways gap, coincident ends with a 1° 
 - **Draw flex.** Straight, signed circular and freehand curves retain their shape and tangents in a native plan. The editor reports true length and minimum radius and totals flex material by system. A 500 mm radius quarter-circle measures 785.398163 mm. [Flex controls](construction-workshop.md#draw-and-measure-flex)
 - **Close a gap.** Preview a bounded search of up to four sectional pieces or a tangent flex fit. The preview accounts for occupied track and known endpoint heights. Accept a solution as one edit or discard it. The 254 mm fixture takes two Atlas S-127 straights. [Search limits and controls](construction-workshop.md#close-a-gap)
 - **Design a helix.** Each turn has its own rise and grade profile. The two-turn example rises 100 mm per revolution at a radius of 500 mm. Its grade is 3.183099%, with 85 mm between the lower railhead and the upper deck underside. An 80 mm vehicle leaves 5 mm of clearance. The saved example reopens under either catalog backend with nine flex instances and eight joints. Construction geometry uses native storage. The v3 exporter flags unsupported geometry before writing. [Example and measurements](construction-workshop.md#reference-measurements) · [Native example](examples/helix-board.trackplan) · [Desktop and restart checks](../tests/test_construction_desktop.py)
+
+## Milestone 4. Check a layout against its trains
+
+The Atlas switching yard has nine sections and eight indexed joints. From the diverging turnout exit, the two S-127 siding sections give 254 mm of usable length. The 200 mm local had 54 mm spare. The 300 mm freight had a 46 mm shortfall. Locating the finding selected track 8. Cancelling the repair preserved the snapshot and history. Applying one S-127 gave 381 mm and 81 mm spare. Undo and Redo restored the respective joints and readings.
+
+The tests exercised both turnout roads in both directions, open ends and through-only diamond travel. Freehand flex measured a 300 mm minimum radius. At the garden overpass, 90 mm between lower railhead and deck underside gave +5 mm and −5 mm for 85 mm and 95 mm vehicles. A curved platform checked the actual inside and outside vehicle sweep. Unknown dimensions were identified in the findings. [Fixture dimensions, screenshots and user controls](train-workshop.md) · [Focused tests](../tests/test_train_workshop.py)
+
+On GNOME Wayland at 133⅓% on DP-1, the short local pulled clear, reversed into the siding and uncoupled. The parked car stayed on track 9 as the locomotive cleared track 8 and returned to track 4. Three fresh processes checked native Save and reopen in both catalog directions. Each reopen recovered both profiles, ten sections, nine indexed joints and the 81 mm margin. Points and vehicle positions reset on reopen. The original garden plan opened for editing without a roster. [Desktop and cross-backend walkthrough](../tools/gnome/exercise_trains.py)
+
+The final focused run passed all 15 train-workshop tests and the first-launch drag/drop/Undo regression in 2.599 s. The full offscreen suites ran concurrently in separate processes on the same checkout. SQLite passed 152/152 in 66.503 s. The file catalog passed 152/152 in 67.463 s. Installed qualification awaits a separately authorized candidate containing this work.
 
 ## Phase 6. Lay, check and export a plan
 

@@ -170,6 +170,8 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(str(exc))
 
         install_plan_inspection(self)
+        from .train_panel import TrainDock
+        self.trains = TrainDock(self)
         self.practice = PracticeDock(self)
         self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.practice)
         self.practice.hide()
@@ -191,6 +193,8 @@ class MainWindow(QMainWindow):
         unit = self.units.currentData()
         self.settings.setValue("lengthUnit", unit)
         self.canvas.unit = unit
+        if hasattr(self, "trains") and self.trains.isVisible():
+            self.trains.refresh()
         self.canvas.update()
         self.browser.set_unit(unit)
         self.panel.set_unit(unit)
@@ -442,6 +446,8 @@ class MainWindow(QMainWindow):
         """Install a verified layout, fit it, then update the visible name and counts."""
         self._clear_joint_error()
         self.cancel_placement()
+        if hasattr(self, "trains"):
+            self.trains.reset()
         self.editor = self.source = None
         self.panel.place.setChecked(False)
         self.canvas.editing = False
@@ -700,6 +706,8 @@ class MainWindow(QMainWindow):
 
         if hasattr(self, "inspection"):
             self.inspection.sync()
+        if hasattr(self, "trains"):
+            self.trains.sync()
 
     def _counts(self, plan):
         """Use the same current layout for the parts table, total and status summary."""
@@ -881,6 +889,9 @@ class MainWindow(QMainWindow):
 
     def choose_export(self):
         """Request explicit 2D exchange when a native layout contains elevations or structures."""
+        if self.editor.plan.trains:
+            self.statusBar().showMessage("Train profiles require Save native copy as… (.trackplan).")
+            return
         if self.editor.plan.labels or self.editor.plan.pins or self.editor.plan.tracing or self.editor.plan.locked:
             self.statusBar().showMessage("Labels, pinned measurements, tracing images and locks require Save native copy as…")
             return

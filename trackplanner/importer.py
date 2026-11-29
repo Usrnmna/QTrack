@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 
+from .trains import decode_roster
 from . import annotations, board, elevation, references
 from .catalog import load_catalog
 from .flex import Flex
@@ -113,10 +114,10 @@ def parse_plan(raw: bytes) -> Layout:
     reference_data = None
     extended = None
     if native:
-        if (type(data["nativeVersion"]) is not int or data["nativeVersion"] not in (1, 2, 3, 4)
+        if (type(data["nativeVersion"]) is not int or data["nativeVersion"] not in (1, 2, 3, 4, 5)
                 or not isinstance(data.get("layout"), dict) or "profiles" not in data):
             raise ImportFailure("Unsupported or incomplete native elevation plan.")
-        if data["nativeVersion"] == 4:
+        if data["nativeVersion"] >= 4:
             extended = data
         if data["nativeVersion"] == 3 or (extended and "references" in data):
             reference_data = data.get("references")
@@ -181,6 +182,8 @@ def parse_plan(raw: bytes) -> Layout:
             if reference_data is not None:
                 plan = replace(plan, references=references.decode(reference_data, plan, definitions))
             if extended is not None:
+                if extended["nativeVersion"] == 5:
+                    plan = replace(plan, trains=decode_roster(extended["trains"]))
                 locks = _array(extended.get("locked", []), "locked")
                 if any(type(key) is not int or key not in parts for key in locks) or len(set(locks)) != len(locks):
                     raise ValueError("Invalid or duplicate locked section ID.")

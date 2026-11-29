@@ -4,6 +4,7 @@ from math import cos, radians, sin
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .trains import Train
     from .annotations import Label, Pin, Tracing
     from .elevation import Profile
     from .flex import Flex
@@ -89,6 +90,8 @@ class Layout:
     pins: tuple["Pin", ...] = ()
     tracing: "Tracing | None" = None
     locked: frozenset[int] = frozenset()
+
+    trains: tuple["Train", ...] = ()
 
     def bounds(self):
         """Return the left, bottom, right and top extent for fitting the canvas."""

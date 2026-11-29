@@ -78,9 +78,13 @@ class Flex:
 
     def minimum_radius(self):
         """Find maximum curvature over the full cubic, including endpoints and interior extrema."""
+        return self.tightest_bend()[0]
+
+    def tightest_bend(self):
+        """Return minimum radius and its exact local cubic location; constant radii hold throughout."""
         if self.kind != "freehand":
-            return inf if self.kind == "straight" else self.values[0]
-        _, v = self._cubic()
+            return (inf if self.kind == "straight" else self.values[0]), None
+        position, v = self._cubic()
         a = _derivative(v)
         speed2 = [x.real for x in _product([z.conjugate() for z in v], v)]
         cross = [x.imag for x in _product([z.conjugate() for z in v], a)]
@@ -93,10 +97,12 @@ class Flex:
                 _product(_derivative(cross), speed2), _product(cross, _derivative(speed2))
             )
         ]
-        curvature = max(
-            abs(_value(cross, t)) / abs(_value(v, t)) ** 3 for t in [0, 1, *_roots(equation)]
-        )
-        return 1 / curvature if curvature else inf
+        def curvature(t):
+            return abs(_value(cross,t)) / abs(_value(v,t))**3
+        t = max((0, 1, *_roots(equation)), key=curvature)
+        k = curvature(t)
+        point = _value(position,t)
+        return (1/k if k else inf), (point.real,point.imag)
 
     def geometry(self, base):
         """Build the bed, rails, tangents and station table from one local centerline."""

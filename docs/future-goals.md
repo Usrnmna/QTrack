@@ -41,7 +41,7 @@ If module work resumes, generate the 308 × 305 mm single Kato module with a 20-
 
 ## Optional milestones
 
-**Milestone 4 — Check a layout against its trains.** Start with sectional track, a long and a short train, and a turnout. Check that only the long train exceeds the siding length and that each train follows the selected branch. Preview, apply and undo one repair. After verifying traversal, exercise shunting in 2D. Extend the checks to flex curvature and stacked clearance. [Plan checks](#plan-checks) · [Operations](#operations-and-visualization)
+Milestone 4 train profiles, turnout traversal, train checks, siding repair and 2D shunting are available in the development checkout. [Controls and verification fixtures](train-workshop.md)
 
 **Milestone 5 — Import layouts from other programs.** Start with an XTrackCAD turnout, adjoining sections and one known unsupported record. Record expected articles, coordinates and headings independently of the reader. Compare the imported endpoints, identify unsupported records in the preview and verify that the original bytes can be recovered. Qualify flex, elevations and layers with separate fixtures. [Reader backlog](#opening-plans-from-other-programs)
 
@@ -68,7 +68,7 @@ Personal inventory already reports required, owned and missing individual sectio
 
 ## Operations and visualization
 
-The existing plan view and route side profile share measured geometry. A roster, running session, terrain surface and navigable 3D scene would each add a distinct capability. [Existing views](elevation-workshop.md)
+The existing plan view and route side profile share measured geometry. The native roster and 2D shunting session are documented in the [train workshop](train-workshop.md). Manufacturer stock records, moving tables, multiple powered trains and 3D remain future goals. [Existing views](elevation-workshop.md)
 
 | Proposed feature | Difficulty | What QTrack would need |
 | --- | --- | --- |

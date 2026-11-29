@@ -39,6 +39,7 @@ class LayoutCanvas(QWidget):
         self.selected_connector = None
         self.selection_keys = frozenset()
         self.drag = None
+        self.vehicle_traces = {}
         self.trace_pixels = None
         self.drop_preview = None
         self.preview_group = self.proposed_joints = ()
@@ -384,6 +385,13 @@ class LayoutCanvas(QWidget):
                 painter.setPen(_pen(self.colors.structure, 1.5))
                 for polygon in selected:
                     painter.drawPolygon(polygon)
+
+        for index, points in self.vehicle_traces.items():
+            color = self.colors.selection if index == 0 else self.colors.structure
+            pen = _pen(color, 7 if index == 0 else 5)
+            pen.setCapStyle(Qt.PenCapStyle.FlatCap)
+            painter.setPen(pen)
+            painter.drawPolyline(QPolygonF([QPointF(*pt) for pt in points]))
 
         # Use exactly the track transform for marker centers. Marker radius stays
         # in logical pixels and the window handles fractional display scaling.

@@ -119,6 +119,10 @@ systemd-run --user --wait --collect --working-directory="$PWD" \
   "$PWD/.venv/bin/python" -m qtrack
 ```
 
+## Check a layout against its trains
+
+Open **View → Train workshop…** to compare a train with a siding, sectional or flex curve, bridge or platform. Preview a siding extension, or choose turnout positions and shunt a locomotive and cars on the plan. Native saves retain the roster. [Switching exercise, controls and examples](docs/train-workshop.md)
+
 ## Plan an incline or overpass
 
 Open the [Garden overpass example](docs/examples/garden-overpass.trackplan) and choose **View → Elevation workshop**. In an editable plan, use **Add profile…** to select a connected route and enter its starting and ending railhead heights. Use **Add structure…** to place a riser, pier, platform or bridge. The side profile and plan update together. **Save to library** and **Save native copy as…** preserve the vertical design. [Elevation controls, grade calculation and clearances](docs/elevation-workshop.md)

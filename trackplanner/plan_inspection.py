@@ -345,26 +345,7 @@ class InspectionDock(QDockWidget):
         if self.checked_plan is not self.window.canvas.plan or not 0 <= row < len(self.findings):
             return
         finding = self.findings[row]
-        self.window.catalog_action.setChecked(False)
-        if finding.ends:
-            self.window._pick_node(*finding.ends[0], record=False)
-        else:
-            self.window._pick_part(finding.parts[0], record=False)
-        canvas = self.window.canvas
-        parts = [part for part in self.checked_plan.parts if part.id in finding.parts]
-        x, y = finding.point
-        points = [pt for part in parts for bed in part.beds for pt in bed]
-        span_x = 2 * max(abs(pt[0] - x) for pt in points)
-        span_y = 2 * max(abs(pt[1] - y) for pt in points)
-        canvas.scale = min((canvas.width()-64)/max(.03, span_x),
-                           (canvas.height()-64)/max(.03, span_y), canvas.fit_scale*256)
-        canvas.offset = QPointF(canvas.width()/2 - x*canvas.scale, canvas.height()/2 + y*canvas.scale)
-        canvas.fitted = False
-        self.marker.setGeometry(canvas.rect())
-        self.marker.finding = finding
-        self.marker.show()
-        self.marker.raise_()
-        canvas.update()
+        locate_on_canvas(self.window, finding, self.marker)
 
     def export(self):
         if self.window.canvas.plan is not None:
@@ -374,3 +355,27 @@ class InspectionDock(QDockWidget):
 def install(window):
     """Add the two optional plan actions after the main window has constructed its menus."""
     window.inspection = InspectionDock(window)
+
+
+def locate_on_canvas(window, finding, marker):
+    """Frame referenced sections and mark the finding without adding an edit-history step."""
+    window.catalog_action.setChecked(False)
+    if finding.ends:
+        window._pick_node(*finding.ends[0], record=False)
+    else:
+        window._pick_part(finding.parts[0], record=False)
+    canvas = window.canvas
+    parts = [part for part in canvas.plan.parts if part.id in finding.parts]
+    x, y = finding.point
+    points = [pt for part in parts for bed in part.beds for pt in bed]
+    span_x = 2 * max(abs(pt[0] - x) for pt in points)
+    span_y = 2 * max(abs(pt[1] - y) for pt in points)
+    canvas.scale = min((canvas.width()-64)/max(.03, span_x),
+                       (canvas.height()-64)/max(.03, span_y), canvas.fit_scale*256)
+    canvas.offset = QPointF(canvas.width()/2 - x*canvas.scale, canvas.height()/2 + y*canvas.scale)
+    canvas.fitted = False
+    marker.setGeometry(canvas.rect())
+    marker.finding = finding
+    marker.show()
+    marker.raise_()
+    canvas.update()

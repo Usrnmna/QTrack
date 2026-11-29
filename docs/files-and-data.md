@@ -180,3 +180,7 @@ A project with connector labels, pinned measurements, a tracing image or locked 
 | `locked` | Sorted, unique IDs of existing track sections. |
 
 **Save to library** and **Save native copy as…** retain these records. Flat `.trackapp` export directs the user to native storage when any are present. The original import bytes remain recoverable through the library. [Desktop workflows, measurements and relocation results](editor-annotations.md)
+
+### Train profiles
+
+A plan with a roster uses `nativeVersion: 5`. The `trains` array stores unique names, a dimension source, and `vehicles` in locomotive-first order. Each vehicle value is its coupled model length in metres. Optional `radius`, `height`, `width` and `wheelbase` are model metres and accept null for unknown dimensions. The existing geometry and project records retain their meanings. Old plans can use a gauge-based estimate without adding native records. The selected train, turnout settings and vehicle occupancy are session state. [Train workshop and switching example](train-workshop.md)
