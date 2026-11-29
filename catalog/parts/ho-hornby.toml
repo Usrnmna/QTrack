@@ -9,6 +9,7 @@ shape = "straight"
 length = 0.168
 
 [parts."T-C2-L"]
+mirror = { article = "T-C2-R", connectors = [0, 1, 2, 3] }
 name = "Left curved turnout"
 number = "R8074"
 category = "Turnouts"
@@ -161,6 +162,7 @@ length = 0.168
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."R8072"]
+mirror = { article = "R8073", connectors = [0, 1, 2] }
 name = "Left Hand Point"
 number = "R8072"
 category = "Turnouts"
@@ -181,6 +183,7 @@ sweep = 22.5
 hand = "right"
 
 [parts."R8077"]
+mirror = { article = "R8078", connectors = [0, 1, 2] }
 name = "Left hand express point"
 number = "R8077"
 category = "Turnouts"
@@ -209,6 +212,7 @@ branch_stations = [
 ]
 
 [parts."R614"]
+mirror = { article = "R615", connectors = [0, 1, 2, 3] }
 name = "22.5° crossing, left"
 number = "R614"
 category = "Crossings"

@@ -170,6 +170,7 @@ length = 0.2286
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."0850"]
+mirror = { article = "0851", connectors = [0, 1, 2] }
 name = "Remote Snap-Switch, left"
 number = "0850"
 category = "Turnouts"
@@ -192,6 +193,7 @@ hand = "right"
 entry_lead = 0.0381
 
 [parts."0860"]
+mirror = { article = "0861", connectors = [0, 1, 2] }
 name = "Manual Snap-Switch, left"
 number = "0860"
 category = "Turnouts"
@@ -216,6 +218,7 @@ entry_lead = 0.0381
 # Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."0391"]
+mirror = { article = "0392", connectors = [0, 1, 2] }
 name = "Customline No. 4 left-hand turnout"
 number = "0391"
 category = "Turnouts"
@@ -240,6 +243,7 @@ branch_stations = [
 ]
 
 [parts."0393"]
+mirror = { article = "0394", connectors = [0, 1, 2] }
 name = "Customline No. 6 left-hand turnout"
 number = "0393"
 category = "Turnouts"
@@ -264,6 +268,7 @@ branch_stations = [
 ]
 
 [parts."0285"]
+mirror = { article = "0286", connectors = [0, 1, 2] }
 name = "Customline No. 8 left-hand turnout"
 number = "0285"
 category = "Turnouts"

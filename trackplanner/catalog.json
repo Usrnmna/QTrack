@@ -1,5 +1,5 @@
 {
-  "revision": "sectional-14",
+  "revision": "sectional-15",
   "libraries": {
     "g-lgb": {
       "brand_id": "lgb",
@@ -186,6 +186,14 @@
           "length": 1.2
         },
         "12100": {
+          "mirror": {
+            "article": "12000",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "R1 manual switch, left",
           "number": "12100",
           "category": "Turnouts",
@@ -206,6 +214,14 @@
           "hand": "right"
         },
         "12150": {
+          "mirror": {
+            "article": "12050",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "R1 electric switch, left",
           "number": "12150",
           "category": "Turnouts",
@@ -237,6 +253,14 @@
           "hand": "right"
         },
         "16140": {
+          "mirror": {
+            "article": "16040",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "R3 manual switch, left",
           "number": "16140",
           "family": "R3",
@@ -259,6 +283,14 @@
           "hand": "right"
         },
         "16150": {
+          "mirror": {
+            "article": "16050",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "R3 electric switch, left",
           "number": "16150",
           "family": "R3",
@@ -281,6 +313,14 @@
           "hand": "right"
         },
         "18150": {
+          "mirror": {
+            "article": "18050",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "R5 manual switch, left",
           "number": "18150",
           "family": "R5",
@@ -471,6 +511,14 @@
           "length": 1.2
         },
         "35220": {
+          "mirror": {
+            "article": "35221",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "35220",
           "category": "Turnouts",
@@ -493,6 +541,14 @@
           "sweep": 30
         },
         "35222": {
+          "mirror": {
+            "article": "35223",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "35222",
           "category": "Turnouts",
@@ -515,6 +571,14 @@
           "sweep": 22.5
         },
         "35224": {
+          "mirror": {
+            "article": "35225",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left curved turnout",
           "number": "35224",
           "category": "Turnouts",
@@ -539,6 +603,14 @@
           "inner_sweep": 52.5
         },
         "35226": {
+          "mirror": {
+            "article": "35227",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "35226",
           "category": "Turnouts",
@@ -561,6 +633,14 @@
           "sweep": 22.5
         },
         "35228": {
+          "mirror": {
+            "article": "35229",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "35228",
           "category": "Turnouts",
@@ -602,6 +682,15 @@
           "length": 0.168
         },
         "T-C2-L": {
+          "mirror": {
+            "article": "T-C2-R",
+            "connectors": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
           "name": "Left curved turnout",
           "number": "R8074",
           "category": "Turnouts",
@@ -748,6 +837,14 @@
           "length": 0.168
         },
         "R8072": {
+          "mirror": {
+            "article": "R8073",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left Hand Point",
           "number": "R8072",
           "category": "Turnouts",
@@ -768,6 +865,14 @@
           "hand": "right"
         },
         "R8077": {
+          "mirror": {
+            "article": "R8078",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left hand express point",
           "number": "R8077",
           "category": "Turnouts",
@@ -892,6 +997,15 @@
           ]
         },
         "R614": {
+          "mirror": {
+            "article": "R615",
+            "connectors": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
           "name": "22.5° crossing, left",
           "number": "R614",
           "category": "Crossings",
@@ -1086,6 +1200,14 @@
           ]
         },
         "2704": {
+          "mirror": {
+            "article": "2705",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 6 remote left-hand turnout",
           "number": "2704",
           "category": "Turnouts",
@@ -1170,6 +1292,14 @@
           ]
         },
         "2750": {
+          "mirror": {
+            "article": "2751",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Standard Customline left-hand turnout",
           "number": "2750",
           "category": "Turnouts",
@@ -1254,6 +1384,14 @@
           ]
         },
         "2752": {
+          "mirror": {
+            "article": "2753",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 6 Customline left-hand turnout",
           "number": "2752",
           "category": "Turnouts",
@@ -1338,6 +1476,14 @@
           ]
         },
         "2755": {
+          "mirror": {
+            "article": "2756",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 8 Customline left-hand turnout",
           "number": "2755",
           "category": "Turnouts",
@@ -1456,6 +1602,14 @@
           ]
         },
         "2706": {
+          "mirror": {
+            "article": "2707",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 6 manual left-hand turnout",
           "number": "2706",
           "category": "Turnouts",
@@ -1540,6 +1694,14 @@
           ]
         },
         "2717": {
+          "mirror": {
+            "article": "2718",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 8 manual left-hand turnout",
           "number": "2717",
           "category": "Turnouts",
@@ -1616,6 +1778,14 @@
           ]
         },
         "2719": {
+          "mirror": {
+            "article": "2720",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 8 remote left-hand turnout",
           "number": "2719",
           "category": "Turnouts",
@@ -1851,6 +2021,15 @@
           "angle": 90
         },
         "20-300": {
+          "mirror": {
+            "article": "20-301",
+            "connectors": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
           "name": "15° crossing · left",
           "number": "20-300",
           "category": "Crossings",
@@ -2156,6 +2335,14 @@
           "length": 0.186
         },
         "20-214": {
+          "mirror": {
+            "article": "20-215",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left No. 6 synthetic-tie turnout",
           "number": "20-214",
           "category": "Turnouts",
@@ -2176,6 +2363,13 @@
           "hand": "right"
         },
         "S60L": {
+          "mirror": {
+            "article": "S60R",
+            "connectors": [
+              0,
+              1
+            ]
+          },
           "name": "Cut-side straight (left notch)",
           "number": "20-220",
           "category": "Straights",
@@ -2197,6 +2391,14 @@
           "length": 0.124
         },
         "20-202": {
+          "mirror": {
+            "article": "20-203",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "#6 turnout, left",
           "number": "20-202",
           "category": "Turnouts",
@@ -2217,6 +2419,14 @@
           "hand": "right"
         },
         "20-220": {
+          "mirror": {
+            "article": "20-221",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "#4 turnout, left",
           "number": "20-220",
           "category": "Turnouts",
@@ -2237,6 +2447,14 @@
           "hand": "right"
         },
         "20-240": {
+          "mirror": {
+            "article": "20-241",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Compact left turnout",
           "number": "20-240",
           "category": "Turnouts",
@@ -2408,6 +2626,14 @@
           "family": "O36"
         },
         "6-12017": {
+          "mirror": {
+            "article": "6-12018",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "6-12017",
           "category": "Turnouts",
@@ -2430,6 +2656,14 @@
           "family": "O36"
         },
         "6-81947": {
+          "mirror": {
+            "article": "6-81946",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left remote/command turnout",
           "number": "6-81947",
           "category": "Turnouts",
@@ -2541,6 +2775,14 @@
           "length": 0.254
         },
         "6-81949": {
+          "mirror": {
+            "article": "6-81948",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O48 remote/command turnout",
           "number": "6-81949",
           "category": "Turnouts",
@@ -2563,6 +2805,14 @@
           "sweep": 30
         },
         "6-81951": {
+          "mirror": {
+            "article": "6-81950",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O60 remote/command turnout",
           "number": "6-81951",
           "category": "Turnouts",
@@ -2587,6 +2837,14 @@
           "entry_lead": 0.03
         },
         "6-81953": {
+          "mirror": {
+            "article": "6-81952",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O72 remote/command turnout",
           "number": "6-81953",
           "category": "Turnouts",
@@ -2856,6 +3114,14 @@
           "length": 0.254
         },
         "6-14062": {
+          "mirror": {
+            "article": "6-14063",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O31 remote turnout",
           "number": "6-14062",
           "category": "Turnouts",
@@ -2878,6 +3144,14 @@
           "sweep": 45
         },
         "6-65166": {
+          "mirror": {
+            "article": "6-65165",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O72 remote turnout",
           "number": "6-65166",
           "category": "Turnouts",
@@ -3009,6 +3283,14 @@
           "family": "O54"
         },
         "40-1044": {
+          "mirror": {
+            "article": "40-1043",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O42 remote turnout",
           "number": "40-1044",
           "category": "Turnouts",
@@ -3031,6 +3313,14 @@
           "sweep": 30
         },
         "40-1056": {
+          "mirror": {
+            "article": "40-1055",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O54 remote turnout",
           "number": "40-1056",
           "category": "Turnouts",
@@ -3053,6 +3343,14 @@
           "sweep": 30
         },
         "40-1021": {
+          "mirror": {
+            "article": "40-1020",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O72 remote turnout",
           "number": "40-1021",
           "category": "Turnouts",
@@ -3086,6 +3384,14 @@
           "sweep": 45
         },
         "40-1005": {
+          "mirror": {
+            "article": "40-1004",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O31 remote turnout",
           "number": "40-1005",
           "category": "Turnouts",
@@ -3768,6 +4074,15 @@
           "other_length": 0.145
         },
         "1323": {
+          "mirror": {
+            "article": "1322",
+            "connectors": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
           "name": "15° crossing · left",
           "number": "1323",
           "category": "Crossings",
@@ -3865,6 +4180,14 @@
           "hand": "right"
         },
         "1226": {
+          "mirror": {
+            "article": "1225",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left manual turnout",
           "number": "1226",
           "category": "Turnouts",
@@ -3885,6 +4208,14 @@
           "hand": "right"
         },
         "1272": {
+          "mirror": {
+            "article": "1271",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left electric turnout",
           "number": "1272",
           "category": "Turnouts",
@@ -3905,6 +4236,14 @@
           "hand": "right"
         },
         "1274": {
+          "mirror": {
+            "article": "1273",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left electric turnout",
           "number": "1274",
           "category": "Turnouts",
@@ -3925,6 +4264,14 @@
           "hand": "right"
         },
         "1232": {
+          "mirror": {
+            "article": "1231",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left electric turnout",
           "number": "1232",
           "category": "Turnouts",
@@ -4047,6 +4394,15 @@
           "exit_lead": 0.03436
         },
         "1262": {
+          "mirror": {
+            "article": "1261",
+            "connectors": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
           "name": "Electric three-way turnout N-PLR541/280-15(F)",
           "number": "1262",
           "category": "Turnouts",
@@ -4241,6 +4597,14 @@
           "sweep": 6
         },
         "22249": {
+          "mirror": {
+            "article": "22251",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Turnout #2 R1 24° Left Remote",
           "number": "22249",
           "category": "Turnouts",
@@ -4261,6 +4625,14 @@
           "hand": "right"
         },
         "22253": {
+          "mirror": {
+            "article": "22255",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Turnout #2 R1 24° Left Man",
           "number": "22253",
           "category": "Turnouts",
@@ -4281,6 +4653,14 @@
           "hand": "right"
         },
         "22261": {
+          "mirror": {
+            "article": "22263",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Electric 15° left turnout",
           "number": "22261",
           "category": "Turnouts",
@@ -4303,6 +4683,14 @@
           "exit_lead": 0.01714604
         },
         "22265": {
+          "mirror": {
+            "article": "22267",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Manual 15° left turnout",
           "number": "22265",
           "category": "Turnouts",
@@ -4581,6 +4969,14 @@
           "sweep": 30
         },
         "14538": {
+          "mirror": {
+            "article": "14539",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Turnout R4 15°, left",
           "number": "14538",
           "category": "Turnouts",
@@ -4804,6 +5200,14 @@
           "sweep": 30
         },
         "14951": {
+          "mirror": {
+            "article": "14952",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Turnout R1 24°, left",
           "number": "14951",
           "category": "Turnouts",
@@ -4824,6 +5228,14 @@
           "hand": "right"
         },
         "14938": {
+          "mirror": {
+            "article": "14939",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Turnout R4 15°, left",
           "number": "14938",
           "category": "Turnouts",
@@ -4972,6 +5384,14 @@
           "length": 0.2286
         },
         "0540": {
+          "mirror": {
+            "article": "0541",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Remote Snap-Switch 18″, left",
           "number": "0540",
           "category": "Turnouts",
@@ -4994,6 +5414,14 @@
           "entry_lead": 0.0381
         },
         "0542": {
+          "mirror": {
+            "article": "0543",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Manual Snap-Switch 18″, left",
           "number": "0542",
           "category": "Turnouts",
@@ -5016,6 +5444,14 @@
           "entry_lead": 0.0381
         },
         "0561": {
+          "mirror": {
+            "article": "0562",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Customline No. 4 left-hand turnout",
           "number": "0561",
           "category": "Turnouts",
@@ -5100,6 +5536,14 @@
           ]
         },
         "0563": {
+          "mirror": {
+            "article": "0564",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Customline No. 6 left-hand turnout",
           "number": "0563",
           "category": "Turnouts",
@@ -5184,6 +5628,14 @@
           ]
         },
         "0565": {
+          "mirror": {
+            "article": "0566",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Customline No. 8 left-hand turnout",
           "number": "0565",
           "category": "Turnouts",
@@ -5268,6 +5720,14 @@
           ]
         },
         "0544": {
+          "mirror": {
+            "article": "0545",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "22-inch-radius manual left-hand Snap-Switch",
           "number": "0544",
           "category": "Turnouts",
@@ -5290,6 +5750,14 @@
           "sweep": 22.5
         },
         "0546": {
+          "mirror": {
+            "article": "0547",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "22-inch-radius remote left-hand Snap-Switch",
           "number": "0546",
           "category": "Turnouts",
@@ -5488,6 +5956,14 @@
           "length": 0.2286
         },
         "0850": {
+          "mirror": {
+            "article": "0851",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Remote Snap-Switch, left",
           "number": "0850",
           "category": "Turnouts",
@@ -5510,6 +5986,14 @@
           "entry_lead": 0.0381
         },
         "0860": {
+          "mirror": {
+            "article": "0861",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Manual Snap-Switch, left",
           "number": "0860",
           "category": "Turnouts",
@@ -5532,6 +6016,14 @@
           "entry_lead": 0.0381
         },
         "0391": {
+          "mirror": {
+            "article": "0392",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Customline No. 4 left-hand turnout",
           "number": "0391",
           "category": "Turnouts",
@@ -5616,6 +6108,14 @@
           ]
         },
         "0393": {
+          "mirror": {
+            "article": "0394",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Customline No. 6 left-hand turnout",
           "number": "0393",
           "category": "Turnouts",
@@ -5700,6 +6200,14 @@
           ]
         },
         "0285": {
+          "mirror": {
+            "article": "0286",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Customline No. 8 left-hand turnout",
           "number": "0285",
           "category": "Turnouts",
@@ -5929,6 +6437,14 @@
           "sweep": 18
         },
         "44561": {
+          "mirror": {
+            "article": "44562",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "44561",
           "category": "Turnouts",
@@ -6152,6 +6668,14 @@
           "sweep": 10
         },
         "2-840": {
+          "mirror": {
+            "article": "2-841",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "2-840",
           "category": "Turnouts",
@@ -6267,6 +6791,14 @@
           "angle": 90
         },
         "2-852": {
+          "mirror": {
+            "article": "2-853",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Turnout #4 R550 mm 19°, left (manual, wood ties)",
           "number": "2-852",
           "category": "Turnouts",
@@ -6287,6 +6819,14 @@
           "hand": "right"
         },
         "2-860": {
+          "mirror": {
+            "article": "2-861",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Powered No. 6 left turnout",
           "number": "2-860",
           "category": "Turnouts",
@@ -6309,6 +6849,14 @@
           "exit_lead": 0.099820886
         },
         "2-862": {
+          "mirror": {
+            "article": "2-863",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Manual No. 6 left turnout",
           "number": "2-862",
           "category": "Turnouts",
@@ -6463,6 +7011,14 @@
           "length": 0.1
         },
         "61140": {
+          "mirror": {
+            "article": "61141",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left Turnout",
           "number": "61140",
           "category": "Turnouts",
@@ -6492,6 +7048,14 @@
           "length": 0.2
         },
         "61154": {
+          "mirror": {
+            "article": "61155",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left Curved Turnout",
           "number": "61154",
           "category": "Turnouts",
@@ -6674,6 +7238,14 @@
           "sweep": 7.5
         },
         "42464": {
+          "mirror": {
+            "article": "42465",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Curved Turnout BWL R2/R3, left",
           "number": "42464",
           "category": "Turnouts",
@@ -6698,6 +7270,14 @@
           "outer_lead": 0.0616
         },
         "42470": {
+          "mirror": {
+            "article": "42471",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Curved Turnout BWL R5/R6, left",
           "number": "42470",
           "category": "Turnouts",
@@ -6722,6 +7302,14 @@
           "outer_lead": 0.0616
         },
         "42476": {
+          "mirror": {
+            "article": "42477",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Curved Turnout BWL R9/R10, left",
           "number": "42476",
           "category": "Turnouts",
@@ -6746,6 +7334,14 @@
           "outer_lead": 0.0616
         },
         "42440": {
+          "mirror": {
+            "article": "42441",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "15° left turnout",
           "number": "42440",
           "category": "Turnouts",
@@ -6766,6 +7362,14 @@
           "sweep": 15
         },
         "42488": {
+          "mirror": {
+            "article": "42489",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "10° left turnout",
           "number": "42488",
           "category": "Turnouts",
@@ -7002,6 +7606,14 @@
           "sweep": 15
         },
         "55220": {
+          "mirror": {
+            "article": "55221",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "55220",
           "category": "Turnouts",
@@ -7038,6 +7650,14 @@
           "angle": 30
         },
         "55222": {
+          "mirror": {
+            "article": "55223",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "BWL R2 30°",
           "number": "55222",
           "category": "Turnouts",
@@ -7062,6 +7682,14 @@
           "outer_lead": 0.06188
         },
         "55227": {
+          "mirror": {
+            "article": "55228",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "BWL-R3 R3 30°",
           "number": "55227",
           "category": "Turnouts",
@@ -7256,6 +7884,14 @@
           "hand": "right"
         },
         "ST-241": {
+          "mirror": {
+            "article": "ST-240",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "ST-241",
           "category": "Turnouts",
@@ -7323,6 +7959,14 @@
           "sweep": 15
         },
         "6-49868": {
+          "mirror": {
+            "article": "6-49869",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left R20 manual switch",
           "number": "6-49868",
           "category": "Turnouts",
@@ -7343,6 +7987,14 @@
           "hand": "right"
         },
         "6-49885": {
+          "mirror": {
+            "article": "6-49886",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left R27 command/remote switch",
           "number": "6-49885",
           "category": "Turnouts",
@@ -7365,6 +8017,14 @@
           "family": "R27"
         },
         "6-49883": {
+          "mirror": {
+            "article": "6-49884",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left R27 manual switch",
           "number": "6-49883",
           "category": "Turnouts",
@@ -7616,6 +8276,14 @@
           "sweep": 11.25
         },
         "2050": {
+          "mirror": {
+            "article": "2051",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 5 left-hand turnout",
           "number": "2050",
           "category": "Turnouts",
@@ -7700,6 +8368,14 @@
           ]
         },
         "2052": {
+          "mirror": {
+            "article": "2053",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 7 left-hand turnout",
           "number": "2052",
           "category": "Turnouts",
@@ -7784,6 +8460,14 @@
           ]
         },
         "2054": {
+          "mirror": {
+            "article": "2055",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 10 left-hand turnout",
           "number": "2054",
           "category": "Turnouts",
@@ -7979,6 +8663,14 @@
           "sweep": 22.5
         },
         "G2430": {
+          "mirror": {
+            "article": "G2431",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "12½-inch-radius left-hand turnout",
           "number": "G2430",
           "category": "Turnouts",
@@ -8001,6 +8693,14 @@
           "sweep": 22.5
         },
         "G2493": {
+          "mirror": {
+            "article": "G2494",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 5 left-hand turnout",
           "number": "G2493",
           "category": "Turnouts",
@@ -8180,6 +8880,14 @@
           "sweep": 22.5
         },
         "0478": {
+          "mirror": {
+            "article": "0479",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Manual Snap-Switch, left",
           "number": "0478",
           "category": "Turnouts",
@@ -8202,6 +8910,14 @@
           "entry_lead": 0.0381
         },
         "0480": {
+          "mirror": {
+            "article": "0481",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Remote Snap-Switch, left",
           "number": "0480",
           "category": "Turnouts",
@@ -8224,6 +8940,14 @@
           "entry_lead": 0.0381
         },
         "0482": {
+          "mirror": {
+            "article": "0483",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "22-inch-radius manual left-hand Snap-Switch",
           "number": "0482",
           "category": "Turnouts",
@@ -8246,6 +8970,14 @@
           "sweep": 30
         },
         "0484": {
+          "mirror": {
+            "article": "0485",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "22-inch-radius remote left-hand Snap-Switch",
           "number": "0484",
           "category": "Turnouts",
@@ -8366,6 +9098,14 @@
           "length": 0.4572
         },
         "6024": {
+          "mirror": {
+            "article": "6025",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 5 left-hand turnout",
           "number": "6024",
           "category": "Turnouts",
@@ -8466,6 +9206,14 @@
           ]
         },
         "6021": {
+          "mirror": {
+            "article": "6022",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 7.5 left-hand turnout",
           "number": "6021",
           "category": "Turnouts",
@@ -8566,6 +9314,14 @@
           ]
         },
         "6070": {
+          "mirror": {
+            "article": "6071",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O54 remote turnout",
           "number": "6070",
           "category": "Turnouts",
@@ -8588,6 +9344,14 @@
           "sweep": 22.5
         },
         "6072": {
+          "mirror": {
+            "article": "6073",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O72 remote turnout",
           "number": "6072",
           "category": "Turnouts",
@@ -8610,6 +9374,14 @@
           "sweep": 22.5
         },
         "6075": {
+          "mirror": {
+            "article": "6076",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O36 remote turnout",
           "number": "6075",
           "category": "Turnouts",
@@ -8632,6 +9404,14 @@
           "sweep": 30
         },
         "6085": {
+          "mirror": {
+            "article": "6086",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O45 remote turnout",
           "number": "6085",
           "category": "Turnouts",
@@ -8935,6 +9715,14 @@
           "length": 0.4572
         },
         "7024": {
+          "mirror": {
+            "article": "7025",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 5 left-hand turnout",
           "number": "7024",
           "category": "Turnouts",
@@ -9035,6 +9823,14 @@
           ]
         },
         "7021": {
+          "mirror": {
+            "article": "7022",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 7.5 left-hand turnout",
           "number": "7021",
           "category": "Turnouts",
@@ -9206,6 +10002,14 @@
           "angle": 45
         },
         "6-65021": {
+          "mirror": {
+            "article": "6-65022",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O27 manual turnout",
           "number": "6-65021",
           "category": "Turnouts",
@@ -9228,6 +10032,14 @@
           "sweep": 45
         },
         "6-65167": {
+          "mirror": {
+            "article": "6-65168",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left O42 remote turnout",
           "number": "6-65167",
           "category": "Turnouts",
@@ -9338,6 +10150,14 @@
           "length": 0.127
         },
         "35-1019": {
+          "mirror": {
+            "article": "35-1018",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left No. 3 remote turnout",
           "number": "35-1019",
           "category": "Turnouts",
@@ -9478,6 +10298,14 @@
           "angle": 36
         },
         "6170": {
+          "mirror": {
+            "article": "6171",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Turnout Left",
           "number": "6170",
           "category": "Turnouts",
@@ -9498,6 +10326,14 @@
           "hand": "right"
         },
         "6172": {
+          "mirror": {
+            "article": "6173",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Turnout Left Elec",
           "number": "6172",
           "category": "Turnouts",
@@ -9536,6 +10372,14 @@
           "length": 0.2
         },
         "6174": {
+          "mirror": {
+            "article": "6175",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Curved Left",
           "number": "6174",
           "category": "Turnouts",
@@ -9560,6 +10404,14 @@
           "outer_lead": 0.0635
         },
         "6176": {
+          "mirror": {
+            "article": "6177",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Curved Left Elec",
           "number": "6176",
           "category": "Turnouts",
@@ -9668,6 +10520,14 @@
           "hand": "right"
         },
         "ST-6": {
+          "mirror": {
+            "article": "ST-5",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Left turnout",
           "number": "ST-6",
           "category": "Turnouts",
@@ -9773,6 +10633,14 @@
           ]
         },
         "SL-E396F": {
+          "mirror": {
+            "article": "SL-E395F",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "Medium radius turnout, left",
           "number": "SL-E396F",
           "category": "Turnouts",
@@ -9938,6 +10806,14 @@
           ]
         },
         "SL-8352": {
+          "mirror": {
+            "article": "SL-8351",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 5 left-hand turnout (Insulfrog)",
           "number": "SL-8352",
           "category": "Turnouts",
@@ -10125,6 +11001,14 @@
       "connector_profile": "Atlas Z Code 55",
       "parts": {
         "2811": {
+          "mirror": {
+            "article": "2812",
+            "connectors": [
+              0,
+              1,
+              2
+            ]
+          },
           "name": "No. 6 left-hand turnout",
           "number": "2811",
           "category": "Turnouts",

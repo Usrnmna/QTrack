@@ -159,6 +159,7 @@ sweep = 6
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."22249"]
+mirror = { article = "22251", connectors = [0, 1, 2] }
 name = "Turnout #2 R1 24° Left Remote"
 number = "22249"
 category = "Turnouts"
@@ -179,6 +180,7 @@ sweep = 24
 hand = "right"
 
 [parts."22253"]
+mirror = { article = "22255", connectors = [0, 1, 2] }
 name = "Turnout #2 R1 24° Left Man"
 number = "22253"
 category = "Turnouts"
@@ -201,6 +203,7 @@ hand = "right"
 # Siding dimensions and rail-end checks: docs/turnout-leads-n-ho.md
 
 [parts."22261"]
+mirror = { article = "22263", connectors = [0, 1, 2] }
 name = "Electric 15° left turnout"
 number = "22261"
 category = "Turnouts"
@@ -223,6 +226,7 @@ sweep = 15
 exit_lead = 0.01714604
 
 [parts."22265"]
+mirror = { article = "22267", connectors = [0, 1, 2] }
 name = "Manual 15° left turnout"
 number = "22265"
 category = "Turnouts"

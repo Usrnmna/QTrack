@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QDialog, QDialogButtonBox, QListWidget, QListWidgetItem, QSplitter, QMainWindow, QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem, QStackedWidget, QVBoxLayout, QWidget,
 )
 
+from .annotation_panel import AnnotationDialog, TracingDialog
 from .canvas import LayoutCanvas
 from .construction_panel import BoardDialog, FlexDialog, GapDialog
 from .catalog import active_catalog
@@ -28,6 +29,9 @@ from .editor_panel import EditorPanel
 from .profile_panel import ElevationPanel, MeasureDialog
 from .importer import ImportFailure, parse_plan, read_export
 from .library import LibraryFailure, PlanLibrary
+from .library_panel import LibraryDock
+from .editor_help import editor_text
+from .practice import PracticeDock, show_editor_help
 from .units import UNIT_NAMES, length_text
 
 
@@ -81,16 +85,18 @@ class MainWindow(QMainWindow):
             ("Zoom out", QKeySequence.StandardKey.ZoomOut, lambda: self.canvas.zoom(0.8)),
         ):
             symbol = {"Fit to view":"fit","Zoom in":"zoom-in","Zoom out":"zoom-out"}[label]
-            action = QAction(action_icon(symbol),label, self)
+            action = QAction(action_icon(symbol),editor_text(label), self)
             action.setShortcut(shortcut)
             action.triggered.connect(callback)
             toolbar.addAction(action)
+            if label == "Fit to view":
+                self.fit_action = action
         toolbar.addSeparator()
-        toolbar.addWidget(QLabel("Units "))
+        toolbar.addWidget(QLabel(editor_text("Units") + " "))
         self.units = QComboBox()
-        self.units.setAccessibleName("Measurement units")
+        self.units.setAccessibleName(editor_text("Measurement units"))
         for symbol, label in UNIT_NAMES.items():
-            self.units.addItem(f"{label} ({symbol})", symbol)
+            self.units.addItem(f"{editor_text(label)} ({symbol})", symbol)
         self.settings = (QSettings(str(Path(data_dir) / "display.ini"), QSettings.Format.IniFormat)
                          if data_dir else QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope,
                                                     "TrackPlanner", "display"))
@@ -146,8 +152,7 @@ class MainWindow(QMainWindow):
         self.summary = QLabel()
         self.statusBar().addPermanentWidget(self.summary)
         try:
-            for entry in self.library.entries():
-                self._show_entry(entry)
+            self.dock.populate(self.library.entries())
             self.dock.setVisible(bool(self.listing.topLevelItemCount()))
             if not self.listing.topLevelItemCount() and definitions:
                 self._display(empty_layout(), "Untitled layout", None)
@@ -158,6 +163,15 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(str(exc))
 
         install_plan_inspection(self)
+        self.practice = PracticeDock(self)
+        self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.practice)
+        self.practice.hide()
+        help_menu = self.menuBar().addMenu(editor_text("&Help"))
+        practice_action = self.practice.toggleViewAction()
+        practice_action.setShortcut("F1")
+        help_menu.addAction(practice_action)
+        self.editor_help_action = help_menu.addAction(editor_text("Editor commands…"),
+                                                     lambda: show_editor_help(self))
 
     def _toggle_grid(self, checked):
         """Persist the display preference separately from the saved layout."""
@@ -232,6 +246,8 @@ class MainWindow(QMainWindow):
         """Clear transient pointer, modifier and outline state at every gesture boundary."""
         if self._drag_request:
             self.statusBar().clearMessage()
+            if self.browser.displayed_article != self.browser.selected_key():
+                self.browser.show_article(self.browser.selected_key())
         self._drag_request = self._preview_key = self._proposal = None
         self._shift_down = False
         self.canvas.drop_preview = None
@@ -247,10 +263,15 @@ class MainWindow(QMainWindow):
                 self._update_drag(*self._drag_request, False, Qt.KeyboardModifier.NoModifier)
         return super().eventFilter(watched, event)
 
-    def _tile_drag(self, key, global_point, finished, modifiers):
-        """Preview a product using the active catalog connector override."""
+    def _tile_drag(self, key, global_point, finished, modifiers, flipped):
+        """Resolve the source row and route index to the effective catalog article for this drag."""
         if self.browser.selected_key() == key:
-            self._update_drag(key, self.browser.end.currentIndex(), None, global_point, finished, modifiers)
+            index = self.browser.end.currentIndex()
+            mirror = self.browser.definitions[key].mirror
+            if flipped and mirror and index >= 0:
+                key, indices = mirror
+                index = indices[index]
+            self._update_drag(key, index, None, global_point, finished, modifiers)
 
     def _node_drag(self, key, index, global_point, finished, modifiers):
         if self.editor:
@@ -279,6 +300,11 @@ class MainWindow(QMainWindow):
                 self._preview_key, self._proposal = preview_key, proposal
             if finished:
                 self.editor.apply_proposal(proposal.original, proposal.result)
+                if moving_id is None:
+                    self.editor.select((proposal.outlines[0].id,), record=False,
+                                       filter_catalog=self.editor.selection.filter_catalog)
+                elif moving_id not in self.editor.selection.keys:
+                    self.editor.select((moving_id,), index, record=False)
                 self._end_drag()
                 self.refresh_edit()
                 return
@@ -293,6 +319,11 @@ class MainWindow(QMainWindow):
             hint = "Release to close loop" if len(proposal.joints) > 1 else "Release to join"
         else:
             hint = "Release to place freely"
+        if moving_id is None and self.browser.definitions[article].mirror:
+            if self.browser.displayed_article != article:
+                self.browser.show_article(article)
+            number = self.browser.definitions[article].number
+            hint = self.tr("{number} · connector {index} · {hint}").format(number=number, index=index, hint=hint)
         if self.snap.isChecked():
             hint += " · Hold Shift to place without joining"
         self.statusBar().showMessage(hint)
@@ -312,63 +343,25 @@ class MainWindow(QMainWindow):
             self.command(self.editor.attach, key, end, (self.panel.selected_id(), self.panel.moving.currentData()))
 
     def _build_library(self):
-        """Build the dock listing names and counts. Activation reopens by stable ID."""
-        self.dock = QDockWidget("Library", self)
-        self.dock.toggleViewAction().setIcon(action_icon("library"))
-        panel = QWidget()
-        layout = QVBoxLayout(panel)
-        self.listing = QTreeWidget()
-        self.listing.setRootIsDecorated(False)
-        self.listing.setHeaderLabels(["Plan name", "Parts"])
-        header = self.listing.header()
-        header.setStretchLastSection(False)
-        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        self.listing.setAccessibleName("Saved plans")
-        self.listing.itemActivated.connect(lambda *_: self.reopen_selected())
-        layout.addWidget(self.listing)
-        buttons = QHBoxLayout()
-        self.reopen_button = QPushButton(action_icon("open"),"Reopen")
-        self.rename_button = QPushButton(action_icon("edit"),"Rename…")
-        for button, callback in ((self.reopen_button, self.reopen_selected),
-                                 (self.rename_button, self.choose_name)):
-            button.setEnabled(False)
-            button.clicked.connect(callback)
-            buttons.addWidget(button)
-        self.listing.itemSelectionChanged.connect(self._selection_changed)
-        layout.addLayout(buttons)
-        self.dock.setWidget(panel)
+        """Connect local project browsing to the existing open, rename and save workflows."""
+        self.dock = LibraryDock(self)
+        self.listing = self.dock.listing
+        self.reopen_button, self.rename_button = self.dock.reopen, self.dock.rename
         self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, self.dock)
-
-    def _selection_changed(self):
-        """Enable library actions when a saved entry is selected in the dock."""
-        selected = bool(self.listing.selectedItems())
-        self.reopen_button.setEnabled(selected)
-        self.rename_button.setEnabled(selected)
-
-    def _show_entry(self, entry, item=None):
-        """Publish committed metadata. The display name never serves as a lookup key."""
-        if item is None:
-            item = QTreeWidgetItem(self.listing)
-        item.setText(0, entry.name)
-        item.setToolTip(0, entry.name)
-        item.setText(1, str(entry.parts))
-        item.setData(0, Qt.ItemDataRole.UserRole, entry.id)
-        self.listing.sortItems(0, Qt.SortOrder.AscendingOrder)
-        return item
 
     def reopen_selected(self):
         """Revalidate saved bytes and change the canvas only on success."""
         items = self.listing.selectedItems()
         if items:
+            key = items[0].data(0, Qt.ItemDataRole.UserRole)
             if not self.may_leave():
                 return
             try:
-                entry, plan = self.library.reopen(items[0].data(0, Qt.ItemDataRole.UserRole))
+                entry, plan = self.library.reopen(key)
             except (ImportFailure, LibraryFailure) as exc:
                 self.statusBar().showMessage(f"Cannot reopen plan — {exc}")
                 return
-            self.listing.setCurrentItem(self._show_entry(entry, items[0]))
+            self.dock.reveal(entry)
             self._display(plan, entry.name, entry.id)
 
     def choose_name(self):
@@ -384,7 +377,7 @@ class MainWindow(QMainWindow):
             except LibraryFailure as exc:
                 self.statusBar().showMessage(f"Cannot rename plan — {exc}")
                 return
-            self._show_entry(entry, item)
+            self.dock.reveal(entry)
             if self.displayed_id == entry.id:
                 self.plan_name = entry.name
                 self._title()
@@ -434,7 +427,7 @@ class MainWindow(QMainWindow):
         except (ImportFailure, LibraryFailure) as exc:
             self.statusBar().showMessage(f"Cannot import {path.name} — {exc}")
             return
-        self.listing.setCurrentItem(self._show_entry(entry))
+        self.dock.reveal(entry)
         self.dock.show()
         self._display(plan, entry.name, entry.id)
 
@@ -446,6 +439,7 @@ class MainWindow(QMainWindow):
         self.panel.place.setChecked(False)
         self.canvas.editing = False
         self.canvas.selected = self.canvas.track_drag = None
+        self.canvas.selection_keys = frozenset()
         self.panel.hide()
         self.displayed_id, self.plan_name = key, name
         self.canvas.set_plan(plan)
@@ -459,9 +453,9 @@ class MainWindow(QMainWindow):
 
     def _build_editor(self):
         """Expose editing and exchange actions alongside the original read-only toolbar."""
-        file = self.menuBar().addMenu("&File")
-        edit = self.menuBar().addMenu("&Edit")
-        view = self.menuBar().addMenu("&View")
+        file = self.menuBar().addMenu(editor_text("&File"))
+        edit = self.menuBar().addMenu(editor_text("&Edit"))
+        view = self.menuBar().addMenu(editor_text("&View"))
 
         def action(menu, text, callback, shortcut=None):
             """Register a menu command with its shortcut and return the QAction for state updates."""
@@ -474,7 +468,7 @@ class MainWindow(QMainWindow):
         file.addActions([self.open_action, self.import_action])
         self.edit_action = action(edit, "Edit library plan", self.start_edit)
         self.copy_action = action(file, "Create editable local copy", self.copy_inspection)
-        self.save_action = action(file, "Save to library", self.save, QKeySequence.StandardKey.Save)
+        self.save_action = action(file, editor_text("Save to library"), self.save, QKeySequence.StandardKey.Save)
         self.export_action = action(file, "Export .trackapp as…", self.choose_export,
                                     QKeySequence.StandardKey.SaveAs)
         self.native_action = action(file, "Save native copy as…", lambda: self._save_dialog(False,native=True))
@@ -482,20 +476,26 @@ class MainWindow(QMainWindow):
         self.preferences_action = action(edit, "Preferences…", self.preferences)
         self.group_copy_action = action(edit, "Copy track sections…", self.copy_sections, QKeySequence.StandardKey.Copy)
         self.paste_action = action(edit, "Paste track sections…", self.paste_sections, QKeySequence.StandardKey.Paste)
+        self.strand_action = action(edit, "Select strand", lambda: self.command(self.editor.select_strand))
+        self.lock_action = action(edit, "Lock selected track", lambda: self.command(self.editor.toggle_lock))
+        self.delete_action = action(edit, "Delete selected track", lambda: self.command(self.editor.delete_selection),
+                                    QKeySequence.StandardKey.Delete)
         self.board_action = action(edit, "Shape board…", lambda: self.construction(BoardDialog))
         self.flex_action = action(edit, "Draw flex track…", lambda: self.construction(FlexDialog))
         self.reshape_action = action(edit, "Edit selected flex…", self.reshape_flex)
         self.gap_action = action(edit, "Close track gap…", lambda: self.construction(GapDialog))
+        self.annotation_action = action(edit, "Track labels and pins…", lambda: self.construction(AnnotationDialog))
+        self.trace_action = action(edit, "Trace reference image…", lambda: self.construction(TracingDialog))
         self.references_action = action(view, "Offline reference collections…", lambda: show_references(self))
         self.inventory_action = action(view, "Personal track inventory…", self.inventory)
-        self.undo_action = action(edit, "Undo", lambda: self.command(self.editor.undo),
+        self.undo_action = action(edit, editor_text("Undo"), lambda: self.command(self.editor.undo),
                                   QKeySequence.StandardKey.Undo)
-        self.redo_action = action(edit, "Redo", lambda: self.command(self.editor.redo),
+        self.redo_action = action(edit, editor_text("Redo"), lambda: self.command(self.editor.redo),
                                   QKeySequence.StandardKey.Redo)
         for item, symbol in ((self.new_action,"add"), (self.save_action,"save"), (self.native_action,"save"),
                              (self.edit_action,"edit"), (self.undo_action,"undo"), (self.redo_action,"redo")):
             item.setIcon(action_icon(symbol))
-        self.measure_action = action(view, "Measure track…", self.measure_track)
+        self.measure_action = action(view, editor_text("Measure track…"), self.measure_track)
         self.elevation = ElevationPanel(self)
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.elevation)
         self.elevation.hide()
@@ -520,7 +520,8 @@ class MainWindow(QMainWindow):
         self.canvas.picked.connect(self._pick_part)
         self.canvas.node_picked.connect(self._pick_node)
         self.canvas.moved.connect(lambda key, pt: self.command(
-            self.editor.transform, key, pt, self.editor.part(key).degrees))
+            self.editor.transform, key, pt, self.editor.part(key).degrees,
+            select_after=None if key in self.editor.selection.keys else key))
         cancel = QAction(self)
         cancel.setShortcut("Escape")
         cancel.triggered.connect(self.cancel_placement)
@@ -561,7 +562,8 @@ class MainWindow(QMainWindow):
         for part in self.canvas.plan.parts:
             item = QListWidgetItem(f"{part.id} · {'Flex track' if part.flex else part.definition_id}",items)
             item.setData(ROLE,str(part.id))
-            item.setCheckState(Qt.CheckState.Checked if part.id == self.canvas.selected else Qt.CheckState.Unchecked)
+            chosen = part.id in self.canvas.selection_keys or part.id == self.canvas.selected
+            item.setCheckState(Qt.CheckState.Checked if chosen else Qt.CheckState.Unchecked)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         layout.addWidget(buttons)
         buttons.rejected.connect(dialog.reject)
@@ -605,26 +607,31 @@ class MainWindow(QMainWindow):
     def clear_track_selection(self):
         """Return the catalog to unrestricted scale browsing without moving any parts."""
         if self.editor:
-            self.panel.parts.setCurrentIndex(0)
+            self.choose_sections(())
         else:
             self.canvas.selected = self.canvas.selected_connector = None
             self.browser.set_context(None, "", True, False)
             self.canvas.update()
 
-    def _pick_part(self, key):
+    def choose_sections(self, keys, connector=None, *, record=True):
+        """Synchronize one canvas or workshop pick with its single session history entry."""
+        self.editor.select(keys, connector, record=record)
+        self.panel.refresh()
+        self._actions()
+
+    def _pick_part(self, key, *, record=True):
         """Select a placed part by stable ID. Inspection prefers its first unoccupied connector."""
         if self.editor:
-            self.panel.parts.setCurrentIndex(self.panel.parts.findData(str(key)))
+            self.choose_sections((key,), record=record)
         else:
             part = next(p for p in self.canvas.plan.parts if p.id == key)
             used = {e.point for joint in self.canvas.plan.joints for e in (joint.a, joint.b) if e.part_id == key}
             self._pick_node(key, next((i for i, pt in enumerate(part.connectors) if pt not in used), 0))
 
-    def _pick_node(self, key, index):
+    def _pick_node(self, key, index, *, record=True):
         """A click on a connector selects the exact part and endpoint in the workshop menu."""
         if self.editor:
-            self.panel.parts.setCurrentIndex(self.panel.parts.findData(str(key)))
-            self.panel.moving.setCurrentIndex(index)
+            self.choose_sections((key,), index, record=record)
             return
         part = next(p for p in self.canvas.plan.parts if p.id == key)
         track = self.browser.definitions[part.definition_id]
@@ -653,6 +660,13 @@ class MainWindow(QMainWindow):
         self.snap.setVisible(ed is not None)
         self.group_copy_action.setEnabled(bool(self.canvas.plan and self.canvas.plan.parts))
         self.paste_action.setEnabled(bool(ed and self.track_group))
+        selected = frozenset(ed.selection.keys) if ed else frozenset()
+        for item in (self.strand_action, self.lock_action, self.delete_action):
+            item.setEnabled(bool(selected))
+        self.lock_action.setText("Unlock selected track" if selected and selected <= ed.plan.locked
+                                 else "Lock selected track")
+        self.annotation_action.setEnabled(bool(ed and ed.plan.parts))
+        self.trace_action.setEnabled(ed is not None)
         self.measure_action.setEnabled(self.canvas.plan is not None)
         self.elevation_action.setEnabled(self.canvas.plan is not None and self.pages.currentWidget() == self.canvas)
         self.elevation.refresh()
@@ -724,7 +738,7 @@ class MainWindow(QMainWindow):
         except (ImportFailure, LibraryFailure) as exc:
             self.statusBar().showMessage(str(exc))
             return
-        self.listing.setCurrentItem(self._show_entry(entry))
+        self.dock.reveal(entry)
         self._display(plan, entry.name, entry.id)
         self.start_edit()
 
@@ -754,21 +768,23 @@ class MainWindow(QMainWindow):
         self.panel.place.setChecked(False)
         self.command(self.editor.place, self.panel.catalog.currentData(), point)
 
-    def command(self, operation, *args):
+    def command(self, operation, *args, select_after=None):
         """Publish the completed command as one view update. A rejected command retains history."""
         try:
             selected = operation(*args)
         except EditFailure as exc:
             self.statusBar().showMessage(str(exc))
             return
-        self.refresh_edit(selected)
+        self.refresh_edit(selected if select_after is None else select_after)
 
     def refresh_edit(self, selected=None):
         """Refresh the workspace framing, selection, quantities and history after an edit."""
         if self.canvas.plan is not self.editor.plan:
             self._clear_joint_error()
         self.canvas.update_layout(self.editor.plan)
-        self.panel.refresh(self.canvas.selected if selected is None else selected)
+        if selected is not None:
+            self.editor.select((selected,), record=False)
+        self.panel.refresh()
         self._counts(self.editor.plan)
         self._title()
         self._actions()
@@ -827,9 +843,7 @@ class MainWindow(QMainWindow):
         except (LibraryFailure, ImportFailure, EditFailure) as exc:
             self.statusBar().showMessage(f"Cannot save — {exc}")
             return False
-        item = next((self.listing.topLevelItem(i) for i in range(self.listing.topLevelItemCount())
-                     if self.listing.topLevelItem(i).data(0, Qt.ItemDataRole.UserRole) == entry.id), None)
-        self.listing.setCurrentItem(self._show_entry(entry, item))
+        self.dock.reveal(entry)
         self.displayed_id, self.plan_name = entry.id, entry.name
         self.editor.mark_saved()
         self.refresh_edit()
@@ -854,6 +868,9 @@ class MainWindow(QMainWindow):
 
     def choose_export(self):
         """Request explicit 2D exchange when a native layout contains elevations or structures."""
+        if self.editor.plan.labels or self.editor.plan.pins or self.editor.plan.tracing or self.editor.plan.locked:
+            self.statusBar().showMessage("Labels, pinned measurements, tracing images and locks require Save native copy as…")
+            return
         if self.editor.plan.references is not None:
             self.statusBar().showMessage("Room and wiring references require Save native copy as… (.trackplan).")
             return

@@ -95,7 +95,7 @@ The native import limit is 8 MiB and coordinate magnitudes are limited to 10⁹ 
 
 ## Native compatibility
 
-Version 3 is verified with two disposable hosted exports. The working catalog revision is `sectional-14`. [New articles and measured route geometry](phase-6-catalog.md). Its manifest records both resource hashes. The [turnout drawings](turnout-drawing-review.md) and [earlier manufacturer review](manufacturer-track-review.md) identify the sources of the new geometry and the [Source catalog review](source-catalog-review.md) maps the source systems. The table lists the original 17 hosted endpoint fixtures. The [PIKO G-Track table](piko-g-track.md#sectional-dimensions) covers the 27 native PIKO definitions. The LGB and O sets have a separate [coverage table](sectional-track-crosscheck.md). Connector indices start at zero. Geometry uses Cartesian meters about the exported placement origin, followed by counterclockwise rotation and translation. [Packaged dimensions](../trackplanner/catalog.json) · [Independent geometry construction](../trackplanner/catalog.py)
+Version 3 is verified with two disposable hosted exports. The working catalog revision is `sectional-15`. [New articles and measured route geometry](phase-6-catalog.md). Its manifest records both resource hashes. The [turnout drawings](turnout-drawing-review.md) and [earlier manufacturer review](manufacturer-track-review.md) identify the sources of the new geometry and the [Source catalog review](source-catalog-review.md) maps the source systems. The table lists the original 17 hosted endpoint fixtures. The [PIKO G-Track table](piko-g-track.md#sectional-dimensions) covers the 27 native PIKO definitions. The LGB and O sets have a separate [coverage table](sectional-track-crosscheck.md). Connector indices start at zero. Geometry uses Cartesian meters about the exported placement origin, followed by counterclockwise rotation and translation. [Packaged dimensions](../trackplanner/catalog.json) · [Independent geometry construction](../trackplanner/catalog.py)
 
 | Full definition ID | Verified routes and dimensions | Local connector order |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ The ordered coordinates in the catalog regression fixture were measured by impor
 
 | Catalog storage | Revision and verified coverage |
 | --- | --- |
-| Embedded SQLite (default) | Schema 5, `sectional-14`. Both hosted N-scale fixtures and all 932 definition IDs resolve in-process. |
+| Embedded SQLite (default) | Schema 5, `sectional-15`. Both hosted N-scale fixtures and all 932 definition IDs resolve in-process. |
 | Packaged JSON | The same 932 definitions, system metadata, routes and ordered endpoints. Both backends reopen each other's saved revisions. A missing or invalid database selects JSON with a visible backend indicator. |
 
 Maintain system metadata in [YAML](../catalog/systems.yaml) and sectional dimensions in the [TOML parts tables](../catalog/parts). Regenerate both runtime formats with the [catalog authoring command](../tools/catalog_records.py). The install places both catalog resources in the version's `packages/trackplanner/` directory. The writable library remains under Qt AppDataLocation. [Catalog manifest](../trackplanner/catalog-manifest.json) · [Catalog validation and installed verification](phase-4-review.md)
@@ -167,3 +167,16 @@ Helix turns use ordinary indexed joints between distinct arc instances. The uppe
 ### Room and electrical references
 
 A plan with room and wiring records uses `nativeVersion: 3`. Its `references` object carries a room survey in millimetres, explicitly wired section IDs, insulated rail terminals and named feeder pairs. The ordinary 2D track records remain inside `layout`. Native import resolves every wired section and terminal before installing the plan. Flat v3 export directs these plans to native storage. [Offline reference examples and circuit semantics](offline-references.md)
+
+### Annotations, tracing and locks
+
+A project with connector labels, pinned measurements, a tracing image or locked track sections uses `nativeVersion: 4`. Its `layout`, `profiles`, `openings`, `flex` and optional `references` records retain their existing meanings. The reader also accepts flat version 3 exchange files and native versions 1 through 3.
+
+| Field | Stored information |
+| --- | --- |
+| `labels` | Each row gives a stable part ID, connector index and label text. |
+| `pins` | Each row gives the distance mode (`direct` or `along`) and the ordered route as part ID, entry and exit triples. Readings are calculated in meters from the current geometry and formatted in the active display unit. |
+| `tracing` | A base64-encoded RGBA PNG, its source basename, the board position of the upper-left corner in meters, rotation in degrees, two calibration points in image pixels, and the corresponding known distance in meters. A null value indicates no tracing. |
+| `locked` | Sorted, unique IDs of existing track sections. |
+
+**Save to library** and **Save native copy as…** retain these records. Flat `.trackapp` export directs the user to native storage when any are present. The original import bytes remain recoverable through the library. [Desktop workflows, measurements and relocation results](editor-annotations.md)

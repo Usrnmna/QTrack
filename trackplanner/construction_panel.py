@@ -32,7 +32,7 @@ from .canvas import LayoutCanvas
 from .closure import endpoint_heights, propose
 from .flex import Flex
 from .profile_panel import grade_text, measure
-from .units import length_text, parse_length
+from .units import editable_length_text, parse_length
 
 
 def board_outline(plan, margin, organic):
@@ -179,7 +179,7 @@ class DraftDialog(QDialog):
 
     def field(self, label, value=None):
         """Add a keyboard-editable dimension, optionally blank for an unknown measurement."""
-        box = QLineEdit("" if value is None else length_text(value, self.unit, 16))
+        box = QLineEdit("" if value is None else editable_length_text(value, self.unit))
         self.form.addRow(f"{label} ({self.unit})", box)
         return box
 
@@ -265,7 +265,7 @@ class BoardDialog(DraftDialog):
 
     def show_ring(self):
         self.original_text = "\n".join(
-            ", ".join(length_text(v, self.unit, 16) for v in pt) for pt in self.rings[self.active]
+            ", ".join(editable_length_text(v, self.unit) for v in pt) for pt in self.rings[self.active]
         )
         self.points.setPlainText(self.original_text)
         self.canvas.handles = self.rings[self.active]
@@ -449,7 +449,7 @@ class FlexDialog(DraftDialog):
                 for i, field in enumerate(self.controls):
                     field.setText(self.pair_text(shape.values[2 * i : 2 * i + 2]))
             else:
-                self.size.setText(length_text(shape.values[0], self.unit, 16))
+                self.size.setText(editable_length_text(shape.values[0], self.unit))
                 if shape.kind == "arc":
                     self.sweep.setText(str(shape.values[1]))
         self.original_fields = (
@@ -463,7 +463,7 @@ class FlexDialog(DraftDialog):
         self.configure()
 
     def pair_text(self, p):
-        return ", ".join(length_text(v, self.unit, 16) for v in p)
+        return ", ".join(editable_length_text(v, self.unit) for v in p)
 
     def pair(self, field):
         coords = field.text().split(",")

@@ -130,6 +130,7 @@ radius = 0.867
 sweep = 10
 
 [parts."2-840"]
+mirror = { article = "2-841", connectors = [0, 1, 2] }
 name = "Left turnout"
 number = "2-840"
 category = "Turnouts"
@@ -249,6 +250,7 @@ angle = 90
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."2-852"]
+mirror = { article = "2-853", connectors = [0, 1, 2] }
 name = "Turnout #4 R550 mm 19°, left (manual, wood ties)"
 number = "2-852"
 category = "Turnouts"
@@ -271,6 +273,7 @@ hand = "right"
 # Article and fitter verification: docs/turnout-article-review.md
 
 [parts."2-860"]
+mirror = { article = "2-861", connectors = [0, 1, 2] }
 name = "Powered No. 6 left turnout"
 number = "2-860"
 category = "Turnouts"
@@ -295,6 +298,7 @@ exit_lead = 0.099820886
 # Siding dimensions and rail-end checks: docs/turnout-leads-n-ho.md
 
 [parts."2-862"]
+mirror = { article = "2-863", connectors = [0, 1, 2] }
 name = "Manual No. 6 left turnout"
 number = "2-862"
 category = "Turnouts"

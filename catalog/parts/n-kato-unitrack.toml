@@ -151,6 +151,7 @@ length = 0.124
 angle = 90
 
 [parts."20-300"]
+mirror = { article = "20-301", connectors = [0, 1, 2, 3] }
 name = "15° crossing · left"
 number = "20-300"
 category = "Crossings"
@@ -458,6 +459,7 @@ shape = "straight"
 length = 0.186
 
 [parts."20-214"]
+mirror = { article = "20-215", connectors = [0, 1, 2] }
 name = "Left No. 6 synthetic-tie turnout"
 number = "20-214"
 category = "Turnouts"
@@ -478,6 +480,7 @@ sweep = 15
 hand = "right"
 
 [parts."S60L"]
+mirror = { article = "S60R", connectors = [0, 1] }
 name = "Cut-side straight (left notch)"
 number = "20-220"
 category = "Straights"
@@ -501,6 +504,7 @@ length = 0.124
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."20-202"]
+mirror = { article = "20-203", connectors = [0, 1, 2] }
 name = "#6 turnout, left"
 number = "20-202"
 category = "Turnouts"
@@ -521,6 +525,7 @@ sweep = 15
 hand = "right"
 
 [parts."20-220"]
+mirror = { article = "20-221", connectors = [0, 1, 2] }
 name = "#4 turnout, left"
 number = "20-220"
 category = "Turnouts"
@@ -541,6 +546,7 @@ sweep = 15
 hand = "right"
 
 [parts."20-240"]
+mirror = { article = "20-241", connectors = [0, 1, 2] }
 name = "Compact left turnout"
 number = "20-240"
 category = "Turnouts"

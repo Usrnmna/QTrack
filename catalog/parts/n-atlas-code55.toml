@@ -221,6 +221,7 @@ sweep = 11.25
 # Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."2050"]
+mirror = { article = "2051", connectors = [0, 1, 2] }
 name = "No. 5 left-hand turnout"
 number = "2050"
 category = "Turnouts"
@@ -245,6 +246,7 @@ branch_stations = [
 ]
 
 [parts."2052"]
+mirror = { article = "2053", connectors = [0, 1, 2] }
 name = "No. 7 left-hand turnout"
 number = "2052"
 category = "Turnouts"
@@ -269,6 +271,7 @@ branch_stations = [
 ]
 
 [parts."2054"]
+mirror = { article = "2055", connectors = [0, 1, 2] }
 name = "No. 10 left-hand turnout"
 number = "2054"
 category = "Turnouts"

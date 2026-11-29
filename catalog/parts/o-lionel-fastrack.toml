@@ -134,6 +134,7 @@ sweep = 11.25
 family = "O36"
 
 [parts."6-12017"]
+mirror = { article = "6-12018", connectors = [0, 1, 2] }
 name = "Left turnout"
 number = "6-12017"
 category = "Turnouts"
@@ -156,6 +157,7 @@ sweep = 33.75
 family = "O36"
 
 [parts."6-81947"]
+mirror = { article = "6-81946", connectors = [0, 1, 2] }
 name = "Left remote/command turnout"
 number = "6-81947"
 category = "Turnouts"
@@ -271,6 +273,7 @@ length = 0.254
 # Nominal rail-center measurements: docs/turnout-leads-os.md
 
 [parts."6-81949"]
+mirror = { article = "6-81948", connectors = [0, 1, 2] }
 name = "Left O48 remote/command turnout"
 number = "6-81949"
 category = "Turnouts"
@@ -293,6 +296,7 @@ radius = 0.6096
 sweep = 30
 
 [parts."6-81951"]
+mirror = { article = "6-81950", connectors = [0, 1, 2] }
 name = "Left O60 remote/command turnout"
 number = "6-81951"
 category = "Turnouts"
@@ -317,6 +321,7 @@ sweep = 22.5
 entry_lead = 0.030
 
 [parts."6-81953"]
+mirror = { article = "6-81952", connectors = [0, 1, 2] }
 name = "Left O72 remote/command turnout"
 number = "6-81953"
 category = "Turnouts"

@@ -74,6 +74,7 @@ sweep = 22.5
 hand = "right"
 
 [parts."ST-6"]
+mirror = { article = "ST-5", connectors = [0, 1, 2] }
 name = "Left turnout"
 number = "ST-6"
 category = "Turnouts"

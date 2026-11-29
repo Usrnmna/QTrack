@@ -127,6 +127,7 @@ radius = 0.9017
 sweep = 18
 
 [parts."44561"]
+mirror = { article = "44562", connectors = [0, 1, 2] }
 name = "Left turnout"
 number = "44561"
 category = "Turnouts"

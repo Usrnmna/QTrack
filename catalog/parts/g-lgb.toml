@@ -177,6 +177,7 @@ length = 1.2
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."12100"]
+mirror = { article = "12000", connectors = [0, 1, 2] }
 name = "R1 manual switch, left"
 number = "12100"
 category = "Turnouts"
@@ -197,6 +198,7 @@ sweep = 30
 hand = "right"
 
 [parts."12150"]
+mirror = { article = "12050", connectors = [0, 1, 2] }
 name = "R1 electric switch, left"
 number = "12150"
 category = "Turnouts"
@@ -228,6 +230,7 @@ sweep = 22.5
 hand = "right"
 
 [parts."16140"]
+mirror = { article = "16040", connectors = [0, 1, 2] }
 name = "R3 manual switch, left"
 number = "16140"
 family = "R3"
@@ -250,6 +253,7 @@ sweep = 22.5
 hand = "right"
 
 [parts."16150"]
+mirror = { article = "16050", connectors = [0, 1, 2] }
 name = "R3 electric switch, left"
 number = "16150"
 family = "R3"
@@ -272,6 +276,7 @@ sweep = 15
 hand = "right"
 
 [parts."18150"]
+mirror = { article = "18050", connectors = [0, 1, 2] }
 name = "R5 manual switch, left"
 number = "18150"
 family = "R5"

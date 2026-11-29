@@ -6,17 +6,11 @@ These proposed QTrack features cover laying track, checking train fit, managing 
 
 ## Editing and projects
 
-QTrack already offers catalog search, exact pose input, group movement, pan, zoom, fit, grid, an explicit connector chooser and undo/redo per gesture. The library can rename and reopen plans, retain imported source bytes and save an editable working revision. [Desktop controls](../README.md#edit-a-layout) · [Editor commands](../trackplanner/editing.py) · [Library transactions](../trackplanner/library.py)
+The development checkout includes handed turnout placement, strand selection and locks, connector labels, pinned measurements, a calibrated tracing image, project organization and optional guided exercises. The active layout keeps an in-memory history of selections and edits. A physical transfer of a tracing project to another machine remains to be verified. [Editor controls](../README.md#edit-a-layout) · [Library and practice](projects-and-practice.md) · [Acceptance checks](../ROADMAP.md#editing-and-projects--remaining-qualification)
 
-| Proposed feature | Difficulty | What QTrack would need |
+| Unscheduled feature | Difficulty | What QTrack would need |
 | --- | --- | --- |
-| Flip handed parts during placement | Medium | Extend the existing placement preview to pair mirrored catalog IDs and connector indices so flipping selects a real article. |
-| Select and lock a strand up to the next turnout | Medium | Extend the existing instance selection and group commands. Define where a strand stops at a branch and how locks affect moving, copying and deleting its sections. |
-| Place labels and pin measurements | Medium | The development checkout measures straight-line and along-track distances in a temporary route dialog. Store label anchors and the chosen turnout branch so dimensions follow edits and survive reopening. |
-| Bring in a tracing image or reference document | Medium | Store the local asset with the native project, support alignment and scale calibration, and recover it after moving the project to another machine. |
-| Search, filter, sort and duplicate projects, with recoverable deletion | Medium | Extend library queries and UI, copy a working revision under a fresh identity and add trash/restore operations that retain the original import. |
 | Autosave locally, reopen undo history and restore earlier states | High | Separate a recovery draft from explicit Save and preserved source bytes. Persist bounded revision history transactionally, expose restore points and exercise restart after an interrupted save. Cloud sync is a separate service goal below. |
-| Guided practice and localized editor help | Medium | Package examples such as an oval, a station and a board with a siding. Tie instructions to actual commands, extract translatable UI strings and check units and translated labels in the installed desktop. |
 
 ## Track systems and geometry
 

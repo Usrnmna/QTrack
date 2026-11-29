@@ -50,17 +50,54 @@ class PlanLibrary:
                     id INTEGER PRIMARY KEY REFERENCES plans(id), path TEXT)""")
                 db.execute("""CREATE TABLE IF NOT EXISTS stock (
                     definition TEXT PRIMARY KEY, pieces INTEGER NOT NULL CHECK(pieces >= 0))""")
+                db.execute("""CREATE TABLE IF NOT EXISTS trash (
+                    id INTEGER PRIMARY KEY REFERENCES plans(id))""")
                 yield db
         except (OSError, sqlite3.Error) as exc:
             raise LibraryFailure(f"Cannot access {self.path}: {exc}") from exc
 
-    def entries(self):
-        """Return metadata only. A first read of an absent library creates no files."""
+    def entries(self, *, query="", kind="active", order="name"):
+        """List committed metadata matching the chosen collection, display name and sort order."""
         if not self.path.exists():
             return []
+        # Imports made before origins existed have a preserved source but no path row.
+        imported = "(origins.id IS NULL OR origins.path IS NOT NULL)"
+        collections = {"active": "trash.id IS NULL", "trash": "trash.id IS NOT NULL",
+                       "imported": f"trash.id IS NULL AND {imported}",
+                       "local": f"trash.id IS NULL AND NOT {imported}"}
+        ordering = {"name": "name COLLATE NOCASE, plans.id", "newest": "plans.id DESC",
+                    "parts": "parts DESC, name COLLATE NOCASE, plans.id"}
         with self._transaction() as db:
-            return [Entry(*row) for row in db.execute(
-                "SELECT id, name, parts FROM plans ORDER BY name COLLATE NOCASE, id")]
+            rows = db.execute(f"""SELECT plans.id, name, parts FROM plans
+                                  LEFT JOIN origins USING(id) LEFT JOIN trash USING(id)
+                                  WHERE {collections[kind]} ORDER BY {ordering[order]}""")
+            needle = query.strip().casefold()
+            return [Entry(*row) for row in rows if needle in row[1].casefold()]
+
+    def duplicate(self, key):
+        """Copy the committed working bytes and count to a new, independently editable local row."""
+        with self._transaction() as db:
+            row = db.execute("""INSERT INTO plans (name,parts,source)
+                                SELECT name || ' (copy)', parts, coalesce(content,source)
+                                FROM plans LEFT JOIN revisions USING(id)
+                                WHERE id=? AND id NOT IN (SELECT id FROM trash)
+                                RETURNING id,name,parts""", (key,)).fetchone()
+            if row is None:
+                raise LibraryFailure("The selected plan is no longer in the active library.")
+            db.execute("INSERT INTO origins VALUES(?,NULL)", (row[0],))
+            return Entry(*row)
+
+    def set_trashed(self, key, trashed):
+        """Change collection membership without rewriting saved bytes, origin path or project ID."""
+        with self._transaction() as db:
+            if trashed:
+                row = db.execute("""INSERT INTO trash SELECT id FROM plans WHERE id=?
+                                    AND id NOT IN (SELECT id FROM trash) RETURNING id""",
+                                 (key,)).fetchone()
+            else:
+                row = db.execute("DELETE FROM trash WHERE id=? RETURNING id", (key,)).fetchone()
+            if row is None:
+                raise LibraryFailure("This project's library location changed. Refresh the list.")
 
     def stock(self):
         """Read shared piece counts without creating a file for a new profile."""
@@ -105,7 +142,7 @@ class PlanLibrary:
         """Read one committed snapshot and validate it against the installed catalog."""
         with self._transaction() as db:
             row = db.execute("""SELECT name, parts, coalesce(content,source) FROM plans
-                              LEFT JOIN revisions USING(id) WHERE id=?""", (key,)).fetchone()
+                              LEFT JOIN revisions USING(id) WHERE id=? AND id NOT IN (SELECT id FROM trash)""", (key,)).fetchone()
         if row is None:
             raise LibraryFailure("The selected plan is missing from the library.")
         name, count, source = row
@@ -118,7 +155,7 @@ class PlanLibrary:
         """Commit the display name by stable ID, preserving the private export bytes."""
         name = _name(name)
         with self._transaction() as db:
-            row = db.execute("UPDATE plans SET name=? WHERE id=? RETURNING parts",
+            row = db.execute("UPDATE plans SET name=? WHERE id=? AND id NOT IN (SELECT id FROM trash) RETURNING parts",
                              (name, key)).fetchone()
             if row is None:
                 raise LibraryFailure("The selected plan is missing from the library.")
@@ -163,7 +200,7 @@ class PlanLibrary:
                 db.execute("INSERT INTO origins VALUES(?,NULL)", (key,))
             else:
                 row = db.execute("""SELECT name,coalesce(content,source) FROM plans
-                                    LEFT JOIN revisions USING(id) WHERE id=?""", (key,)).fetchone()
+                                    LEFT JOIN revisions USING(id) WHERE id=? AND id NOT IN (SELECT id FROM trash)""", (key,)).fetchone()
                 if row is None or parse_plan(row[1]) != expected:
                     raise LibraryFailure("Saved layout changed elsewhere. Export your edits before reopening.")
                 name = row[0]

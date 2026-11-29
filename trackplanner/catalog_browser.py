@@ -27,7 +27,7 @@ class _CatalogDrag:
 
     def __init__(self):
         super().__init__()
-        self.press = self.drag_key = None
+        self.cancel_drag()
 
     def mousePressEvent(self, event):
         super().mousePressEvent(event)
@@ -37,37 +37,46 @@ class _CatalogDrag:
             self.setFocus(Qt.FocusReason.MouseFocusReason)
             self.press = event.position()
             self.drag_key = key
+            self.flipped = False
 
     def mouseMoveEvent(self, event):
         if self.press is not None and self.drag_key:
             if (self.press - event.position()).manhattanLength() >= QApplication.startDragDistance():
                 self.press = None
         if self.drag_key and self.press is None:
-            self.drag_position.emit(self.drag_key, event.globalPosition().toPoint(), False, event.modifiers())
+            self.last_position = event.globalPosition().toPoint()
+            self.drag_position.emit(self.drag_key, self.last_position, False, event.modifiers(), self.flipped)
         else:
             super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event):
-        key, dragging = self.drag_key, self.press is None
+        key, dragging, flipped = self.drag_key, self.press is None, self.flipped
         self.cancel_drag()
         super().mouseReleaseEvent(event)
         if key and dragging and event.button() == Qt.MouseButton.LeftButton:
-            self.drag_position.emit(key, event.globalPosition().toPoint(), True, event.modifiers())
+            self.drag_position.emit(key, event.globalPosition().toPoint(), True, event.modifiers(), flipped)
 
     def keyPressEvent(self, event):
         if self.drag_key and event.key() == Qt.Key.Key_Escape:
             self.cancel_drag()
             self.drag_cancelled.emit()
             event.accept()
+        elif (self.drag_key and self.last_position is not None and event.key() == Qt.Key.Key_H
+              and event.modifiers() in (Qt.KeyboardModifier.NoModifier, Qt.KeyboardModifier.ShiftModifier)):
+            if not event.isAutoRepeat():
+                self.flipped = not self.flipped
+                self.drag_position.emit(self.drag_key, self.last_position, False, event.modifiers(), self.flipped)
+            event.accept()
         else:
             super().keyPressEvent(event)
 
     def cancel_drag(self):
-        self.press = self.drag_key = None
+        self.press = self.drag_key = self.last_position = None
+        self.flipped = False
 
 
 class TrackTiles(_CatalogDrag, QListWidget):
-    drag_position = Signal(str, object, bool, object)
+    drag_position = Signal(str, object, bool, object, bool)
     drag_cancelled = Signal()
 
     @staticmethod
@@ -76,7 +85,7 @@ class TrackTiles(_CatalogDrag, QListWidget):
 
 
 class TrackRows(_CatalogDrag, QTreeWidget):
-    drag_position = Signal(str, object, bool, object)
+    drag_position = Signal(str, object, bool, object, bool)
     drag_cancelled = Signal()
 
     @staticmethod
@@ -275,6 +284,7 @@ class CatalogBrowser(QWidget):
         self.place.clicked.connect(lambda: self.use_track.emit(self.selected_key()))
         self.end_label = QLabel("New track connector")
         self.end = QComboBox()
+        self._connector_article = None
         self.end.setAccessibleName("New track connector")
         self.attach = QPushButton("Attach to selected connector")
         self.attach.clicked.connect(lambda: self.attach_track.emit(self.selected_key(), self.end.currentIndex()))
@@ -564,22 +574,37 @@ class CatalogBrowser(QWidget):
         """Show the chosen symbol at a readable size and enable only applicable editing actions."""
         key = self.selected_key()
         d = self.definitions.get(key)
-        self.preview.clear()
-        self.end.clear()
-        if d:
-            if self.tabs.currentIndex() == 0 and self.items_by_key[key][1]:
-                self.gallery.setCurrentItem(self.items_by_key[key][1])
-            self.preview.setPixmap(self.icons[key].pixmap(QSize(138, 78)))
-            series = " · ".join(filter(None, (d.system.series, d.number, d.designation, d.system.connector_profile)))
-            self.details.setText(f"{d.name} · {d.dimensions(self.unit)}\n{series} · "
-                                 f"{length_text(d.system.gauge_m, self.unit)} {self.unit} gauge · {d.system.electrical_group} · "
-                                 f"{len(set(d.connectors))} connectors")
-            self.end.addItems([str(i) for i in range(len(d.connectors))])
-        else:
-            self.details.setText("Choose a category, system or family." if self.gallery.count() and self.tabs.currentIndex() else
-                                 "No matching tracks. Check the filters and Edit → Preferences.")
+        if d and self.tabs.currentIndex() == 0 and self.items_by_key[key][1]:
+            self.gallery.setCurrentItem(self.items_by_key[key][1])
+        # Qt may report a column change when the user presses the already selected row.
+        if key != self._connector_article:
+            self._connector_article = key
+            self.end.clear()
+            if d:
+                self.end.addItems([str(i) for i in range(len(d.connectors))])
+        self.show_article(key)
         self.place.setVisible(self.editable)
         self.place.setEnabled(d is not None)
-        for widget in (self.end_label, self.end, self.attach):
-            widget.setVisible(self.editable and self.system is not None)
+        for widget in (self.end_label, self.end):
+            widget.setVisible(self.editable)
             widget.setEnabled(d is not None)
+        self.attach.setVisible(self.editable and self.system is not None)
+        self.attach.setEnabled(d is not None)
+
+    def show_article(self, key):
+        """Preview the actual dragged article without changing the row or its chosen connector."""
+        self.displayed_article = key
+        d = self.definitions.get(key)
+        if not d:
+            self.preview.clear()
+            self.details.setText("Choose a category, system or family." if self.gallery.count() and self.tabs.currentIndex() else
+                                 "No matching tracks. Check the filters and Edit → Preferences.")
+            return
+        self.preview.setPixmap(self.icons[key].pixmap(QSize(138, 78)))
+        series = " · ".join(filter(None, (d.system.series, d.number, d.designation, d.system.connector_profile)))
+        description = (f"{d.name} · {d.dimensions(self.unit)}\n{series} · "
+                       f"{length_text(d.system.gauge_m, self.unit)} {self.unit} gauge · {d.system.electrical_group} · "
+                       f"{len(set(d.connectors))} connectors")
+        if self.editable and d.mirror:
+            description += "\n" + self.tr("Press H while dragging to flip hand.")
+        self.details.setText(description)

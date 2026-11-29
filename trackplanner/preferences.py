@@ -44,12 +44,14 @@ class Preferences(QDialog):
         self.spacing.setCurrentIndex(int(window.canvas.fixed_grid))
         form.addRow("Grid spacing", self.spacing)
         self.metric_grid = QDoubleSpinBox()
-        self.imperial_grid = QDoubleSpinBox()
+        self.imperial_grid = LengthInput(storage_unit="in")
+        self.imperial_grid.set_unit("in")
         for field, label, unit, value in (
             (self.metric_grid, "Metric square size", "mm", window.canvas.metric_grid),
             (self.imperial_grid, "Imperial square size", "in", window.canvas.imperial_grid),
         ):
-            field.setDecimals(4)
+            if field is self.metric_grid:
+                field.setDecimals(4)
             field.setRange(.0001, 1000000)
             field.setSuffix(" " + unit)
             field.setValue(value)

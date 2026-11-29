@@ -19,11 +19,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from . import annotations
 from . import elevation as el
 from .gui_icons import action_icon
+from .editor_help import editor_text
 from .editing import EditFailure
 from .length_input import LengthInput
-from .units import length_text, parse_length
+from .units import editable_length_text, length_text, parse_length
 
 
 def measure(value, unit):
@@ -68,10 +70,10 @@ class RouteDialog(QDialog):
         layout.addLayout(row)
         self.next = QComboBox()
         row.addWidget(self.next, 1)
-        self.add = button(row, "Add section", self.append)
-        self.back = button(row, "Remove last", self.pop)
-        self.routes.setAccessibleName("Chosen route")
-        self.next.setAccessibleName("Directed section")
+        self.add = button(row, editor_text("Add section"), self.append)
+        self.back = button(row, editor_text("Remove last"), self.pop)
+        self.routes.setAccessibleName(editor_text("Chosen route"))
+        self.next.setAccessibleName(editor_text("Directed section"))
 
     def leg_label(self, leg):
         """Identify the part and its entry and exit, including turnout branches."""
@@ -106,27 +108,45 @@ class RouteDialog(QDialog):
 
 
 class MeasureDialog(RouteDialog):
-    """Display two distances for the temporary route in the active display unit."""
+    """Inspect a temporary route and optionally pin a reading to an editable layout."""
 
     def __init__(self, window):
         super().__init__(window)
-        self.setWindowTitle("Measure track")
+        self.setWindowTitle(editor_text("Measure track"))
         self.unit = window.units.currentData()
         self.summary = QLabel()
         self.layout().addWidget(self.summary)
+        self.window = window
+        row = QHBoxLayout()
+        self.layout().addLayout(row)
+        self.pin_direct = button(row, editor_text("Pin straight-line"), lambda: self.pin("direct"))
+        self.pin_along = button(row, editor_text("Pin along track"), lambda: self.pin("along"))
+        self.pin_direct.setVisible(window.editor is not None)
+        self.pin_along.setVisible(window.editor is not None)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.button(QDialogButtonBox.StandardButton.Close).setText(editor_text("Close"))
         buttons.rejected.connect(self.reject)
         self.layout().addWidget(buttons)
         self.refresh()
 
+    def pin(self, kind):
+        """Save the chosen indexed branch while keeping the route available for the other reading."""
+        ed = self.window.editor
+        record = annotations.Pin(kind, tuple(self.legs))
+        self.window.command(ed.set_annotations, ed.plan.labels, (*ed.plan.pins, record))
+        self.preview()
+
     def preview(self):
         """Refresh both readings after adding or removing a section."""
+        for widget, kind in ((self.pin_direct, "direct"), (self.pin_along, "along")):
+            ed = self.window.editor
+            widget.setEnabled(bool(self.legs and ed and annotations.Pin(kind, tuple(self.legs)) not in ed.plan.pins))
         if not self.legs:
-            self.summary.setText("Choose a direction and add the first section.")
+            self.summary.setText(editor_text("Choose a direction and add the first section."))
             return
         run, direct = el.route_distances(self.plan, self.legs, self.paths)
-        self.summary.setText(f"Along track   {measure(run, self.unit)}\n"
-                             f"Straight-line   {measure(direct, self.unit)}")
+        self.summary.setText(f"{editor_text('Along track')}   {measure(run, self.unit)}\n"
+                             f"{editor_text('Straight-line')}   {measure(direct, self.unit)}")
 
 
 class ProfileDialog(RouteDialog):
@@ -224,7 +244,7 @@ class StructureDialog(QDialog):
         self.fields = {}
         for key, label in FIELDS.items():
             val = getattr(asset, key)
-            field = QLineEdit("" if val is None else length_text(val, panel.unit, 16))
+            field = QLineEdit("" if val is None else editable_length_text(val, panel.unit))
             self.fields[key] = field
             self.form.addRow(label, field)
         self.error = QLabel()
@@ -306,7 +326,7 @@ class StructureDialog(QDialog):
         sizes = self.presets.itemData(index)
         if sizes:
             for key, size in zip(("minimum", "maximum", "width"), sizes):
-                self.fields[key].setText(length_text(size, self.panel.unit, 16))
+                self.fields[key].setText(editable_length_text(size, self.panel.unit))
 
     def commit(self):
         """Parse dimensions using the current unit; reject invalid text without changing the plan."""

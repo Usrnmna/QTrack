@@ -28,6 +28,7 @@ branch_stations = [
 ]
 
 [parts."SL-8352"]
+mirror = { article = "SL-8351", connectors = [0, 1, 2] }
 name = "No. 5 left-hand turnout (Insulfrog)"
 number = "SL-8352"
 category = "Turnouts"

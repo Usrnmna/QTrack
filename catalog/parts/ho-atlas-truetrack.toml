@@ -87,6 +87,7 @@ sweep = 22.5
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."0478"]
+mirror = { article = "0479", connectors = [0, 1, 2] }
 name = "Manual Snap-Switch, left"
 number = "0478"
 category = "Turnouts"
@@ -109,6 +110,7 @@ hand = "right"
 entry_lead = 0.0381
 
 [parts."0480"]
+mirror = { article = "0481", connectors = [0, 1, 2] }
 name = "Remote Snap-Switch, left"
 number = "0480"
 category = "Turnouts"
@@ -133,6 +135,7 @@ entry_lead = 0.0381
 # Atlas 22-inch-radius Snap-Switch article measurements are indexed in the manufacturer ledger.
 
 [parts."0482"]
+mirror = { article = "0483", connectors = [0, 1, 2] }
 name = "22-inch-radius manual left-hand Snap-Switch"
 number = "0482"
 category = "Turnouts"
@@ -155,6 +158,7 @@ radius = 0.5588
 sweep = 30
 
 [parts."0484"]
+mirror = { article = "0485", connectors = [0, 1, 2] }
 name = "22-inch-radius remote left-hand Snap-Switch"
 number = "0484"
 category = "Turnouts"

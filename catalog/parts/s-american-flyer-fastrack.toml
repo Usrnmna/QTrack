@@ -49,6 +49,7 @@ radius = 0.508
 sweep = 15
 
 [parts."6-49868"]
+mirror = { article = "6-49869", connectors = [0, 1, 2] }
 name = "Left R20 manual switch"
 number = "6-49868"
 category = "Turnouts"
@@ -71,6 +72,7 @@ hand = "right"
 # Article and fitter verification: docs/turnout-article-review.md
 
 [parts."6-49885"]
+mirror = { article = "6-49886", connectors = [0, 1, 2] }
 name = "Left R27 command/remote switch"
 number = "6-49885"
 category = "Turnouts"
@@ -93,6 +95,7 @@ sweep = 30
 family = "R27"
 
 [parts."6-49883"]
+mirror = { article = "6-49884", connectors = [0, 1, 2] }
 name = "Left R27 manual switch"
 number = "6-49883"
 category = "Turnouts"

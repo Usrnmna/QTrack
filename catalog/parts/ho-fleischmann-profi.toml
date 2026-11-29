@@ -112,6 +112,7 @@ angle = 36
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."6170"]
+mirror = { article = "6171", connectors = [0, 1, 2] }
 name = "Turnout Left"
 number = "6170"
 category = "Turnouts"
@@ -132,6 +133,7 @@ sweep = 18
 hand = "right"
 
 [parts."6172"]
+mirror = { article = "6173", connectors = [0, 1, 2] }
 name = "Turnout Left Elec"
 number = "6172"
 category = "Turnouts"
@@ -170,6 +172,7 @@ sweep = 18
 length = 0.2
 
 [parts."6174"]
+mirror = { article = "6175", connectors = [0, 1, 2] }
 name = "Curved Left"
 number = "6174"
 category = "Turnouts"
@@ -194,6 +197,7 @@ hand = "right"
 outer_lead = 0.0635
 
 [parts."6176"]
+mirror = { article = "6177", connectors = [0, 1, 2] }
 name = "Curved Left Elec"
 number = "6176"
 category = "Turnouts"

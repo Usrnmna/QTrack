@@ -20,6 +20,7 @@ def walkthrough(directory, compositor_pid):
     from PySide6.QtWidgets import QApplication
 
     from trackplanner.desktop import MainWindow
+    from trackplanner.editing import empty_layout
 
     # Gio supplies typed D-Bus arguments for the compositor's unsigned keyboard symbols.
     sys.path.append("/usr/lib/python3/dist-packages")
@@ -60,6 +61,20 @@ def walkthrough(directory, compositor_pid):
 
     def shift(pressed):
         send("NotifyKeyboardKeysym", "(ub)", 0xffe1, pressed)
+
+    def key(symbol, *, control=False):
+        """Send one keysym with an optional held Control through the private Wayland seat."""
+        if control:
+            send("NotifyKeyboardKeysym", "(ub)", 0xffe3, True)
+        send("NotifyKeyboardKeysym", "(ub)", symbol, True)
+        send("NotifyKeyboardKeysym", "(ub)", symbol, False)
+        if control:
+            send("NotifyKeyboardKeysym", "(ub)", 0xffe3, False)
+
+    def click(widget):
+        motion(widget.mapToGlobal(widget.rect().center()))
+        button(True)
+        button(False)
 
     def screen(point):
         return canvas.mapToGlobal(canvas.world_to_view().map(QPointF(*point)).toPoint())
@@ -139,6 +154,70 @@ def walkthrough(directory, compositor_pid):
         bypass()
         counts(3, 1)
         print("PASS placed group Shift transitions, internal joint preserved", flush=True)
+
+        # A second fresh plan uses the four indexed Hornby curved-turnout connectors.
+        window._display(empty_layout(), "Hornby branch", None)
+        window.start_edit(pristine=True)
+        window.catalog_action.setChecked(True)
+        browser.tabs.setCurrentIndex(0)
+        browser.go_home()
+        browser.search.setText("R600")
+        QTest.qWait(200)
+        canvas.zoom(1.5)
+        # Leave enough space to the left of connector 1 to show the complete curved article.
+        begin(canvas.mapToGlobal(QPoint(canvas.width() * 4 // 5, canvas.height() // 2)))
+        button(False)
+        key(ord("s"), control=True)
+        base = canvas.plan
+        counts(1, 0)
+        assert not window.editor.dirty
+        browser.search.setText("R8074")
+        assert browser.selected_key() == "ho-hornby.T-C2-L"
+        click(browser.end)
+        key(0xff57)  # End chooses the numbered branch exit, index 3.
+        key(0xff0d)  # Return
+        assert browser.end.currentIndex() == 3
+        target = screen(base.parts[0].connectors[1])
+        for cancel in (True, False):
+            begin(target)
+            left = canvas.drop_preview[0]
+            assert left.definition_id == "ho-hornby.T-C2-L"
+            key(ord("h"))
+            right = canvas.drop_preview[0]
+            assert right.definition_id == "ho-hornby.T-C2-R" and right.beds != left.beds
+            assert browser.displayed_article == right.definition_id and "R8075" in browser.details.text()
+            joint, = canvas.proposed_joints
+            assert (joint.a.part_id, joint.a.index, joint.b.part_id, joint.b.index) == (2, 3, 1, 1)
+            key(ord("h"))
+            assert canvas.drop_preview[0] == left
+            key(ord("h"))
+            motion(target + QPoint(1, 0))
+            assert canvas.drop_preview[0] == right
+            if cancel:
+                key(0xff1b)  # Escape
+            elif filename := os.environ.get("QTRACK_HANDED_SCREENSHOT"):
+                assert window.grab().save(filename)
+            button(False)
+            if cancel:
+                assert canvas.plan is base and not window.editor.dirty
+                key(ord("z"), control=True)
+                counts(0, 0)
+                window.redo_action.trigger()
+                assert canvas.plan is base and not window.editor.dirty
+        counts(2, 1)
+        assert canvas.plan.parts[-1] == right and canvas.plan.joints == (joint,)
+        key(ord("z"), control=True)
+        assert canvas.plan is base and not window.editor.dirty
+        window.redo_action.trigger()
+        key(ord("s"), control=True)
+        assert not window.editor.dirty
+        window.dock.show()
+        QTest.qWait(200)
+        click(window.reopen_button)
+        assert window.editor is None
+        assert canvas.plan.parts[-1].definition_id == "ho-hornby.T-C2-R"
+        assert canvas.plan.joints == (joint,)
+        print("PASS R8074 ↔ R8075, indexed branch 3 → 1, cancel, one Ctrl+Z, Redo, Save and reopen", flush=True)
     finally:
         send("Stop")
         window.hide()

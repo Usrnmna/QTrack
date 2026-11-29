@@ -103,6 +103,7 @@ sweep = 22.5
 # Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."G2430"]
+mirror = { article = "G2431", connectors = [0, 1, 2] }
 name = "12½-inch-radius left-hand turnout"
 number = "G2430"
 category = "Turnouts"
@@ -125,6 +126,7 @@ radius = 0.3175
 sweep = 22.5
 
 [parts."G2493"]
+mirror = { article = "G2494", connectors = [0, 1, 2] }
 name = "No. 5 left-hand turnout"
 number = "G2493"
 category = "Turnouts"

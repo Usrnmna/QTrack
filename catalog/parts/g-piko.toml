@@ -145,6 +145,7 @@ shape = "straight"
 length = 1.2
 
 [parts."35220"]
+mirror = { article = "35221", connectors = [0, 1, 2] }
 name = "Left turnout"
 number = "35220"
 category = "Turnouts"
@@ -167,6 +168,7 @@ radius = 0.6
 sweep = 30
 
 [parts."35222"]
+mirror = { article = "35223", connectors = [0, 1, 2] }
 name = "Left turnout"
 number = "35222"
 category = "Turnouts"
@@ -189,6 +191,7 @@ radius = 1.24308
 sweep = 22.5
 
 [parts."35224"]
+mirror = { article = "35225", connectors = [0, 1, 2] }
 name = "Left curved turnout"
 number = "35224"
 category = "Turnouts"
@@ -213,6 +216,7 @@ inner_radius = 0.92154
 inner_sweep = 52.5
 
 [parts."35226"]
+mirror = { article = "35227", connectors = [0, 1, 2] }
 name = "Left turnout"
 number = "35226"
 category = "Turnouts"
@@ -235,6 +239,7 @@ radius = 1.56462
 sweep = 22.5
 
 [parts."35228"]
+mirror = { article = "35229", connectors = [0, 1, 2] }
 name = "Left turnout"
 number = "35228"
 category = "Turnouts"

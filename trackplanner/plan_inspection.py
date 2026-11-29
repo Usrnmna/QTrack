@@ -344,9 +344,9 @@ class InspectionDock(QDockWidget):
         finding = self.findings[row]
         self.window.catalog_action.setChecked(False)
         if finding.ends:
-            self.window._pick_node(*finding.ends[0])
+            self.window._pick_node(*finding.ends[0], record=False)
         else:
-            self.window._pick_part(finding.parts[0])
+            self.window._pick_part(finding.parts[0], record=False)
         canvas = self.window.canvas
         parts = [part for part in self.checked_plan.parts if part.id in finding.parts]
         x, y = finding.point

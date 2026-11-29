@@ -24,8 +24,58 @@ class UnitTests(unittest.TestCase):
                 parse_length(bad, "m")
         for unit in ["mm","cm","m","in","ft"]:
             for text in ["0","38","38.1"]:
-                self.assertEqual(length_text(parse_length(text, unit), unit), text)
+                expected = "≈38 3/32" if unit == "in" and text == "38.1" else text
+                self.assertEqual(length_text(parse_length(text, unit), unit), expected)
             self.assertEqual(length_text(-0., unit), "0")
+
+    def test_ruler_marks_rounding_sign_and_carry(self):
+        for inches, expected in (
+            ("0", "0"), ("1/64", "1/64"), ("2/64", "1/32"), ("1/128", "≈1/64"),
+            ("1/256", "≈0"), ("127/128", "≈1"), ("-127/128", "≈-1"),
+            ("1/3", "≈21/64"), ("-2 5/8", "-2 5/8"), ("-1 2/3", "≈-1 43/64"),
+        ):
+            with self.subTest(inches=inches):
+                self.assertEqual(length_text(parse_length(inches, "in"), "in"), expected)
+        self.assertEqual(length_text(.062, "in"), "≈2 7/16")
+        for ticks in range(-128, 129):
+            inches = ticks / 64
+            reading = length_text(inches * .0254, "in")
+            self.assertEqual(parse_length(reading, "in"), inches * .0254)
+
+    def test_fractional_grid_input_and_measured_route(self):
+        app = QApplication.instance() or QApplication([])
+        with tempfile.TemporaryDirectory() as tmp:
+            w = MainWindow(Path(tmp))
+            self.addCleanup(w.deleteLater)
+            w.show()
+            w.preferences_action.trigger()
+            prefs = app.activeModalWidget()
+            prefs.spacing.setCurrentText("Fixed")
+            grid = prefs.imperial_grid
+            self.assertEqual(grid.cleanText(), "1/4")
+            grid.setFocus()
+            grid.selectAll()
+            QTest.keyClicks(grid, "1/3")
+            QTest.keyClick(grid, Qt.Key.Key_Return)
+            self.assertAlmostEqual(w.canvas.imperial_grid, 1/3, places=10)
+            self.assertAlmostEqual(parse_length(grid.cleanText(), "in"), .0254/3, places=12)
+            prefs.accept()
+            w.units.setCurrentIndex(w.units.findData("in"))
+            self.assertEqual(length_text(w.canvas.grid_step(), "in"), "≈21/64")
+            w.command(w.editor.place, "n-kato-unitrack.S-62", (.062, 0))
+            self.assertIn("≈2 7/16 in", w.browser.definitions["n-kato-unitrack.S-62"].dimensions("in"))
+            w.measure_action.trigger()
+            route = app.activeModalWidget()
+            route.add.click()
+            self.assertIn("≈2 7/16 in", route.summary.text())
+            route.reject()
+            w.panel.y.setValue(.01)
+            w.panel.pose.click()
+            self.assertTrue(w.save())
+            _, reopened = w.library.reopen(w.displayed_id)
+            self.assertEqual(reopened.parts[0].center, (.062, .01))
+            self.assertEqual(reopened.parts[0].paths[0].samples[-1][0], .062)
+            w.close()
 
     def test_workshop_units(self):
         app = QApplication.instance() or QApplication([])

@@ -18,6 +18,8 @@ htmlcov/
 *.trackplan
 !/tests/fixtures/atlas-pair.trackapp
 !/tests/fixtures/mixed-junction.trackapp
+!/tests/fixtures/strand-junction.trackapp
+!/tests/fixtures/annotated-turnout.trackapp
 !/docs/examples/garden-overpass.trackplan
 !/docs/examples/helix-board.trackplan
 *.db

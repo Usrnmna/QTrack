@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from . import board, elevation, references
+from . import annotations, board, elevation, references
 from .catalog import load_catalog
 from .flex import Flex
 from .model import Endpoint, Joint, Layout, Part
@@ -111,11 +111,14 @@ def parse_plan(raw: bytes) -> Layout:
     openings = ()
     shapes = {}
     reference_data = None
+    extended = None
     if native:
-        if (type(data["nativeVersion"]) is not int or data["nativeVersion"] not in (1, 2, 3)
+        if (type(data["nativeVersion"]) is not int or data["nativeVersion"] not in (1, 2, 3, 4)
                 or not isinstance(data.get("layout"), dict) or "profiles" not in data):
             raise ImportFailure("Unsupported or incomplete native elevation plan.")
-        if data["nativeVersion"] == 3:
+        if data["nativeVersion"] == 4:
+            extended = data
+        if data["nativeVersion"] == 3 or (extended and "references" in data):
             reference_data = data.get("references")
             if not isinstance(reference_data, dict):
                 raise ImportFailure("Missing native reference collection.")
@@ -177,6 +180,23 @@ def parse_plan(raw: bytes) -> Layout:
             plan = replace(plan, profiles=elevation.decode(records), openings=openings)
             if reference_data is not None:
                 plan = replace(plan, references=references.decode(reference_data, plan, definitions))
+            if extended is not None:
+                locks = _array(extended.get("locked", []), "locked")
+                if any(type(key) is not int or key not in parts for key in locks) or len(set(locks)) != len(locks):
+                    raise ValueError("Invalid or duplicate locked section ID.")
+                labels = []
+                for row in _array(extended.get("labels", []), "labels"):
+                    key, index, text = _array(row, "label", 3)
+                    labels.append(annotations.Label((key, index), text))
+                pins = []
+                for row in _array(extended.get("pins", []), "pins"):
+                    kind, legs = _array(row, "pin", 2)
+                    pins.append(annotations.Pin(kind, tuple(tuple(_array(leg, "leg", 3))
+                                                            for leg in _array(legs, "route"))))
+                trace = extended.get("tracing")
+                plan = replace(plan, labels=tuple(labels), pins=tuple(pins), locked=frozenset(locks),
+                               tracing=annotations.Tracing.decode(trace) if trace is not None else None)
+                annotations.validate(plan)
             elevation.validate(plan)
         except (TypeError, KeyError, ValueError, OverflowError) as exc:
             raise ImportFailure(f"Invalid native plan: {exc}") from exc

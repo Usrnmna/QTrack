@@ -80,6 +80,7 @@ length = 0.127
 # Nominal rail-center measurements: docs/turnout-leads-os.md
 
 [parts."35-1019"]
+mirror = { article = "35-1018", connectors = [0, 1, 2] }
 name = "Left No. 3 remote turnout"
 number = "35-1019"
 category = "Turnouts"

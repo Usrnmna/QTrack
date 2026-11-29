@@ -2,6 +2,7 @@
 from math import ceil, floor, log10
 
 from . import elevation
+from .annotation_panel import draw_markings, draw_tracing
 from .units import FACTORS, length_text
 from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPainterPath, QPen, QPolygonF, QTransform
@@ -34,7 +35,9 @@ class LayoutCanvas(QWidget):
         self.editing = self.placing = False
         self.selected = self.track_drag = self.pointer = None
         self.selected_connector = None
+        self.selection_keys = frozenset()
         self.drag = None
+        self.trace_pixels = None
         self.drop_preview = None
         self.preview_group = self.proposed_joints = ()
         self.node_drag = None
@@ -198,22 +201,24 @@ class LayoutCanvas(QWidget):
                     if distance <= 7**2 and (nearest is None or candidate < nearest):
                         nearest = candidate
             if nearest:
-                self.node_picked.emit(nearest[2], nearest[3])
                 if self.editing:
                     key, index = nearest[2:]
                     part = next(p for p in self.plan.parts if p.id == key)
                     if not any(e.part_id == key and e.point == part.connectors[index]
                                for joint in self.plan.joints for e in (joint.a, joint.b)):
                         self.node_drag = (key, index, event.position())
+                    else:
+                        self.node_picked.emit(key, index)
                     return
+                self.node_picked.emit(nearest[2], nearest[3])
             for part in (() if nearest else reversed(self.plan.parts)):
                 if any(QPolygonF([QPointF(*p) for p in bed]).containsPoint(
                         pt, Qt.FillRule.OddEvenFill) for bed in part.beds):
-                    self.picked.emit(part.id)
                     if self.editing:
                         self.track_drag = (part, event.position())
                         self.pointer = event.position()
                         return
+                    self.picked.emit(part.id)
                     break
         if self.plan and event.button() == Qt.MouseButton.LeftButton:
             self.drag = event.position()
@@ -242,6 +247,8 @@ class LayoutCanvas(QWidget):
                 self.node_drag = None
                 if self.drop_preview or (event.position() - start).manhattanLength() > 2:
                     self.node_dragged.emit(key, index, event.globalPosition().toPoint(), True, event.modifiers())
+                else:
+                    self.node_picked.emit(key, index)
             if self.track_drag:
                 part, start = self.track_drag
                 self.track_drag = None
@@ -249,6 +256,8 @@ class LayoutCanvas(QWidget):
                 if delta.manhattanLength() > 2:
                     self.moved.emit(part.id, (part.center[0] + delta.x()/self.scale,
                                               part.center[1] - delta.y()/self.scale))
+                else:
+                    self.picked.emit(part.id)
                 self.update()
             self.drag = None
             self.unsetCursor()
@@ -277,6 +286,31 @@ class LayoutCanvas(QWidget):
         for rail in part.rails:
             painter.drawPolyline(QPolygonF([QPointF(*pt) for pt in rail]))
 
+    def _draw_selection(self, painter, transform):
+        """Outline the strand, mark its boundary joints and show locks at fixed screen size."""
+        if len(self.selection_keys) > 1:
+            painter.setBrush(QColor(43, 132, 181, 55))
+            painter.setPen(_pen("#236a95", 2))
+            for part in self.plan.parts:
+                if part.id in self.selection_keys:
+                    for bed in part.beds:
+                        painter.drawPolygon(transform.map(QPolygonF([QPointF(*pt) for pt in bed])))
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            for joint in self.plan.joints:
+                if (joint.a.part_id in self.selection_keys) != (joint.b.part_id in self.selection_keys):
+                    point = joint.a.point if joint.a.part_id in self.selection_keys else joint.b.point
+                    at = transform.map(QPointF(*point))
+                    painter.drawRect(QRectF(at.x()-7, at.y()-7, 14, 14))
+        if self.plan.locked:
+            painter.setPen(_pen("#563b13", 2))
+            for part in self.plan.parts:
+                if part.id in self.plan.locked:
+                    at = transform.map(QPointF(*part.center)) + QPointF(0, -10)
+                    painter.setBrush(Qt.BrushStyle.NoBrush)
+                    painter.drawRoundedRect(QRectF(at.x()-3, at.y()-6, 6, 8), 3, 3)
+                    painter.setBrush(QColor("#ffdc8e"))
+                    painter.drawRect(QRectF(at.x()-5, at.y()-1, 10, 7))
+
     def paintEvent(self, event):
         """Paint Cartesian shapes first, then screen-sized markers at both saved ends."""
         painter = QPainter(self)
@@ -291,6 +325,7 @@ class LayoutCanvas(QWidget):
             self._draw_grid(painter, step)
         transform = self.world_to_view()
         painter.setWorldTransform(transform)
+        draw_tracing(self, painter)
         painter.setPen(_pen("#53766c", 2))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.drawPolygon(QPolygonF([QPointF(*pt) for pt in self.plan.boundary]))
@@ -363,6 +398,7 @@ class LayoutCanvas(QWidget):
                 painter.drawEllipse(at, 4, 4)
                 painter.drawRect(QRectF(at.x()-8, at.y()-8, 16, 16))
         painter.resetTransform()
+        self._draw_selection(painter, transform)
         if self.selected is not None:
             painter.setPen(_pen("#236a95", 1))
             painter.setBrush(Qt.BrushStyle.NoBrush)
@@ -374,8 +410,9 @@ class LayoutCanvas(QWidget):
                         radius = 8 if self.selected_connector in indices else 5
                         painter.drawEllipse(at, radius, radius)
                         painter.drawText(at + QPointF(6, -6), "/".join(map(str, indices)))
-            if self.track_drag:
-                painter.drawLine(self.track_drag[1], self.pointer)
+        if self.track_drag:
+            painter.setPen(_pen("#236a95", 1))
+            painter.drawLine(self.track_drag[1], self.pointer)
         painter.setPen(QPen(QColor("#91451a"), 1))
         painter.setBrush(QColor("#ffab55"))
         for joint in self.plan.joints:
@@ -387,5 +424,7 @@ class LayoutCanvas(QWidget):
             if self.fixed_grid and self.scale * step < 3:
                 label += " · major lines only"
             painter.drawText(QPointF(8, self.height()-7), label)
+        if self.plan.labels or self.plan.pins:
+            draw_markings(self, painter, transform)
         if self.located_joint is not None:
             self._draw_located_joint(painter, transform)

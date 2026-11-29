@@ -389,6 +389,7 @@ angle = -15
 other_length = 0.145
 
 [parts."1323"]
+mirror = { article = "1322", connectors = [0, 1, 2, 3] }
 name = "15° crossing · left"
 number = "1323"
 category = "Crossings"
@@ -486,6 +487,7 @@ sweep = 15
 hand = "right"
 
 [parts."1226"]
+mirror = { article = "1225", connectors = [0, 1, 2] }
 name = "Left manual turnout"
 number = "1226"
 category = "Turnouts"
@@ -506,6 +508,7 @@ sweep = 15
 hand = "right"
 
 [parts."1272"]
+mirror = { article = "1271", connectors = [0, 1, 2] }
 name = "Left electric turnout"
 number = "1272"
 category = "Turnouts"
@@ -526,6 +529,7 @@ sweep = 30
 hand = "right"
 
 [parts."1274"]
+mirror = { article = "1273", connectors = [0, 1, 2] }
 name = "Left electric turnout"
 number = "1274"
 category = "Turnouts"
@@ -546,6 +550,7 @@ sweep = 30
 hand = "right"
 
 [parts."1232"]
+mirror = { article = "1231", connectors = [0, 1, 2] }
 name = "Left electric turnout"
 number = "1232"
 category = "Turnouts"
@@ -672,6 +677,7 @@ entry_lead = 0.03436
 exit_lead = 0.03436
 
 [parts."1262"]
+mirror = { article = "1261", connectors = [0, 1, 2, 3] }
 name = "Electric three-way turnout N-PLR541/280-15(F)"
 number = "1262"
 category = "Turnouts"

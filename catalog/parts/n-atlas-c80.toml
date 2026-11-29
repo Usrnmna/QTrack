@@ -136,6 +136,7 @@ branch_stations = [
 ]
 
 [parts."2704"]
+mirror = { article = "2705", connectors = [0, 1, 2] }
 name = "No. 6 remote left-hand turnout"
 number = "2704"
 category = "Turnouts"
@@ -160,6 +161,7 @@ branch_stations = [
 ]
 
 [parts."2750"]
+mirror = { article = "2751", connectors = [0, 1, 2] }
 name = "Standard Customline left-hand turnout"
 number = "2750"
 category = "Turnouts"
@@ -184,6 +186,7 @@ branch_stations = [
 ]
 
 [parts."2752"]
+mirror = { article = "2753", connectors = [0, 1, 2] }
 name = "No. 6 Customline left-hand turnout"
 number = "2752"
 category = "Turnouts"
@@ -208,6 +211,7 @@ branch_stations = [
 ]
 
 [parts."2755"]
+mirror = { article = "2756", connectors = [0, 1, 2] }
 name = "No. 8 Customline left-hand turnout"
 number = "2755"
 category = "Turnouts"
@@ -244,6 +248,7 @@ branch_stations = [
 ]
 
 [parts."2706"]
+mirror = { article = "2707", connectors = [0, 1, 2] }
 name = "No. 6 manual left-hand turnout"
 number = "2706"
 category = "Turnouts"
@@ -268,6 +273,7 @@ branch_stations = [
 ]
 
 [parts."2717"]
+mirror = { article = "2718", connectors = [0, 1, 2] }
 name = "No. 8 manual left-hand turnout"
 number = "2717"
 category = "Turnouts"
@@ -292,6 +298,7 @@ branch_stations = [
 ]
 
 [parts."2719"]
+mirror = { article = "2720", connectors = [0, 1, 2] }
 name = "No. 8 remote left-hand turnout"
 number = "2719"
 category = "Turnouts"

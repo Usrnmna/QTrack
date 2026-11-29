@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from . import board, elevation, references
+from . import annotations, board, elevation, references
 from .catalog import load_catalog
 from .flex import Flex
 from .importer import MAX_BYTES, MAX_METERS
@@ -103,15 +103,23 @@ def serialize(plan, *, flat=False, limits=JointLimits()):
         connections=[[j.a.part_id, j.a.index, j.b.part_id, j.b.index] for j in plan.joints],
     )
     shapes = [[p.id, p.flex.kind, p.flex.values] for p in plan.parts if p.flex]
+    extended = bool(plan.labels or plan.pins or plan.tracing or plan.locked)
+    if extended and flat:
+        raise EditFailure("Labels, pinned measurements, tracing images and track locks require a native .trackplan file.")
     if plan.references is not None and flat:
         raise EditFailure("Room and wiring references require a native .trackplan file.")
-    if plan.openings or shapes or plan.references is not None:
+    if extended or plan.openings or shapes or plan.references is not None:
         if flat:
             raise EditFailure("Board openings and flex track require a native .trackplan file.")
         record = dict(nativeVersion=2, layout=record, profiles=elevation.encode(plan),
                       openings=plan.openings, flex=shapes)
         if plan.references is not None:
             record.update(nativeVersion=3, references=references.encode(plan.references))
+        if extended:
+            record.update(nativeVersion=4, labels=[[*label.anchor, label.text] for label in plan.labels],
+                          pins=[[pin.kind, pin.legs] for pin in plan.pins],
+                          tracing=plan.tracing.encode() if plan.tracing else None,
+                          locked=sorted(plan.locked))
     elif plan.profiles and not flat:
         record = dict(nativeVersion=1, layout=record, profiles=elevation.encode(plan))
     raw = (json.dumps(record, separators=(",", ":"), allow_nan=False) + "\n").encode()
@@ -158,11 +166,19 @@ class TrackGroup:
     omitted_profiles: tuple[str, ...]
 
 
+@dataclass(frozen=True)
+class Selection:
+    """Transient selection, with the primary track first and an optional explicit connector."""
+    keys: tuple[int, ...] = ()
+    connector: int | None = None
+    filter_catalog: bool = False
+
+
 class Editor:
     """Hold immutable snapshots. One completed command adds at most one undo step."""
 
     def __init__(self, plan, *, saved=True):
-        self._history = [plan]
+        self._history = [(plan, Selection())]
         self._index = 0
         self.saved = plan if saved else None
         self.pristine = None  # The untouched first-launch board has no library revision.
@@ -172,7 +188,24 @@ class Editor:
 
     @property
     def plan(self):
-        return self._history[self._index]
+        return self._history[self._index][0]
+
+    @property
+    def selection(self):
+        return self._history[self._index][1]
+
+    def select(self, keys, connector=None, *, record=True, filter_catalog=True):
+        """Record a deliberate selection, or fold an automatic selection into its edit."""
+        keys = tuple(dict.fromkeys(keys))
+        selection = Selection(keys, connector, filter_catalog) if keys else Selection()
+        if selection == self.selection:
+            return
+        state = self.plan, selection
+        if record:
+            self._history[self._index + 1:] = [state]
+            self._index += 1
+        else:
+            self._history[self._index] = state
 
     @property
     def dirty(self):
@@ -200,12 +233,78 @@ class Editor:
     def _commit(self, plan):
         """Drop redo states only after a validated change succeeds."""
         if plan != self.plan:
+            if self.plan.locked:
+                installed = {p.id: p for p in plan.parts}
+                if any(installed.get(p.id) != p for p in self.plan.parts if p.id in self.plan.locked):
+                    raise EditFailure("Unlock the affected track before moving, reshaping or deleting it.")
             try:
                 elevation.validate(plan)
+                annotations.validate(plan)
             except ValueError as exc:
                 raise EditFailure(str(exc)) from exc
-            self._history[self._index + 1 :] = [plan]
+            self._history[self._index + 1 :] = [(plan, self.selection)]
             self._index += 1
+
+    def select_strand(self):
+        """Follow joined through routes in both directions, stopping before each turnout.
+
+        A diamond continues along the indexed rail path entered. A visited route
+        closes a loop without crossing over to the other rails or walking forever.
+        """
+        if not self.selection.keys:
+            raise EditFailure("Select a track section first.")
+        first = self.part(self.selection.keys[0])
+        entry = self.selection.connector
+        start = next((r for r in first.paths if entry in (r.start, r.end)), first.paths[0])
+        parts = {p.id: p for p in self.plan.parts}
+        joints = elevation.joint_map(self.plan)
+        pending = [(first.id, start)]
+        visited, selected = set(), {first.id: None}
+        while pending:
+            key, route = pending.pop()
+            part = parts[key]
+            identity = (key, route.start, route.end)
+            if identity in visited or self.definitions[part.definition_id].category == "Turnouts":
+                continue
+            visited.add(identity)
+            selected[key] = None
+            for index in (route.start, route.end):
+                neighbor = joints.get((key, part.connectors[index]))
+                if neighbor:
+                    other = parts[neighbor[0]]
+                    pending.extend((other.id, r) for r in other.paths
+                                   if neighbor[1] in (other.connectors[r.start], other.connectors[r.end]))
+        self.select(selected, entry, filter_catalog=self.selection.filter_catalog)
+
+    def toggle_lock(self):
+        """Unlock a fully locked selection, or protect all members of a mixed selection."""
+        keys = set(self.selection.keys)
+        locked = self.plan.locked
+        self._commit(replace(self.plan, locked=locked - keys if keys <= locked else locked | keys))
+
+    def delete_selection(self):
+        """Remove selected pieces and incident joints together, protecting dependent records."""
+        keys = set(self.selection.keys)
+        if not keys:
+            return
+        if keys & annotations.referenced_parts(self.plan):
+            raise EditFailure("Remove the label or pinned measurement on the selected track before deleting it.")
+        if self.plan.references and keys.intersection(self.plan.references.sections):
+            raise EditFailure("The selected track belongs to the wiring reference collection.")
+        if any(k in keys for profile in self.plan.profiles for k, _, _ in profile.legs):
+            raise EditFailure("Remove the elevation profile on the selected track before deleting it.")
+        parts = tuple(p for p in self.plan.parts if p.id not in keys)
+        joints = tuple(j for j in self.plan.joints if j.a.part_id not in keys and j.b.part_id not in keys)
+        self._commit(replace(self.plan, parts=parts, joints=joints))
+        self.select((), record=False)
+
+    def set_annotations(self, labels, pins):
+        """Commit the current draft of connector labels and route measurements as one edit."""
+        self._commit(replace(self.plan, labels=tuple(labels), pins=tuple(pins)))
+
+    def set_tracing(self, image):
+        """Install or remove an already calibrated, embedded raster in one edit."""
+        self._commit(replace(self.plan, tracing=image))
 
     def set_profiles(self, profiles):
         """Commit all route and support changes together after checking the joined elevations."""

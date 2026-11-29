@@ -3,6 +3,7 @@
 # Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."2811"]
+mirror = { article = "2812", connectors = [0, 1, 2] }
 name = "No. 6 left-hand turnout"
 number = "2811"
 category = "Turnouts"

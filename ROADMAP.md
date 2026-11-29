@@ -2,6 +2,22 @@
 
 The development checkout includes the lay, check and export workflow and optional offline reference collections. The remaining catalog work depends on additional manufacturer evidence or a separately approved geometry model. [Completed workflows and verification](docs/completed-workflows.md)
 
+## Editing and projects — remaining qualification
+
+The development checkout includes the editor and library controls below. Qualification on a second physical machine is still open for the tracing workflow. Transfer a saved native project to a machine without the source image and compare its rendered alignment and calibrated distance. The same-host relocation check uses an empty library and removes the source image. Keep the following checks as regressions. Practice layouts, tracing assets, annotations and locks are optional. [Workflow fixtures and verified results](docs/completed-workflows.md#editing-and-projects) · [Editing and projects goals](docs/future-goals.md#editing-and-projects)
+
+| Workflow | Acceptance check |
+| --- | --- |
+| Flip handed parts during placement | Flip a left-hand turnout preview to its actual right-hand catalog article. Verify the mapped connector, displayed outline and indexed joint on drop. Flipping twice restores the original choice. |
+| Select and lock a strand | Select adjoining sections up to the next turnout. Show where selection stops and which sections are locked. Exercise move, copy and delete on the strand, including a move that would pull locked track through a joint. Unlock and repeat. |
+| Place labels and pin measurements | Anchor a label and pin both a straight-line distance and an along-track measurement through a chosen turnout exit. Move the track, save and reopen. Verify the anchors, branch choice, values and displayed units. |
+| Trace a local image or reference document | Import a local reference, align it to the board and calibrate its scale against a known distance. Move the native project to another machine and reopen it with the original asset path unavailable. Check alignment and scale. |
+| Organize projects | Search, filter and sort the local library. Duplicate the saved working revision under a fresh project ID and edit the copy independently. Move a whole project to Trash and restore it with its original import and saved plan intact. |
+| Undo and redo during the active editing session | Include deliberate canvas selection changes, such as selecting a strand, alongside completed edits. Select a strand, lock it and press **Ctrl+Z** twice. The first Undo releases the lock and the second restores the preceding selection. Redo replays both steps in order. Selection alone leaves the saved plan clean. A successful drop and its automatic selection take one Undo step together. Canceling a preview adds no step. |
+| Guided practice and localized editor help | Provide optional offline exercises for an oval, a station and a board with a siding. Follow each exercise using the named desktop commands. Verify translated control labels, help text and measurement units together. |
+
+Keep Undo history in memory for the active layout. Closing and reopening starts a fresh history from the explicitly saved plan. Autosave, crash-recovery drafts, persistent Undo history and revision restore points are outside this task. Library Trash applies to whole projects.
+
 ## Phase 6. Lay, check and export a plan
 
 Keep the first-launch placement check as a regression gate. With fresh settings and an empty library, drag a catalog row onto the blank board, join a second piece and undo the drop. Expect two pieces and one joint before Undo, then one piece and zero joints. Repeat with the grid hidden. Snap sensitivity, grid sizing, filters, geometry checks, PNG export and all reference collections remain optional. [Desktop placement controls](README.md#browse-track-and-choose-units) · [Placement acceptance fixtures](tests/test_magnetic_workshop.py) · [Geometry and image fixtures](docs/plan-inspection.md)
@@ -27,7 +43,7 @@ The remaining appearance work is a **System / Light / Dark** setting. Verify tha
 - **Milestone 4 — Check a layout against its trains.** Train profiles, turnout state, train-specific fit and clearance findings, repair previews and 2D shunting remain deferred. [Scope and acceptance checks](docs/future-goals.md#optional-milestones)
 - **Milestone 5 — Import layouts from other programs.** Additional readers remain deferred, starting with sectional XTrackCAD import. [Reader fixtures and acceptance checks](docs/future-goals.md#opening-plans-from-other-programs)
 
-Other unscheduled goals include tiled PDF and DXF exports, richer editing, layers, 3D and additional native platforms. [Feature backlog](docs/future-goals.md) · [Native desktop targets](docs/future-goals.md#native-desktop-releases)
+Other unscheduled goals include tiled PDF and DXF exports, layers, 3D and additional native platforms. [Feature backlog](docs/future-goals.md) · [Native desktop targets](docs/future-goals.md#native-desktop-releases)
 
 ## Verification cadence
 

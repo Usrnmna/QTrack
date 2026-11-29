@@ -4,6 +4,7 @@ from math import cos, radians, sin
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .annotations import Label, Pin, Tracing
     from .elevation import Profile
     from .flex import Flex
     from .references import ReferenceNotes
@@ -84,10 +85,16 @@ class Layout:
 
     openings: tuple[tuple[Point, ...], ...] = ()
     references: "ReferenceNotes | None" = None
+    labels: tuple["Label", ...] = ()
+    pins: tuple["Pin", ...] = ()
+    tracing: "Tracing | None" = None
+    locked: frozenset[int] = frozenset()
 
     def bounds(self):
         """Return the left, bottom, right and top extent for fitting the canvas."""
         points = (*self.boundary, *(pt for part in self.parts for bed in part.beds for pt in bed))
+        if self.tracing:
+            points += self.tracing.corners()
         if self.profiles:
             from .elevation import directed_paths, stations, footprint
             paths = directed_paths(self)

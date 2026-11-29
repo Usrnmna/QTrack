@@ -15,6 +15,7 @@ from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QLineEdit, QMe
 from trackplanner import editing, elevation
 from trackplanner.desktop import MainWindow
 from trackplanner.importer import open_plan, parse_plan
+from trackplanner.units import length_text
 
 ATLAS = "n-atlas-c80."
 STRAIGHT = ATLAS + "S-127"
@@ -105,6 +106,7 @@ class InspectionTests(unittest.TestCase):
 
     def test_gap_just_above_limit_remains_visible_in_mm(self):
         gap = math.nextafter(1e-7, math.inf)
+        self.assertEqual(length_text(gap, "in"), "≈0")
         plan = open_plan(write_fixture(self.root, "barely-outside", gap, 0))
         with self.assertRaises(editing.JointAlignmentError) as caught:
             editing.serialize(plan)
@@ -193,7 +195,7 @@ class InspectionDesktopTests(unittest.TestCase):
         self.assertEqual(dialog.gap.value(), 1e-7)
         self.assertEqual(dialog.heading.value(), 1e-6)
         dialog.gap_unit.setCurrentText("in")
-        self.assertAlmostEqual(float(dialog.gap.text()), .0001 / 25.4)
+        self.assertAlmostEqual(float(dialog.gap.text()), .0001 / 25.4, places=15)
         dialog.gap.setFocus()
         dialog.gap.selectAll()
         QTest.keyClicks(dialog.gap, "0.125 in")
@@ -230,7 +232,7 @@ class InspectionDesktopTests(unittest.TestCase):
         actions = [a for a in view.actions() if a.text() == "Measure track…"]
         self.assertEqual(len(actions), 1)
         for unit, expected in (("mm", ("256.6692 mm", "253.0099 mm")),
-                               ("in", ("10.10509 in", "9.96102 in"))):
+                               ("in", ("≈10 7/64 in", "≈9 31/32 in"))):
             if unit == "in":
                 w.copy_action.trigger()
                 w.panel.x.setValue(.030)

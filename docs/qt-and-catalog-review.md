@@ -36,6 +36,8 @@ TRACKPLANNER_CATALOG=file QT_QPA_PLATFORM=offscreen .venv/bin/python -m unittest
 .venv/bin/python -m qtrack
 ```
 
+For a handed pair, set `mirror = { article = "T-C2-R", connectors = [0, 1, 2, 3] }` on one article in the system. Each position maps that source connector index to the opposite article’s index. Preserve route direction and the distinct indices at shared physical endpoints. Catalog loading validates the mapping and constructs its inverse. [Hornby source](../catalog/parts/ho-hornby.toml) · [Placement fixture](handed-placement.md#hornby-fixture)
+
 ## Review a rendering change
 
 Open a plan, click **Fit to view** and turn on **Show grid** below the canvas. Check the line spacing label at two zoom levels, in one metric and one imperial unit. Pan and resize, then fit again. Place a long track or curved turnout beyond the board outline and check its outermost trackbed and connector labels. Opening a read-only plan, toggling the grid or changing units should preserve the plan bytes. Use the browser search to compare opposite turnout hands and verify both menus reject an incompatible circuit. The installed check saves the G-scale branch with the grid on and reopens it through the second backend. [Qt workspace tests](../tests/test_desktop.py) · [Browser and connector tests](../tests/test_catalog_browser.py) · [Installed driver](../tools/gnome/exercise_catalog.py) · [Installed evidence](evidence/sectional-5.json)

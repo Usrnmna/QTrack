@@ -202,9 +202,12 @@ def exercise_elevation(w, out):
         assert w.editor is None and not tab.add.isEnabled()
     assert w.units.currentData() == "in"
     tab.profiles.setCurrentText("West approach")
-    assert "+2%" in tab.summary.text() and "0.24 in per ft" in tab.summary.text()
+    assert "+2%" in tab.summary.text()
+    # The frozen installed bundles display decimals. Newer editors show equivalent fractions.
+    assert any(reading in tab.summary.text() for reading in ("≈15/64 in per ft", "0.24 in per ft"))
     tab.profiles.setCurrentText("Bridge deck")
-    assert "clearance 3.543307 in" in tab.assets.item(0).text()
+    assert any(reading in tab.assets.item(0).text() for reading in
+               ("clearance ≈3 35/64 in", "clearance 3.543307 in"))
     assert "Approach West approach +2%" in tab.summary.text()
     assert "Departure East approach -2%" in tab.summary.text()
     assert len(w.canvas.plan.joints) == 3

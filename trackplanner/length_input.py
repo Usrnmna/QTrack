@@ -1,7 +1,7 @@
 """Qt length input with meter-valued storage and selectable display units."""
 from PySide6.QtGui import QValidator
 from PySide6.QtWidgets import QDoubleSpinBox
-from .units import FACTORS, length_text, parse_length
+from .units import FACTORS, editable_length_text, parse_length
 
 
 class AngleInput(QDoubleSpinBox):
@@ -13,9 +13,10 @@ class AngleInput(QDoubleSpinBox):
 
 
 class LengthInput(QDoubleSpinBox):
-    """Expose canonical meters through value(); users may type metric, decimal or fractional imperial."""
-    def __init__(self):
-        """Initialize a meter-valued input with explicit commit and millimeter display."""
+    """Present a length in the display unit while keeping value() in the caller's storage unit."""
+    def __init__(self, *, storage_unit="m"):
+        """Use meters for geometry. Grid preferences retain their existing native inch values."""
+        self.storage_factor = FACTORS[storage_unit]
         self.unit = "mm"
         super().__init__()
         self.setDecimals(12)
@@ -25,30 +26,30 @@ class LengthInput(QDoubleSpinBox):
         self.set_unit(self.unit)
 
     def set_unit(self, unit):
-        """Redisplay the existing meter value. Each arrow step is one convenient displayed increment."""
+        """Redisplay the stored length. Each arrow step is one convenient displayed increment."""
         if self.lineEdit().isModified():
             self.interpretText()
         self.unit = unit
         increment = {"mm": 1, "cm": .1, "m": .01, "in": .125, "ft": 1/12}[unit]
-        self.setSingleStep(increment * FACTORS[unit])
+        self.setSingleStep(increment * FACTORS[unit] / self.storage_factor)
         self.lineEdit().setText(self.textFromValue(self.value()))
 
-    def textFromValue(self, meters):
+    def textFromValue(self, value):
         """Return compact display text while preserving the underlying numeric value."""
-        return length_text(meters, self.unit, 13)
+        return editable_length_text(value * self.storage_factor, self.unit, 13)
 
     def valueFromText(self, text):
-        """Convert a complete length to meters. Incomplete or invalid input retains the current value."""
+        """Convert a complete length to the storage unit. Incomplete or invalid input retains the current value."""
         try:
-            return parse_length(text, self.unit)
+            return parse_length(text, self.unit) / self.storage_factor
         except (ValueError, OverflowError):
             return self.value()
 
     def validate(self, text, pos):
         """Allow partial typed fractions and unit suffixes while committing only finite in-range values."""
         try:
-            meters = parse_length(text, self.unit)
-            valid = self.minimum() <= meters <= self.maximum()
+            value = parse_length(text, self.unit) / self.storage_factor
+            valid = self.minimum() <= value <= self.maximum()
         except (ValueError, OverflowError):
             valid = False
         state = QValidator.State.Acceptable if valid else QValidator.State.Intermediate

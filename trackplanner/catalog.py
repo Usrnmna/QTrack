@@ -1,5 +1,5 @@
 """Construct original trackbed and rail geometry from packaged sectional dimensions."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import pairwise
 import os
@@ -62,6 +62,7 @@ class Definition:
     designation: str = ""
     paths: tuple[RailPath, ...] = ()
     shape: str = ""
+    mirror: tuple[str, tuple[int, ...]] | None = None
 
     def dimensions(self, unit):
         """Format the measured length in the selected unit; branch and sweep angles remain degrees."""
@@ -337,6 +338,27 @@ class Catalog:
     diagnostic: str
 
 
+def _link_mirrors(library, records, definitions):
+    """Bind both directions of authored pairs while preserving indexed route identities."""
+    for key, record in records.items():
+        if "mirror" not in record:
+            continue
+        source = f"{library}.{key}"
+        pair = record["mirror"]
+        target = f"{library}.{pair['article']}"
+        first, second = definitions[source], definitions[target]
+        indices = tuple(pair["connectors"])
+        if (source == target or first.mirror or second.mirror
+                or len(indices) != len(first.connectors) or any(type(i) is not int for i in indices)
+                or sorted(indices) != list(range(len(second.connectors)))):
+            raise ValueError(f"Invalid mirror pair or connector map for {source} / {target}")
+        if {(indices[r.start], indices[r.end]) for r in first.paths} != {(r.start, r.end) for r in second.paths}:
+            raise ValueError(f"Mirror map changes the indexed routes for {source} / {target}")
+        reverse = tuple(indices.index(i) for i in range(len(indices)))
+        definitions[source] = replace(first, mirror=(target, indices))
+        definitions[target] = replace(second, mirror=(source, reverse))
+
+
 def resolve_catalog(directory, disable=False):
     """Load the indexed definitions once or reconstruct all geometry from the independent file."""
     source = directory / "catalog.json"
@@ -350,6 +372,7 @@ def resolve_catalog(directory, disable=False):
                                  spec["brand_id"], spec["brand"])
             libraries[lib] = {f"{lib}.{key}": _definition(item, system)
                               for key, item in spec["parts"].items()}
+            _link_mirrors(lib, spec["parts"], libraries[lib])
         return libraries
 
     reason = "SQLite disabled by TRACKPLANNER_CATALOG=file"

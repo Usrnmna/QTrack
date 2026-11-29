@@ -101,6 +101,7 @@ radius = 0.90797
 sweep = 15
 
 [parts."55220"]
+mirror = { article = "55221", connectors = [0, 1, 2] }
 name = "Left turnout"
 number = "55220"
 category = "Turnouts"
@@ -139,6 +140,7 @@ angle = 30
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."55222"]
+mirror = { article = "55223", connectors = [0, 1, 2] }
 name = "BWL R2 30°"
 number = "55222"
 category = "Turnouts"
@@ -163,6 +165,7 @@ hand = "right"
 outer_lead = 0.06188
 
 [parts."55227"]
+mirror = { article = "55228", connectors = [0, 1, 2] }
 name = "BWL-R3 R3 30°"
 number = "55227"
 category = "Turnouts"

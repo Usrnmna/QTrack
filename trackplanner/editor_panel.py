@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
 
 from .gui_icons import action_icon
 from .length_input import AngleInput, LengthInput
-from .units import length_text, parse_length
+from .units import editable_length_text, length_text, parse_length
 
 
 def placed_label(part, definitions, unit):
@@ -59,9 +59,12 @@ class EditorPanel(QDockWidget):
         self.place.toggled.connect(self._placement)
         layout.addWidget(self.place)
         self.parts = QComboBox()
-        self.parts.currentIndexChanged.connect(self._selection)
+        self.parts.currentIndexChanged.connect(self._choose_part)
         layout.addWidget(QLabel("Selected part"))
         layout.addWidget(self.parts)
+        self.selection_info = QLabel()
+        self.selection_info.setWordWrap(True)
+        layout.addWidget(self.selection_info)
         form = QFormLayout()
         self.x, self.y = LengthInput(), LengthInput()
         self.xlabel, self.ylabel = QLabel(), QLabel()
@@ -88,7 +91,7 @@ class EditorPanel(QDockWidget):
             layout.addWidget(box)
         row = QHBoxLayout()
         layout.addLayout(row)
-        self.moving.currentIndexChanged.connect(self._targets)
+        self.moving.currentIndexChanged.connect(self._choose_connector)
         self.connect_button = self._button(row, "Snap and join", self.join)
         self.disconnect_button = self._button(row, "Disconnect", self.disconnect)
         self.boundary = self._button(layout, "Edit boundary…", self.edit_boundary)
@@ -132,17 +135,17 @@ class EditorPanel(QDockWidget):
                 "Click the track center on the canvas. Escape cancels placement."
             )
 
-    def refresh(self, selected):
-        """Refresh after a complete command, preserving selection by ID across undo and redo."""
+    def refresh(self):
+        """Rebuild the controls from the editor's current history entry without recording a pick."""
         ed = self.window.editor
-
+        selected = next(iter(ed.selection.keys), None)
         self.parts.blockSignals(True)
         self.parts.clear()
         self.parts.addItem("No track selected", None)
         for p in ed.plan.parts:
             self.parts.addItem(f"{p.id} · {placed_label(p,ed.definitions,self.window.browser.unit)}", str(p.id))
         index = self.parts.findData(str(selected)) if selected is not None else -1
-        self.parts.setCurrentIndex(index if index >= 0 else (self.parts.count()-1 if selected is not None else 0))
+        self.parts.setCurrentIndex(max(0, index))
         self.parts.blockSignals(False)
         self._selection()
 
@@ -151,11 +154,26 @@ class EditorPanel(QDockWidget):
         value = self.parts.currentData()
         return int(value) if value is not None else None
 
+    def _choose_part(self):
+        """Treat a part chosen in the workshop the same way as a deliberate canvas pick."""
+        key = self.selected_id()
+        self.window.choose_sections(() if key is None else (key,))
+
+    def _choose_connector(self):
+        """Keep the strand selected when choosing a connector on its primary part."""
+        ed = self.window.editor
+        if ed:
+            self.window.choose_sections(ed.selection.keys, self.moving.currentData())
+
     def _selection(self):
         """Populate pose and connector fields for the selected stable ID, preferring a free endpoint."""
         ed, key = self.window.editor, self.selected_id()
-        old_end = self.moving.currentData() if key == self.window.canvas.selected else None
+        old_end = ed.selection.connector
+        self.window.canvas.selection_keys = frozenset(ed.selection.keys)
         self.window.canvas.selected = key
+        count = len(ed.selection.keys)
+        locked = len(self.window.canvas.selection_keys & ed.plan.locked)
+        self.selection_info.setText(f"{count} selected · {locked} locked")
         self.window.canvas.update()
         self.moving.blockSignals(True)
         self.moving.clear()
@@ -199,7 +217,10 @@ class EditorPanel(QDockWidget):
         self.disconnect_button.setEnabled(occupied)
         window.canvas.selected_connector = index
         window.canvas.update()
-        window.browser.set_context(system, description, not occupied, ed is not None)
+        if ed and ed.selection.filter_catalog:
+            window.browser.set_context(system, description, not occupied, True)
+        else:
+            window.browser.set_context(None, "", True, ed is not None)
         self.sync_catalog()
 
     def sync_catalog(self):
@@ -258,7 +279,7 @@ class EditorPanel(QDockWidget):
         """Accept meter pairs in perimeter order, then validate the whole edit before publishing."""
         ed = self.window.editor
         unit = self.window.browser.unit
-        originals = [[length_text(v, unit, 16) for v in pt] for pt in ed.plan.boundary]
+        originals = [[editable_length_text(v, unit) for v in pt] for pt in ed.plan.boundary]
         value = "\n".join(", ".join(pt) for pt in originals)
         while True:
             value, ok = QInputDialog.getMultiLineText(

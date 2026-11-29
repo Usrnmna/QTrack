@@ -152,6 +152,7 @@ sweep = 7.5
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."42464"]
+mirror = { article = "42465", connectors = [0, 1, 2] }
 name = "Curved Turnout BWL R2/R3, left"
 number = "42464"
 category = "Turnouts"
@@ -176,6 +177,7 @@ hand = "right"
 outer_lead = 0.0616
 
 [parts."42470"]
+mirror = { article = "42471", connectors = [0, 1, 2] }
 name = "Curved Turnout BWL R5/R6, left"
 number = "42470"
 category = "Turnouts"
@@ -200,6 +202,7 @@ hand = "right"
 outer_lead = 0.0616
 
 [parts."42476"]
+mirror = { article = "42477", connectors = [0, 1, 2] }
 name = "Curved Turnout BWL R9/R10, left"
 number = "42476"
 category = "Turnouts"
@@ -226,6 +229,7 @@ outer_lead = 0.0616
 # Article and fitter verification: docs/turnout-article-review.md
 
 [parts."42440"]
+mirror = { article = "42441", connectors = [0, 1, 2] }
 name = "15° left turnout"
 number = "42440"
 category = "Turnouts"
@@ -246,6 +250,7 @@ radius = 0.8735
 sweep = 15
 
 [parts."42488"]
+mirror = { article = "42489", connectors = [0, 1, 2] }
 name = "10° left turnout"
 number = "42488"
 category = "Turnouts"

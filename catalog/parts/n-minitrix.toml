@@ -195,6 +195,7 @@ sweep = 30
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."14951"]
+mirror = { article = "14952", connectors = [0, 1, 2] }
 name = "Turnout R1 24°, left"
 number = "14951"
 category = "Turnouts"
@@ -215,6 +216,7 @@ sweep = 24
 hand = "right"
 
 [parts."14938"]
+mirror = { article = "14939", connectors = [0, 1, 2] }
 name = "Turnout R4 15°, left"
 number = "14938"
 category = "Turnouts"

@@ -120,6 +120,7 @@ length = 0.2286
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."0540"]
+mirror = { article = "0541", connectors = [0, 1, 2] }
 name = "Remote Snap-Switch 18″, left"
 number = "0540"
 category = "Turnouts"
@@ -142,6 +143,7 @@ hand = "right"
 entry_lead = 0.0381
 
 [parts."0542"]
+mirror = { article = "0543", connectors = [0, 1, 2] }
 name = "Manual Snap-Switch 18″, left"
 number = "0542"
 category = "Turnouts"
@@ -166,6 +168,7 @@ entry_lead = 0.0381
 # Turnout profiles and calibration: docs/turnout-leads-atlas.md.
 
 [parts."0561"]
+mirror = { article = "0562", connectors = [0, 1, 2] }
 name = "Customline No. 4 left-hand turnout"
 number = "0561"
 category = "Turnouts"
@@ -190,6 +193,7 @@ branch_stations = [
 ]
 
 [parts."0563"]
+mirror = { article = "0564", connectors = [0, 1, 2] }
 name = "Customline No. 6 left-hand turnout"
 number = "0563"
 category = "Turnouts"
@@ -214,6 +218,7 @@ branch_stations = [
 ]
 
 [parts."0565"]
+mirror = { article = "0566", connectors = [0, 1, 2] }
 name = "Customline No. 8 left-hand turnout"
 number = "0565"
 category = "Turnouts"
@@ -240,6 +245,7 @@ branch_stations = [
 # Atlas 22-inch-radius Snap-Switch article measurements are indexed in the manufacturer ledger.
 
 [parts."0544"]
+mirror = { article = "0545", connectors = [0, 1, 2] }
 name = "22-inch-radius manual left-hand Snap-Switch"
 number = "0544"
 category = "Turnouts"
@@ -262,6 +268,7 @@ radius = 0.5588
 sweep = 22.5
 
 [parts."0546"]
+mirror = { article = "0547", connectors = [0, 1, 2] }
 name = "22-inch-radius remote left-hand Snap-Switch"
 number = "0546"
 category = "Turnouts"

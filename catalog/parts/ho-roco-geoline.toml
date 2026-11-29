@@ -97,6 +97,7 @@ length = 0.1
 # Sectional-8 turnout drawings and dimensions: docs/turnout-drawing-review.md
 
 [parts."61140"]
+mirror = { article = "61141", connectors = [0, 1, 2] }
 name = "Left Turnout"
 number = "61140"
 category = "Turnouts"
@@ -126,6 +127,7 @@ sweep = 22.5
 length = 0.2
 
 [parts."61154"]
+mirror = { article = "61155", connectors = [0, 1, 2] }
 name = "Left Curved Turnout"
 number = "61154"
 category = "Turnouts"

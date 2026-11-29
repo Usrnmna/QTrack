@@ -33,6 +33,7 @@ branch_stations = [
 ]
 
 [parts."SL-E396F"]
+mirror = { article = "SL-E395F", connectors = [0, 1, 2] }
 name = "Medium radius turnout, left"
 number = "SL-E396F"
 category = "Turnouts"
